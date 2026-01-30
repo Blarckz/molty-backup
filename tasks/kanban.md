@@ -2,6 +2,7 @@
 
 ## 📥 TODO
 - [x] Friday 4pm task recovered → Weekly Leverage Review (cron set)
+- [ ] AI Reels strategy session — bottlenecks, automation, scaling (when Petar ready)
 - [ ] Set up browser relay workflow for automation tasks
 - [ ] Review HEARTBEAT.md — add useful periodic checks (email, calendar, weather)
 - [ ] Construction: Armatura schedule vs 52t BOQ
