@@ -1,13 +1,13 @@
 {
   "agent:main:main": {
     "sessionId": "6f590fee-8263-437b-9ac6-3bba9db91ee5",
-    "updatedAt": 1769785113160,
+    "updatedAt": 1769788442618,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "575019323",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
     "lastChannel": "telegram",
@@ -140,16 +140,16 @@
       ],
       "version": 0
     },
-    "lastTo": "575019323",
-    "inputTokens": 8,
-    "outputTokens": 88,
-    "totalTokens": 109287,
+    "lastTo": "telegram:575019323",
+    "inputTokens": 10,
+    "outputTokens": 49,
+    "totalTokens": 25520,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769785032354,
+      "generatedAt": 1769788392028,
       "sessionId": "6f590fee-8263-437b-9ac6-3bba9db91ee5",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -161,8 +161,8 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 24557,
-        "projectContextChars": 13038,
+        "chars": 25349,
+        "projectContextChars": 13830,
         "nonProjectContextChars": 11519
       },
       "injectedWorkspaceFiles": [
@@ -170,8 +170,8 @@
           "name": "AGENTS.md",
           "path": "/home/petar/clawd/AGENTS.md",
           "missing": false,
-          "rawChars": 7859,
-          "injectedChars": 7859,
+          "rawChars": 8352,
+          "injectedChars": 8352,
           "truncated": false
         },
         {
@@ -186,8 +186,8 @@
           "name": "TOOLS.md",
           "path": "/home/petar/clawd/TOOLS.md",
           "missing": false,
-          "rawChars": 848,
-          "injectedChars": 848,
+          "rawChars": 1147,
+          "injectedChars": 1147,
           "truncated": false
         },
         {
