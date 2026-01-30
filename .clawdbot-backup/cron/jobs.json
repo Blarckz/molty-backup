@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "23eab937-88e5-4c0d-b0fd-3e0549aced0f",
+      "name": "Morning Brief",
+      "enabled": true,
+      "deleteAfterRun": false,
+      "createdAtMs": 1769718156971,
+      "updatedAtMs": 1769749200001,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 5 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: Morning Brief (06:00 CET). Send Petar today's top 3 priorities, calendar next 24h, weather, and construction dashboard highlights."
+      },
+      "state": {
+        "nextRunAtMs": 1769835600000,
+        "lastRunAtMs": 1769749200001,
+        "lastStatus": "ok",
+        "lastDurationMs": 85186
+      }
+    },
+    {
+      "id": "4d70c2e5-eb5d-4883-ac90-8c538d736157",
+      "name": "Construction Profit Check",
+      "enabled": true,
+      "deleteAfterRun": false,
+      "createdAtMs": 1769718159681,
+      "updatedAtMs": 1769781600001,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: Construction Profit Check (15:00 CET). Review /construction dashboard: revenue vs costs, per-site margins, flag any red/yellow."
+      },
+      "state": {
+        "nextRunAtMs": 1769868000000,
+        "lastRunAtMs": 1769781600002,
+        "lastStatus": "ok",
+        "lastDurationMs": 10878
+      }
+    },
+    {
+      "id": "282da216-d8bf-4ce6-8cab-102b7c54defe",
+      "name": "Shutdown Routine",
+      "enabled": true,
+      "deleteAfterRun": false,
+      "createdAtMs": 1769718162406,
+      "updatedAtMs": 1769720400001,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 21 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: Shutdown Routine (22:00 CET). Quick review: what shipped today, what's blocked, set tomorrow's top 3. No big decisions."
+      },
+      "state": {
+        "nextRunAtMs": 1769806800000,
+        "lastError": "empty-heartbeat-file",
+        "lastRunAtMs": 1769720400002,
+        "lastStatus": "skipped",
+        "lastDurationMs": 23
+      }
+    },
+    {
+      "id": "130a5d34-591a-4c2f-9e64-c795c81d3e7a",
+      "name": "Night Shift",
+      "enabled": true,
+      "deleteAfterRun": false,
+      "createdAtMs": 1769718165100,
+      "updatedAtMs": 1769724000001,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 22 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: Night Shift (23:00 CET). Build mode: execute one high-leverage task (automation, UI, or research). Keep scope tight."
+      },
+      "state": {
+        "nextRunAtMs": 1769810400000,
+        "lastRunAtMs": 1769724000002,
+        "lastStatus": "ok",
+        "lastDurationMs": 121149
+      }
+    },
+    {
+      "id": "2d0a89ed-333f-4a17-9054-1286efc3e2ed",
+      "agentId": "main",
+      "name": "Construction Alerts",
+      "enabled": true,
+      "createdAtMs": 1769754643804,
+      "updatedAtMs": 1769754643804,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *",
+        "tz": "Europe/Zagreb"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run: cd ~/clawd/2nd-brain && node scripts/construction-alerts.js — if output has alerts, summarize and send to Petar. If OK, stay silent."
+      },
+      "state": {
+        "nextRunAtMs": 1769839200000
+      }
+    }
+  ]
+}
