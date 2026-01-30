@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "m1",
+      "ts": 1769699100000,
+      "title": "Connected Claude Pro OAuth to Clawdbot",
+      "content": "Copied ~/.claude/.credentials.json from Windows PC to VPS. Clawdbot now syncs Anthropic OAuth automatically.",
+      "tags": ["clawdbot", "setup", "oauth"]
+    },
+    {
+      "id": "m2",
+      "ts": 1769693000000,
+      "title": "Started 2nd Brain UI rebuild",
+      "content": "Building Obsidian-style interface: Mission Control (status/tasks), Docs (sidebar + preview), Tasks (kanban), Activity (auto-log), Memory (this), People (CRM).",
+      "tags": ["2nd-brain", "ui", "project"]
+    }
+  ]
+}

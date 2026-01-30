@@ -1,0 +1,51 @@
+{
+  "lastUpdated": "2026-01-29T18:30:00Z",
+  "currency": "EUR",
+  "summary": {
+    "totalRevenue": 0,
+    "totalCosts": 0,
+    "totalProfit": 0,
+    "sitesActive": 0,
+    "sitesCompleted": 0
+  },
+  "sites": [
+    {
+      "id": "site-1",
+      "name": "Example Site A",
+      "client": "Client Name",
+      "status": "active",
+      "startDate": "2026-01-15",
+      "expectedEnd": "2026-03-15",
+      "contractValue": 50000,
+      "costs": {
+        "materials": 15000,
+        "labor": 12000,
+        "equipment": 3000,
+        "subcontractors": 5000,
+        "other": 1000
+      },
+      "invoiced": 25000,
+      "paid": 20000,
+      "notes": "Phase 1 complete. Waiting on materials for Phase 2."
+    },
+    {
+      "id": "site-2",
+      "name": "Example Site B",
+      "client": "Another Client",
+      "status": "active",
+      "startDate": "2026-01-10",
+      "expectedEnd": "2026-02-28",
+      "contractValue": 35000,
+      "costs": {
+        "materials": 8000,
+        "labor": 9000,
+        "equipment": 2000,
+        "subcontractors": 3000,
+        "other": 500
+      },
+      "invoiced": 17500,
+      "paid": 17500,
+      "notes": "On track. Good margins."
+    }
+  ]
+}

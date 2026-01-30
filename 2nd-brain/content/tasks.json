@@ -1,0 +1,53 @@
+{
+  "columns": [
+    {
+      "id": "backlog",
+      "title": "Backlog",
+      "items": [
+        {
+          "id": "t1",
+          "title": "Set up Google Sheets integration",
+          "notes": "Cashflow tracking for construction",
+          "assignee": "Molty",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "id": "doing",
+      "title": "Doing",
+      "items": [
+        {
+          "id": "t3",
+          "title": "2nd Brain UI rebuild",
+          "notes": "Obsidian-style interface",
+          "assignee": "Molty",
+          "priority": "P0"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "title": "Waiting",
+      "items": []
+    },
+    {
+      "id": "done",
+      "title": "Done",
+      "items": [
+        {
+          "id": "t5",
+          "title": "Claude Pro OAuth setup",
+          "notes": "Connected to Clawdbot via ~/.claude/.credentials.json",
+          "assignee": "Molty"
+        }
+      ]
+    }
+  ],
+  "assignees": [
+    "Petar",
+    "Molty",
+    "VA",
+    "Partner"
+  ]
+}

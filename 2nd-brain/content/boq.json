@@ -1,0 +1,1929 @@
+{
+  "source": "5c702420-197b-4f13-be01-503cb6587b74.xlsx",
+  "parsedAt": "2026-01-29T19:57:25.173Z",
+  "disciplines": [
+    {
+      "name": "GRAĐEVINSKI I OBRTNIČKI",
+      "items": [
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.01",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.01",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nULAZNA FIKSNA OSTAKLJENA STIJENA S DVOKRILNIM ZAOKRETNIM VRATIMA I DVA OTKLOPNA KRILA NA VENTUS - evakuacijska, 478/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 8418.3,
+          "contractTotal": 8418.3,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.02",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.02",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNI PROZOR, NA VENTUS, 98/73 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 596.2,
+          "contractTotal": 1192.4,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.03",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.03",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nFIKSNA OSTAKLJENA STIJENA S DVA OTKLOPNA KRILA, NA VENTUS , 278/73 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 1331,
+          "contractTotal": 2662,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.04",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.04",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNO-ZAOKRETNI PROZOR, 88/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 3,
+          "unitPrice": 988,
+          "contractTotal": 2964,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.05",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.05",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nFIKSNA OSTAKLJENA STIJENA S JEDNOKRILNIM OTKLOPNIM PROZOROM, NA VENTUS, 138/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1720.5,
+          "contractTotal": 1720.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.06",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.06",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nULAZNA FIKSNA OSTAKLJENA STIJENA S DVOKRILNIM OSTAKLJENIM VRATIMA I JEDNIM OTKLOPNIM PROZOROM, NA VENTUS - evakuacijska, 338/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 6462.5,
+          "contractTotal": 6462.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.07",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.07",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nFIKSNA OSTAKLJENA STIJENA, 514/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 7953,
+          "contractTotal": 7953,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.08",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.08",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nFIKSNA OSTAKLJENA STIJENA S OTKLOPNO-ZAOKRETNIM BALKONSKIM VRATIMA I OTKLOPNIM PROZOROM NA VENTUS, 484/283 cm \r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 8682.5,
+          "contractTotal": 8682.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.09",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "AL BRAVARIJA",
+          "code": "1.09",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nULAZNA JEDNOKRILNA ZAOKRETNA VRATA S OTKLOPNIM NADSVJETLOM, NA VENTUS - evakuacijska, 108/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 2742.5,
+          "contractTotal": 2742.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.12",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNO-ZAOKRETNI PROZOR + BRISOLEJI (B2), 88/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.12",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNO-ZAOKRETNI PROZOR, 88/258 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1217,
+          "contractTotal": 1217,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.13",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNO-ZAOKRETNI PROZOR + BRISOLEJI (B2), 88/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.13",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nDVOKRILNA PUNA ZAOKRETNA VRATA S VENTILIRANOM UGLOVNOM FASADOM, 343+295/275 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 8387,
+          "contractTotal": 8387,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.14",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNO-ZAOKRETNI PROZOR + BRISOLEJI (B2), 88/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.14",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nDVOKRILNA OSTAKLJENA ZAOKRETNA VRATA S FIKSNIM NADSVJETLOM, 180/271 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 4190,
+          "contractTotal": 4190,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.15",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nJEDNOKRILNI OTKLOPNO-ZAOKRETNI PROZOR + BRISOLEJI (B2), 88/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.15",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nDVOKRILNA OSTAKLJENA ZAOKRETNA VRATA S FIKSNIM NADSVJETLOM, 180/271 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 4190,
+          "contractTotal": 4190,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.16c",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.16c",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S DVA OTKLOPNA KRILA, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 4806,
+          "contractTotal": 4806,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.16d",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.16d",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 4464,
+          "contractTotal": 4464,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.16e",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.16e",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 261/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 2715,
+          "contractTotal": 2715,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.17b",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.17b",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S DVA OTKLOPNA KRILA, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 4806,
+          "contractTotal": 4806,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.17c",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.17c",
+          "description": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 4464,
+          "contractTotal": 8928,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.18",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.18",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nDVOKRILNA ZAOKRETNA PUNA VRATA - evakuacijska, \r\n198/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 2509,
+          "contractTotal": 2509,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.19",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.19",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nJEDNOKRILNA ZAOKRETNA PUNA VRATA, 108/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1457.5,
+          "contractTotal": 1457.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.20",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.20",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nFIKSNA OSTAKLJENA ČETVERODIJELNA STIJENA, 514/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 6285.5,
+          "contractTotal": 6285.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.21",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.21",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nDVOKRILNA ZAOKRETNA PUNA VRATA - evakuacijska, \r\n198/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 2289,
+          "contractTotal": 2289,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.22",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.22",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nFIKSNA OSTAKLJENA JEDNODIJELNA STIJENA, 338/98 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1482,
+          "contractTotal": 1482,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.23",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.23",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nDVOKRILNA ZAOKRETNA PUNA VRATA, 198/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 2289,
+          "contractTotal": 2289,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.24",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.24",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nJEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 108/279  cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1477.5,
+          "contractTotal": 1477.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.25",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.25",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nFIKSNA STIJENA S JEDNOKRILNIM ZAOKRETNIM OSTAKLJENIM VRATIMA I FIKSNIM NADSVJETLOM, 148/279 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1823,
+          "contractTotal": 1823,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.26",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.26",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nFIKSNA OSTAKLJENA STIJENA S JEDNOKRILNIM ZAOKRETNIM OSTAKLJENIM VRATIMA I FIKSNIM NADSVJETLOM, 248/283 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1692,
+          "contractTotal": 1692,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.27",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.27",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nFIKSNA PUNA STIJENA S JEDNOKRILNIM ZAOKRETNIM OSTAKLJENIM VRATIMA I FIKSNIM NADSVJETLOM - evakuacijska, 143/279 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1561,
+          "contractTotal": 1561,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.28",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.28",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nJEDNOKRILNA ZAOKRETNA OSTAKLJENA VRATA S FIKSNIM NADSVJETLOM - evakuacijska, 108/279 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 847,
+          "contractTotal": 847,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.29",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.29",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nJEDNOKRILNA ZAOKRETNA PUNA VRATA, PROTUPOŽARNA EI60 - evakuacijska, 108/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1750,
+          "contractTotal": 1750,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.29'",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.29'",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nJEDNOKRILNA ZAOKRETNA PUNA VRATA, PROTUPOŽARNA EI 60, 108/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1650,
+          "contractTotal": 1650,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.30",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.30",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA DVOKRILNA ZAOKRETNA PUNA VRATA, 178/219 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1181.5,
+          "contractTotal": 1181.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.31",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.31",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA JEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 103/279 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 3,
+          "unitPrice": 759,
+          "contractTotal": 2277,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.32",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.32",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA JEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 103/279 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 759,
+          "contractTotal": 759,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.33",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.33",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA JEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 93/279 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 750.5,
+          "contractTotal": 1501,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.34",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.34",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA JEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 93/281 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 750.5,
+          "contractTotal": 3002,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.35",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.35",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA JEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 83/281 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 5,
+          "unitPrice": 750.5,
+          "contractTotal": 3752.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.36",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.36",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA JEDNOKRILNA ZAOKRETNA PUNA VRATA S FIKSNIM NADSVJETLOM, 83/282 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 725,
+          "contractTotal": 725,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.37",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.37",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA FIKSA STAKLENA STIJENA 142/207 cm i PREGRADA TUŠEVA 92/207 cm \r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 725,
+          "contractTotal": 725,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.38",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.38",
+          "description": "Izrada, dobava i montaža Al unutarnje bravarije : \r\nUNUTARNJA FIKSA STAKLENA STIJENA 142/207 cm i PREGRADA TUŠEVA 92/207 cm \r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1082,
+          "contractTotal": 1082,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::1.39",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "Izrada, dobava i montaža Al vanjske bravarije : \r\nVANJSKA FIKSNA OSTAKLJENA STIJENA S JEDNIM OTKLOPNIM KRILOM, NA ELEKTROMOTOR, 514/178 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "code": "1.39",
+          "description": "Montaža postojeće PVC stolarije : \r\nDVOKRILNI PROZOR S NADSVJETLOM 158x176 cm, izvađen u st. 1.04 RUŠENJE, RAZGRAĐIVANJE I PRIPREMNI RADOVI .\r\nSve do pune funkcionalne gotovosti\r\nSVE PREMA OPĆIM UVJETIMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1082,
+          "contractTotal": 1082,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::2.01",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "ČELIČNA BRAVARIJA",
+          "code": "2.01",
+          "description": "Izrada, dobava i montaža : \r\nPENJALICE s lednom zaštitom\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1045,
+          "contractTotal": 1045,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.01",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.01",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nKABINA SANITARIJA 227.5/205 cm + PREGRADA 227.5/205 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1730,
+          "contractTotal": 1730,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.02",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.02",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nKABINA SANITARIJA 227.5/205 cm + PREGRADA 227.5/205 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1730,
+          "contractTotal": 1730,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.03",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.03",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nKONZOLNA PREGRADA 50/190 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 180,
+          "contractTotal": 180,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.04",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.04",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nKABINA SANITARIJA 320+95/205 cm + PREGRADA 95/205 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1939,
+          "contractTotal": 1939,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.05",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.05",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nKABINA SANITARIJA 320+95/205 cm + KABINA SANITARIJA 166+95/205 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 2575,
+          "contractTotal": 2575,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.06",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.06",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nPOSTOLJE UMIVAONIKA 280x50 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 1216,
+          "contractTotal": 2432,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.07",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.07",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nPOSTOLJE UMIVAONIKA 120x50 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 542,
+          "contractTotal": 2168,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "GRAĐEVINSKI I OBRTNIČKI::3.08",
+          "discipline": "GRAĐEVINSKI I OBRTNIČKI",
+          "section": "STOLARIJA",
+          "code": "3.08",
+          "description": "Izrada, dobava i montaža unutarnje stolarije : \r\nPOSTOLJE UMIVAONIKA 160x50 cm\r\nSVE PREMA OPĆIM UVJETIMA I SHEMAMA U PRILOGU TROŠKOVNIKA koje su sastavni i neodvojivi dio troškovnika!",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 608,
+          "contractTotal": 1216,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "VODOVOD I ODVODNJA",
+      "items": [
+        {
+          "id": "VODOVOD I ODVODNJA::1.3.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava materijala i izvedba vodomjerne garniture sa spojem na gradski vodovod  sa vodomjerom sanitarne potrošnje i vodomjerom bazenske vode. Stavku izvodi komunalac",
+          "code": "1.3.",
+          "description": "angažman i koordinacija izvođača prilikom ishođenja sve potrebne dokumentacija i izvođenja priključka",
+          "unit": "komplet",
+          "contractQty": 1,
+          "unitPrice": 1000,
+          "contractTotal": 1000,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::4.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža PP slivnika sa pjeskolovom te ljevanoželjeznom ili inox  rešetkom, zatvaračem zadaha sa ili bez veze  na hidroizolaciju kao tip",
+          "code": "4.1.",
+          "description": "Krovni slivnik ø 100 mm (vertikalni odvod) sa, spojem na parnu branu i hidroizolaciju, nastavcima za slojeve krova i rešetkom za neprohodni krov (ravni krov)",
+          "unit": "kom",
+          "contractQty": 9,
+          "unitPrice": 468.9,
+          "contractTotal": 4220.099999999999,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::4.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža PP slivnika sa pjeskolovom te ljevanoželjeznom ili inox  rešetkom, zatvaračem zadaha sa ili bez veze  na hidroizolaciju kao tip",
+          "code": "4.2.",
+          "description": "Krovni slivnik ø 100 mm (vertikalni odvod) sa, spojem na parnu branu i hidroizolaciju, nastavcima za slojeve krova i rešetkom za neprohodni krov (odvodnja kosog krova - u žlijebu)",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 468.9,
+          "contractTotal": 1875.6,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::4.3.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža PP slivnika sa pjeskolovom te ljevanoželjeznom ili inox  rešetkom, zatvaračem zadaha sa ili bez veze  na hidroizolaciju kao tip",
+          "code": "4.3.",
+          "description": "Balkonski slivnik ø 75 mm sa zatvaranjem zadaha, spojem na parnu branu i hidroizolaciju, nastavcima za slojeve krova, rešetkom za prohodni krov (ulazni dio i atrij)",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 474,
+          "contractTotal": 948,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::4.4.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža PP slivnika sa pjeskolovom te ljevanoželjeznom ili inox  rešetkom, zatvaračem zadaha sa ili bez veze  na hidroizolaciju kao tip",
+          "code": "4.4.",
+          "description": "Balkonski slivnik ø 75/50 mm sa zatvaranjem zadaha, spojem na parnu branu i hidroizolaciju, nastavcima za slojeve krova, rešetkom za prohodni krov",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 381.5,
+          "contractTotal": 381.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::7.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Nabava i montaža PP podnih slivnika sa odvodom, te kromiranom rešetkom. Obračun po komadu.",
+          "code": "7.1.",
+          "description": "PS ø 50 mm bočni odvod - protočni podni sifon",
+          "unit": "kom",
+          "contractQty": 8,
+          "unitPrice": 144.2,
+          "contractTotal": 1153.6,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::7.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Nabava i montaža PP podnih slivnika sa odvodom, te kromiranom rešetkom. Obračun po komadu.",
+          "code": "7.2.",
+          "description": "PS ø 50 mm bočni odvod - sa zatvaračem zadaha, suhi podni sifon",
+          "unit": "kom",
+          "contractQty": 6,
+          "unitPrice": 153.6,
+          "contractTotal": 921.5999999999999,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::1.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža konzolnog  WC-a od fajanse, bez ruba radi lakšeg održavanja (\"rimless\"), zajedno sa potkonstrukcijom masivnom daskom - \"oft close\" (sporospuštajućom)  i \"take off \" (brzo i lako skidanje), te s bezšumnim ugradbenim vodokotlićem dubine max. 10cm. Instalacijski element je samonosiv za ugradnju u suhomontažnu zidnu ili predzidnu konstrukciju s oblogom od vlagootpornih cem. ploča, s ispirnom cijevi ugrađenom u zid, tipkom za aktiviranje sa stop funkcijom i kutnim ventilom  Obračun po komadu kompletno montiranog uređaja za uporabu.",
+          "code": "1.1.",
+          "description": "standardni",
+          "unit": "kom",
+          "contractQty": 11,
+          "unitPrice": 510.4,
+          "contractTotal": 5614.4,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::1.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža konzolnog  WC-a od fajanse, bez ruba radi lakšeg održavanja (\"rimless\"), zajedno sa potkonstrukcijom masivnom daskom - \"oft close\" (sporospuštajućom)  i \"take off \" (brzo i lako skidanje), te s bezšumnim ugradbenim vodokotlićem dubine max. 10cm. Instalacijski element je samonosiv za ugradnju u suhomontažnu zidnu ili predzidnu konstrukciju s oblogom od vlagootpornih cem. ploča, s ispirnom cijevi ugrađenom u zid, tipkom za aktiviranje sa stop funkcijom i kutnim ventilom  Obračun po komadu kompletno montiranog uređaja za uporabu.",
+          "code": "1.2.",
+          "description": "invalidski s opremom i držačima za invalide",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1300.1,
+          "contractTotal": 1300.1,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::2.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža umivaonika zajedno sa svim spojno  pričvrsnim  materijalom. Uz umivaonik montirati mješalicu sa sifonom i kutnim ventilima. Obračun po komadu kompletno montiranog uređaja za uporabu.",
+          "code": "2.1.",
+          "description": "umivaonik samostojeći cca 50 x 40 cm",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 355.8,
+          "contractTotal": 711.6,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::2.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža umivaonika zajedno sa svim spojno  pričvrsnim  materijalom. Uz umivaonik montirati mješalicu sa sifonom i kutnim ventilima. Obračun po komadu kompletno montiranog uređaja za uporabu.",
+          "code": "2.2.",
+          "description": "umivaonik ugradbeni podpultni cca 60 x 40 cm - ovalni, ugradnja ispod ploče od kompozitnog materijala, koja je predmet 3.00 STOLARSKI RADOVI (shema 6, 7 i 8)",
+          "unit": "kom",
+          "contractQty": 12,
+          "unitPrice": 396.5,
+          "contractTotal": 4758,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::2.3.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža umivaonika zajedno sa svim spojno  pričvrsnim  materijalom. Uz umivaonik montirati mješalicu sa sifonom i kutnim ventilima. Obračun po komadu kompletno montiranog uređaja za uporabu.",
+          "code": "2.3.",
+          "description": "umivaonik samostojeći invalidski cca 50 x 40 sa uvučenim sifonom, opremom i držačima za invalide",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 395.5,
+          "contractTotal": 395.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::4.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža akrilne tuš kade, uz kadu treba montirati:",
+          "code": "4.1.",
+          "description": "akrilna tuš kada 80 x 100 cm, mješalica, fleksibilno crijevo sa ružom tuša, komplet sa držačem i tuš kabinom.",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 855.2,
+          "contractTotal": 1710.4,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::4.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža akrilne tuš kade, uz kadu treba montirati:",
+          "code": "4.2.",
+          "description": "akrilna tuš kada 90 x 90 cm, mješalica, fleksibilno crijevo sa ružom tuša, komplet sa držačem i tuš kabinom.",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 998.7,
+          "contractTotal": 3994.8,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::8.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža montažnih segmentnih brizganih polipropilenskih (PP) okana za kanalizaciju DN630, DN800. Okna se sastoje iz PP baze sa izvedenom kinetom i zavarenim adapterima te PP cijevi koja se navari na bazu i čini tijelo okna.",
+          "code": "8.1.",
+          "description": "OKNO promjera DN800 do visine 1,30 m",
+          "unit": "kom",
+          "contractQty": 6,
+          "unitPrice": 807.4,
+          "contractTotal": 4844.4,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::8.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava i montaža montažnih segmentnih brizganih polipropilenskih (PP) okana za kanalizaciju DN630, DN800. Okna se sastoje iz PP baze sa izvedenom kinetom i zavarenim adapterima te PP cijevi koja se navari na bazu i čini tijelo okna.",
+          "code": "8.2.",
+          "description": "OKNO promjera DN630 do visine 0,90 m",
+          "unit": "kom",
+          "contractQty": 9,
+          "unitPrice": 471.6,
+          "contractTotal": 4244.400000000001,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::11.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava materijala te izvedba upojnog bunara od 2 bet. cijevi (d=2 m) za odvodnju čistih oborinskih voda s krovova objekta. Upojni bunar mora biti min. visine-dubine dvije bet. cijevi dužine 1,0m, zatvoren a.b. pločom i odgovarajućim lj.ž.poklopcem 600/600mm 60kg.",
+          "code": "11.1.",
+          "description": "upojni bunar iz 8 - (4 x 2) betonske cijevi ø150 h=4 x 2 m sa ČETIRI uljevna grla ф60 prema detalju. Dijelove bunara povezati cijevima 9 x PVC ф200 mm prema detalju",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 3000,
+          "contractTotal": 3000,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::11.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Dobava materijala te izvedba upojnog bunara od 2 bet. cijevi (d=2 m) za odvodnju čistih oborinskih voda s krovova objekta. Upojni bunar mora biti min. visine-dubine dvije bet. cijevi dužine 1,0m, zatvoren a.b. pločom i odgovarajućim lj.ž.poklopcem 600/600mm 60kg.",
+          "code": "11.2.",
+          "description": "upojni bunar iz 4 - (2 x 2) betonske cijevi ø150 h=2 x 2 m sa DVA uljevna grla ф60 prema detalju. Dijelove bunara povezati cijevima 3 x PVC ф160 mm prema detalju",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1500,
+          "contractTotal": 1500,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 1,
+            "totalQty": 1
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::16.1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Izvedba novog priključka na gradsku kanalizaciju promjera 160 mm u dužini cca 4 m sa svim taksama, prekopima, dozvolama i sanacijama prema računima od komunalca. Prema nalogu nadležnog komunalca predmet izvedbe prikljčka je i rekonstrukcija priključnog okna na gradskoj kanalizaciji. Radove izvodi nadležno komunalno poduzeće",
+          "code": "16.1.",
+          "description": "izvođenje priključka kanalizacije",
+          "unit": "komplet",
+          "contractQty": 1,
+          "unitPrice": 309,
+          "contractTotal": 309,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::16.2.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "Izvedba novog priključka na gradsku kanalizaciju promjera 160 mm u dužini cca 4 m sa svim taksama, prekopima, dozvolama i sanacijama prema računima od komunalca. Prema nalogu nadležnog komunalca predmet izvedbe prikljčka je i rekonstrukcija priključnog okna na gradskoj kanalizaciji. Radove izvodi nadležno komunalno poduzeće",
+          "code": "16.2.",
+          "description": "Prijava izvođenja priključka od strane izvođača sa ishođenjem sve potrebne dokumentacije i suglasnosti na projekt",
+          "unit": "komplet",
+          "contractQty": 1,
+          "unitPrice": 309,
+          "contractTotal": 309,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "VODOVOD I ODVODNJA::1.",
+          "discipline": "VODOVOD I ODVODNJA",
+          "section": "PROJEKT IZVEDENOG STANJA",
+          "code": "1.",
+          "description": "Izrada PROJEKTA izvedenog stanja za instalacije vodovoda i kanalizacija. Projekt izvedenog stanja Izvođač je dužan predati Naručitelju u 5 uvezenih primjeraka, te u digitalnom DWG i PDF obliku sa svim prilozima na CD-u. Projekt mora biti izrađen i ovjeren od strane ovlaštenog inženjera za tu grupu radova.",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 515,
+          "contractTotal": 515,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ELEKTROTEHNIČKI RADOVI",
+      "items": [
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::1,05",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Iskop i zatrpavanje zemljanog rova nakon polaganja instalacije u zemlji IV kategorije:",
+          "code": "1,05",
+          "description": "Dobava i polaganje trake 'POZOR ENERGETSKI KABEL'",
+          "unit": "m",
+          "contractQty": 120,
+          "unitPrice": 0.6,
+          "contractTotal": 72,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::1,06",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Iskop i zatrpavanje zemljanog rova nakon polaganja instalacije u zemlji IV kategorije:",
+          "code": "1,06",
+          "description": "Dobava i polaganje štitnika za kabel duljine 1m",
+          "unit": "m",
+          "contractQty": 135,
+          "unitPrice": 3.1,
+          "contractTotal": 418.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::R1",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "R1",
+          "description": "Ugradna LED svjetiljka iz ekstrudiranog aluminija obojana bijelom termoepoksidnom bojom, sa opalnim polikarbonatnim difuzorom,  LED 23,4W ±2%, IP44, IK07, 230V/50Hz, 4360lm, 4000K, CRI>80, LED min 72.000h L80B50, dimenzija 1172x43x48mm ±2%. Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu R1. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 30,
+          "unitPrice": 129,
+          "contractTotal": 3870,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::R2",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "R2",
+          "description": "Ugradna LED svjetiljka iz čeličnog lima obojana bijelom termoepoksidnom bojom, sa opalnim polikarbonatnim difuzorom homogenog efekta , LED 20,9W ±2%, IP44, IK07, 230V/50Hz, min 2780lm, 4000K, CRI>80, LED min 72.000h L80B50,  dimenzija Ø170x105mm ±2%. Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu R2. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 23,
+          "unitPrice": 134,
+          "contractTotal": 3082,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::R3",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "R3",
+          "description": "Ugradna LED svjetiljka iz čeličnog lima, električki punktirana i obojana bijelom termoepoksidnom bojom, sa LLP mikrozrcalnim rasterom sa dvostrukom mikroparabolikom, uzdužne i poprečne aluminijske lamele čistoće 99,9%, LED 32,8W ±2%, IP20, IK07, 230V/50Hz, min 6440lm, 4000K, CRI>80, LED min 72.000h L80B50, dimenzija 1195x235x60mm ±2%. Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu R3. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 184,
+          "contractTotal": 736,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::R4",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "R4",
+          "description": "Ugradna LED svjetiljka iz lijevanog aluminija obojana bijelom termoepoksidnom bojom, sa opalnim kaljenim staklenim difuzorom homogenog efekta,  LED 6,9W ±2%, IP65, IK07, 230V/50Hz, min 575lm, 4000K, CRI>80, sa GU10 LED žaruljom 6,9W/830, dimenzija Ø100x78mm ±2%. Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu R4. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 50.5,
+          "contractTotal": 202,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::C4",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "C4",
+          "description": "Nadgradna LED svjetiljka iz ekstrudiranog aluminija obojana bijelom termoepoksidnom bojom, sa opalnim polikarbonatnim difuzorom,  LED 11,4W, IP44, IK07, 230V/50Hz, min 1930lm, 4000K, CRI>80, LED min 60.000h L80B50, dimenzije Ø130x130mm ±2%. Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu C4. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 5,
+          "unitPrice": 102,
+          "contractTotal": 510,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::C6",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "C6",
+          "description": "Nadgradna LED svjetiljka iz polikarbonata sa protublještećim polikarbonatnim rigiranim difuzorom, LED 31,0W±2%, IP65, IK08, 230V/50Hz, min 5700lm, 4000K, CRI>80, LED min 72.000h L80B50 , dimenzije 1260x94x95mm±2%. CE Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu C6. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 6,
+          "unitPrice": 113.5,
+          "contractTotal": 681,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::W1",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "W1",
+          "description": "Zidna LED svjetiljka  iz ekstrudiranog aluminija obojana bijelom termoepoksidnom bojom, sa opalnim polikarbonatnim difuzorom,  LED 18W+/-5% , IP65, IK07, 230V/50Hz, 2450lm+/-5%, 136 lm/W,3000K, LED min 60.000h L80F50 na Tp=65°, EEI A++, dimenzije 220x115x80mm. Usklađena s N.N.43/2016 , HRN EN 60598-1 :2015 ; HRN EN 60598-2 : 2008. Oznaka u projektu W1. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 191,
+          "contractTotal": 382,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::W2",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "W2",
+          "description": "Zidna LED svjetiljka iz ekstrudiranog aluminija obojana termoepoksidnom bijelom bojom, sa protublještećim opalnim polikarbonatnim difuzorom homogenog efekta ,  LED 8,2W±2%, IP44, IK07, 230V/50Hz, min 1610lm, 4000K, CRI>80, LED min 72.000h L80B50 , dimenzije 580x40x80mm±2%. CE Usklađena s HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu W2. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 15,
+          "unitPrice": 87,
+          "contractTotal": 1305,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::W3",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "W3",
+          "description": "Rasvjetni LED stupić iz aluminija obojana bijelom bojom, sa prozirnim polikarbonatnim difuzorom, kut distribucije svjetlosti 270°,  LED 9W, IP66, IK10, 230V/50Hz, 930lm, 3000K, CRI80, LED min 50.000h L80B20, sa bazom za montažu, dimenzije Ø130x700mm. Usklađena s N.N.43/2016 , HRN EN 60598-1 :2015 ; HRN EN 60598-2 : 2008. Oznaka u projektu W3. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 7,
+          "unitPrice": 242.1,
+          "contractTotal": 1694.7,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::W4",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "W4",
+          "description": "LED svjetiljka, podna, niska, visine do 5 cm vanjska od nehrđajućeg čelika, svjetli 360 stupnjeva, 2W, 240 lm, 3000K, 24V, komplet s podnom kutijom i napojnom jedinicom 230/24V. IP67. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 216.5,
+          "contractTotal": 866,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::S2",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "S2",
+          "description": "LED svjetiljka  iz prešanog čeličnog lima,električki punktirana i obojana bijelom termoepoksidnom bojom, sa temperiranim kaljenim staklom ClearVision debljine 4mm,  LED 93,2W , IP65, IK09, 230V/50Hz, min 17120lm, 4000K, CRI>80, LED min 72.000h L80B50, s  zaštitnom mrežom, dimenzije 1232x238x110mm±2% . Usklađena s  HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu S2. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 11,
+          "unitPrice": 398,
+          "contractTotal": 4378,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::S2E",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "S2E",
+          "description": "LED svjetiljka  iz prešanog čeličnog lima,električki punktirana i obojana bijelom termoepoksidnom bojom, sa temperiranim kaljenim staklom ClearVision debljine 4mm,  LED 93,2W , IP65, IK09, 230V/50Hz, min 17120lm, 4000K, CRI>80, LED min 72.000h L80B50, s  zaštitnom mrežom, dimenzije 1232x238x110mm±2% . Usklađena s  HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu S2E. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 479,
+          "contractTotal": 1916,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::E1",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "E1",
+          "description": "Nadgradna/zidna polikarbonatna svjetiljka bijele boje sigurnosne rasvjete, LED 0,5W±2%, IP42, LED moduli visoke učinkovitosti min 100lm, u pripravnom panik spoju autonomije 3h SE, s piktogramom smjera izlaza, dimenzija 230x100x30mm±2%. Usklađena s  HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu E1. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 15,
+          "unitPrice": 56,
+          "contractTotal": 840,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::E2",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "E2",
+          "description": "Ugradna svjetiljka bijele boje sigurnosne rasvjete,  LED 2W±2%, IP40,  LED moduli visoke učinkovitosti min 300lm, u pripravnom panik spoju autonomije 3h SE, dimenzija Ø80x45mm±2%. Usklađena s  HRN EN 60598-1 :2021 ; HRN EN 60598-2 : 2021. Oznaka u projektu E2. Sve prema opisu ili jednakovrijedno.",
+          "unit": "kom",
+          "contractQty": 6,
+          "unitPrice": 101,
+          "contractTotal": 606,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::2,05",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava rasvjetnih tijela, komplet sa žaruljama, predspojnim napravama, i svim potrebnim montažnim i ovjesnim materijalom:",
+          "code": "2,05",
+          "description": "Dobava i montaža stropnih nosača kabela za razvod kabela u spuštenom stropu za 8 kabela.",
+          "unit": "kom",
+          "contractQty": 700,
+          "unitPrice": 3.1,
+          "contractTotal": 2170,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::2,07",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Iskop i zatrpavanje zemljanog rova nakon polaganja instalacije u zemlji IV kategorije:",
+          "code": "2,07",
+          "description": "Bušenje proboja Ø 30 mm kroz betonske zidove debljine do 300 mm za prolaz kabela.",
+          "unit": "kom",
+          "contractQty": 15,
+          "unitPrice": 10.3,
+          "contractTotal": 154.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::2,08",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Iskop i zatrpavanje zemljanog rova nakon polaganja instalacije u zemlji IV kategorije:",
+          "code": "2,08",
+          "description": "Dobava, montaža i spajanje senzora pokreta 230V, 360 stupnjeva , IP 44 , ugradni komplet s kutijom",
+          "unit": "kom",
+          "contractQty": 23,
+          "unitPrice": 31,
+          "contractTotal": 713,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::2,09",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Iskop i zatrpavanje zemljanog rova nakon polaganja instalacije u zemlji IV kategorije:",
+          "code": "2,09",
+          "description": "Dobava, montaža i spajanje u GRO ormar termostata grijača vodolovnih grla komplet s temp.sondom",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 191,
+          "contractTotal": 191,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::3,06",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Ispitivanje izvedene instalacije (validacija) te pribavljanje protokola s rezultatima mjerenja. Komplet sa puštanjem u probni rad:",
+          "code": "3,06",
+          "description": "Dobava i montaža stropnih nosača kabela za razvod kabela u spuštenom stropu.",
+          "unit": "kom",
+          "contractQty": 400,
+          "unitPrice": 3.1,
+          "contractTotal": 1240,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::3,07",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Ispitivanje izvedene instalacije (validacija) te pribavljanje protokola s rezultatima mjerenja. Komplet sa puštanjem u probni rad:",
+          "code": "3,07",
+          "description": "Dobava, montaža i spajanje stropnog access pointa 10/100/1000 Mbps",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 226.6,
+          "contractTotal": 906.4,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::4,04",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Izrada izvoda i spajanje električnih uređaja, ali bez dobave istih:",
+          "code": "4,04",
+          "description": "Dobava i montaža stropnih nosača kabela za 8 kabela.",
+          "unit": "kom",
+          "contractQty": 500,
+          "unitPrice": 3.1,
+          "contractTotal": 1550,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,01",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,01",
+          "description": "Dobava i postava uzemljivača izvedenog od pocinčane trake FeZn 30*4 mm u rov dubine 0,8 m i temelj građevine",
+          "unit": "m",
+          "contractQty": 270,
+          "unitPrice": 8.3,
+          "contractTotal": 2241,
+          "progress": {
+            "prevQty": 167.59,
+            "thisQty": 0,
+            "totalQty": 167.59
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,02",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,02",
+          "description": "Dobava i postava pocinčane trake FeZn 20*3 mm za  za uzemljenje metalnih masa te za odovode",
+          "unit": "m",
+          "contractQty": 40,
+          "unitPrice": 7.2,
+          "contractTotal": 288,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,03",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,03",
+          "description": "Dobava i montaža križnih spojnica za spoj plosnate trake uzemljivača.",
+          "unit": "kom",
+          "contractQty": 15,
+          "unitPrice": 8.3,
+          "contractTotal": 124.50000000000001,
+          "progress": {
+            "prevQty": 20,
+            "thisQty": 0,
+            "totalQty": 20
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,04",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,04",
+          "description": "Dobava i montaža spojnica za spoj plosnate trake odvoda i okruglog vodiča u mjernom spoju.",
+          "unit": "kom",
+          "contractQty": 7,
+          "unitPrice": 7.2,
+          "contractTotal": 50.4,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,05",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,05",
+          "description": "Dobava i montaža aluminijske legure fi 8 mm za loveće vodove.",
+          "unit": "m",
+          "contractQty": 390,
+          "unitPrice": 6.2,
+          "contractTotal": 2418,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,06",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,06",
+          "description": "Dobava i montaža nosač  za Al vodič, za montažu vodiča opšavni lim  na svakih 0,8m",
+          "unit": "kom",
+          "contractQty": 300,
+          "unitPrice": 7.2,
+          "contractTotal": 2160,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,07",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,07",
+          "description": "Dobava i montaža nosač  za Al vodič, kocke, za montažu vodiča ona ravni krov na svakih 0,8m",
+          "unit": "kom",
+          "contractQty": 75,
+          "unitPrice": 8.3,
+          "contractTotal": 622.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,08",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,08",
+          "description": "Dobava i montaža veznih spojnica  za spoj okruglih vodiča na krovu",
+          "unit": "kom",
+          "contractQty": 30,
+          "unitPrice": 6.2,
+          "contractTotal": 186,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,09",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,09",
+          "description": "Dobava, montaža i spajanje štapne hvataljke duljine 2m za zaštitu antene komplet s nosačem i spojnim i montažnim materijalom",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 103,
+          "contractTotal": 206,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,10",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,10",
+          "description": "Dobava i montaža perforirane trake za pričvršćivanje izvoda iz uzemljivača za uzemljenje opšava na zid ispod izolacije. Uključen sitni spojni i montažni materijal.",
+          "unit": "m",
+          "contractQty": 15,
+          "unitPrice": 2.1,
+          "contractTotal": 31.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,11",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,11",
+          "description": "Dobava i montaža premosnog kabela za spoj između opšavnih limova. Kabel se sastoji od vodiča Pf 6 mm² duljine 10 cm i kabelskih stopica s obje strane",
+          "unit": "kom",
+          "contractQty": 120,
+          "unitPrice": 4.2,
+          "contractTotal": 504,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::5,12",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "UZMLJENJE METALNIH MASA I SUSTAV ZAŠTITE OD MUNJE",
+          "code": "5,12",
+          "description": "Ispitivanje instalacije, izrada revizione knjige te izdavanje ispitnog protokola o ispitivanju gromobranske instalacije.",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 412,
+          "contractTotal": 412,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::6,03",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava i postava kabela i vodova:",
+          "code": "6,03",
+          "description": "Dobava, montaža i spajanje mikrofonske utičnice XLR komplet s kutijom",
+          "unit": "kom",
+          "contractQty": 2,
+          "unitPrice": 20.6,
+          "contractTotal": 41.2,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::6,05",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava, montaža i spajanje razglasne centrale za školske prostore bez dvorane montirane u RACK, sa staklenim vratima, a sastoji se od slijedećih elemenata:",
+          "code": "6,05",
+          "description": "Dobava, montaža i spajanje nadgradnog zvučničkog stupa snage 350 W, sa ugrađenim linijskim transformatorom, kvadratnog oblika, u aluminijskom kućištu",
+          "unit": "kom",
+          "contractQty": 8,
+          "unitPrice": 360.5,
+          "contractTotal": 2884,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::6,06",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava, montaža i spajanje razglasne centrale za školske prostore bez dvorane montirane u RACK, sa staklenim vratima, a sastoji se od slijedećih elemenata:",
+          "code": "6,06",
+          "description": "Izrada i montaža nosača po 2 zvučnika  na stropu u sportskoj dvorani.",
+          "unit": "kom",
+          "contractQty": 4,
+          "unitPrice": 62,
+          "contractTotal": 248,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::6,07",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "Dobava, montaža i spajanje razglasne centrale za školske prostore bez dvorane montirane u RACK, sa staklenim vratima, a sastoji se od slijedećih elemenata:",
+          "code": "6,07",
+          "description": "Puštanje sistema u pogon, podešavanje sistema, obuka korisnika",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 412,
+          "contractTotal": 412,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::7,01",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "PRIPREMNO ZAVRŠNI RADOVI",
+          "code": "7,01",
+          "description": "Označavanje svih elemenata elektroinstalacija brojevima strujnih krugova (utičnice, prekidači, oprema i sl.).",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 154.5,
+          "contractTotal": 154.5,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::7,02",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "PRIPREMNO ZAVRŠNI RADOVI",
+          "code": "7,02",
+          "description": "Čišćenje objekta nakon završetka radova  i odlaganje šute i otpadnog materijala  na deponiju .",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 258,
+          "contractTotal": 258,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::7,03",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "PRIPREMNO ZAVRŠNI RADOVI",
+          "code": "7,03",
+          "description": "Izrada izvedbene tehničke dokumentacije nakon završetka radova u tri primjerka u papirnatom obliku i jedan primjerak u elektronskom obliku.",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 515,
+          "contractTotal": 515,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::7,04",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "PRIPREMNO ZAVRŠNI RADOVI",
+          "code": "7,04",
+          "description": "Najam škaraste ili slične dizalice za montažu elemenata na strop dvorane visine 7,5 m. Montaža 15 rasvjetnih tijela, 8 kmada zvučnika, 55m PK200 kanalice te pripadnih kabela",
+          "unit": "kom",
+          "contractQty": 1,
+          "unitPrice": 1545,
+          "contractTotal": 1545,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::8,01",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "MJERENJA I ISPITIVANJA",
+          "code": "8,01",
+          "description": "Mjerenje neprekinutosti zaštitnog vodiča, izjednačenje potencijala i izdavanje protokola.",
+          "unit": "kompl.",
+          "contractQty": 1,
+          "unitPrice": 124,
+          "contractTotal": 124,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::8,02",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "MJERENJA I ISPITIVANJA",
+          "code": "8,02",
+          "description": "Mjerenje otpora izolacije vodiča i izdavanje protokola.",
+          "unit": "kompl.",
+          "contractQty": 1,
+          "unitPrice": 124,
+          "contractTotal": 124,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::8,03",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "MJERENJA I ISPITIVANJA",
+          "code": "8,03",
+          "description": "Mjerenje i ispitivanje funkcionalnosti zaštite od previsokog napona dodira, funkcionalnost FID sklopki te izdavanje protokola.",
+          "unit": "kompl.",
+          "contractQty": 1,
+          "unitPrice": 124,
+          "contractTotal": 124,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::8,04",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "MJERENJA I ISPITIVANJA",
+          "code": "8,04",
+          "description": "Mjerenje osvjetljenosti radnih prostora i radne  okoline te izdavanje ispitnih protokola.",
+          "unit": "kompl.",
+          "contractQty": 1,
+          "unitPrice": 124,
+          "contractTotal": 124,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        },
+        {
+          "id": "ELEKTROTEHNIČKI RADOVI::8,05",
+          "discipline": "ELEKTROTEHNIČKI RADOVI",
+          "section": "MJERENJA I ISPITIVANJA",
+          "code": "8,05",
+          "description": "Ispitivanje otpora uzemljnja te izdavanje ispitnih protokola.",
+          "unit": "kompl.",
+          "contractQty": 1,
+          "unitPrice": 124,
+          "contractTotal": 124,
+          "progress": {
+            "prevQty": 0,
+            "thisQty": 0,
+            "totalQty": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "STROJARSKI RADOVI",
+      "items": []
+    }
+  ]
+}

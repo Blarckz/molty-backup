@@ -1,0 +1,16 @@
+{
+  "ts": 1769702000000,
+  "active_task": "Built Construction Dashboard with P&L tracking per site",
+  "mood": "Working",
+  "last_update": "2026-01-29T18:53:00Z",
+  "queue": [
+    "Connect to actual Google Sheet for live data",
+    "Add cashflow forecasting",
+    "Daily Green/Red profit check automation"
+  ],
+  "schedule": [
+    { "time": "15:00 CET", "task": "Construction Profit Check" },
+    { "time": "22:00 CET", "task": "Shutdown Routine" },
+    { "time": "06:00 CET", "task": "Morning Brief" }
+  ]
+}

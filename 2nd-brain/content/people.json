@@ -1,0 +1,18 @@
+{
+  "contacts": [
+    {
+      "id": "petar",
+      "name": "Petar",
+      "role": "Founder / Operator",
+      "tags": ["owner"],
+      "notes": "Main user. ENFP. High IQ/Energy, finite emotional bandwidth."
+    },
+    {
+      "id": "molty",
+      "name": "Molty",
+      "role": "AI COO",
+      "tags": ["agent"],
+      "notes": "Elite COO / Military Strategist. Runs automations, research, and ops."
+    }
+  ]
+}
