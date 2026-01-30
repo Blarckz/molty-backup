@@ -1,5 +1,19 @@
 # Self-Review Log
 
+## 2026-01-30 18:28 [depth]
+- MISS: Pushed API approach 10+ times when user wanted browser automation — ignored stated browser relay capability
+- MISS: No task docs created — 15 hours with no written plan, no anchor
+- MISS: Lost Friday 4pm scheduled item — memory/tracking failure
+- MISS: Not proactive during heartbeats — waited instead of moving things forward
+- FIX: Create task file FIRST before doing anything
+- FIX: Ask "browser or code?" explicitly — don't assume
+- FIX: Check back every 30 min on long tasks — recalibrate early
+- FIX: Use heartbeats to actually DO things, not just ack
+
+## 2026-01-30 17:47 [confidence]
+- MISS: Assumed screenshot was Higgsfield-related, suggested testing auth when Petar was clearly lost
+- FIX: When user shows work without context, ASK what they're trying to do — don't assume continuity from dead threads
+
 ## 2026-01-30 17:42 [depth]
 - MISS: Went in circles for 2+ hours on Higgsfield automation without stopping to reassess approach
 - MISS: Didn't clarify root vs petar user issue when Petar asked multiple times
