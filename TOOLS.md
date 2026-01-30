@@ -31,6 +31,19 @@ AUTH_TOKEN="5cbf11a9b8649c06f4b150c42ce71912332a8a1c" CT0="40eb14bec846e96617d37
 
 Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
+## Multi-Phone Control
+
+**QtScrcpy:** https://github.com/barry-ran/QtScrcpy
+- GUI for scrcpy, handles multiple phones
+- Shows all connected devices, launch/control simultaneously
+- VA can use via Rustdesk
+
+**Setup:**
+1. Install QtScrcpy
+2. Enable USB debugging on all phones
+3. Good data cables + powered USB hub
+4. Connect phones → they appear in QtScrcpy list
+
 ---
 
 Add whatever helps you do your job. This is your cheat sheet.
