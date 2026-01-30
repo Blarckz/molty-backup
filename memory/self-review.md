@@ -1,5 +1,9 @@
 # Self-Review Log
 
+## 2026-01-30 16:29 [depth]
+- MISS: Ran Higgsfield cookie check without first verifying cookie freshness timestamps — could have predicted expiration
+- FIX: Next time, check cookie export dates before browser automation attempts
+
 Format: [date] TAG: category | MISS: what went wrong | FIX: correction
 
 ---
