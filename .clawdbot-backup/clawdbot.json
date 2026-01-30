@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.1.24-3",
-    "lastTouchedAt": "2026-01-30T12:39:49.973Z"
+    "lastTouchedAt": "2026-01-30T14:50:43.470Z"
   },
   "wizard": {
     "lastRunAt": "2026-01-29T19:50:29.272Z",
@@ -73,11 +73,13 @@
         "enabled": true,
         "models": [
           {
-            "provider": "openai",
-            "model": "whisper-1",
-            "capabilities": [
-              "audio"
-            ]
+            "type": "cli",
+            "command": "/bin/bash",
+            "args": [
+              "-c",
+              "cd /home/petar/clawd && source .venv/bin/activate && python -m whisper '{{MediaPath}}' --model small --language hr --output_format txt --output_dir /tmp 2>/dev/null && cat /tmp/$(basename '{{MediaPath}}' | sed 's/\\.[^.]*$//').txt"
+            ],
+            "timeoutSeconds": 120
           }
         ]
       }

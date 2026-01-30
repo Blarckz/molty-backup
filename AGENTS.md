@@ -49,6 +49,19 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 - `trash` > `rm` (recoverable beats gone forever)
 - When in doubt, ask.
 
+## Gateway Restarts
+
+**Never hot-patch config while actively chatting.**
+
+Config changes via `config.patch` or `config.apply` trigger SIGUSR1 restarts. If an API request is in-flight, it gets aborted and the gateway may not recover cleanly.
+
+**Before any config change:**
+1. Warn the user: "Restarting gateway — hold messages for 5 sec"
+2. Use `restartDelayMs: 5000` minimum
+3. Wait for a natural pause in conversation
+
+If restart fails, user must run `clawdbot gateway` manually to recover.
+
 ## External vs Internal
 
 **Safe to do freely:**
