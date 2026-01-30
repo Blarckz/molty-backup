@@ -149,6 +149,28 @@
         "lastStatus": "skipped",
         "lastDurationMs": 120143
       }
+    },
+    {
+      "id": "66d16275-9efc-4fcd-9e56-3ca84b28dc8b",
+      "agentId": "main",
+      "name": "Weekly Leverage Review",
+      "enabled": true,
+      "createdAtMs": 1769804550208,
+      "updatedAtMs": 1769804550208,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 15 * * 5",
+        "tz": "Europe/Zagreb"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Friday 16:00 CET — Weekly Leverage Review. Present 3-5 asymmetric opportunities gathered this week: projects, automations, business ideas, or life improvements that could 10x with minimal effort. Be opinionated. No fluff. Only things Petar could realistically execute."
+      },
+      "state": {
+        "nextRunAtMs": 1770386400000
+      }
     }
   ]
 }

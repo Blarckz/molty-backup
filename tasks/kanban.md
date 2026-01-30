@@ -1,7 +1,7 @@
 # Kanban Board
 
 ## 📥 TODO
-- [ ] Find the "Friday 4pm" task that got lost — ask Petar what it was
+- [x] Friday 4pm task recovered → Weekly Leverage Review (cron set)
 - [ ] Set up browser relay workflow for automation tasks
 - [ ] Review HEARTBEAT.md — add useful periodic checks (email, calendar, weather)
 - [ ] Construction: Armatura schedule vs 52t BOQ
