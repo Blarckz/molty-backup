@@ -130,7 +130,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1769785784592,
+      "updatedAtMs": 1769792400001,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -143,7 +143,11 @@
         "text": "Daily X/Twitter scout (18:00 CET). Use bird CLI with AUTH_TOKEN and CT0 env vars to:\n\n1. Search for: clawdbot, claude agent, AI automation, moltbook, agentic workflows\n2. Check bird news for trending tech/business topics\n3. Look at accounts: @AnthropicAI, @steipete, @mattprd, @alexalbert__ (add any Petar sends)\n4. Find: tips on AI agent usage, quick business ideas, digital marketing opportunities, AI model monetization\n\nSummarize the best 3-5 finds with links. Think like an entrepreneur — what could Petar execute fast? Be opinionated, skip noise."
       },
       "state": {
-        "nextRunAtMs": 1769792400000
+        "nextRunAtMs": 1769878800000,
+        "lastError": "timeout waiting for main lane to become idle",
+        "lastRunAtMs": 1769792400002,
+        "lastStatus": "skipped",
+        "lastDurationMs": 120143
       }
     }
   ]

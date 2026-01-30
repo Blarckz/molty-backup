@@ -61,7 +61,7 @@ async def main():
                 await page.screenshot(path=f"{OUTPUT_DIR}/login_02_login_modal.png")
             
             # Try Email login instead (Google blocks automation)
-            email_btn = await page.query_selector('button:has-text("Email"), button:has-text("Continue with Email")')
+            email_btn = await page.query_selector('a:has-text("Continue with Email"), button:has-text("Continue with Email")')
             if email_btn:
                 print("Clicking Email sign-in...")
                 await email_btn.click(force=True)
@@ -95,11 +95,23 @@ async def main():
                     await password_input.fill(GOOGLE_PASSWORD)
                     await page.screenshot(path=f"{OUTPUT_DIR}/login_06_password_entered.png")
                     
-                    submit_btn = await page.query_selector('button:has-text("Continue"), button:has-text("Sign in"), button[type="submit"]')
+                    submit_btn = await page.query_selector('button:has-text("Log in"), button:has-text("Continue"), button:has-text("Sign in"), button[type="submit"]')
+                    print(f"Submit button found: {submit_btn is not None}")
                     if submit_btn:
+                        btn_text = await submit_btn.inner_text()
+                        print(f"Button text: {btn_text}")
                         await submit_btn.click(force=True)
+                        print("Clicked submit, waiting...")
                         await asyncio.sleep(5)
                         await page.screenshot(path=f"{OUTPUT_DIR}/login_07_after_login.png")
+                        print(f"After login URL: {page.url}")
+                    else:
+                        print("No submit button found!")
+                        # List all buttons
+                        buttons = await page.query_selector_all('button')
+                        for b in buttons:
+                            t = await b.inner_text()
+                            print(f"  Button: {t[:40]}")
                 else:
                     print("No password field - might be magic link flow")
                     print("Check your email for a login link!")
