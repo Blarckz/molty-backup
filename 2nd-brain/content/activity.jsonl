@@ -101,3 +101,4 @@
 {"ts":1769890216000,"kind":"build","msg":"Created phone-farm-health.py (device health checker with battery, temp, WiFi, storage) and phone-farm-bulk.sh (bulk ADB operations)"}
 {"ts":1769890284000,"kind":"research","msg":"Updated ai-video-tools-comparison-2026.md with January 2026 updates - Kling 2.0 vs Runway, pricing summary, LTX-2 local generation"}
 {"ts":1769890348000,"kind":"research","msg":"Created ai-agent-ecosystem-january-2026.md - MCP Apps, Ralph Wiggum technique, Cowork, Skills vs MCP architecture, Clawdbot/OpenClaw viral adoption"}
+{"ts":1769892251000,"kind":"research","msg":"Created instagram-algorithm-2026.md - Four algorithms (Feed, Reels, Stories, Explore), ranking signals, optimization tips, multi-account strategy"}

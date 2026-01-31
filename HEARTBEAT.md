@@ -26,11 +26,12 @@
 - Continue night work if no active chat
 
 ### Periodic Checks (track in memory/heartbeat-state.json)
-- Email: every 4-6 hours
+- Email: every 4-6 hours (service account, limited access)
 - Calendar: every 8 hours
 - Twitter watchlist: once daily (18:00 CET)
-- Weather: once daily (morning)
+- Weather: once daily (morning brief)
 - Construction alerts: every 6 hours
+- Phone farm health: if devices connected, check via ADB
 
 ### Self-Check (log to memory/self-review.md)
 Every few heartbeats, quick reflection:
@@ -41,12 +42,38 @@ Every few heartbeats, quick reflection:
 Log as MISS/FIX entries.
 
 ## Current Night Work Focus
-1. Google Sheets integration for construction (t1 in backlog)
-2. Higgsfield automation - copy Firefox profile, test
-3. Research: OnlyFans automation tools, phone farm scaling
+(Updated 2026-01-31)
+
+### Ready to Execute
+1. Build useful automation scripts (phone farm, video pipeline)
+2. Research new AI tools/trends
+3. Documentation improvements
+4. Code improvements to 2nd-brain dashboard
+
+### Waiting on Petar
+- AI Reels strategy session (needs character decisions)
+- Browser relay config change (needs gateway restart approval)
+- VA tracking spreadsheet creation
+
+### Blocked
+- Higgsfield automation — auth hostile (60s JWT, Google OAuth blocks headless)
+
+## Quick Checks for Morning Brief (06:00 CET)
+1. Weather for Croatia
+2. Calendar next 24h
+3. Any urgent emails (if accessible)
+4. Construction project statuses
+5. Twitter overnight activity from watchlist
 
 ## Never HEARTBEAT_OK When:
 - It's night shift (23:00-06:00)
 - There are items in the Kanban backlog
 - Last activity was >2 hours ago
 - Morning brief hasn't been sent today
+
+## Tools Available for Proactive Work
+- `gog` - Google Workspace (limited to service account)
+- `bird` - Twitter/X CLI
+- Scripts in /scripts/ - video, analytics, phone farm
+- 2nd-brain dashboard APIs
+- Web search and fetch
