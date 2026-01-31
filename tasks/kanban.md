@@ -24,6 +24,15 @@
 - [x] Set up /tasks/ folder structure
 - [x] Translation play research — tools, pricing, markets documented
 - [x] Browser relay setup docs — ready for config
+- [x] Review HEARTBEAT.md — updated with tools and work focus
+- [x] Phone farm management research — comprehensive guide
+- [x] OnlyFans agency tools research — CRM comparison
+- [x] AI agent ecosystem research — MCP Apps, Ralph Wiggum
+- [x] Instagram algorithm research — 2026 guide
+- [x] TikTok algorithm research — 2026 guide
+- [x] Phone farm scripts — health checker, bulk ops
+- [x] IG posting tools — schedule generator, hashtag rotator
+- [x] Construction dashboard — Week-over-Week trend component
 
 ---
-*Updated: 2026-01-30 23:05 UTC*
+*Updated: 2026-01-31 20:46 UTC*
