@@ -1,18 +1,23 @@
 {
   "agent:main:main": {
     "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
-    "updatedAt": 1769839200024,
+    "updatedAt": 1769842768456,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
-      "to": "rope28"
+      "channel": "telegram",
+      "to": "telegram:575019323",
+      "accountId": "default"
     },
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28"
+      "label": "telegram:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
+      "surface": "telegram",
+      "chatType": "direct",
+      "accountId": "default"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/ff2ca78d-9c13-4b57-be14-fc5c78811007.jsonl",
     "compactionCount": 0,
@@ -197,16 +202,16 @@
       ],
       "version": 0
     },
-    "lastTo": "rope28",
-    "inputTokens": 10,
-    "outputTokens": 42,
-    "totalTokens": 22584,
+    "lastTo": "telegram:575019323",
+    "inputTokens": 8,
+    "outputTokens": 27,
+    "totalTokens": 60343,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769837479702,
+      "generatedAt": 1769842661036,
       "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -218,9 +223,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 26980,
+        "chars": 27296,
         "projectContextChars": 14193,
-        "nonProjectContextChars": 12787
+        "nonProjectContextChars": 13103
       },
       "injectedWorkspaceFiles": [
         {
@@ -413,7 +418,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -499,6 +504,8 @@
       }
     },
     "lastHeartbeatText": "**Night shift progress:** ✅ **Translation play research** → `/tasks/research-translation-play.md` - Tools: HeyGen ($3/min, best quality), Rask AI ($1-2/min, best value) - Target markets: Spanish + Portuguese recommended start - Cost at scale: $1.5-4.5k/mo for 100 reels/day - Next: test with 5 reels before scaling ✅ **Browser relay docs** → `/tasks/browser-relay-setup.md` - VPS has VNC + Chromium ready - Blocked: needs headless config + gateway restart - Will ask Petar in morning IG dashboard deferred (depends on browser working first).",
-    "lastHeartbeatSentAt": 1769815715321
+    "lastHeartbeatSentAt": 1769815715321,
+    "lastChannel": "telegram",
+    "lastAccountId": "default"
   }
 }

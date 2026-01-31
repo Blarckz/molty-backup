@@ -108,7 +108,7 @@
       "name": "Construction Alerts",
       "enabled": true,
       "createdAtMs": 1769754643804,
-      "updatedAtMs": 1769754643804,
+      "updatedAtMs": 1769839200001,
       "schedule": {
         "kind": "cron",
         "expr": "0 7 * * *",
@@ -121,7 +121,10 @@
         "text": "Run: cd ~/clawd/2nd-brain && node scripts/construction-alerts.js — if output has alerts, summarize and send to Petar. If OK, stay silent."
       },
       "state": {
-        "nextRunAtMs": 1769839200000
+        "nextRunAtMs": 1769925600000,
+        "lastRunAtMs": 1769839200001,
+        "lastStatus": "ok",
+        "lastDurationMs": 19541
       }
     },
     {

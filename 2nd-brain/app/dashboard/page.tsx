@@ -64,9 +64,9 @@ export default function MissionControl() {
   }, [board.columns]);
 
   return (
-    <main className="min-h-[calc(100vh-48px)] flex bg-[#0d1117]">
-      {/* Sidebar */}
-      <aside className="w-80 flex-shrink-0 border-r border-[#21262d] bg-[#161b22] p-4 flex flex-col gap-4">
+    <main className="min-h-[calc(100vh-48px)] flex flex-col md:flex-row bg-[#0d1117]">
+      {/* Sidebar - stacks on top on mobile */}
+      <aside className="w-full md:w-80 flex-shrink-0 border-b md:border-b-0 md:border-r border-[#21262d] bg-[#161b22] p-3 md:p-4 flex flex-col gap-3 md:gap-4">
         {/* Status card */}
         <div className="rounded-lg p-4 bg-[#21262d] border border-[#30363d]">
           <div className="flex items-center justify-between mb-3">
@@ -118,8 +118,8 @@ export default function MissionControl() {
       </aside>
 
       {/* Main */}
-      <section className="flex-1 p-6 overflow-y-auto">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <section className="flex-1 p-3 md:p-6 overflow-y-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
           {/* Tasks in flight */}
           <div className="rounded-lg bg-[#161b22] border border-[#21262d]">
             <div className="px-4 py-3 border-b border-[#21262d] flex items-center gap-2">

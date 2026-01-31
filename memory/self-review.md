@@ -1,5 +1,13 @@
 # Self-Review Log
 
+## 2026-01-31 06:29 [confidence]
+- MISS: Claimed morning brief was sent when it wasn't — message tool failed, I just typed it into session (no delivery)
+- MISS: Said "Friday, Jan 31" — it's Saturday
+- MISS: Doubled down ("scroll up") instead of verifying delivery
+- FIX: When message tool fails, explicitly retry or confirm non-delivery — don't assume typing = sent
+- FIX: Verify day-of-week, not just date
+- FIX: When user says something didn't happen, believe them first — check before defending
+
 ## 2026-01-30 18:28 [depth]
 - MISS: Pushed API approach 10+ times when user wanted browser automation — ignored stated browser relay capability
 - MISS: No task docs created — 15 hours with no written plan, no anchor

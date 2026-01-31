@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Activity, FileText, Users, Brain, ListTodo, Zap, Building2 } from 'lucide-react';
+import { Activity, FileText, Users, Brain, ListTodo, Zap, Building2, Menu, X } from 'lucide-react';
 
 const items = [
   { href: '/dashboard', label: 'Mission Control', icon: Zap },
@@ -25,6 +25,7 @@ type Status = {
 export function TopNav() {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>({});
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -42,6 +43,11 @@ export function TopNav() {
     return () => clearInterval(id);
   }, []);
 
+  // Close mobile menu on navigation
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
   const stale = (() => {
     const ts = typeof status.ts === 'number' ? status.ts : Date.parse(String(status.last_update || ''));
     if (!Number.isFinite(ts)) return true;
@@ -50,19 +56,20 @@ export function TopNav() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#161b22] border-b border-[#21262d]">
-      <div className="px-4 h-12 flex items-center justify-between">
+      <div className="px-3 md:px-4 h-12 flex items-center justify-between">
         <div className="flex items-center gap-1">
           <Link 
             href="/dashboard" 
-            className="flex items-center gap-2 px-3 py-1.5 rounded-md font-semibold text-sm mr-2 text-[#58a6ff]"
+            className="flex items-center gap-2 px-2 md:px-3 py-1.5 rounded-md font-semibold text-sm mr-2 text-[#58a6ff]"
           >
             <div className="w-5 h-5 rounded bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-[10px] font-bold text-white">
               M
             </div>
-            Molty
+            <span className="hidden sm:inline">Molty</span>
           </Link>
 
-          <nav className="flex items-center">
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center">
             {items.map((it) => {
               const active = pathname === it.href || (it.href !== '/' && pathname?.startsWith(it.href));
               const Icon = it.icon;
@@ -84,7 +91,8 @@ export function TopNav() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        {/* Desktop status */}
+        <div className="hidden md:flex items-center gap-4">
           <div className="flex items-center gap-2">
             <span className={`w-2 h-2 rounded-full ${stale ? 'bg-[#6e7681]' : 'bg-[#3fb950]'}`} />
             <span className="text-xs font-mono text-[#6e7681]">
@@ -95,7 +103,39 @@ export function TopNav() {
             {status.active_task || '—'}
           </div>
         </div>
+
+        {/* Mobile menu button */}
+        <button 
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden p-2 rounded-lg text-[#8b949e] hover:bg-[#21262d]"
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
+
+      {/* Mobile nav dropdown */}
+      {mobileMenuOpen && (
+        <nav className="md:hidden bg-[#161b22] border-t border-[#21262d] px-2 py-2">
+          {items.map((it) => {
+            const active = pathname === it.href || (it.href !== '/' && pathname?.startsWith(it.href));
+            const Icon = it.icon;
+            return (
+              <Link
+                key={it.href}
+                href={it.href}
+                className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm transition-colors ${
+                  active 
+                    ? 'text-[#e6edf3] bg-[#21262d]' 
+                    : 'text-[#8b949e]'
+                }`}
+              >
+                <Icon size={16} />
+                {it.label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }
