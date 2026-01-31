@@ -6,5 +6,21 @@
     "screenshots": [],
     "referenceOptions": [],
     "createdAt": "2026-01-31T12:03:21.733690"
+  },
+  {
+    "id": "job-1769867870",
+    "name": "Test Job - Gym Motivation",
+    "status": "pending",
+    "screenshots": [],
+    "referenceOptions": [],
+    "createdAt": "2026-01-31T13:57:50.989288"
+  },
+  {
+    "id": "job-1769867871",
+    "name": "Test Job - Morning Routine",
+    "status": "pending",
+    "screenshots": [],
+    "referenceOptions": [],
+    "createdAt": "2026-01-31T13:57:51.233234"
   }
 ]

@@ -64,3 +64,11 @@
 {"ts":1769862441000,"kind":"research","msg":"Added 2026 platform benchmarks - TikTok FYP 70% views, IG Reels 1.5-3% engagement for small accounts"}
 {"ts":1769862462000,"kind":"build","msg":"Added Linktree alternatives (Stan Store, Beacons) to implementation checklist"}
 {"ts":1769862502000,"kind":"fix","msg":"Fixed lib/data.ts to load docs from both content/ and docs/ directories, auto-extract title/date"}
+{"ts":1769867366000,"kind":"business","msg":"Created single-persona-scale-strategy.md - revised approach for 1 OF account, 30 phones, 90-150 IG accounts"}
+{"ts":1769867398000,"kind":"business","msg":"Created character-bible-template.md and va-tracking-spreadsheet-spec.md for single persona scale"}
+{"ts":1769867430000,"kind":"business","msg":"Created weekly-content-calendar.md template for production planning"}
+{"ts":1769867460000,"kind":"business","msg":"Created quick-start-checklist.md - 48h from zero to posting"}
+{"ts":1769867501000,"kind":"business","msg":"Created nano-banana-prompt-guide.md - detailed prompt engineering for consistent character generation"}
+{"ts":1769867911000,"kind":"build","msg":"Fixed video-sanitizer.py (was creating empty files), tested all scripts, created videos/README.md"}
+{"ts":1769867945000,"kind":"build","msg":"Created workflow scripts: process-video.sh, batch-extract.sh, batch-sanitize.sh"}
+{"ts":1769867975000,"kind":"build","msg":"Created workflow-status.sh for pipeline visibility"}

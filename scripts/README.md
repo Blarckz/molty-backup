@@ -1,79 +1,86 @@
 # Scripts Directory
 
-Utility scripts for video workflow automation.
+Production-ready scripts for video workflow automation.
 
-## Video Workflow
+## Quick Start
 
-### video-screenshot.py
-Extract frames from videos for Nano Banana Pro reference generation.
+### 1. Add source videos
 ```bash
-python scripts/video-screenshot.py input.mp4 output_dir/ --count 8
+# Download viral content to recreate
+cp your_video.mp4 ~/clawd/videos/source/
 ```
+
+### 2. Extract frames (automated)
+```bash
+./batch-extract.sh
+# Creates 8 frames per video in videos/frames/
+```
+
+### 3. Generate references (manual - Higgsfield)
+- Go to higgsfield.ai/edit?model=nano_banana_pro_inpaint
+- Upload frames, add your character
+- Save to videos/references/
+
+### 4. Select best references (manual)
+- Review and move best to videos/selected/
+
+### 5. Run Kling Motion Control (manual - Higgsfield)
+- Go to higgsfield.ai/create/motion-control
+- Upload source + selected reference
+- Save to videos/kling/
+
+### 6. Sanitize for distribution (automated)
+```bash
+./batch-sanitize.sh 50
+# Creates 50 unique variations per video
+# Output: videos/final/
+```
+
+## Individual Scripts
 
 ### video-sanitizer.py
-Create unique MD5 hashes for mass posting (avoid duplicate detection).
+Create unique MD5 hashes for mass posting:
 ```bash
-python scripts/video-sanitizer.py input.mp4 output.mp4
-python scripts/video-sanitizer.py input.mp4 output_dir/ --variations 5
+python video-sanitizer.py input.mp4 output/ --variations 50
 ```
 
-### batch-workflow.sh
-Process multiple source videos at once.
+### video-screenshot.py
+Extract frames for reference generation:
 ```bash
-./scripts/batch-workflow.sh videos/source/ videos/output/
+python video-screenshot.py input.mp4 frames/ --count 8
 ```
 
 ### job-tracker.py
-CLI tool for VA to manage video workflow jobs.
+Track video processing jobs:
 ```bash
-python scripts/job-tracker.py list           # List all jobs
-python scripts/job-tracker.py add "Job name" # Add new job  
-python scripts/job-tracker.py status <id> generating-refs
-python scripts/job-tracker.py done <id>      # Mark complete
+python job-tracker.py list
+python job-tracker.py add "New video job"
+python job-tracker.py status job-123 "processing"
 ```
 
-## Transcription
-
-### transcribe-groq.sh
-Transcribe audio using Groq Whisper API (fast, accurate).
+### process-video.sh
+Full guided workflow for single video:
 ```bash
-./scripts/transcribe-groq.sh audio.ogg
+./process-video.sh videos/source/video.mp4 50
 ```
 
-### transcribe-faster.py
-Local transcription using faster-whisper (offline).
+### batch-extract.sh
+Extract frames from all source videos:
 ```bash
-python scripts/transcribe-faster.py audio.ogg small hr
+./batch-extract.sh
 ```
 
-### transcribe-audio.sh
-Legacy transcription script.
-
-## Other
-
-### voice-dump.sh
-Voice dump utility.
-
-### auto-backup.sh
-Automatic backup script.
-
----
-
-## Environment Requirements
-
-- Python 3.10+
-- ffmpeg (for video processing)
-- GROQ_API_KEY in environment (for transcribe-groq.sh)
-
-## Directory Structure
-
-After running batch-workflow:
+### batch-sanitize.sh
+Sanitize all Kling outputs:
+```bash
+./batch-sanitize.sh 50  # 50 variations each
 ```
-videos/
-├── source/     # Original videos to copy
-├── frames/     # Extracted screenshots  
-├── references/ # Nano Banana Pro outputs
-├── selected/   # Best picks (after review)
-├── kling/      # Motion control outputs
-└── final/      # Sanitized, ready to post
-```
+
+## Requirements
+- Python 3.8+
+- ffmpeg
+- ffprobe
+
+## Output
+Final sanitized videos land in `videos/final/[video_name]/`
+Each file has unique MD5 hash, ready for different accounts.
