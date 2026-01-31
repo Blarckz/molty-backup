@@ -76,10 +76,10 @@
             "type": "cli",
             "command": "/bin/bash",
             "args": [
-              "-c",
-              "cd /home/petar/clawd && source .venv/bin/activate && python -m whisper '{{MediaPath}}' --model tiny --language hr --output_format txt --output_dir /tmp 2>/dev/null && cat /tmp/$(basename '{{MediaPath}}' | sed 's/\\.[^.]*$//').txt"
+              "/home/petar/clawd/scripts/transcribe-groq.sh",
+              "{{MediaPath}}"
             ],
-            "timeoutSeconds": 60
+            "timeoutSeconds": 30
           }
         ]
       }

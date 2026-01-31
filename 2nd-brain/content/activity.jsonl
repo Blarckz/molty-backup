@@ -35,3 +35,5 @@
 {"ts":1769847813000,"kind":"task.start","msg":"Setting up proactive night shift system"}
 {"ts":1769847813000,"kind":"process","msg":"Updated HEARTBEAT.md with proactive work queue"}
 {"ts":1769847813000,"kind":"process","msg":"Created heartbeat-state.json for tracking periodic checks"}
+{"ts":1769853477000,"kind":"infra","msg":"Upgraded audio transcription from whisper to faster-whisper (small model, int8)"}
+{"ts":1769853550000,"kind":"infra","msg":"Switched to Groq Whisper API for transcription (auto language detect)"}
