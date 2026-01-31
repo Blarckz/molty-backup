@@ -1,20 +1,20 @@
 {
   "agent:main:main": {
     "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
-    "updatedAt": 1769871587315,
+    "updatedAt": 1769874966253,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28",
+      "label": "Petar (@Rope28) id:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -202,20 +202,20 @@
       ],
       "version": 0
     },
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "inputTokens": 10,
-    "outputTokens": 66,
-    "totalTokens": 147931,
-    "modelProvider": "anthropic",
-    "model": "claude-opus-4-5",
-    "contextTokens": 200000,
+    "outputTokens": 158,
+    "totalTokens": 174858,
+    "modelProvider": "openai",
+    "model": "gpt-5.2",
+    "contextTokens": 400000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769871580597,
+      "generatedAt": 1769874964630,
       "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
       "sessionKey": "agent:main:main",
-      "provider": "anthropic",
-      "model": "claude-opus-4-5",
+      "provider": "openai",
+      "model": "gpt-5.2",
       "workspaceDir": "/home/petar/clawd",
       "bootstrapMaxChars": 20000,
       "sandbox": {
@@ -223,9 +223,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 28709,
+        "chars": 29014,
         "projectContextChars": 15922,
-        "nonProjectContextChars": 12787
+        "nonProjectContextChars": 13092
       },
       "injectedWorkspaceFiles": [
         {
@@ -418,7 +418,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
