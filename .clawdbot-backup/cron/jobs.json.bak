@@ -7,7 +7,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718156971,
-      "updatedAtMs": 1769749200001,
+      "updatedAtMs": 1769835600001,
       "schedule": {
         "kind": "cron",
         "expr": "0 5 * * *",
@@ -20,10 +20,10 @@
         "text": "Reminder: Morning Brief (06:00 CET). Send Petar today's top 3 priorities, calendar next 24h, weather, and construction dashboard highlights."
       },
       "state": {
-        "nextRunAtMs": 1769835600000,
-        "lastRunAtMs": 1769749200001,
+        "nextRunAtMs": 1769922000000,
+        "lastRunAtMs": 1769835600001,
         "lastStatus": "ok",
-        "lastDurationMs": 85186
+        "lastDurationMs": 77640
       }
     },
     {
