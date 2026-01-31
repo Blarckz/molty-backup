@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "0143e04c-0efe-4376-bb1b-84a230b51dc4",
-    "updatedAt": 1769888640267,
+    "updatedAt": 1769893200032,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -208,15 +208,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
-    "inputTokens": 10,
-    "outputTokens": 45,
-    "totalTokens": 26270,
+    "inputTokens": 8,
+    "outputTokens": 136,
+    "totalTokens": 135872,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769888636489,
+      "generatedAt": 1769892198760,
       "sessionId": "0143e04c-0efe-4376-bb1b-84a230b51dc4",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -228,8 +228,8 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 28666,
-        "projectContextChars": 15922,
+        "chars": 29499,
+        "projectContextChars": 16755,
         "nonProjectContextChars": 12744
       },
       "injectedWorkspaceFiles": [
@@ -277,8 +277,8 @@
           "name": "HEARTBEAT.md",
           "path": "/home/petar/clawd/HEARTBEAT.md",
           "missing": false,
-          "rawChars": 1740,
-          "injectedChars": 1740,
+          "rawChars": 2573,
+          "injectedChars": 2573,
           "truncated": false
         },
         {
@@ -508,7 +508,7 @@
         ]
       }
     },
-    "lastHeartbeatText": "**Twitter Scout Report 🐦** **Big News:** 1. **Claude drove Mars rover** — Anthropic announced Claude planned Perseverance's first AI-driven route on Dec 8. First AI-planned planetary drive ever. 2. **MCP Apps launched** — Alex Albert: official MCP extension that lets tools return interactive UIs instead of text. Live in Claude now. 3. **Moltbook exploding** — 9000+ concurrent humans on site. Developer platform now in early access. Polymarket has 40% odds on an agent suing its human 😂 4. **Anthropic research** — Study shows AI-assisted coding can decrease skill mastery, depending on usage patterns. Worth reading. Logged check. Nothing urgent requiring action.",
-    "lastHeartbeatSentAt": 1769881436346
+    "lastHeartbeatText": "⚠️ Agent failed before reply: No available auth profile for anthropic (all in cooldown or unavailable).\nLogs: clawdbot logs --follow",
+    "lastHeartbeatSentAt": 1769890398720
   }
 }
