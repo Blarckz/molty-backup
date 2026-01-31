@@ -1,24 +1,24 @@
 {
   "agent:main:main": {
     "sessionId": "0143e04c-0efe-4376-bb1b-84a230b51dc4",
-    "updatedAt": 1769885076699,
+    "updatedAt": 1769888640267,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
     "lastChannel": "telegram",
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
+      "label": "rope28",
+      "provider": "heartbeat",
       "surface": "telegram",
       "chatType": "direct",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "from": "rope28",
+      "to": "rope28",
       "accountId": "default"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/0143e04c-0efe-4376-bb1b-84a230b51dc4.jsonl",
@@ -209,14 +209,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
     "inputTokens": 10,
-    "outputTokens": 617,
-    "totalTokens": 25527,
+    "outputTokens": 45,
+    "totalTokens": 26270,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769885058739,
+      "generatedAt": 1769888636489,
       "sessionId": "0143e04c-0efe-4376-bb1b-84a230b51dc4",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -228,9 +228,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 28982,
+        "chars": 28666,
         "projectContextChars": 15922,
-        "nonProjectContextChars": 13060
+        "nonProjectContextChars": 12744
       },
       "injectedWorkspaceFiles": [
         {
@@ -423,7 +423,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
