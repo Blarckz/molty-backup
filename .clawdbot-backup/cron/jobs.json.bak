@@ -83,7 +83,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718165100,
-      "updatedAtMs": 1769810400001,
+      "updatedAtMs": 1769896800000,
       "schedule": {
         "kind": "cron",
         "expr": "0 22 * * *",
@@ -96,10 +96,10 @@
         "text": "Reminder: Night Shift (23:00 CET). Build mode: execute one high-leverage task (automation, UI, or research). Keep scope tight."
       },
       "state": {
-        "nextRunAtMs": 1769896800000,
-        "lastRunAtMs": 1769810400001,
+        "nextRunAtMs": 1769983200000,
+        "lastRunAtMs": 1769896800000,
         "lastStatus": "ok",
-        "lastDurationMs": 5610
+        "lastDurationMs": 65462
       }
     },
     {
