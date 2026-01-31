@@ -107,3 +107,4 @@
 {"ts":1769894048000,"kind":"docs","msg":"Created va-daily-operations.md - comprehensive VA guide with daily schedule, phone farm ops, posting guidelines, tracking sheet structure"}
 {"ts":1769895856000,"kind":"build","msg":"Created content-ideas-generator.py - generates content hooks by niche (fitness, lifestyle, beauty, fashion), weekly calendar, trending formats"}
 {"ts":1769896850000,"kind":"build","msg":"Created ig-ops.py - master control CLI for IG operations (status, devices, schedule, hashtags, ideas, daily prep, report)"}
+{"ts":1769897666000,"kind":"build","msg":"Created caption-generator.py - generates captions with styles (motivational, educational, relatable, question, storytelling) and CTAs"}
