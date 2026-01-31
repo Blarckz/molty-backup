@@ -105,3 +105,4 @@
 {"ts":1769892325000,"kind":"build","msg":"Created ig-posting-times.py (staggered posting schedule for multi-account) and hashtag-rotator.py (unique hashtag sets per account)"}
 {"ts":1769892391000,"kind":"research","msg":"Created tiktok-algorithm-2026-updated.md - 4-phase algorithm, ranking signals, 1-5 hashtags optimal, 2-3 posts/week, no #FYP"}
 {"ts":1769894048000,"kind":"docs","msg":"Created va-daily-operations.md - comprehensive VA guide with daily schedule, phone farm ops, posting guidelines, tracking sheet structure"}
+{"ts":1769895856000,"kind":"build","msg":"Created content-ideas-generator.py - generates content hooks by niche (fitness, lifestyle, beauty, fashion), weekly calendar, trending formats"}
