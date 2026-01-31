@@ -80,8 +80,24 @@
 
 **Tooling Built:**
 - Video Pipeline dashboard at /video-pipeline
-- Scripts: video-sanitizer, video-screenshot, schedule-generator, hashtag-generator
 - VA training manual and weekly report template
+
+**IG Operations Toolkit (2026-01-31):**
+- `ig-ops.py` — Master control CLI (status, devices, schedule, hashtags, ideas, daily, report)
+- `phone-farm-health.py` — Device health checker (battery, temp, WiFi, storage)
+- `phone-farm-bulk.sh` — Bulk ADB operations
+- `ig-posting-times.py` — Staggered posting schedules
+- `hashtag-rotator.py` — Unique hashtag sets per account
+- `content-ideas-generator.py` — Hook templates by niche
+- `caption-generator.py` — Captions with CTAs
+- `video-sanitizer.py`, `video-screenshot.py` — Video processing
+
+**Research Docs (2026-01-31):**
+- Phone farm management guide (GeeLark, ADB, proxies)
+- OnlyFans agency CRM tools comparison
+- Instagram algorithm 2026 (four algorithms)
+- TikTok algorithm 2026 (FYP optimization)
+- AI agent ecosystem (MCP Apps, Ralph Wiggum)
 
 ## Key Decisions
 
@@ -120,5 +136,7 @@
 ## Pending / Queue
 
 - [ ] MS Project XML → terminski plan tracker (waiting for file)
-- [ ] "Last 7 days" trend view on construction dashboard
+- [x] ~~"Last 7 days" trend view on construction dashboard~~ → Week-over-Week component added
 - [ ] Weekly leverage review (Fridays 17:00 CET)
+- [ ] Fallback model configuration (when Petar provides OpenAI/Google API keys)
+- [ ] Browser relay setup (needs gateway restart when Petar available)
