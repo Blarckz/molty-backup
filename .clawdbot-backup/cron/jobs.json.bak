@@ -57,7 +57,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718162406,
-      "updatedAtMs": 1769806800000,
+      "updatedAtMs": 1769893200001,
       "schedule": {
         "kind": "cron",
         "expr": "0 21 * * *",
@@ -70,11 +70,11 @@
         "text": "Reminder: Shutdown Routine (22:00 CET). Quick review: what shipped today, what's blocked, set tomorrow's top 3. No big decisions."
       },
       "state": {
-        "nextRunAtMs": 1769893200000,
+        "nextRunAtMs": 1769979600000,
         "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\".",
-        "lastRunAtMs": 1769806800001,
+        "lastRunAtMs": 1769893200002,
         "lastStatus": "error",
-        "lastDurationMs": 14931
+        "lastDurationMs": 15871
       }
     },
     {
