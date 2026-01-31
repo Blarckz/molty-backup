@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
-    "updatedAt": 1769857196339,
+    "updatedAt": 1769860690543,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -11,7 +11,7 @@
       "accountId": "default"
     },
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
+      "label": "telegram:575019323",
       "provider": "telegram",
       "from": "telegram:575019323",
       "to": "telegram:575019323",
@@ -204,14 +204,14 @@
     },
     "lastTo": "telegram:575019323",
     "inputTokens": 8,
-    "outputTokens": 258,
-    "totalTokens": 66737,
+    "outputTokens": 150,
+    "totalTokens": 154222,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769856879453,
+      "generatedAt": 1769859229686,
       "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -503,9 +503,11 @@
         ]
       }
     },
-    "lastHeartbeatText": "**Done! Groq Whisper configured.**\n\n- Auto language detection (handles your Croatian/English mix)\n- Fast (~2-3 seconds)\n- Free tier = plenty of usage\n\n**Test it:** Send a voice note now. If it still produces garbage, I'll restart the gateway (config is loaded at startup).",
-    "lastHeartbeatSentAt": 1769853485693,
+    "lastHeartbeatText": "**Proactive work session complete (30 min so far)**\n\n**Created:**\n- `docs/research/video-dubbing-lip-sync-2025.md` (5KB)\n- `docs/research/higgsfield-automation-2025.md` (4KB) \n- `docs/research/heygen-api-integration-2025.md` (2KB)\n- `docs/business-ideas/twitter-insights-2026-01.md` (6KB)\n- `app/video-pipeline/page.tsx` (6KB) - New dashboard page\n\n**Key findings:**\n1. **@pounddz method** - AI influencer → Kling → $10k/mo on TikTok\n2. **Arcads** - $10M/yr AI UGC tool, 85% ads now AI-generated\n3. **HeyGen + Claude Code** - Direct video generation from prompts\n4. **Sora strategy** - Reverse-engineer viral videos, recreate structure\n\nContinuing proactive work. Will ping again if I find something urgent.",
+    "lastHeartbeatSentAt": 1769858232213,
     "lastChannel": "telegram",
-    "lastAccountId": "default"
+    "lastAccountId": "default",
+    "modelOverride": "claude-opus-4-5",
+    "providerOverride": "anthropic"
   }
 }

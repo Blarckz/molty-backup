@@ -37,3 +37,11 @@
 {"ts":1769847813000,"kind":"process","msg":"Created heartbeat-state.json for tracking periodic checks"}
 {"ts":1769853477000,"kind":"infra","msg":"Upgraded audio transcription from whisper to faster-whisper (small model, int8)"}
 {"ts":1769853550000,"kind":"infra","msg":"Switched to Groq Whisper API for transcription (auto language detect)"}
+{"ts":1769857272000,"kind":"research","msg":"Completed deep research on video dubbing/lip sync tools - VMEG, Vozo, Wav2Lip, Kling API"}
+{"ts":1769857528000,"kind":"docs","msg":"Created business-ideas docs structure, saved Twitter insights from Shooby"}
+{"ts":1769858357000,"kind":"research","msg":"Proactive work: Twitter scout (pounddz, casualhyped methods), Higgsfield automation research, VMEG analysis"}
+{"ts":1769858533000,"kind":"build","msg":"Created Video Pipeline dashboard page in 2nd Brain, added to navigation"}
+{"ts":1769858609000,"kind":"research","msg":"Completed extended Twitter scout: Sora viral strategy, AI automation trends, content creator workflows"}
+{"ts":1769860632000,"kind":"build","msg":"Rebuilt Video Pipeline with Petar workflow (8-ref selection, Kling motion), researched mass posting (cloud phones, 92% survival rate), updated Higgsfield docs"}
+{"ts":1769860676000,"kind":"build","msg":"Created video-sanitizer.py script and /api/video-jobs API endpoint"}
+{"ts":1769860751000,"kind":"build","msg":"Created video-screenshot.py for extracting reference frames from videos"}
