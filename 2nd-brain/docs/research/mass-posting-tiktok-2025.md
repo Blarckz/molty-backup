@@ -20,6 +20,31 @@ TikTok/IG detect "bot farms" through 4 layers:
 
 ---
 
+## ⭐ Petar's Actual Setup (30 Physical Phones)
+
+**Hardware:**
+- Real SIM cards (not eSIM)
+- Non-jailbroken, non-rooted phones
+- No proxy needed (real cellular IPs)
+
+**Account Distribution:**
+- 3-5 Instagram accounts per phone
+- Each account = unique IP (cellular rotation)
+
+**Why this works better than cloud:**
+- Real device fingerprints
+- Real carrier IPs (change naturally with cell towers)
+- No VPN/proxy detection issues
+- Mimics real user behavior perfectly
+- Zero emulator flags
+
+**Trade-offs vs Cloud:**
+- Higher upfront cost (~$100/phone)
+- Physical maintenance required
+- But: Lower ban rate, longer account lifespan
+
+---
+
 ## What Fails (Risk Assessment)
 
 | Method | Risk | Why |
@@ -48,6 +73,8 @@ TikTok/IG detect "bot farms" through 4 layers:
 - **Smartproxy** - Budget option
 - **Oxylabs** - Enterprise
 - **Private/ISP proxies** - Best but expensive
+
+**Twitter tip (@svasimx):** Static US residential proxy + Android emulator works well. For US number, Google Voice (free) or pre-made accounts.
 
 ### Content Sanitization (MD5 Hash)
 Must modify each video to create unique MD5:

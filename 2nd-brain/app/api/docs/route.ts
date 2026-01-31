@@ -7,6 +7,10 @@ export async function GET() {
     ...getDocuments('sops'),
     ...getDocuments('reports'),
     ...getDocuments('tasks'),
+    ...getDocuments('research'),
+    ...getDocuments('business-ideas'),
+    ...getDocuments('workflows'),
+    ...getDocuments('business-plans'),
   ];
 
   // Keep payload light-ish but include content for instant preview.

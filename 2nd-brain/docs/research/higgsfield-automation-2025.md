@@ -4,6 +4,15 @@
 
 ---
 
+## Higgsfield Business Stats (Jan 2026)
+
+- **$100M+ ARR** in under a year 🚀
+- 85% of users = marketers
+- Key to success: practical use cases + no-code creation
+- **Earn program** pays creators for views and campaigns
+
+---
+
 ## Platform Overview
 
 **URL:** https://higgsfield.ai

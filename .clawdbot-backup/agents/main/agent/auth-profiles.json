@@ -34,12 +34,12 @@
   "usageStats": {
     "anthropic:default": {
       "lastUsed": 1769709631432,
-      "errorCount": 2,
-      "lastFailureAt": 1769783991738,
+      "errorCount": 3,
+      "lastFailureAt": 1769861094658,
       "failureCounts": {
-        "billing": 2
+        "billing": 3
       },
-      "disabledUntil": 1769819991738,
+      "disabledUntil": 1769933094658,
       "disabledReason": "billing"
     },
     "google:default": {
@@ -52,9 +52,9 @@
       "cooldownUntil": 1769716302378
     },
     "anthropic:claude-cli": {
-      "lastUsed": 1769859246321,
+      "lastUsed": 1769864359038,
       "errorCount": 0,
-      "lastFailureAt": 1769792715350
+      "lastFailureAt": 1769861759216
     }
   }
 }

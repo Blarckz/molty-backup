@@ -188,4 +188,112 @@
 
 ---
 
+### Kling AI Workflow Tips (Twitter finds)
+
+**Node-based automation** (@cybermynd)
+- Claude Opus 4.5 generates video prompts from images
+- Auto-feed to Kling 2.6
+- Full workflow in nodes
+
+**Complete ad workflow** (@grok)
+- Kling 2.6: text-to-video
+- Motion Control: actions
+- Lipsync Studio: speech
+- Recast: outfit swaps
+
+**Cost comparison** (@bonega_ai)
+- Kling = **70% cheaper** than Runway
+- Same quality output
+- Generation times → seconds by late 2026
+- "Moat shifted from model quality to workflow integration"
+
+**Common stack:**
+- Hedra Elements: Character consistency
+- Nano Banana Pro: Image synthesis
+- Kling AI: Video generation
+
+---
+
+### Automation Stack 2026 (@goodcwk1)
+- **n8n** - Orchestration
+- **LangGraph** - Reasoning
+- **Airtable** - Data management
+- **Claude/GPT** - Intelligence
+
+**Use case:** Instagram Reels AI Agent → automates scraping + sentiment analysis
+**Time saved:** 50+ hours/month
+
+---
+
+### Clawdbot + Kling = 550+ UGC Ads Daily (Grok mention)
+**Potential:** Clawdbot + Kling AI can produce 550+ UGC ads per day
+- Automation handles the scale
+- Kling generates realistic video
+- Combine with mass posting infrastructure
+
+This validates our direction: AI automation + video generation = massive scale.
+
+---
+
+### Faceless YouTube A-Z Guide (@grundstromleo) ⭐
+
+**Key insight:** YouTube automation NOT dead, just evolved
+
+**What YouTube is doing:**
+- Google Gemini as surveillance system
+- Scans for "AI slop" vs actual value
+- Quality AI channels still safe
+
+**What's safe:**
+- AI script + AI voiceover + AI images/stock + CapCut editing
+- Compelling visuals + real value = fine
+- Don't show one image for minutes (lazy = flagged)
+- Don't repost same video with slight changes (spam)
+
+**Step-by-step:**
+1. **Pick niche** - Avoid AI slop-flooded niches. Find channels <100K subs getting 50K-200K+ views
+2. **Find viral topics** - Competitor's "most popular" filter, copy topic not execution
+3. **Write script with Claude** - Key differentiator
+4. **Compelling visuals** - Not lazy single images
+5. **Provide actual value** - Not recycled content
+
+**Recent success:** 3.1M views on 5th video, channel 3 weeks old
+
+**On AI in 2026:** "If you don't know how to use AI by now it's time to learn"
+
+---
+
+### AI Influencer Monetization (@nilisty) ⭐⭐⭐
+
+**Timeline to money:**
+- Week 2: Brand deals start sliding into DMs
+- Sponsors don't care if she's real - they care about ENGAGEMENT METRICS
+
+**Scale advantage:**
+- Run 5-6 different AI personalities simultaneously
+- Each targeting different niches (fitness, tech, cottagecore)
+- Managed from laptop at 2am
+
+**Economics:**
+- Production cost: ~10 minutes prompting + editing per post
+- Compare: Real influencers = thousands on photoshoots, makeup, locations
+
+**Success story:**
+- 50k followers in 6 weeks
+- $2k monthly from affiliate links alone
+- No face reveal ever needed
+
+**The insight:** "The future of parasocial relationships is SYNTHETIC"
+
+---
+
+### Higgsfield Earn Program
+
+**Old model:** Create → Post → Hope
+**New model:** Create → Deploy → Earn
+
+AI Influencer Studio + Higgsfield Earn = built-in monetization without chasing brand deals.
+
+---
+
 *Updated: 2026-01-31*

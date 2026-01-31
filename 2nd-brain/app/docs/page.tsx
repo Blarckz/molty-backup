@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { FileText, Search, ChevronLeft } from 'lucide-react';
 
-type DocType = 'journals' | 'sops' | 'reports' | 'tasks';
+type DocType = 'journals' | 'sops' | 'reports' | 'tasks' | 'research' | 'business-ideas' | 'workflows' | 'business-plans';
 
 type Doc = {
   slug: string;
@@ -21,6 +21,10 @@ const typeColors: Record<DocType, string> = {
   sops: '#3fb950',
   reports: '#d29922',
   tasks: '#f85149',
+  research: '#a371f7',
+  'business-ideas': '#f778ba',
+  workflows: '#79c0ff',
+  'business-plans': '#ffa657',
 };
 
 export default function DocsPage() {
@@ -86,7 +90,7 @@ export default function DocsPage() {
           </div>
 
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {(['all', 'journals', 'sops', 'reports', 'tasks'] as const).map((k) => (
+            {(['all', 'business-plans', 'research', 'business-ideas', 'workflows', 'journals', 'sops', 'reports', 'tasks'] as const).map((k) => (
               <button
                 key={k}
                 onClick={() => setTypeFilter(k as DocType | 'all')}

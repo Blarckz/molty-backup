@@ -45,3 +45,22 @@
 {"ts":1769860632000,"kind":"build","msg":"Rebuilt Video Pipeline with Petar workflow (8-ref selection, Kling motion), researched mass posting (cloud phones, 92% survival rate), updated Higgsfield docs"}
 {"ts":1769860676000,"kind":"build","msg":"Created video-sanitizer.py script and /api/video-jobs API endpoint"}
 {"ts":1769860751000,"kind":"build","msg":"Created video-screenshot.py for extracting reference frames from videos"}
+{"ts":1769860843000,"kind":"docs","msg":"Created video-generation-sop.md - comprehensive workflow documentation for VA"}
+{"ts":1769860878000,"kind":"build","msg":"Created batch-workflow.sh for processing multiple videos, created video workflow SOP"}
+{"ts":1769861001000,"kind":"build","msg":"Created job-tracker.py CLI for VA to manage video workflow jobs"}
+{"ts":1769861066000,"kind":"research","msg":"Created Instagram automation research doc"}
+{"ts":1769861293000,"kind":"build","msg":"Created YouTube transcript extraction script for research"}
+{"ts":1769861320000,"kind":"research","msg":"Created YouTube automation 2026 research doc from Thinkpeak.ai guide"}
+{"ts":1769861369000,"kind":"research","msg":"Added Leo Grundstrom faceless YT guide insights - AI channels still viable with quality content"}
+{"ts":1769861442000,"kind":"research","msg":"Created content-repurposing-tools-2026.md doc - Opus Clip and workflow integration"}
+{"ts":1769861526000,"kind":"research","msg":"Created tiktok-algorithm-2026.md - comprehensive algorithm guide with 9 tactics"}
+{"ts":1769861599000,"kind":"research","msg":"Created ai-tools-master-list-2026.md - comprehensive tool reference with categories and recommendations"}
+{"ts":1769861630000,"kind":"research","msg":"Added AI influencer monetization insights - brand deals at week 2, $2k/mo affiliate, 5-6 personas at once"}
+{"ts":1769861669000,"kind":"research","msg":"Added Higgsfield $100M ARR stats and Earn program details"}
+{"ts":1769862273000,"kind":"business","msg":"Created Q1 2026 Marketing Strategy Proposal - multi-persona, affiliate integration, Higgsfield Earn"}
+{"ts":1769862306000,"kind":"business","msg":"Created Week 1 implementation checklist with daily tasks, tracking spreadsheet template, affiliate setup instructions"}
+{"ts":1769862345000,"kind":"business","msg":"Created persona prompts for Nano Banana Pro - 3 personas with pose modifiers, hashtags, caption templates"}
+{"ts":1769862419000,"kind":"research","msg":"Added hook diagnostics to TikTok algorithm doc - graph patterns for identifying viral potential"}
+{"ts":1769862441000,"kind":"research","msg":"Added 2026 platform benchmarks - TikTok FYP 70% views, IG Reels 1.5-3% engagement for small accounts"}
+{"ts":1769862462000,"kind":"build","msg":"Added Linktree alternatives (Stan Store, Beacons) to implementation checklist"}
+{"ts":1769862502000,"kind":"fix","msg":"Fixed lib/data.ts to load docs from both content/ and docs/ directories, auto-extract title/date"}
