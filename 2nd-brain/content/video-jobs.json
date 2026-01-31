@@ -1,26 +1,29 @@
 [
   {
-    "id": "job-1769861001",
-    "name": "Test - Fitness Hook Video",
+    "id": "job-001",
+    "name": "Gym Motivation Hook",
     "status": "pending",
+    "sourceVideoName": "viral_gym_01.mp4",
     "screenshots": [],
     "referenceOptions": [],
-    "createdAt": "2026-01-31T12:03:21.733690"
+    "createdAt": "2026-01-31T14:00:00Z"
   },
   {
-    "id": "job-1769867870",
-    "name": "Test Job - Gym Motivation",
-    "status": "pending",
+    "id": "job-002",
+    "name": "Morning Routine - Kitchen",
+    "status": "generating-refs",
+    "sourceVideoName": "lifestyle_morning_02.mp4",
     "screenshots": [],
     "referenceOptions": [],
-    "createdAt": "2026-01-31T13:57:50.989288"
+    "createdAt": "2026-01-31T13:00:00Z"
   },
   {
-    "id": "job-1769867871",
-    "name": "Test Job - Morning Routine",
-    "status": "pending",
+    "id": "job-003",
+    "name": "Dance Trend Recreation",
+    "status": "awaiting-selection",
+    "sourceVideoName": "tiktok_dance_03.mp4",
     "screenshots": [],
     "referenceOptions": [],
-    "createdAt": "2026-01-31T13:57:51.233234"
+    "createdAt": "2026-01-31T12:00:00Z"
   }
 ]
