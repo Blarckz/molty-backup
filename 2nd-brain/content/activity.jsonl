@@ -95,3 +95,9 @@
 {"ts":1769874086000,"kind":"build","msg":"Created engagement-calc.py - analyze engagement rates with benchmarks and projections"}
 {"ts":1769874150000,"kind":"research","msg":"Created posting-times-guide-2026.md - day-by-day breakdown, schedules, staggering strategy"}
 {"ts":1769874156000,"kind":"build","msg":"Created schedule-generator.py - generate staggered posting schedules for multiple accounts"}
+{"ts":1769889966000,"kind":"research","msg":"Created phone-farm-management-2026.md - comprehensive guide for 30-phone setup with ADB, Tasker, QtScrcpy, GeeLark comparison, scripts"}
+{"ts":1769890028000,"kind":"research","msg":"Created onlyfans-agency-tools-2026.md - comprehensive CRM/chat/AI tools comparison for OF agencies"}
+{"ts":1769890133000,"kind":"build","msg":"Added Week-over-Week trend component to construction dashboard - shows revenue, costs, profit, entries compared to previous 7 days"}
+{"ts":1769890216000,"kind":"build","msg":"Created phone-farm-health.py (device health checker with battery, temp, WiFi, storage) and phone-farm-bulk.sh (bulk ADB operations)"}
+{"ts":1769890284000,"kind":"research","msg":"Updated ai-video-tools-comparison-2026.md with January 2026 updates - Kling 2.0 vs Runway, pricing summary, LTX-2 local generation"}
+{"ts":1769890348000,"kind":"research","msg":"Created ai-agent-ecosystem-january-2026.md - MCP Apps, Ralph Wiggum technique, Cowork, Skills vs MCP architecture, Clawdbot/OpenClaw viral adoption"}

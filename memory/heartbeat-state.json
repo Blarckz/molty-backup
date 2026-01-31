@@ -3,11 +3,11 @@
     "email": 1738328920000,
     "calendar": 1738328920000,
     "weather": 1738310400000,
-    "twitter": null,
+    "twitter": 1738353600000,
     "construction": 1738310400000
   },
   "lastMorningBrief": "2026-01-31",
-  "lastNightWorkStart": null,
+  "lastNightWorkStart": 1738354980000,
   "tokensUsedThisWeek": "unknown",
-  "notes": "2026-01-31 12:28 UTC: Checked email (none unread), calendar (no events today/tomorrow)"
+  "notes": "2026-01-31 20:03 UTC: Started 12h night work session. Research: phone-farm-management-2026.md, onlyfans-agency-tools-2026.md. Build: Week-over-Week trend in construction dashboard."
 }

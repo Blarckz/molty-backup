@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory
 
-*Last updated: 2026-01-29*
+*Last updated: 2026-01-31*
 
 ## Petar (The Human)
 
@@ -60,7 +60,38 @@
 - 2nd-brain dashboard: Next.js on port 3000
 - Model preference: Claude primary, GPT fallback only
 
+## Marketing Operations (as of 2026-01-31)
+
+**Active Strategy:** Single persona → 30 phones → 90-150 IG accounts → 1 OF
+- Multi-persona approach was scrapped
+- Character decisions pending (name, age, niche)
+- VA exists but underutilized
+
+**Research Completed:**
+- AI video tools (Kling, HeyGen, Higgsfield, VMEG)
+- Mass posting TikTok (cloud phones, 92% survival)
+- Reddit marketing guide
+- OF funnel strategy
+- Instagram hashtag rotation
+
+**Blocked:**
+- Higgsfield automation — Clerk auth uses 60-sec JWTs, Google OAuth blocks headless browsers
+- Solution exists: VNC login + Firefox profile copy, but needs manual walkthrough
+
+**Tooling Built:**
+- Video Pipeline dashboard at /video-pipeline
+- Scripts: video-sanitizer, video-screenshot, schedule-generator, hashtag-generator
+- VA training manual and weekly report template
+
 ## Key Decisions
+
+### 2026-01-31
+- **API rate limit bypass**: User wants fallback models configured so if Anthropic goes down, auto-switch to OpenAI/Google
+- **Session corruption fix**: When "400 No tool call found" loop happens, `/new` or `/reset` immediately
+
+### 2026-01-30
+- **Higgsfield abandoned**: Auth model hostile to automation. Would need API keys or longer-lived tokens.
+- **VNC established**: TigerVNC on VPS port 5901 — manual login + automation handoff is viable path
 
 ### 2026-01-29
 - **Hybrid model rejected**: User worried about worse results. Keep Claude for everything, GPT only as rate-limit fallback.
@@ -80,6 +111,11 @@
 - Verbose explanations when short answers work
 - Suggesting 5 equal options (give ONE recommendation)
 - Interrupting late night with non-urgent stuff
+- Going in circles without reassessing (Higgsfield lesson — 2h wasted)
+- Hot-patching gateway config while actively chatting (causes crash)
+- Assuming context from dead threads (ask what they're doing)
+- Pushing API solutions when user wants browser automation
+- Claiming message was sent without verifying delivery
 
 ## Pending / Queue
 

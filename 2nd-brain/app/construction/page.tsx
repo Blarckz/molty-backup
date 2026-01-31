@@ -122,6 +122,9 @@ export default function ConstructionDashboard() {
           </div>
         </div>
 
+        {/* Week-over-Week Trend */}
+        <WeekTrend history={history} />
+
         {/* Calendar Section */}
         {events.length > 0 && (
           <div className="rounded-lg bg-[#161b22] border border-[#21262d] mb-4 md:mb-6 overflow-hidden">
@@ -238,6 +241,72 @@ function SummaryCard({
       <div className="text-xs uppercase tracking-wider text-[#6e7681]">{label}</div>
       <div className={`mt-1 text-lg md:text-2xl font-semibold ${color}`}>{money(value)}</div>
       {subtitle && <div className="mt-1 text-xs text-[#6e7681]">{subtitle}</div>}
+    </div>
+  );
+}
+
+function WeekTrend({ history }: { history: DayData[] }) {
+  // Split into this week (first 7 days) and last week (next 7 days)
+  const thisWeek = history.slice(0, 7);
+  const lastWeek = history.slice(7, 14);
+
+  if (thisWeek.length === 0) return null;
+
+  const sumWeek = (days: DayData[]) => days.reduce(
+    (acc, d) => ({
+      naplativo: acc.naplativo + d.naplativo,
+      mat: acc.mat + d.mat,
+      labor: acc.labor + d.labor,
+      profit: acc.profit + d.profit,
+      rows: acc.rows + d.rows,
+    }),
+    { naplativo: 0, mat: 0, labor: 0, profit: 0, rows: 0 }
+  );
+
+  const thisWeekTotals = sumWeek(thisWeek);
+  const lastWeekTotals = sumWeek(lastWeek);
+
+  const calcChange = (curr: number, prev: number) => {
+    if (prev === 0) return curr > 0 ? 100 : 0;
+    return ((curr - prev) / Math.abs(prev)) * 100;
+  };
+
+  const metrics = [
+    { label: 'Revenue', curr: thisWeekTotals.naplativo, prev: lastWeekTotals.naplativo, goodUp: true },
+    { label: 'Costs', curr: thisWeekTotals.mat + thisWeekTotals.labor, prev: lastWeekTotals.mat + lastWeekTotals.labor, goodUp: false },
+    { label: 'Profit', curr: thisWeekTotals.profit, prev: lastWeekTotals.profit, goodUp: true },
+    { label: 'Entries', curr: thisWeekTotals.rows, prev: lastWeekTotals.rows, goodUp: true },
+  ];
+
+  return (
+    <div className="rounded-lg bg-[#161b22] border border-[#21262d] mb-4 md:mb-6 overflow-hidden">
+      <div className="px-3 md:px-4 py-2 md:py-3 border-b border-[#21262d] flex items-center gap-2">
+        <TrendingUp size={16} className="text-[#8b949e]" />
+        <span className="font-semibold text-sm md:text-base text-[#e6edf3]">Week-over-Week</span>
+        <span className="text-xs text-[#6e7681] ml-auto">Last 7 days vs previous 7</span>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#21262d]">
+        {metrics.map((m) => {
+          const change = calcChange(m.curr, m.prev);
+          const isUp = change > 0;
+          const isGood = m.goodUp ? isUp : !isUp;
+          const colorClass = change === 0 ? 'text-[#8b949e]' : isGood ? 'text-[#3fb950]' : 'text-[#f85149]';
+          
+          return (
+            <div key={m.label} className="p-3 md:p-4">
+              <div className="text-xs uppercase tracking-wider text-[#6e7681]">{m.label}</div>
+              <div className="mt-1 text-lg md:text-xl font-semibold text-[#e6edf3]">
+                {m.label === 'Entries' ? m.curr : money(m.curr)}
+              </div>
+              <div className={`mt-1 text-xs flex items-center gap-1 ${colorClass}`}>
+                {isUp ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
+                {change >= 0 ? '+' : ''}{change.toFixed(1)}%
+                <span className="text-[#6e7681] ml-1">vs last week</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

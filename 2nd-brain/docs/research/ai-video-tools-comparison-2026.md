@@ -249,3 +249,38 @@ Compare quality, cost, and speed. Pick winner.
 ---
 
 *Bottom line: Kling 2.0 + Motion Control is ideal for copying viral video movements onto AI characters. Test, then scale.*
+
+
+---
+
+## Update: January 2026
+
+### Key Tool Updates
+- **Runway Gen-4.5**: "Unprecedented physical accuracy and visual precision" - better prompt adherence
+- **Kling 2.0**: 70% cheaper than Runway, faster generation, comparable quality
+- **Google Veo 3.1**: Advanced cinematic language understanding, 1080p 60+ seconds
+- **LTX-2**: NVIDIA-accelerated 4K generation on local RTX GPUs
+- **Sora 2**: Expected soon (OpenAI DevDay)
+
+### 2026 Pricing Summary
+| Tool | Starting Price | Best For |
+|------|----------------|----------|
+| Kling | $6.60/mo | Budget-friendly, expressive animation |
+| MyEdit | $7/mo | Quick image-to-video |
+| Pika | $8/mo | Social media clips |
+| VEED.io | $9/mo | Beginners |
+| Runway | $12/mo | Filmmakers, VFX |
+| Synthesia | $18/mo | Avatar videos, training |
+| HeyGen | $24/mo | Video translation, avatars |
+
+### Key Takeaways
+1. **Kling is the value leader** - 70% cheaper than Runway with comparable quality
+2. **Runway for VFX control** - Better for filmmakers who need editing integration
+3. **HeyGen dominates translation** - AI dubbing with lip sync is killer feature
+4. **Local generation emerging** - LTX-2 on RTX cards enables 4K without cloud costs
+
+### For Petar's Stack
+- **Primary**: Kling for cost efficiency
+- **Avatar/talking head**: HeyGen if needed
+- **Character animation**: Nano Banana Pro + Kling combo
+- **Local option**: Consider LTX-2 if RTX GPU available
