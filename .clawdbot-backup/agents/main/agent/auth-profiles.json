@@ -52,14 +52,13 @@
       "cooldownUntil": 1769716302378
     },
     "anthropic:claude-cli": {
-      "lastUsed": 1769873568227,
+      "lastUsed": 1769878495009,
       "errorCount": 2,
-      "lastFailureAt": 1769874964592,
+      "lastFailureAt": 1769878607747,
       "failureCounts": {
-        "timeout": 1,
-        "format": 1
+        "format": 2
       },
-      "cooldownUntil": 1769875264592
+      "cooldownUntil": 1769878907747
     }
   }
 }

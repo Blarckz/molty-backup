@@ -21,7 +21,7 @@ const contentDir = path.join(process.cwd(), 'content');
 const docsDir = path.join(process.cwd(), 'docs');
 
 // New types live in docs/ folder, legacy types in content/
-const docsTypes: DocType[] = ['research', 'business-ideas', 'workflows', 'business-plans'];
+const docsTypes: DocType[] = ['research', 'business-ideas', 'workflows', 'business-plans', 'reports'];
 
 export function getDocuments(type: DocType): Doc[] {
   // Determine which directory to look in
