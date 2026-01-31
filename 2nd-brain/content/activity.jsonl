@@ -90,3 +90,8 @@
 {"ts":1769873884000,"kind":"docs","msg":"Created weekly-report-template.md - comprehensive reporting template for VA"}
 {"ts":1769873950000,"kind":"research","msg":"Created ai-video-tools-comparison-2026.md - Kling vs Runway vs Pika, motion control deep dive, cost analysis"}
 {"ts":1769873959000,"kind":"build","msg":"Created dashboard.py - quick status overview of all systems"}
+{"ts":1769874049000,"kind":"research","msg":"Created instagram-hashtag-guide-2026.md - comprehensive hashtag strategy, copy-paste sets, rotation schedule"}
+{"ts":1769874067000,"kind":"build","msg":"Created hashtag-generator.py - generate hashtag sets by niche with randomization"}
+{"ts":1769874086000,"kind":"build","msg":"Created engagement-calc.py - analyze engagement rates with benchmarks and projections"}
+{"ts":1769874150000,"kind":"research","msg":"Created posting-times-guide-2026.md - day-by-day breakdown, schedules, staggering strategy"}
+{"ts":1769874156000,"kind":"build","msg":"Created schedule-generator.py - generate staggered posting schedules for multiple accounts"}
