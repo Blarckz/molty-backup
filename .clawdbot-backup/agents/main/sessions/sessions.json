@@ -1,20 +1,20 @@
 {
   "agent:main:main": {
     "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
-    "updatedAt": 1769846312827,
+    "updatedAt": 1769849936444,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28",
+      "label": "Petar (@Rope28) id:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -202,16 +202,16 @@
       ],
       "version": 0
     },
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "inputTokens": 10,
-    "outputTokens": 51,
-    "totalTokens": 121325,
+    "outputTokens": 141,
+    "totalTokens": 130415,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769846305361,
+      "generatedAt": 1769849917352,
       "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -223,8 +223,8 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 27403,
-        "projectContextChars": 14616,
+        "chars": 28709,
+        "projectContextChars": 15922,
         "nonProjectContextChars": 12787
       },
       "injectedWorkspaceFiles": [
@@ -272,8 +272,8 @@
           "name": "HEARTBEAT.md",
           "path": "/home/petar/clawd/HEARTBEAT.md",
           "missing": false,
-          "rawChars": 434,
-          "injectedChars": 434,
+          "rawChars": 1740,
+          "injectedChars": 1740,
           "truncated": false
         },
         {
