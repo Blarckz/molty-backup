@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { FileText, Search } from 'lucide-react';
+import { FileText, Search, ChevronLeft } from 'lucide-react';
 
-type DocType = 'journals' | 'sops' | 'reports';
+type DocType = 'journals' | 'sops' | 'reports' | 'tasks';
 
 type Doc = {
   slug: string;
@@ -20,6 +20,7 @@ const typeColors: Record<DocType, string> = {
   journals: '#58a6ff',
   sops: '#3fb950',
   reports: '#d29922',
+  tasks: '#f85149',
 };
 
 export default function DocsPage() {
@@ -28,6 +29,7 @@ export default function DocsPage() {
   const [typeFilter, setTypeFilter] = useState<'all' | DocType>('all');
   const [tagFilter, setTagFilter] = useState<string>('all');
   const [selected, setSelected] = useState<string>('');
+  const [showList, setShowList] = useState(true);
 
   useEffect(() => {
     (async () => {
@@ -63,10 +65,15 @@ export default function DocsPage() {
     return docs.find((d) => d.type === (t as DocType) && d.slug === s);
   }, [docs, selected]);
 
+  const selectDoc = (key: string) => {
+    setSelected(key);
+    setShowList(false); // On mobile, switch to doc view
+  };
+
   return (
-    <main className="min-h-[calc(100vh-48px)] flex bg-[#0d1117]">
-      {/* Sidebar */}
-      <aside className="w-72 flex-shrink-0 border-r border-[#21262d] bg-[#161b22] flex flex-col">
+    <main className="min-h-[calc(100vh-48px)] flex flex-col md:flex-row bg-[#0d1117]">
+      {/* Sidebar / Doc List */}
+      <aside className={`${showList ? 'flex' : 'hidden'} md:flex w-full md:w-72 flex-shrink-0 border-r border-[#21262d] bg-[#161b22] flex-col`}>
         <div className="p-3 border-b border-[#21262d]">
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6e7681]" />
@@ -79,7 +86,7 @@ export default function DocsPage() {
           </div>
 
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {(['all', 'journals', 'sops', 'reports'] as const).map((k) => (
+            {(['all', 'journals', 'sops', 'reports', 'tasks'] as const).map((k) => (
               <button
                 key={k}
                 onClick={() => setTypeFilter(k as DocType | 'all')}
@@ -133,7 +140,7 @@ export default function DocsPage() {
             return (
               <button
                 key={key}
-                onClick={() => setSelected(key)}
+                onClick={() => selectDoc(key)}
                 className={`w-full text-left px-3 py-2.5 rounded-md mb-1 flex items-start gap-3 transition-colors ${
                   active ? 'bg-[#21262d]' : 'hover:bg-[#21262d]/50'
                 }`}
@@ -151,39 +158,52 @@ export default function DocsPage() {
       </aside>
 
       {/* Main content */}
-      <section className="flex-1 overflow-y-auto p-8">
-        {!selectedDoc ? (
-          <div className="text-[#6e7681]">Select a document from the sidebar.</div>
-        ) : (
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-2">
-              <span 
-                className="text-xs px-2 py-0.5 rounded-full font-medium uppercase"
-                style={{ background: `${typeColors[selectedDoc.type]}22`, color: typeColors[selectedDoc.type] }}
-              >
-                {selectedDoc.type}
-              </span>
-              {selectedDoc.version && (
-                <span className="text-xs px-2 py-0.5 rounded bg-[#21262d] text-[#6e7681]">v{selectedDoc.version}</span>
-              )}
-            </div>
+      <section className={`${showList ? 'hidden' : 'flex'} md:flex flex-1 flex-col overflow-y-auto`}>
+        {/* Mobile back button */}
+        <div className="md:hidden p-3 border-b border-[#21262d] bg-[#161b22]">
+          <button 
+            onClick={() => setShowList(true)}
+            className="flex items-center gap-2 text-sm text-[#58a6ff]"
+          >
+            <ChevronLeft size={16} />
+            Back to list
+          </button>
+        </div>
 
-            <h1 className="text-3xl font-bold text-[#e6edf3]">{selectedDoc.title || selectedDoc.slug}</h1>
-            <div className="mt-2 text-sm font-mono text-[#6e7681]">{selectedDoc.date || ''}</div>
-
-            {(selectedDoc.tags || []).length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {(selectedDoc.tags || []).map((t) => (
-                  <span key={t} className="text-xs px-2 py-1 rounded bg-[#21262d] text-[#8b949e]">#{t}</span>
-                ))}
+        <div className="flex-1 p-4 md:p-8">
+          {!selectedDoc ? (
+            <div className="text-[#6e7681]">Select a document from the sidebar.</div>
+          ) : (
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 mb-2">
+                <span 
+                  className="text-xs px-2 py-0.5 rounded-full font-medium uppercase"
+                  style={{ background: `${typeColors[selectedDoc.type]}22`, color: typeColors[selectedDoc.type] }}
+                >
+                  {selectedDoc.type}
+                </span>
+                {selectedDoc.version && (
+                  <span className="text-xs px-2 py-0.5 rounded bg-[#21262d] text-[#6e7681]">v{selectedDoc.version}</span>
+                )}
               </div>
-            )}
 
-            <article className="prose prose-invert max-w-none mt-8">
-              <ReactMarkdown>{selectedDoc.content}</ReactMarkdown>
-            </article>
-          </div>
-        )}
+              <h1 className="text-xl md:text-3xl font-bold text-[#e6edf3]">{selectedDoc.title || selectedDoc.slug}</h1>
+              <div className="mt-2 text-sm font-mono text-[#6e7681]">{selectedDoc.date || ''}</div>
+
+              {(selectedDoc.tags || []).length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {(selectedDoc.tags || []).map((t) => (
+                    <span key={t} className="text-xs px-2 py-1 rounded bg-[#21262d] text-[#8b949e]">#{t}</span>
+                  ))}
+                </div>
+              )}
+
+              <article className="prose prose-invert prose-sm md:prose max-w-none mt-6 md:mt-8">
+                <ReactMarkdown>{selectedDoc.content}</ReactMarkdown>
+              </article>
+            </div>
+          )}
+        </div>
       </section>
     </main>
   );

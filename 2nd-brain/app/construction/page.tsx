@@ -54,7 +54,7 @@ export default function ConstructionDashboard() {
 
   if (loading) {
     return (
-      <main className="min-h-[calc(100vh-48px)] bg-[#0d1117] p-6">
+      <main className="min-h-[calc(100vh-48px)] bg-[#0d1117] p-4 md:p-6">
         <div className="text-[#8b949e]">Loading…</div>
       </main>
     );
@@ -64,33 +64,33 @@ export default function ConstructionDashboard() {
   const history = data?.history || [];
   const margin = totals.naplativo > 0 ? (totals.profit / totals.naplativo) * 100 : 0;
 
-  // Profit sparkline data (reverse so oldest is first)
   const sparkData = [...history].reverse().map((d) => d.profit);
   const maxAbs = Math.max(...sparkData.map(Math.abs), 1);
 
   return (
     <main className="min-h-[calc(100vh-48px)] bg-[#0d1117]">
-      <div className="p-6 max-w-5xl mx-auto">
+      <div className="p-3 md:p-6 max-w-5xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 md:mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-[#e6edf3]">Construction</h1>
-            <div className="text-sm text-[#8b949e] mt-1">Daily tracking • {data?.sites?.length || 0} sites</div>
+            <h1 className="text-lg md:text-xl font-semibold text-[#e6edf3]">Construction</h1>
+            <div className="text-xs md:text-sm text-[#8b949e] mt-1">Daily tracking • {data?.sites?.length || 0} sites</div>
           </div>
           <div className="flex gap-2">
             <Link
               href="/construction/daily"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#238636] text-white hover:bg-[#2ea043] text-sm font-medium"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#238636] text-white hover:bg-[#2ea043] text-sm font-medium"
             >
               <Plus size={16} />
-              Daily Entry
+              <span className="hidden sm:inline">Daily Entry</span>
+              <span className="sm:hidden">Add</span>
             </Link>
             <Link
               href="/construction/projects"
-              className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] text-sm"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] text-sm"
             >
               <FolderOpen size={16} />
-              Projects
+              <span className="hidden sm:inline">Projects</span>
             </Link>
             <Link
               href="/construction/config"
@@ -102,14 +102,14 @@ export default function ConstructionDashboard() {
         </div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4 mb-4 md:mb-6">
           <SummaryCard label="Naplativo" value={totals.naplativo} subtitle={`${totals.rows} entries`} />
           <SummaryCard label="Material" value={totals.mat} tone="cost" />
           <SummaryCard label="Labor" value={totals.labor} tone="cost" />
           <SummaryCard label="Profit" value={totals.profit} tone={totals.profit >= 0 ? 'good' : 'bad'} />
-          <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4">
+          <div className="col-span-2 md:col-span-1 rounded-lg bg-[#161b22] border border-[#21262d] p-3 md:p-4">
             <div className="text-xs uppercase tracking-wider text-[#6e7681]">Margin</div>
-            <div className={`mt-1 text-2xl font-semibold ${margin >= 15 ? 'text-[#3fb950]' : margin >= 0 ? 'text-[#f0883e]' : 'text-[#f85149]'}`}>
+            <div className={`mt-1 text-xl md:text-2xl font-semibold ${margin >= 15 ? 'text-[#3fb950]' : margin >= 0 ? 'text-[#f0883e]' : 'text-[#f85149]'}`}>
               {pct(margin)}
             </div>
             <div className="mt-2 flex items-end gap-[2px] h-6">
@@ -124,15 +124,15 @@ export default function ConstructionDashboard() {
 
         {/* Calendar Section */}
         {events.length > 0 && (
-          <div className="rounded-lg bg-[#161b22] border border-[#21262d] mb-6 overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#21262d] flex items-center gap-2">
+          <div className="rounded-lg bg-[#161b22] border border-[#21262d] mb-4 md:mb-6 overflow-hidden">
+            <div className="px-3 md:px-4 py-2 md:py-3 border-b border-[#21262d] flex items-center gap-2">
               <Calendar size={16} className="text-[#8b949e]" />
-              <span className="font-semibold text-[#e6edf3]">Next 48h</span>
+              <span className="font-semibold text-sm md:text-base text-[#e6edf3]">Next 48h</span>
             </div>
             <div className="divide-y divide-[#21262d]">
               {events.slice(0, 5).map((e) => (
-                <div key={e.id} className="px-4 py-2 flex items-center gap-4">
-                  <div className="text-xs font-mono text-[#8b949e] w-32">
+                <div key={e.id} className="px-3 md:px-4 py-2 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                  <div className="text-xs font-mono text-[#8b949e] sm:w-32">
                     {new Date(e.start).toLocaleString('hr-HR', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
                   </div>
                   <div className="text-sm text-[#e6edf3]">{e.summary}</div>
@@ -145,14 +145,14 @@ export default function ConstructionDashboard() {
 
         {/* Daily History */}
         <div className="rounded-lg bg-[#161b22] border border-[#21262d] overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#21262d] flex items-center justify-between">
-            <div className="font-semibold text-[#e6edf3]">Last {history.length} days</div>
-            <div className="text-xs text-[#6e7681]">Sorted newest first</div>
+          <div className="px-3 md:px-4 py-2 md:py-3 border-b border-[#21262d] flex items-center justify-between">
+            <div className="font-semibold text-sm md:text-base text-[#e6edf3]">Last {history.length} days</div>
+            <div className="text-xs text-[#6e7681]">Newest first</div>
           </div>
 
           <div className="divide-y divide-[#21262d]">
             {history.length === 0 && (
-              <div className="p-6 text-center text-[#8b949e]">
+              <div className="p-4 md:p-6 text-center text-[#8b949e]">
                 No entries yet.{' '}
                 <Link href="/construction/daily" className="text-[#58a6ff] hover:underline">
                   Add your first daily entry →
@@ -163,32 +163,49 @@ export default function ConstructionDashboard() {
             {history.map((day) => {
               const dayMargin = day.naplativo > 0 ? (day.profit / day.naplativo) * 100 : 0;
               return (
-                <div key={day.date} className="px-4 py-3 flex items-center justify-between gap-4 hover:bg-[#21262d]/30">
-                  <div className="flex items-center gap-4">
-                    <div className="text-sm font-mono text-[#e6edf3] w-24">{day.date}</div>
-                    <div className="text-xs text-[#6e7681]">{day.rows} items</div>
-                  </div>
-
-                  <div className="flex items-center gap-6">
-                    <div className="text-right">
-                      <div className="text-xs text-[#6e7681]">Naplativo</div>
-                      <div className="text-sm font-mono text-[#e6edf3]">{money(day.naplativo)}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-xs text-[#6e7681]">Costs</div>
-                      <div className="text-sm font-mono text-[#f0883e]">{money(day.mat + day.labor)}</div>
-                    </div>
-                    <div className="text-right min-w-[80px]">
-                      <div className="text-xs text-[#6e7681]">Profit</div>
-                      <div className={`text-sm font-mono flex items-center justify-end gap-1 ${day.profit >= 0 ? 'text-[#3fb950]' : 'text-[#f85149]'}`}>
+                <div key={day.date} className="px-3 md:px-4 py-2 md:py-3 hover:bg-[#21262d]/30">
+                  {/* Mobile layout */}
+                  <div className="md:hidden">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="text-sm font-mono text-[#e6edf3]">{day.date}</div>
+                      <div className={`text-sm font-mono flex items-center gap-1 ${day.profit >= 0 ? 'text-[#3fb950]' : 'text-[#f85149]'}`}>
                         {day.profit >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
                         {money(day.profit)}
                       </div>
                     </div>
-                    <div className="text-right w-16">
-                      <div className="text-xs text-[#6e7681]">Margin</div>
-                      <div className={`text-sm font-mono ${dayMargin >= 15 ? 'text-[#3fb950]' : dayMargin >= 0 ? 'text-[#f0883e]' : 'text-[#f85149]'}`}>
-                        {pct(dayMargin)}
+                    <div className="flex items-center justify-between text-xs text-[#6e7681]">
+                      <span>{day.rows} items • {money(day.naplativo)}</span>
+                      <span>{pct(dayMargin)} margin</span>
+                    </div>
+                  </div>
+                  
+                  {/* Desktop layout */}
+                  <div className="hidden md:flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="text-sm font-mono text-[#e6edf3] w-24">{day.date}</div>
+                      <div className="text-xs text-[#6e7681]">{day.rows} items</div>
+                    </div>
+                    <div className="flex items-center gap-6">
+                      <div className="text-right">
+                        <div className="text-xs text-[#6e7681]">Naplativo</div>
+                        <div className="text-sm font-mono text-[#e6edf3]">{money(day.naplativo)}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-xs text-[#6e7681]">Costs</div>
+                        <div className="text-sm font-mono text-[#f0883e]">{money(day.mat + day.labor)}</div>
+                      </div>
+                      <div className="text-right min-w-[80px]">
+                        <div className="text-xs text-[#6e7681]">Profit</div>
+                        <div className={`text-sm font-mono flex items-center justify-end gap-1 ${day.profit >= 0 ? 'text-[#3fb950]' : 'text-[#f85149]'}`}>
+                          {day.profit >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                          {money(day.profit)}
+                        </div>
+                      </div>
+                      <div className="text-right w-16">
+                        <div className="text-xs text-[#6e7681]">Margin</div>
+                        <div className={`text-sm font-mono ${dayMargin >= 15 ? 'text-[#3fb950]' : dayMargin >= 0 ? 'text-[#f0883e]' : 'text-[#f85149]'}`}>
+                          {pct(dayMargin)}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -217,9 +234,9 @@ function SummaryCard({
     tone === 'good' ? 'text-[#3fb950]' : tone === 'bad' ? 'text-[#f85149]' : tone === 'cost' ? 'text-[#f0883e]' : 'text-[#e6edf3]';
 
   return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4">
+    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-3 md:p-4">
       <div className="text-xs uppercase tracking-wider text-[#6e7681]">{label}</div>
-      <div className={`mt-1 text-2xl font-semibold ${color}`}>{money(value)}</div>
+      <div className={`mt-1 text-lg md:text-2xl font-semibold ${color}`}>{money(value)}</div>
       {subtitle && <div className="mt-1 text-xs text-[#6e7681]">{subtitle}</div>}
     </div>
   );

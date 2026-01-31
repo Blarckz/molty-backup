@@ -5,3 +5,30 @@
 {"ts":1769699500000,"kind":"build","msg":"Upgraded Tasks page with drag-drop"}
 {"ts":1769724990603,"kind":"tasks.save","msg":"Saved Task Board"}
 {"ts":1769753606668,"kind":"tasks.save","msg":"Saved Task Board"}
+{"ts":1769843096000,"kind":"task.start","msg":"Started: Mobile dashboard + Cloudflare access","meta":{"taskId":"t4","doc":"docs/tasks/2026-01-31-mobile-dashboard-cloudflare.md"}}
+{"ts":1769843096000,"kind":"build","msg":"Made TopNav mobile responsive (hamburger menu)"}
+{"ts":1769843096000,"kind":"build","msg":"Made dashboard layout mobile responsive"}
+{"ts":1769843096000,"kind":"infra","msg":"Set up Cloudflare Tunnel for remote dashboard access"}
+{"ts":1738310520000,"kind":"process","msg":"Updated workflow: now logging all activity to activity.jsonl"}
+{"ts":1738310521000,"kind":"config","msg":"Set timezone to CET (Zagreb)"}
+{"ts":1738310522000,"kind":"task","msg":"Created task doc for mobile dashboard work"}
+{"ts":1738310523000,"kind":"kanban","msg":"Moved '2nd Brain UI rebuild' to Waiting, added mobile dashboard task to Doing"}
+{"ts":1738310524000,"kind":"status","msg":"Updated status.json with current task"}
+{"ts":1769843305000,"kind":"chat","msg":"Shared task doc location with Petar"}
+{"ts":1769843377000,"kind":"task.create","msg":"Created task: Mobile responsive - ALL pages","meta":{"taskId":"t7","doc":"docs/tasks/2026-01-31-mobile-responsive-all-pages.md"}}
+{"ts":1769843377000,"kind":"kanban","msg":"Added t7 to Backlog"}
+{"ts":1769843457000,"kind":"verify","msg":"Petar confirmed Docs page working on mobile via Cloudflare tunnel"}
+{"ts":1769843541000,"kind":"build","msg":"Added tasks as doc type to Docs page"}
+{"ts":1769843541000,"kind":"build","msg":"Added task docs with frontmatter to content/tasks/"}
+{"ts":1769843554000,"kind":"verify","msg":"Petar confirmed: Dashboard mobile access working via Cloudflare"}
+{"ts":1769843992000,"kind":"task.subtask","msg":"Starting: Make Cloudflare tunnel persistent"}
+{"ts":1769844015000,"kind":"infra","msg":"Created systemd service for persistent Cloudflare tunnel"}
+{"ts":1769844015000,"kind":"infra","msg":"New tunnel URL: https://mats-grow-gorgeous-develops.trycloudflare.com"}
+{"ts":1769844035000,"kind":"task.done","msg":"Completed: Mobile dashboard + Cloudflare access","meta":{"taskId":"t4"}}
+{"ts":1769844035000,"kind":"kanban","msg":"Moved t4 to Done"}
+{"ts":1769844178000,"kind":"task.start","msg":"Fixing Activity page mobile layout"}
+{"ts":1769844208000,"kind":"build","msg":"Fixed Activity page mobile layout - collapsible filters, full-width feed"}
+{"ts":1769844327000,"kind":"task.start","msg":"Fixing ALL pages for mobile - Construction, Tasks, Docs, Memory, People"}
+{"ts":1769844466000,"kind":"build","msg":"Fixed ALL pages for mobile: Construction, Tasks, Docs, Memory, People"}
+{"ts":1769844496000,"kind":"task.done","msg":"Completed: Mobile responsive - ALL pages","meta":{"taskId":"t7"}}
+{"ts":1769844496000,"kind":"kanban","msg":"Moved t7 to Done"}

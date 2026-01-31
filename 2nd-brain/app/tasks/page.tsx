@@ -107,9 +107,9 @@ export default function TasksPage() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-48px)] p-6 bg-[#0d1117]">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-[#e6edf3]">Task Board</h1>
+    <main className="min-h-[calc(100vh-48px)] p-3 md:p-6 bg-[#0d1117]">
+      <div className="flex items-center justify-between mb-4 md:mb-6">
+        <h1 className="text-lg md:text-2xl font-bold text-[#e6edf3]">Task Board</h1>
         <button
           onClick={save}
           disabled={!dirty || saving}

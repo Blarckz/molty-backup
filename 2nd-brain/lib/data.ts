@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-export type DocType = 'journals' | 'sops' | 'reports';
+export type DocType = 'journals' | 'sops' | 'reports' | 'tasks';
 
 export type DocFrontmatter = {
   title?: string;

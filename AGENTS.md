@@ -116,6 +116,18 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 
 **Don't overdo it:** One reaction per message max. Pick the one that fits best.
 
+## Task Workflow (Mandatory)
+
+Before starting ANY task:
+1. **Create task doc** in `2nd-brain/docs/tasks/YYYY-MM-DD-task-name.md`
+   - Full summary
+   - Detailed instructions
+   - Timing/deadline
+2. **Add to Kanban** — break into subtasks, add to board via API
+3. **Log activity** — append to `content/activity.jsonl`
+4. **Move through stages**: Backlog → Doing → Done
+5. **Close task doc** only when ALL subtasks complete
+
 ## Tools
 
 Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes (camera names, SSH details, voice preferences) in `TOOLS.md`.

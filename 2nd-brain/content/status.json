@@ -1,16 +1,16 @@
 {
-  "ts": 1769702000000,
-  "active_task": "Built Construction Dashboard with P&L tracking per site",
-  "mood": "Working",
-  "last_update": "2026-01-29T18:53:00Z",
+  "ts": 1738310400000,
+  "active_task": "Mobile dashboard + Cloudflare access",
+  "mood": "Building",
+  "last_update": "2026-01-31T08:00:00+01:00",
   "queue": [
-    "Connect to actual Google Sheet for live data",
-    "Add cashflow forecasting",
-    "Daily Green/Red profit check automation"
+    "Verify mobile dashboard working on Petar's phone",
+    "Make Cloudflare tunnel persistent (systemd)",
+    "Connect Google Sheets for live construction data"
   ],
   "schedule": [
+    { "time": "06:00 CET", "task": "Morning Brief" },
     { "time": "15:00 CET", "task": "Construction Profit Check" },
-    { "time": "22:00 CET", "task": "Shutdown Routine" },
-    { "time": "06:00 CET", "task": "Morning Brief" }
+    { "time": "22:00 CET", "task": "Shutdown Routine" }
   ]
 }

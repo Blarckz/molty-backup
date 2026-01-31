@@ -1,20 +1,20 @@
 {
   "agent:main:main": {
     "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
-    "updatedAt": 1769842768456,
+    "updatedAt": 1769846312827,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
     "origin": {
-      "label": "telegram:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "label": "rope28",
+      "provider": "heartbeat",
+      "from": "rope28",
+      "to": "rope28",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -202,16 +202,16 @@
       ],
       "version": 0
     },
-    "lastTo": "telegram:575019323",
-    "inputTokens": 8,
-    "outputTokens": 27,
-    "totalTokens": 60343,
+    "lastTo": "rope28",
+    "inputTokens": 10,
+    "outputTokens": 51,
+    "totalTokens": 121325,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769842661036,
+      "generatedAt": 1769846305361,
       "sessionId": "ff2ca78d-9c13-4b57-be14-fc5c78811007",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -223,17 +223,17 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 27296,
-        "projectContextChars": 14193,
-        "nonProjectContextChars": 13103
+        "chars": 27403,
+        "projectContextChars": 14616,
+        "nonProjectContextChars": 12787
       },
       "injectedWorkspaceFiles": [
         {
           "name": "AGENTS.md",
           "path": "/home/petar/clawd/AGENTS.md",
           "missing": false,
-          "rawChars": 8352,
-          "injectedChars": 8352,
+          "rawChars": 8775,
+          "injectedChars": 8775,
           "truncated": false
         },
         {
@@ -418,7 +418,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },

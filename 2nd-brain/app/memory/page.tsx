@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Plus, Save, X, Brain, Search } from 'lucide-react';
+import { Plus, Save, X, Brain, Search, ChevronLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
 type Entry = {
@@ -17,6 +17,7 @@ export default function MemoryPage() {
   const [selected, setSelected] = useState<string>('');
   const [editing, setEditing] = useState<Entry | null>(null);
   const [search, setSearch] = useState('');
+  const [showList, setShowList] = useState(true);
 
   useEffect(() => {
     fetch('/api/memory-entries', { cache: 'no-store' })
@@ -65,12 +66,19 @@ export default function MemoryPage() {
       tags: [],
     };
     setEditing(newE);
+    setShowList(false);
+  };
+
+  const selectEntry = (id: string) => {
+    setSelected(id);
+    setEditing(null);
+    setShowList(false);
   };
 
   return (
-    <main className="min-h-[calc(100vh-48px)] flex bg-[#0d1117]">
+    <main className="min-h-[calc(100vh-48px)] flex flex-col md:flex-row bg-[#0d1117]">
       {/* Sidebar */}
-      <aside className="w-72 flex-shrink-0 border-r border-[#21262d] bg-[#161b22] flex flex-col">
+      <aside className={`${showList ? 'flex' : 'hidden'} md:flex w-full md:w-72 flex-shrink-0 border-r border-[#21262d] bg-[#161b22] flex-col`}>
         <div className="p-3 border-b border-[#21262d]">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
@@ -103,7 +111,7 @@ export default function MemoryPage() {
             return (
               <button
                 key={e.id}
-                onClick={() => { setSelected(e.id); setEditing(null); }}
+                onClick={() => selectEntry(e.id)}
                 className={`w-full text-left px-3 py-2.5 rounded-md mb-1 transition-colors ${
                   active ? 'bg-[#21262d] border-l-2 border-[#58a6ff]' : 'hover:bg-[#21262d]/50 border-l-2 border-transparent'
                 }`}
@@ -117,78 +125,91 @@ export default function MemoryPage() {
       </aside>
 
       {/* Main */}
-      <section className="flex-1 overflow-y-auto p-8">
-        {editing ? (
-          <div className="max-w-xl">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-[#e6edf3]">Edit Memory</h2>
-              <button onClick={() => setEditing(null)} className="text-[#6e7681] hover:text-[#e6edf3]">
-                <X size={20} />
-              </button>
-            </div>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs mb-1 text-[#6e7681]">Title</label>
-                <input
-                  value={editing.title}
-                  onChange={(e) => setEditing({ ...editing, title: e.target.value })}
-                  className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs mb-1 text-[#6e7681]">Tags (comma-separated)</label>
-                <input
-                  value={(editing.tags || []).join(', ')}
-                  onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) })}
-                  className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs mb-1 text-[#6e7681]">Content (Markdown)</label>
-                <textarea
-                  value={editing.content}
-                  onChange={(e) => setEditing({ ...editing, content: e.target.value })}
-                  rows={12}
-                  className="w-full rounded-md px-3 py-2 text-sm font-mono bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
-                />
-              </div>
-              <button
-                onClick={() => saveEntry(editing)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm bg-[#3fb950] text-white hover:bg-[#2ea043]"
-              >
-                <Save size={16} /> Save
-              </button>
-            </div>
-          </div>
-        ) : current ? (
-          <div className="max-w-2xl">
-            <div className="flex items-start justify-between gap-6">
-              <div>
-                <h1 className="text-3xl font-bold text-[#e6edf3]">{current.title}</h1>
-                <div className="mt-2 text-sm font-mono text-[#6e7681]">{new Date(current.ts).toLocaleString()}</div>
-                {(current.tags || []).length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {(current.tags || []).map((t) => (
-                      <span key={t} className="text-xs px-2 py-1 rounded bg-[#21262d] text-[#8b949e]">#{t}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <button
-                onClick={() => setEditing(current)}
-                className="px-3 py-1.5 text-sm rounded-md bg-[#21262d] border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#8b949e]"
-              >
-                Edit
-              </button>
-            </div>
+      <section className={`${showList ? 'hidden' : 'flex'} md:flex flex-1 flex-col overflow-y-auto`}>
+        {/* Mobile back button */}
+        <div className="md:hidden p-3 border-b border-[#21262d] bg-[#161b22]">
+          <button 
+            onClick={() => { setShowList(true); setEditing(null); }}
+            className="flex items-center gap-2 text-sm text-[#58a6ff]"
+          >
+            <ChevronLeft size={16} />
+            Back to list
+          </button>
+        </div>
 
-            <article className="prose prose-invert max-w-none mt-8">
-              <ReactMarkdown>{current.content}</ReactMarkdown>
-            </article>
-          </div>
-        ) : (
-          <div className="text-[#6e7681]">Select a memory or add a new one.</div>
-        )}
+        <div className="flex-1 p-4 md:p-8">
+          {editing ? (
+            <div className="max-w-xl">
+              <div className="flex items-center justify-between mb-4 md:mb-6">
+                <h2 className="text-lg md:text-xl font-bold text-[#e6edf3]">Edit Memory</h2>
+                <button onClick={() => setEditing(null)} className="text-[#6e7681] hover:text-[#e6edf3]">
+                  <X size={20} />
+                </button>
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs mb-1 text-[#6e7681]">Title</label>
+                  <input
+                    value={editing.title}
+                    onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+                    className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-[#6e7681]">Tags (comma-separated)</label>
+                  <input
+                    value={(editing.tags || []).join(', ')}
+                    onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) })}
+                    className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-[#6e7681]">Content (Markdown)</label>
+                  <textarea
+                    value={editing.content}
+                    onChange={(e) => setEditing({ ...editing, content: e.target.value })}
+                    rows={10}
+                    className="w-full rounded-md px-3 py-2 text-sm font-mono bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
+                  />
+                </div>
+                <button
+                  onClick={() => saveEntry(editing)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm bg-[#3fb950] text-white hover:bg-[#2ea043]"
+                >
+                  <Save size={16} /> Save
+                </button>
+              </div>
+            </div>
+          ) : current ? (
+            <div className="max-w-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div>
+                  <h1 className="text-xl md:text-3xl font-bold text-[#e6edf3]">{current.title}</h1>
+                  <div className="mt-2 text-sm font-mono text-[#6e7681]">{new Date(current.ts).toLocaleString()}</div>
+                  {(current.tags || []).length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {(current.tags || []).map((t) => (
+                        <span key={t} className="text-xs px-2 py-1 rounded bg-[#21262d] text-[#8b949e]">#{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button
+                  onClick={() => setEditing(current)}
+                  className="px-3 py-1.5 text-sm rounded-md bg-[#21262d] border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#8b949e] self-start"
+                >
+                  Edit
+                </button>
+              </div>
+
+              <article className="prose prose-invert prose-sm md:prose max-w-none mt-6 md:mt-8">
+                <ReactMarkdown>{current.content}</ReactMarkdown>
+              </article>
+            </div>
+          ) : (
+            <div className="text-[#6e7681]">Select a memory or add a new one.</div>
+          )}
+        </div>
       </section>
     </main>
   );
