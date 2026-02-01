@@ -1,197 +1,168 @@
-# OnlyFans Traffic Sources Comparison (2026)
+# OnlyFans Traffic Sources (2026)
 
-## Why This Matters
+> **TL;DR:** TikTok = best conversion + longest fan lifespan. Reddit = highest ARPU ($88). Instagram = solid middle ground for phone farm. 95.8% of fans never pay — this is normal.
 
-For Petar's single-persona → 30 phones → 90-150 IG accounts → 1 OF strategy, choosing the right traffic source(s) maximizes conversion and revenue. Not all platforms convert equally.
+**Source:** OnlyTraffic 1M fan dataset
+**Updated:** 2026-02-01
 
 ---
 
-## Key Statistics (from 1M fans dataset)
+## Key Stats
 
-### Transaction Breakdown
-- **Messages**: 1,383,252 (most common)
-- **Tips**: 537,386
-- **Subscriptions**: 61,957
-- **Renewals**: 36,266
-- **PPV purchases**: 26,884
-
-### The "Whale" Effect
-- Top 0.01% of fans (100 users) = 20.2% of revenue
-- Whale threshold: ~$1,500 lifetime spend
-- **Focus on identifying and nurturing whales**
-
-### Conversion Reality
+**Transaction reality:**
 - Only **4.2%** of fans make any transaction
 - 95.8% never pay anything
-- This is normal - plan for it
+- This is normal — plan for it
 
-### Best Days for Transactions
-1. Saturday: 15.4%
-2. Sunday: ~15%
-3. Friday: ~15%
+**The whale effect:**
+- Top 0.01% of fans = 20.2% of revenue
+- Whale threshold: ~$1,500 lifetime spend
+- Focus on identifying and nurturing whales
+
+**Best days for transactions:**
+1. Saturday (15.4%)
+2. Sunday (~15%)
+3. Friday (~15%)
 - Worst: Wednesday (13.6%)
 
 ---
 
-## Traffic Source Comparison
+## Traffic Source Rankings
 
-### Volume Leaders (Free Pages)
-| Source | Subscribers |
-|--------|-------------|
-| Twitter/X | 147,718 |
-| Google | 143,323 |
-| Reddit | 57,979 |
-| OF GG Promo | 42,748 |
-| Telegram | 41,739 |
-| Instagram | 32,511 |
-| Creator Traffic | 16,015 |
-| Tumblr | 14,562 |
-| TikTok | 13,154 |
+### By Volume (Free Pages)
 
-### ARPU by Source (Free Pages)
-| Source | ARPU |
-|--------|------|
-| YouTube | $5.90 |
-| Creator Traffic | $4.20 |
-| OnlyFinder | $3.90 |
-| Reddit | $3.40 |
-| Tumblr | $3.40 |
-| Telegram | $0.90 (lowest) |
+1. Twitter/X: 147,718 subs
+2. Google: 143,323
+3. Reddit: 57,979
+4. OF GG Promo: 42,748
+5. Telegram: 41,739
+6. Instagram: 32,511
+7. TikTok: 13,154
 
-### ARPU by Source (Paid Pages - Paying Subs Only)
-| Source | ARPU |
-|--------|------|
-| Reddit | $88.10 |
-| Creator Traffic | $81.80 |
-| Instagram | $23.50 |
-| TikTok | $22.50 |
-| YouTube | $13.70 (lowest) |
+### By ARPU (Paid Pages — Paying Subs Only)
 
-**Key Insight:** Reddit converts to highest-value paid subscribers
+1. **Reddit: $88.10** ← Highest value
+2. Creator Traffic: $81.80
+3. Instagram: $23.50
+4. TikTok: $22.50
+5. YouTube: $13.70
 
-### Cost Per Fan (CPL)
-| Source | CPL |
-|--------|-----|
-| Twitter | $0.50 |
-| Adult Forums | $0.50 |
-| TikTok | $0.90 |
-| Reddit | $1.00 |
-| Instagram | $1.00 |
-| OF GG Promo | $1.30 |
-| Google | $1.40 |
+### By Cost Per Fan
+
+- Twitter: $0.50 (cheapest)
+- Adult Forums: $0.50
+- TikTok: $0.90
+- Reddit: $1.00
+- Instagram: $1.00
+- OF GG Promo: $1.30
+- Google: $1.40
 
 ---
 
-## Conversion Funnel
+## Conversion Insights
 
 ### Overall Funnel (1M fans)
-| Stage | Count | Conversion |
-|-------|-------|------------|
-| Subscribed | 1,000,000 | 100% |
-| Started Conversation | 172,553 | 17.19% |
-| First Purchase | 32,800 | 3.27% |
-| Second Purchase | 17,199 | 1.71% |
-| Fifth Purchase | 4,079 | 0.41% |
 
-### Conversion by Source
-| Source | Conversation | Purchase | Fan Lifespan |
-|--------|--------------|----------|--------------|
-| TikTok | Medium | **Highest** | **Longest** |
-| Snapchat | **Highest** | Medium | Medium |
-| Creator Traffic | High | High | High |
-| Reddit | Medium | Medium | Long |
-| Adult Forums | Low | Low | Short |
-| Google | Low | Low | Short |
-| Telegram | Low | Low | Short |
+- Subscribed: 1,000,000 (100%)
+- Started conversation: 172,553 (17%)
+- First purchase: 32,800 (3.3%)
+- Second purchase: 17,199 (1.7%)
+- Fifth purchase: 4,079 (0.4%)
 
-**Winner:** TikTok leads in purchase conversion + fan lifespan
+### By Platform Performance
 
-### Cost Per Conversation
-| Source | Cost |
-|--------|------|
-| Snapchat | $2.30 (cheapest) |
-| Twitter | $3.31 |
-| TikTok | $14.33 |
-| Facebook | $14.95 (most expensive) |
+**TikTok** ⭐
+- Best purchase conversion
+- Longest fan lifespan
+- Worth the higher cost per conversation
+
+**Reddit**
+- Highest ARPU on paid pages ($88)
+- Lower volume but quality traffic
+- Good for niche targeting
+
+**Instagram**
+- Solid ARPU ($23.50)
+- Good volume potential
+- Fits phone farm model
+
+**Telegram**
+- Lowest ARPU ($0.90)
+- Avoid as primary source
 
 ---
 
-## Fan Behavior Insights
+## Fan Behavior
 
-### Engagement Timeline
-- **50.3%** stop engaging after day 2
-- **29.5%** buy once on day 1 then disappear
-- **<5%** stay active >10 days
-- Average lifespan: **44.85 days**
+**Engagement timeline:**
+- 50.3% stop engaging after day 2
+- 29.5% buy once on day 1 then disappear
+- <5% stay active >10 days
+- Average lifespan: 44.85 days
 
-### First Purchase Timing
+**First purchase timing:**
 - Day 1: 35.6% make first purchase
 - Day 2: 52.2% (most common)
-- Some take 400+ days (rare)
+- Days 1-2 are critical window
 
-### Renewal Rate
-- Paid pages: **18.4%** renewal rate
+**Renewal rate (paid pages):** 18.4%
 
 ---
 
 ## Strategic Recommendations
 
-### For 30-Phone IG Farm Strategy
+### For 30-Phone IG Farm
 
-**Primary Focus: Instagram → OF**
+**Primary: Instagram → OF**
 - CPL: $1.00
-- Solid ARPU on paid pages ($23.50)
-- Works well for visual content/AI personas
-- Accounts can warm and build organic following
+- Solid ARPU ($23.50)
+- Works for AI personas
+- Fits phone farm model
 
-**Secondary: TikTok (if capacity allows)**
-- Best purchase conversion + longest fan lifespan
-- Higher cost per conversation ($14.33) but worth it
-- Requires different content style (short-form video)
+**Secondary: TikTok (if capacity)**
+- Best conversion + longest lifespan
+- Different content style needed
+- Worth the investment
 
-**Third: Reddit (for high-value subs)**
-- Highest ARPU on paid pages ($88.10)
-- Lower volume but quality traffic
-- Good for niche content targeting
+**Third: Reddit (for whales)**
+- Highest ARPU ($88)
+- Lower volume, higher value
+- Good for niche targeting
 
-### Traffic Source Tiers
+### Traffic Tiers
 
 **Tier 1 (Focus Here)**
-- Instagram: Good volume, solid ARPU, fits phone farm model
-- TikTok: Best conversions, longer fan lifespan
-- Reddit: Highest-value paid subscribers
+- Instagram — volume + solid ARPU, fits phone farm
+- TikTok — best conversions
+- Reddit — highest-value subscribers
 
 **Tier 2 (Supplement)**
-- Twitter/X: Cheap CPL ($0.50), high volume, good for teasers
-- Creator Traffic: Strong ARPU and conversions
+- Twitter/X — cheap CPL, high volume
+- Creator Traffic — strong ARPU
 
-**Tier 3 (Avoid for Now)**
-- Telegram: Lowest ARPU ($0.90)
-- Adult Forums: Weak conversion metrics
-- Google: Low conversion despite volume
-- Facebook: Highest cost, lowest ROI
-
----
-
-## Action Items for Petar
-
-- [ ] Confirm IG as primary funnel (fits phone farm)
-- [ ] Consider TikTok expansion (best conversion)
-- [ ] Set up Reddit presence for high-value traffic
-- [ ] Build conversion funnel: IG teaser → Link in bio → Free OF page → Paid content
-- [ ] Focus engagement efforts on Days 1-2 (critical window)
-- [ ] Identify and nurture potential whales early
+**Tier 3 (Avoid)**
+- Telegram — lowest ARPU
+- Adult Forums — weak conversion
+- Google — low conversion despite volume
+- Facebook — highest cost, lowest ROI
 
 ---
 
 ## Key Takeaways
 
-1. **TikTok has best conversion rates** despite lower initial volume
-2. **Reddit produces highest-paying subscribers** ($88 ARPU)
-3. **95.8% of fans never pay** - this is normal, plan accordingly
-4. **Days 1-2 are critical** - most purchases happen then
-5. **Whales matter** - 0.01% = 20% revenue
-6. **Instagram is solid middle ground** - good volume + ARPU, fits phone farm
+1. TikTok = best conversion + longest fan lifespan
+2. Reddit = highest-paying subscribers ($88 ARPU)
+3. 95.8% never pay — normal, plan accordingly
+4. Days 1-2 critical — most purchases happen then
+5. Whales matter — 0.01% = 20% revenue
+6. Instagram = solid middle ground for phone farm
 
-*Created: 2026-02-01 | Night shift research*
-*Source: OnlyTraffic 1M fan dataset*
+---
+
+## Action Items
+
+- [ ] Confirm IG as primary funnel
+- [ ] Consider TikTok expansion
+- [ ] Set up Reddit for high-value traffic
+- [ ] Focus engagement on Days 1-2
+- [ ] Build whale identification system
