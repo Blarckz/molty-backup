@@ -1,0 +1,20 @@
+[Unit]
+Description=Instagram Browser Tracker
+After=network.target
+
+[Service]
+Type=simple
+User=petar
+WorkingDirectory=/home/petar/clawd/2nd-brain
+ExecStart=/home/petar/.local/bin/uv run python3 scripts/ig-browser-tracker.py --run
+Restart=always
+RestartSec=60
+Environment=PYTHONUNBUFFERED=1
+Environment=DISPLAY=:0
+
+# Logging
+StandardOutput=append:/home/petar/.clawdbot/ig-tracker/browser-tracker.log
+StandardError=append:/home/petar/.clawdbot/ig-tracker/browser-tracker.log
+
+[Install]
+WantedBy=multi-user.target

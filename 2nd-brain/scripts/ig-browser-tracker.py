@@ -1,0 +1,651 @@
+#!/usr/bin/env python3
+"""
+Instagram Browser Tracker - Human-like browser automation for safe IG tracking.
+Runs 24/7, checks accounts every ~20 min with natural behavior.
+
+Usage:
+    python ig-browser-tracker.py --login     # First time: manual login
+    python ig-browser-tracker.py --run       # Start tracking (headless)
+    python ig-browser-tracker.py --run --headed  # Start with visible browser
+    python ig-browser-tracker.py --status    # Check current state
+"""
+
+import argparse
+import json
+import random
+import sys
+import time
+import re
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from typing import Optional, Dict, List
+
+from playwright.sync_api import sync_playwright, Page, BrowserContext
+
+# Paths
+DATA_DIR = Path.home() / ".clawdbot" / "ig-tracker"
+BROWSER_PROFILE = DATA_DIR / "browser-profile"
+ACCOUNTS_FILE = DATA_DIR / "accounts.json"
+DATA_FILE = DATA_DIR / "data-v2.json"
+STATE_FILE = DATA_DIR / "browser-state.json"
+SCREENSHOTS_DIR = DATA_DIR / "screenshots"
+
+# Timing (in seconds)
+MIN_CHECK_INTERVAL = 18 * 60  # 18 min
+MAX_CHECK_INTERVAL = 22 * 60  # 22 min
+ACTION_DELAY_MIN = 1.5
+ACTION_DELAY_MAX = 4.0
+SCROLL_DELAY_MIN = 0.5
+SCROLL_DELAY_MAX = 2.0
+
+# Safety
+MAX_DAILY_CHECKS = 100
+BREAK_EVERY_HOURS = 3
+BREAK_DURATION_MIN = 10 * 60  # 10 min
+BREAK_DURATION_MAX = 20 * 60  # 20 min
+
+
+def ensure_dirs():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    BROWSER_PROFILE.mkdir(parents=True, exist_ok=True)
+    SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def load_accounts() -> List[str]:
+    if ACCOUNTS_FILE.exists():
+        return json.loads(ACCOUNTS_FILE.read_text())
+    return []
+
+
+def load_data() -> dict:
+    if DATA_FILE.exists():
+        return json.loads(DATA_FILE.read_text())
+    return {"last_updated": None, "accounts": {}, "posts_history": {}}
+
+
+def save_data(data: dict):
+    data["last_updated"] = datetime.now(timezone.utc).isoformat()
+    DATA_FILE.write_text(json.dumps(data, indent=2))
+
+
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text())
+    return {
+        "last_check": None,
+        "checks_today": 0,
+        "today_date": None,
+        "last_break": None,
+        "queue_position": 0
+    }
+
+
+def save_state(state: dict):
+    STATE_FILE.write_text(json.dumps(state, indent=2))
+
+
+def random_delay(min_s: float = ACTION_DELAY_MIN, max_s: float = ACTION_DELAY_MAX):
+    """Human-like random delay."""
+    time.sleep(random.uniform(min_s, max_s))
+
+
+def log(msg: str):
+    """Print with timestamp."""
+    ts = datetime.now().strftime("%H:%M:%S")
+    print(f"[{ts}] {msg}", flush=True)
+
+
+class HumanBehavior:
+    """Simulates human-like browser interactions."""
+    
+    def __init__(self, page: Page):
+        self.page = page
+    
+    def random_mouse_move(self):
+        """Move mouse to random position."""
+        x = random.randint(100, 800)
+        y = random.randint(100, 600)
+        self.page.mouse.move(x, y)
+    
+    def human_scroll(self, direction: str = "down", amount: int = None):
+        """Scroll like a human - variable speed, sometimes overshoots."""
+        if amount is None:
+            amount = random.randint(200, 500)
+        
+        if direction == "up":
+            amount = -amount
+        
+        # Sometimes scroll in chunks
+        if random.random() > 0.7:
+            chunks = random.randint(2, 4)
+            chunk_size = amount // chunks
+            for _ in range(chunks):
+                self.page.mouse.wheel(0, chunk_size)
+                time.sleep(random.uniform(0.1, 0.3))
+        else:
+            self.page.mouse.wheel(0, amount)
+        
+        random_delay(SCROLL_DELAY_MIN, SCROLL_DELAY_MAX)
+    
+    def human_click(self, selector: str):
+        """Click with slight position variance."""
+        element = self.page.query_selector(selector)
+        if element:
+            box = element.bounding_box()
+            if box:
+                # Click slightly off-center like humans do
+                x = box["x"] + box["width"] * random.uniform(0.3, 0.7)
+                y = box["y"] + box["height"] * random.uniform(0.3, 0.7)
+                self.page.mouse.click(x, y)
+                random_delay()
+                return True
+        return False
+    
+    def browse_feed(self, duration_sec: int = 30):
+        """Browse home feed naturally."""
+        log("  Browsing feed...")
+        self.page.goto("https://www.instagram.com/", wait_until="domcontentloaded")
+        random_delay(2, 4)
+        
+        end_time = time.time() + duration_sec
+        while time.time() < end_time:
+            self.human_scroll("down")
+            if random.random() > 0.8:
+                self.random_mouse_move()
+            time.sleep(random.uniform(1, 3))
+    
+    def view_story(self):
+        """Maybe view a story."""
+        if random.random() > 0.7:  # 30% chance
+            log("  Viewing a story...")
+            stories = self.page.query_selector_all('div[role="button"] canvas')
+            if stories:
+                stories[0].click()
+                time.sleep(random.uniform(3, 8))
+                self.page.keyboard.press("Escape")
+                random_delay()
+
+
+class InstagramScraper:
+    """Extracts data from Instagram pages."""
+    
+    def __init__(self, page: Page):
+        self.page = page
+        self.human = HumanBehavior(page)
+    
+    def check_login_status(self) -> bool:
+        """Check if we're logged in by trying to view a profile."""
+        self.page.goto("https://www.instagram.com/instagram/", wait_until="domcontentloaded")
+        time.sleep(5)
+        
+        # Check if redirected to login
+        if "login" in self.page.url.lower() or "accounts/login" in self.page.url:
+            return False
+        
+        # Check for login form
+        login_form = self.page.query_selector('input[name="username"]')
+        if login_form:
+            return False
+        
+        # Check if we can see profile content (followers text)
+        content = self.page.content().lower()
+        if "followers" in content:
+            return True
+        
+        # Check for navigation elements
+        nav = self.page.query_selector('nav')
+        return nav is not None
+    
+    def check_for_challenges(self) -> Optional[str]:
+        """Check for rate limit or challenge screens."""
+        content = self.page.content().lower()
+        url = self.page.url.lower()
+        
+        # Check URL first (most reliable)
+        if "/challenge/" in url or "checkpoint" in url:
+            return "challenge_required"
+        if "/accounts/login" in url:
+            return "login_required"
+        
+        # Check for specific challenge/block phrases (avoid false positives from post content)
+        if "suspicious activity" in content or "automated behavior" in content:
+            return "suspicious_activity"
+        if "we've detected unusual activity" in content:
+            return "challenge_required"
+        if "wait a few minutes before" in content or "try again later" in content:
+            return "rate_limited"
+        if "please log in" in content and "to continue" in content:
+            return "login_required"
+        
+        return None
+    
+    def extract_profile_stats(self, username: str) -> Optional[Dict]:
+        """Navigate to profile and extract stats."""
+        log(f"  Visiting @{username}...")
+        
+        self.page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded")
+        random_delay(2, 4)
+        
+        # Check for errors
+        if "Page Not Found" in self.page.title() or "page isn't available" in self.page.content():
+            return {"error": "Account not found"}
+        
+        challenge = self.check_for_challenges()
+        if challenge:
+            return {"error": challenge}
+        
+        # Extract stats from header
+        try:
+            # Get follower/following/posts counts
+            stats = {}
+            
+            # Try multiple selectors for header - IG changes DOM often
+            header_selectors = [
+                'header section',
+                'header',
+                'main header',
+                '[role="main"] header',
+            ]
+            
+            text = ""
+            for selector in header_selectors:
+                elem = self.page.query_selector(selector)
+                if elem:
+                    text = elem.inner_text()
+                    if "followers" in text.lower() or "following" in text.lower():
+                        break
+            
+            # Fallback: try full page content
+            if not text or ("followers" not in text.lower() and "following" not in text.lower()):
+                text = self.page.content()
+                # Extract just the visible text
+                text = re.sub(r'<[^>]+>', ' ', text)
+            
+            # Parse "X posts", "X followers", "X following" - handle various formats
+            posts_match = re.search(r'(\d[\d,\.]*)\s*posts?', text, re.I)
+            followers_match = re.search(r'(\d[\d,\.]*[KMB]?)\s*followers?', text, re.I)
+            following_match = re.search(r'(\d[\d,\.]*)\s*following', text, re.I)
+            
+            def parse_count(s: str) -> int:
+                if not s:
+                    return 0
+                s = s.replace(',', '')
+                if 'K' in s.upper():
+                    return int(float(s.upper().replace('K', '')) * 1000)
+                if 'M' in s.upper():
+                    return int(float(s.upper().replace('M', '')) * 1000000)
+                if 'B' in s.upper():
+                    return int(float(s.upper().replace('B', '')) * 1000000000)
+                return int(float(s))
+            
+            stats['followers'] = parse_count(followers_match.group(1)) if followers_match else 0
+            stats['following'] = parse_count(following_match.group(1)) if following_match else 0
+            stats['posts'] = parse_count(posts_match.group(1)) if posts_match else 0
+            
+            # Check if private
+            stats['is_private'] = 'private' in text.lower() or "This account is private" in self.page.content()
+            
+            log(f"    Followers: {stats['followers']:,}, Posts: {stats['posts']}")
+            
+            # Extract recent posts if not private
+            if not stats['is_private']:
+                stats['recent_posts'] = self.extract_posts()
+            else:
+                stats['recent_posts'] = []
+            
+            return stats
+            
+        except Exception as e:
+            # Screenshot for debugging
+            screenshot_path = SCREENSHOTS_DIR / f"{username}_{int(time.time())}.png"
+            self.page.screenshot(path=str(screenshot_path))
+            return {"error": f"Parse error: {str(e)[:50]}"}
+    
+    def extract_posts(self) -> List[Dict]:
+        """Extract recent posts from profile page."""
+        posts = []
+        
+        # Scroll to load posts
+        self.human.human_scroll("down", 300)
+        random_delay(1, 2)
+        
+        # Find post links
+        post_links = self.page.query_selector_all('a[href*="/p/"]')
+        
+        for i, link in enumerate(post_links[:12]):  # Max 12 posts
+            try:
+                href = link.get_attribute('href')
+                if not href:
+                    continue
+                
+                # Extract shortcode from URL
+                match = re.search(r'/p/([A-Za-z0-9_-]+)/', href)
+                if not match:
+                    continue
+                
+                shortcode = match.group(1)
+                
+                # Try to get basic info from the thumbnail
+                post_data = {
+                    'id': shortcode,
+                    'type': 'image',  # Will update if video
+                    'likes': 0,
+                    'comments': 0,
+                    'views': 0,
+                }
+                
+                # Check if it's a video (has video icon)
+                parent = link.query_selector('xpath=..')
+                if parent:
+                    video_icon = parent.query_selector('svg[aria-label*="video"], svg[aria-label*="Reel"]')
+                    if video_icon:
+                        post_data['type'] = 'video'
+                
+                posts.append(post_data)
+                
+            except Exception:
+                continue
+        
+        # For more detailed stats, visit a few posts
+        if posts and random.random() > 0.5:  # 50% chance to get detailed stats
+            posts = self.enrich_post_data(posts[:3])  # Only first 3 to save time
+        
+        return posts
+    
+    def enrich_post_data(self, posts: List[Dict]) -> List[Dict]:
+        """Visit individual posts to get likes/comments/views."""
+        log(f"    Checking {len(posts)} posts for detailed stats...")
+        
+        for post in posts:
+            try:
+                self.page.goto(f"https://www.instagram.com/p/{post['id']}/", wait_until="domcontentloaded")
+                random_delay(2, 3)
+                
+                content = self.page.content()
+                
+                # Try to find likes
+                likes_match = re.search(r'([\d,]+)\s*likes?', content, re.I)
+                if likes_match:
+                    post['likes'] = int(likes_match.group(1).replace(',', ''))
+                
+                # Try to find views (for videos)
+                views_match = re.search(r'([\d,]+)\s*views?', content, re.I)
+                if views_match:
+                    post['views'] = int(views_match.group(1).replace(',', ''))
+                    post['type'] = 'video'
+                
+                # Try to find comments
+                comments_match = re.search(r'([\d,]+)\s*comments?', content, re.I)
+                if comments_match:
+                    post['comments'] = int(comments_match.group(1).replace(',', ''))
+                
+                random_delay(1, 2)
+                
+            except Exception:
+                continue
+        
+        return posts
+
+
+def cmd_login():
+    """Interactive login - run headed to manually log in."""
+    ensure_dirs()
+    
+    print("\n🔐 Instagram Browser Login")
+    print("=" * 40)
+    print("A browser will open. Log in to Instagram manually.")
+    print("After login, close the browser to save the session.")
+    print()
+    
+    with sync_playwright() as p:
+        context = p.chromium.launch_persistent_context(
+            str(BROWSER_PROFILE),
+            headless=False,
+            viewport={"width": 1280, "height": 720},
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        )
+        
+        page = context.new_page()
+        page.goto("https://www.instagram.com/")
+        
+        print("Waiting for you to log in...")
+        print("Close the browser when done.")
+        
+        # Wait for browser to close
+        try:
+            while len(context.pages) > 0:
+                time.sleep(1)
+        except:
+            pass
+        
+        context.close()
+    
+    print("\n✓ Session saved to:", BROWSER_PROFILE)
+    print("Run with --run to start tracking.")
+
+
+def load_and_inject_cookies(context) -> bool:
+    """Load cookies from file and inject into browser context."""
+    cookies_file = DATA_DIR / "cookies.json"
+    if not cookies_file.exists():
+        return False
+    
+    try:
+        cookies_raw = json.loads(cookies_file.read_text())
+        cookies = []
+        for name, value in cookies_raw.items():
+            cookies.append({
+                "name": name,
+                "value": value,
+                "domain": ".instagram.com",
+                "path": "/",
+                "secure": True,
+                "httpOnly": name in ["sessionid", "datr", "mid", "rur", "ig_did"],
+                "sameSite": "Lax"
+            })
+        context.add_cookies(cookies)
+        return True
+    except Exception as e:
+        log(f"Failed to load cookies: {e}")
+        return False
+
+
+def cmd_run(headed: bool = False):
+    """Main tracking loop."""
+    ensure_dirs()
+    
+    accounts = load_accounts()
+    if not accounts:
+        print("No accounts to track. Add accounts first.")
+        return
+    
+    log(f"Starting IG Browser Tracker")
+    log(f"Tracking {len(accounts)} accounts, ~20 min intervals")
+    log(f"Mode: {'Headed' if headed else 'Headless'}")
+    
+    state = load_state()
+    
+    # Reset daily counter if new day
+    today = datetime.now().strftime("%Y-%m-%d")
+    if state.get("today_date") != today:
+        state["checks_today"] = 0
+        state["today_date"] = today
+    
+    with sync_playwright() as p:
+        context = p.chromium.launch_persistent_context(
+            str(BROWSER_PROFILE),
+            headless=not headed,
+            viewport={"width": 1280, "height": 720},
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        )
+        
+        # Inject cookies from file
+        log("Loading cookies...")
+        if not load_and_inject_cookies(context):
+            log("⚠️ No cookies file found. Set cookies via dashboard or send them.")
+        
+        page = context.new_page()
+        scraper = InstagramScraper(page)
+        
+        # Check if logged in
+        log("Checking login status...")
+        if not scraper.check_login_status():
+            log("❌ Not logged in! Cookies may be expired.")
+            context.close()
+            return
+        log("✓ Logged in")
+        
+        # Main loop
+        try:
+            while True:
+                data = load_data()
+                
+                # Check daily limit
+                if state["checks_today"] >= MAX_DAILY_CHECKS:
+                    log(f"Daily limit reached ({MAX_DAILY_CHECKS}). Waiting until midnight.")
+                    time.sleep(3600)  # Check again in an hour
+                    continue
+                
+                # Maybe take a break
+                last_break = state.get("last_break")
+                if last_break:
+                    hours_since_break = (time.time() - last_break) / 3600
+                    if hours_since_break >= BREAK_EVERY_HOURS:
+                        break_duration = random.randint(BREAK_DURATION_MIN, BREAK_DURATION_MAX)
+                        log(f"Taking a {break_duration // 60} min break...")
+                        state["last_break"] = time.time()
+                        save_state(state)
+                        time.sleep(break_duration)
+                else:
+                    state["last_break"] = time.time()
+                
+                # Get next account
+                queue_pos = state.get("queue_position", 0) % len(accounts)
+                username = accounts[queue_pos]
+                
+                log(f"[{queue_pos + 1}/{len(accounts)}] Checking @{username}")
+                
+                # Maybe browse feed first (30% chance)
+                if random.random() > 0.7:
+                    scraper.human.browse_feed(duration_sec=random.randint(15, 30))
+                
+                # Scrape the account
+                result = scraper.extract_profile_stats(username)
+                
+                if result:
+                    # Check for challenges
+                    if result.get("error") == "rate_limited":
+                        log("⚠️ Rate limited! Pausing for 1 hour...")
+                        time.sleep(3600)
+                        continue
+                    elif result.get("error") == "suspicious_activity":
+                        log("⚠️ Suspicious activity warning! Pausing for 2 hours...")
+                        time.sleep(7200)
+                        continue
+                    elif result.get("error") == "login_required":
+                        log("❌ Login required! Session may have expired.")
+                        break
+                    
+                    # Update data
+                    if username not in data["accounts"]:
+                        data["accounts"][username] = {"latest": {}, "history": [], "recent_posts": []}
+                    
+                    acc = data["accounts"][username]
+                    
+                    if "error" not in result:
+                        posts = result.pop("recent_posts", [])
+                        acc["latest"] = result
+                        acc["latest"]["last_browser_check"] = datetime.now(timezone.utc).isoformat()
+                        
+                        # Calculate engagement if we have post data
+                        if posts and result.get("followers", 0) > 0:
+                            total_interactions = sum(p.get("likes", 0) + p.get("comments", 0) for p in posts)
+                            if total_interactions > 0:
+                                engagement = (total_interactions / len(posts)) / result["followers"] * 100
+                                acc["latest"]["engagement_rate"] = round(engagement, 2)
+                        
+                        if posts:
+                            acc["recent_posts"] = posts
+                            
+                            # Calculate averages
+                            acc["latest"]["avg_likes"] = sum(p.get("likes", 0) for p in posts) // len(posts) if posts else 0
+                            video_posts = [p for p in posts if p.get("type") == "video"]
+                            acc["latest"]["avg_views"] = sum(p.get("views", 0) for p in video_posts) // len(video_posts) if video_posts else 0
+                        
+                        # Add to history
+                        acc["history"].append({
+                            "timestamp": datetime.now(timezone.utc).isoformat(),
+                            "followers": result.get("followers", 0),
+                            "engagement_rate": acc["latest"].get("engagement_rate", 0)
+                        })
+                        acc["history"] = acc["history"][-180:]
+                        
+                        log(f"  ✓ Updated @{username}")
+                    else:
+                        acc["latest"]["error"] = result["error"]
+                        acc["latest"]["last_browser_check"] = datetime.now(timezone.utc).isoformat()
+                        log(f"  ⚠️ {result['error']}")
+                    
+                    save_data(data)
+                
+                # Update state
+                state["queue_position"] = (queue_pos + 1) % len(accounts)
+                state["checks_today"] = state.get("checks_today", 0) + 1
+                state["last_check"] = time.time()
+                save_state(state)
+                
+                # Wait for next check
+                wait_time = random.randint(MIN_CHECK_INTERVAL, MAX_CHECK_INTERVAL)
+                log(f"Next check in {wait_time // 60} min...")
+                time.sleep(wait_time)
+                
+        except KeyboardInterrupt:
+            log("Stopping...")
+        finally:
+            context.close()
+    
+    log("Browser tracker stopped.")
+
+
+def cmd_status():
+    """Show current state."""
+    state = load_state()
+    data = load_data()
+    accounts = load_accounts()
+    
+    print("\n📊 IG Browser Tracker Status")
+    print("=" * 40)
+    print(f"Accounts tracked: {len(accounts)}")
+    print(f"Queue position: {state.get('queue_position', 0) + 1}/{len(accounts)}")
+    print(f"Checks today: {state.get('checks_today', 0)}/{MAX_DAILY_CHECKS}")
+    
+    last_check = state.get("last_check")
+    if last_check:
+        mins_ago = (time.time() - last_check) / 60
+        print(f"Last check: {mins_ago:.0f} min ago")
+    
+    print(f"\nData file: {DATA_FILE}")
+    print(f"Browser profile: {BROWSER_PROFILE}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Instagram Browser Tracker")
+    parser.add_argument("--login", action="store_true", help="Manual login (opens browser)")
+    parser.add_argument("--run", action="store_true", help="Start tracking")
+    parser.add_argument("--headed", action="store_true", help="Run with visible browser")
+    parser.add_argument("--status", action="store_true", help="Show current status")
+    
+    args = parser.parse_args()
+    
+    if args.login:
+        cmd_login()
+    elif args.run:
+        cmd_run(headed=args.headed)
+    elif args.status:
+        cmd_status()
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    main()
