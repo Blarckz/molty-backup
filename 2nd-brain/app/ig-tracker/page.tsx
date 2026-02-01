@@ -12,6 +12,21 @@ interface PostStats {
   caption: string;
 }
 
+interface PostSnapshot {
+  timestamp: string;
+  views: number;
+  likes: number;
+  comments: number;
+}
+
+interface PostHistory {
+  username: string;
+  type: string;
+  taken_at: string;
+  snapshots: PostSnapshot[];
+  growth?: { views: number; likes: number };
+}
+
 interface Account {
   username: string;
   followers: number;
@@ -56,6 +71,7 @@ interface TrackerData {
   tracked_count: number;
   summary: Summary | null;
   accounts: Account[];
+  posts_history?: Record<string, PostHistory>;
 }
 
 export default function IGTrackerPage() {
@@ -64,6 +80,7 @@ export default function IGTrackerPage() {
   const [error, setError] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<'followers' | 'growth' | 'engagement' | 'views'>('followers');
   const [expandedAccount, setExpandedAccount] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'accounts' | 'posts'>('accounts');
 
   useEffect(() => {
     fetchData();
@@ -208,6 +225,24 @@ export default function IGTrackerPage() {
           </div>
         )}
 
+        {/* Main Tabs */}
+        <div className="flex gap-1 mb-4 border-b border-gray-700 pb-2">
+          <button
+            onClick={() => setActiveTab('accounts')}
+            className={`px-4 py-2 rounded-t text-sm font-medium ${activeTab === 'accounts' ? 'bg-gray-800 text-white border-b-2 border-blue-500' : 'text-gray-400 hover:text-white'}`}
+          >
+            📊 Accounts
+          </button>
+          <button
+            onClick={() => setActiveTab('posts')}
+            className={`px-4 py-2 rounded-t text-sm font-medium ${activeTab === 'posts' ? 'bg-gray-800 text-white border-b-2 border-blue-500' : 'text-gray-400 hover:text-white'}`}
+          >
+            📈 Post Performance
+          </button>
+        </div>
+
+        {activeTab === 'accounts' && (
+        <>
         {/* Sort Controls */}
         <div className="flex flex-wrap gap-2 mb-4">
           <button
@@ -363,6 +398,17 @@ export default function IGTrackerPage() {
           </div>
         )}
 
+        </>
+        )}
+
+        {/* Post Performance Tab */}
+        {activeTab === 'posts' && (
+          <PostPerformanceSection 
+            postsHistory={data?.posts_history || {}} 
+            formatNumber={formatNumber}
+          />
+        )}
+
         {/* Quick Commands */}
         <div className="mt-8 bg-gray-800 rounded-lg p-4">
           <h3 className="font-semibold mb-2 text-sm">Quick Commands</h3>
@@ -376,6 +422,156 @@ export default function IGTrackerPage() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Post Performance Component
+function PostPerformanceSection({ 
+  postsHistory, 
+  formatNumber 
+}: { 
+  postsHistory: Record<string, PostHistory>;
+  formatNumber: (n: number) => string;
+}) {
+  const [sortPostsBy, setSortPostsBy] = useState<'recent' | 'views' | 'growth'>('recent');
+  const [filterUser, setFilterUser] = useState<string>('');
+  
+  // Get unique usernames
+  const usernames = [...new Set(Object.values(postsHistory).map(p => p.username))].sort();
+  
+  // Sort and filter posts
+  const sortedPosts = Object.entries(postsHistory)
+    .filter(([, p]) => !filterUser || p.username === filterUser)
+    .sort(([, a], [, b]) => {
+      switch (sortPostsBy) {
+        case 'views':
+          const aViews = a.snapshots[a.snapshots.length - 1]?.views || 0;
+          const bViews = b.snapshots[b.snapshots.length - 1]?.views || 0;
+          return bViews - aViews;
+        case 'growth':
+          return (b.growth?.views || 0) - (a.growth?.views || 0);
+        default:
+          return new Date(b.taken_at).getTime() - new Date(a.taken_at).getTime();
+      }
+    })
+    .slice(0, 50); // Limit to 50 posts
+
+  if (Object.keys(postsHistory).length === 0) {
+    return (
+      <div className="bg-gray-800 rounded-lg p-6 text-center">
+        <p className="text-gray-400 mb-2">No post tracking data yet.</p>
+        <p className="text-gray-500 text-sm">Run the tracker multiple times to see view growth over time.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {/* Filters */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        <select
+          value={filterUser}
+          onChange={(e) => setFilterUser(e.target.value)}
+          className="bg-gray-700 text-white px-3 py-1 rounded text-sm"
+        >
+          <option value="">All accounts</option>
+          {usernames.map(u => (
+            <option key={u} value={u}>@{u}</option>
+          ))}
+        </select>
+        
+        <button
+          onClick={() => setSortPostsBy('recent')}
+          className={`px-3 py-1 rounded text-sm ${sortPostsBy === 'recent' ? 'bg-blue-600' : 'bg-gray-700 hover:bg-gray-600'}`}
+        >
+          Recent
+        </button>
+        <button
+          onClick={() => setSortPostsBy('views')}
+          className={`px-3 py-1 rounded text-sm ${sortPostsBy === 'views' ? 'bg-blue-600' : 'bg-gray-700 hover:bg-gray-600'}`}
+        >
+          Most Views
+        </button>
+        <button
+          onClick={() => setSortPostsBy('growth')}
+          className={`px-3 py-1 rounded text-sm ${sortPostsBy === 'growth' ? 'bg-blue-600' : 'bg-gray-700 hover:bg-gray-600'}`}
+        >
+          Fastest Growing
+        </button>
+      </div>
+
+      {/* Posts List */}
+      <div className="space-y-2">
+        {sortedPosts.map(([postId, post]) => {
+          const latestSnapshot = post.snapshots[post.snapshots.length - 1];
+          const firstSnapshot = post.snapshots[0];
+          const daysSincePost = Math.floor((Date.now() - new Date(post.taken_at).getTime()) / (1000 * 60 * 60 * 24));
+          
+          return (
+            <div key={postId} className="bg-gray-800 rounded-lg p-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex-1 min-w-[150px]">
+                  <div className="flex items-center gap-2 mb-1">
+                    <a
+                      href={`https://instagram.com/p/${postId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-400 hover:text-blue-300 text-sm"
+                    >
+                      @{post.username}
+                    </a>
+                    <span className="text-gray-500 text-xs">
+                      {post.type === 'video' ? '🎬' : '📷'} {daysSincePost}d ago
+                    </span>
+                  </div>
+                  
+                  {/* Mini sparkline using CSS bars */}
+                  {post.snapshots.length > 1 && (
+                    <div className="flex items-end gap-[2px] h-6 mt-2">
+                      {post.snapshots.slice(-15).map((snap, i) => {
+                        const maxViews = Math.max(...post.snapshots.map(s => s.views));
+                        const height = maxViews > 0 ? (snap.views / maxViews) * 100 : 0;
+                        return (
+                          <div
+                            key={i}
+                            className="bg-blue-500 w-2 rounded-t"
+                            style={{ height: `${Math.max(height, 5)}%` }}
+                            title={`${formatNumber(snap.views)} views`}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+                
+                <div className="flex gap-4 text-right">
+                  <div>
+                    <p className="text-lg font-bold">{formatNumber(latestSnapshot?.views || 0)}</p>
+                    <p className="text-[10px] text-gray-400">views</p>
+                  </div>
+                  {post.growth && post.growth.views > 0 && (
+                    <div>
+                      <p className="text-lg font-bold text-green-400">+{formatNumber(post.growth.views)}</p>
+                      <p className="text-[10px] text-gray-400">since tracking</p>
+                    </div>
+                  )}
+                  <div>
+                    <p className="text-lg font-bold">{formatNumber(latestSnapshot?.likes || 0)}</p>
+                    <p className="text-[10px] text-gray-400">likes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      
+      {sortedPosts.length === 0 && (
+        <div className="bg-gray-800 rounded-lg p-6 text-center">
+          <p className="text-gray-400">No posts match the filter.</p>
+        </div>
+      )}
     </div>
   );
 }

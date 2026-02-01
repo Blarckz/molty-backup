@@ -46,10 +46,23 @@ interface AccountData {
   recent_posts?: PostStats[];
 }
 
+interface PostHistoryEntry {
+  username: string;
+  type: string;
+  taken_at: string;
+  snapshots: Array<{
+    timestamp: string;
+    views: number;
+    likes: number;
+    comments: number;
+  }>;
+}
+
 interface TrackerData {
   last_updated?: string;
   accounts: Record<string, AccountData>;
-  snapshots: Array<{
+  posts_history?: Record<string, PostHistoryEntry>;
+  snapshots?: Array<{
     timestamp: string;
     metrics: Record<string, AccountMetrics>;
   }>;
@@ -148,6 +161,34 @@ export async function GET() {
       ? accounts.reduce((sum, a) => sum + (a.avg_views || 0), 0) / accounts.length
       : 0;
 
+    // Build posts_history response (only posts with multiple snapshots)
+    const postsHistory: Record<string, {
+      username: string;
+      type: string;
+      taken_at: string;
+      snapshots: Array<{ timestamp: string; views: number; likes: number; comments: number }>;
+      growth?: { views: number; likes: number };
+    }> = {};
+    
+    if (data.posts_history) {
+      for (const [postId, postData] of Object.entries(data.posts_history)) {
+        if (postData.snapshots && postData.snapshots.length >= 1) {
+          const snapshots = postData.snapshots.slice(-30); // Last 30 snapshots
+          const first = snapshots[0];
+          const last = snapshots[snapshots.length - 1];
+          
+          postsHistory[postId] = {
+            ...postData,
+            snapshots,
+            growth: {
+              views: last.views - first.views,
+              likes: last.likes - first.likes
+            }
+          };
+        }
+      }
+    }
+
     return NextResponse.json({
       status: 'ok',
       version: isV2 ? 'v2' : 'v1',
@@ -163,7 +204,8 @@ export async function GET() {
         posts_24h: totalPosts24h,
         posts_7d: totalPosts7d
       },
-      accounts
+      accounts,
+      posts_history: postsHistory
     });
   } catch (error) {
     console.error('IG Tracker API error:', error);
