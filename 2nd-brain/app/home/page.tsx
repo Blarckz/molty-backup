@@ -207,6 +207,16 @@ export default function HomePage() {
         
         <div className="grid grid-cols-2 gap-3">
           <a 
+            href="/content-ideas" 
+            className="bg-gray-800/30 hover:bg-gray-800/50 border border-gray-700/30 rounded-xl p-4 flex items-center gap-3"
+          >
+            <span className="text-xl">💡</span>
+            <div>
+              <p className="font-medium">Content Ideas</p>
+              <p className="text-xs text-gray-500">Generate reel concepts</p>
+            </div>
+          </a>
+          <a 
             href="/ig-tracker" 
             className="bg-gray-800/30 hover:bg-gray-800/50 border border-gray-700/30 rounded-xl p-4 flex items-center gap-3"
           >
@@ -214,17 +224,6 @@ export default function HomePage() {
             <div>
               <p className="font-medium">Raw Tracker Data</p>
               <p className="text-xs text-gray-500">Full account table</p>
-            </div>
-          </a>
-          <a 
-            href="https://clawdhub.com" 
-            target="_blank"
-            className="bg-gray-800/30 hover:bg-gray-800/50 border border-gray-700/30 rounded-xl p-4 flex items-center gap-3"
-          >
-            <span className="text-xl">🎯</span>
-            <div>
-              <p className="font-medium">ClawdHub</p>
-              <p className="text-xs text-gray-500">Find new skills</p>
             </div>
           </a>
         </div>
