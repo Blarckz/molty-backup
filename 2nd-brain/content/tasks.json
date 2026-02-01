@@ -3,16 +3,31 @@
     {
       "id": "backlog",
       "title": "Backlog",
-      "items": []
+      "items": [
+        {
+          "id": "t1",
+          "title": "Set up Google Sheets integration",
+          "notes": "Cashflow tracking for construction",
+          "assignee": "Molty",
+          "priority": "P2"
+        },
+        {
+          "id": "t8",
+          "title": "Reformat all docs for mobile",
+          "notes": "47 docs total. 11 done, 36 remaining.",
+          "assignee": "Molty",
+          "priority": "P2"
+        }
+      ]
     },
     {
       "id": "doing",
       "title": "Doing",
       "items": [
         {
-          "id": "t8",
-          "title": "Reformat all docs for mobile",
-          "notes": "47 docs total. No tables, better structure, readable on phone.",
+          "id": "t9",
+          "title": "IG Tracker + Dashboard",
+          "notes": "Standalone tracker using burner account. Track followers, posts, engagement for farm accounts. Dashboard in 2nd-brain.",
           "assignee": "Molty",
           "priority": "P1"
         }
@@ -21,7 +36,15 @@
     {
       "id": "waiting",
       "title": "Waiting",
-      "items": []
+      "items": [
+        {
+          "id": "t3",
+          "title": "2nd Brain UI rebuild",
+          "notes": "Obsidian-style interface - paused",
+          "assignee": "Molty",
+          "priority": "P3"
+        }
+      ]
     },
     {
       "id": "done",
