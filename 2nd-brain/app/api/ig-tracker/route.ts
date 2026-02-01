@@ -4,19 +4,34 @@ import path from 'path';
 import os from 'os';
 
 const DATA_FILE = path.join(os.homedir(), '.clawdbot', 'ig-tracker', 'data.json');
+const DATA_FILE_V2 = path.join(os.homedir(), '.clawdbot', 'ig-tracker', 'data-v2.json');
 const ACCOUNTS_FILE = path.join(os.homedir(), '.clawdbot', 'ig-tracker', 'accounts.json');
 
 interface AccountMetrics {
   followers: number;
   following: number;
   posts: number;
+  posts_24h?: number;
+  posts_7d?: number;
   avg_likes: number;
   avg_comments: number;
+  avg_views?: number;
+  total_views_recent?: number;
   engagement_rate: number;
   bio?: string;
   is_private?: boolean;
   is_verified?: boolean;
   error?: string;
+}
+
+interface PostStats {
+  id: string;
+  type: string;
+  taken_at: string;
+  likes: number;
+  comments: number;
+  views: number;
+  caption: string;
 }
 
 interface AccountData {
@@ -25,7 +40,10 @@ interface AccountData {
     timestamp: string;
     followers: number;
     engagement_rate: number;
+    posts_24h?: number;
+    avg_views?: number;
   }>;
+  recent_posts?: PostStats[];
 }
 
 interface TrackerData {
@@ -39,19 +57,28 @@ interface TrackerData {
 
 export async function GET() {
   try {
-    // Check if data file exists
+    // Try v2 data first, fall back to v1
+    let dataRaw: string;
+    let isV2 = false;
+    
     try {
-      await fs.access(DATA_FILE);
+      await fs.access(DATA_FILE_V2);
+      dataRaw = await fs.readFile(DATA_FILE_V2, 'utf-8');
+      isV2 = true;
     } catch {
-      return NextResponse.json({
-        status: 'not_configured',
-        message: 'IG Tracker not configured. Run: python scripts/ig-tracker.py --login',
-        accounts: [],
-        summary: null
-      });
+      try {
+        await fs.access(DATA_FILE);
+        dataRaw = await fs.readFile(DATA_FILE, 'utf-8');
+      } catch {
+        return NextResponse.json({
+          status: 'not_configured',
+          message: 'IG Tracker not configured. Run: python scripts/ig-tracker.py --login',
+          accounts: [],
+          summary: null
+        });
+      }
     }
 
-    const dataRaw = await fs.readFile(DATA_FILE, 'utf-8');
     const data: TrackerData = JSON.parse(dataRaw);
 
     // Load accounts list
@@ -67,6 +94,7 @@ export async function GET() {
     const accounts = Object.entries(data.accounts || {}).map(([username, accData]) => {
       const latest = accData.latest || {};
       const history = accData.history || [];
+      const recentPosts = accData.recent_posts || [];
       
       // Calculate 24h growth
       let growth24h = 0;
@@ -74,7 +102,7 @@ export async function GET() {
         const now = history[history.length - 1];
         const yesterday = history.find(h => {
           const diff = new Date(now.timestamp).getTime() - new Date(h.timestamp).getTime();
-          return diff >= 20 * 60 * 60 * 1000; // ~20h ago
+          return diff >= 20 * 60 * 60 * 1000;
         });
         if (yesterday) {
           growth24h = now.followers - yesterday.followers;
@@ -87,7 +115,7 @@ export async function GET() {
         const now = history[history.length - 1];
         const weekAgo = history.find(h => {
           const diff = new Date(now.timestamp).getTime() - new Date(h.timestamp).getTime();
-          return diff >= 6 * 24 * 60 * 60 * 1000; // ~6 days ago
+          return diff >= 6 * 24 * 60 * 60 * 1000;
         });
         if (weekAgo) {
           growth7d = now.followers - weekAgo.followers;
@@ -99,7 +127,8 @@ export async function GET() {
         ...latest,
         growth_24h: growth24h,
         growth_7d: growth7d,
-        history: history.slice(-30) // Last 30 data points
+        history: history.slice(-30),
+        recent_posts: recentPosts.slice(0, 5)
       };
     });
 
@@ -109,19 +138,30 @@ export async function GET() {
     // Calculate summary
     const totalFollowers = accounts.reduce((sum, a) => sum + (a.followers || 0), 0);
     const totalGrowth24h = accounts.reduce((sum, a) => sum + (a.growth_24h || 0), 0);
+    const totalViews = accounts.reduce((sum, a) => sum + (a.total_views_recent || 0), 0);
+    const totalPosts24h = accounts.reduce((sum, a) => sum + (a.posts_24h || 0), 0);
+    const totalPosts7d = accounts.reduce((sum, a) => sum + (a.posts_7d || 0), 0);
     const avgEngagement = accounts.length > 0
       ? accounts.reduce((sum, a) => sum + (a.engagement_rate || 0), 0) / accounts.length
+      : 0;
+    const avgViews = accounts.length > 0
+      ? accounts.reduce((sum, a) => sum + (a.avg_views || 0), 0) / accounts.length
       : 0;
 
     return NextResponse.json({
       status: 'ok',
+      version: isV2 ? 'v2' : 'v1',
       last_updated: data.last_updated || null,
       tracked_count: accountsList.length,
       summary: {
         total_accounts: accounts.length,
         total_followers: totalFollowers,
         growth_24h: totalGrowth24h,
-        avg_engagement: Math.round(avgEngagement * 100) / 100
+        avg_engagement: Math.round(avgEngagement * 100) / 100,
+        avg_views: Math.round(avgViews),
+        total_views_recent: totalViews,
+        posts_24h: totalPosts24h,
+        posts_7d: totalPosts7d
       },
       accounts
     });
