@@ -1,46 +1,48 @@
 # AI Influencer Character Bible
-**Character Name:** [TBD]
-**Created:** 2026-01-31
-**Status:** Template - Fill in with Petar
+
+> **TL;DR:** Fill this in to define your AI persona. Consistency is everything.
+
+**Status:** Template — Fill in with Petar
+**Updated:** 2026-01-31
 
 ---
 
 ## Basic Info
 
-| Field | Value |
-|-------|-------|
-| Name | |
-| Age | |
-| Location (claimed) | |
-| Occupation (story) | |
-| Personality type | |
+**Name:** _______________
+**Age:** _______________
+**Location (claimed):** _______________
+**Occupation (story):** _______________
+**Personality type:** _______________
 
 ---
 
-## Physical Appearance (for Nano Banana Pro consistency)
+## Physical Appearance
 
-### Face:
-- Hair color:
-- Hair style:
-- Eye color:
-- Skin tone:
-- Makeup style:
+*For Nano Banana Pro consistency*
 
-### Body:
-- Body type:
-- Height (implied):
-- Distinctive features:
+### Face
+- Hair color: _______________
+- Hair style: _______________
+- Eye color: _______________
+- Skin tone: _______________
+- Makeup style: _______________
 
-### Style:
-- Clothing aesthetic:
-- Signature colors:
-- Accessories:
+### Body
+- Body type: _______________
+- Height (implied): _______________
+- Distinctive features: _______________
+
+### Style
+- Clothing aesthetic: _______________
+- Signature colors: _______________
+- Accessories: _______________
 
 ---
 
 ## Personality Traits
 
-### Core traits (pick 3-5):
+### Core Traits (pick 3-5)
 - [ ] Confident
 - [ ] Playful
 - [ ] Mysterious
@@ -52,73 +54,79 @@
 - [ ] Flirty
 - [ ] Independent
 
-### Voice/Tone:
-- Caption style:
-- Emoji usage:
-- Slang/phrases:
+### Voice/Tone
+- Caption style: _______________
+- Emoji usage: _______________
+- Slang/phrases: _______________
 
 ---
 
-## Backstory (for content)
+## Backstory
 
-### Origin story:
-(Where she's "from", what she "does")
+### Origin Story
+*(Where she's "from", what she "does")*
 
-### Daily life narrative:
-(What followers see her doing)
+_______________
 
-### Goals/aspirations:
-(What she talks about wanting)
+### Daily Life Narrative
+*(What followers see her doing)*
+
+_______________
+
+### Goals/Aspirations
+*(What she talks about wanting)*
+
+_______________
 
 ---
 
 ## Content Themes
 
-### Primary content types:
-1. 
-2. 
-3. 
+### Primary Content Types
+1. _______________
+2. _______________
+3. _______________
 
-### Secondary content types:
-1. 
-2. 
+### Secondary Content Types
+1. _______________
+2. _______________
 
-### Off-limits content:
-1. 
-2. 
+### Off-Limits Content
+1. _______________
+2. _______________
 
 ---
 
 ## Platform Presence
 
-### Instagram:
+### Instagram
 - Username pattern: @[name]_[variant]
-- Bio template:
-- Link in bio:
+- Bio template: _______________
+- Link in bio: _______________
 
-### TikTok (if applicable):
-- Username:
-- Content style:
+### TikTok (if applicable)
+- Username: _______________
+- Content style: _______________
 
-### OnlyFans:
-- Username:
-- Pricing:
-- PPV strategy:
+### OnlyFans
+- Username: _______________
+- Pricing: _______________
+- PPV strategy: _______________
 
 ---
 
 ## Sample Captions
 
-### Hook posts:
+### Hook Posts
 - "POV: [scenario]"
 - "This is your sign to [action]"
 - "[Question]?"
 
-### Engagement posts:
+### Engagement Posts
 - "Rate this [thing] 1-10 👇"
 - "Which do you prefer? 🅰️ or 🅱️"
 
-### Conversion posts:
+### Conversion Posts
 - "Link in bio for more 😏"
 - "You're not ready for what's on my [OF link]"
 
@@ -126,20 +134,14 @@
 
 ## Hashtag Sets
 
-### Set A (Fitness):
-```
+**Set A (Fitness)**
 #fitness #gym #fit #workout #motivation #fitgirl
-```
 
-### Set B (Lifestyle):
-```
+**Set B (Lifestyle)**
 #lifestyle #aesthetic #mood #vibes #daily
-```
 
-### Set C (Model):
-```
+**Set C (Model)**
 #model #photoshoot #beauty #gorgeous #stunning
-```
 
 ---
 
