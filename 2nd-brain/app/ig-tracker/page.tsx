@@ -80,11 +80,132 @@ export default function IGTrackerPage() {
   const [error, setError] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<'followers' | 'growth' | 'engagement' | 'views'>('followers');
   const [expandedAccount, setExpandedAccount] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'accounts' | 'posts'>('accounts');
+  const [activeTab, setActiveTab] = useState<'accounts' | 'posts' | 'settings'>('accounts');
+  
+  // Management state
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
+  const [cookiesInput, setCookiesInput] = useState('');
+  const [newAccount, setNewAccount] = useState('');
+  const [actionLoading, setActionLoading] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     fetchData();
+    checkLoginStatus();
   }, []);
+
+  const checkLoginStatus = async () => {
+    try {
+      const res = await fetch('/api/ig-tracker/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'status' })
+      });
+      const json = await res.json();
+      setIsLoggedIn(json.loggedIn);
+    } catch {
+      setIsLoggedIn(false);
+    }
+  };
+
+  const handleSetCookies = async () => {
+    if (!cookiesInput.trim()) return;
+    setActionLoading('cookies');
+    setActionMessage(null);
+    try {
+      // Try to parse as JSON
+      let cookies;
+      try {
+        cookies = JSON.parse(cookiesInput);
+      } catch {
+        setActionMessage({ type: 'error', text: 'Invalid JSON. Paste cookies from browser extension.' });
+        setActionLoading(null);
+        return;
+      }
+      
+      const res = await fetch('/api/ig-tracker/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'set-cookies', cookies })
+      });
+      const json = await res.json();
+      if (json.success) {
+        setIsLoggedIn(true);
+        setActionMessage({ type: 'success', text: 'Cookies saved!' });
+        setCookiesInput('');
+      } else {
+        setActionMessage({ type: 'error', text: json.error || 'Failed to save cookies' });
+      }
+    } catch (err) {
+      setActionMessage({ type: 'error', text: 'Request failed' });
+    }
+    setActionLoading(null);
+  };
+
+  const handleAddAccount = async () => {
+    if (!newAccount) return;
+    setActionLoading('add');
+    setActionMessage(null);
+    try {
+      const res = await fetch('/api/ig-tracker/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add', username: newAccount })
+      });
+      const json = await res.json();
+      if (json.success) {
+        setActionMessage({ type: 'success', text: json.output || 'Account added!' });
+        setNewAccount('');
+        fetchData();
+      } else {
+        setActionMessage({ type: 'error', text: json.error || 'Failed to add account' });
+      }
+    } catch (err) {
+      setActionMessage({ type: 'error', text: 'Request failed' });
+    }
+    setActionLoading(null);
+  };
+
+  const handleRemoveAccount = async (username: string) => {
+    if (!confirm(`Remove @${username} from tracking?`)) return;
+    setActionLoading(`remove-${username}`);
+    try {
+      const res = await fetch('/api/ig-tracker/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'remove', username })
+      });
+      const json = await res.json();
+      if (json.success) {
+        fetchData();
+      }
+    } catch (err) {
+      console.error('Remove failed:', err);
+    }
+    setActionLoading(null);
+  };
+
+  const handleRunScrape = async (quick: boolean = false) => {
+    setActionLoading('scrape');
+    setActionMessage({ type: 'success', text: 'Scrape started... This may take a few minutes.' });
+    try {
+      const res = await fetch('/api/ig-tracker/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'run', quick })
+      });
+      const json = await res.json();
+      if (json.success) {
+        setActionMessage({ type: 'success', text: 'Scrape completed!' });
+        fetchData();
+      } else {
+        setActionMessage({ type: 'error', text: json.error || 'Scrape failed' });
+      }
+    } catch (err) {
+      setActionMessage({ type: 'error', text: 'Scrape request failed' });
+    }
+    setActionLoading(null);
+  };
 
   const fetchData = async () => {
     try {
@@ -239,7 +360,34 @@ export default function IGTrackerPage() {
           >
             📈 Post Performance
           </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`px-4 py-2 rounded-t text-sm font-medium ${activeTab === 'settings' ? 'bg-gray-800 text-white border-b-2 border-blue-500' : 'text-gray-400 hover:text-white'}`}
+          >
+            ⚙️ Settings
+          </button>
+          
+          {/* Quick Actions */}
+          <div className="ml-auto flex items-center gap-2">
+            <span className={`text-xs px-2 py-1 rounded ${isLoggedIn ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'}`}>
+              {isLoggedIn === null ? '...' : isLoggedIn ? '● Logged in' : '○ Not logged in'}
+            </span>
+            <button
+              onClick={() => handleRunScrape(false)}
+              disabled={actionLoading === 'scrape' || !isLoggedIn}
+              className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed px-3 py-1 rounded text-sm"
+            >
+              {actionLoading === 'scrape' ? 'Running...' : '▶ Run Scrape'}
+            </button>
+          </div>
         </div>
+        
+        {/* Action Message */}
+        {actionMessage && (
+          <div className={`mb-4 p-3 rounded ${actionMessage.type === 'success' ? 'bg-green-900/50 text-green-300' : 'bg-red-900/50 text-red-300'}`}>
+            {actionMessage.text}
+          </div>
+        )}
 
         {activeTab === 'accounts' && (
         <>
@@ -409,18 +557,129 @@ export default function IGTrackerPage() {
           />
         )}
 
-        {/* Quick Commands */}
-        <div className="mt-8 bg-gray-800 rounded-lg p-4">
-          <h3 className="font-semibold mb-2 text-sm">Quick Commands</h3>
-          <div className="grid md:grid-cols-2 gap-2 text-xs font-mono">
-            <div className="bg-gray-700 rounded p-2">
-              <span className="text-gray-400"># Add:</span> <span className="text-green-400">python scripts/ig-tracker.py --add @user</span>
+        {/* Settings Tab */}
+        {activeTab === 'settings' && (
+          <div className="space-y-6">
+            {/* Cookies Section */}
+            <div className="bg-gray-800 rounded-lg p-4">
+              <h3 className="font-semibold mb-3">🍪 Instagram Cookies</h3>
+              {isLoggedIn ? (
+                <div>
+                  <p className="text-green-400 mb-2">✓ Cookies set. You can run scrapes.</p>
+                  <button
+                    onClick={() => setIsLoggedIn(false)}
+                    className="text-gray-400 hover:text-white text-xs"
+                  >
+                    Update cookies
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-gray-400 text-sm">
+                    Export cookies from Instagram using a browser extension (e.g., EditThisCookie, Cookie-Editor).
+                    Paste the JSON array below.
+                  </p>
+                  <textarea
+                    placeholder='[{"name": "sessionid", "value": "...", "domain": ".instagram.com"}, ...]'
+                    value={cookiesInput}
+                    onChange={(e) => setCookiesInput(e.target.value)}
+                    className="bg-gray-700 text-white px-3 py-2 rounded text-sm w-full h-24 font-mono text-xs"
+                  />
+                  <button
+                    onClick={handleSetCookies}
+                    disabled={actionLoading === 'cookies' || !cookiesInput.trim()}
+                    className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 px-4 py-2 rounded text-sm"
+                  >
+                    {actionLoading === 'cookies' ? 'Saving...' : 'Save Cookies'}
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="bg-gray-700 rounded p-2">
-              <span className="text-gray-400"># Run:</span> <span className="text-green-400">python scripts/ig-tracker.py --run</span>
+
+            {/* Add Account Section */}
+            <div className="bg-gray-800 rounded-lg p-4">
+              <h3 className="font-semibold mb-3">➕ Add Account</h3>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="@username"
+                  value={newAccount}
+                  onChange={(e) => setNewAccount(e.target.value)}
+                  className="bg-gray-700 text-white px-3 py-2 rounded text-sm flex-1"
+                />
+                <button
+                  onClick={handleAddAccount}
+                  disabled={actionLoading === 'add' || !newAccount}
+                  className="bg-green-600 hover:bg-green-700 disabled:bg-gray-600 px-4 py-2 rounded text-sm"
+                >
+                  {actionLoading === 'add' ? 'Adding...' : 'Add'}
+                </button>
+              </div>
+            </div>
+
+            {/* Tracked Accounts List */}
+            <div className="bg-gray-800 rounded-lg p-4">
+              <h3 className="font-semibold mb-3">📋 Tracked Accounts ({data?.accounts?.length || 0})</h3>
+              <div className="space-y-1 max-h-[300px] overflow-y-auto">
+                {data?.accounts?.map((acc) => (
+                  <div key={acc.username} className="flex items-center justify-between py-1 px-2 hover:bg-gray-700 rounded">
+                    <a
+                      href={`https://instagram.com/${acc.username}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-400 hover:text-blue-300 text-sm"
+                    >
+                      @{acc.username}
+                    </a>
+                    <div className="flex items-center gap-3">
+                      <span className="text-gray-400 text-xs">
+                        {acc.followers ? `${formatNumber(acc.followers)} followers` : 'no data'}
+                      </span>
+                      <button
+                        onClick={() => handleRemoveAccount(acc.username)}
+                        disabled={actionLoading === `remove-${acc.username}`}
+                        className="text-red-400 hover:text-red-300 text-xs"
+                      >
+                        {actionLoading === `remove-${acc.username}` ? '...' : '✕'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Run Controls */}
+            <div className="bg-gray-800 rounded-lg p-4">
+              <h3 className="font-semibold mb-3">🔄 Run Scrape</h3>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => handleRunScrape(false)}
+                  disabled={actionLoading === 'scrape' || !isLoggedIn}
+                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 px-4 py-2 rounded text-sm flex-1"
+                >
+                  {actionLoading === 'scrape' ? 'Running...' : 'Full Scrape (with posts)'}
+                </button>
+                <button
+                  onClick={() => handleRunScrape(true)}
+                  disabled={actionLoading === 'scrape' || !isLoggedIn}
+                  className="bg-gray-600 hover:bg-gray-500 disabled:bg-gray-700 px-4 py-2 rounded text-sm"
+                >
+                  Quick (followers only)
+                </button>
+              </div>
+              {!isLoggedIn && (
+                <p className="text-yellow-500 text-xs mt-2">Login required to run scrapes</p>
+              )}
             </div>
           </div>
-        </div>
+        )}
+
+        {/* Last Updated */}
+        {data?.last_updated && (
+          <div className="mt-8 text-center text-gray-500 text-xs">
+            Last scraped: {new Date(data.last_updated).toLocaleString()}
+          </div>
+        )}
       </div>
     </div>
   );

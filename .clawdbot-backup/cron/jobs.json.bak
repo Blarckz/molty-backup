@@ -134,7 +134,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1769878800002,
+      "updatedAtMs": 1769965200003,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -147,10 +147,11 @@
         "text": "Daily X/Twitter scout (18:00 CET). Use bird CLI with AUTH_TOKEN and CT0 env vars.\n\n**Search topics:**\n- AI video generation, Higgsfield, Kling, Runway\n- Content automation, faceless pages, AI avatars\n- TikTok Shop, affiliate marketing, grey hat ideas\n- Phone farm, OF automation, digital marketing\n- Clawdbot, AI agents, moltbook\n\n**Check accounts:**\n- @AnthropicAI, @steipete, @mattprd, @alexalbert__\n- @casualhyped, @pounddz, @danielhangan_ (viral hooks)\n- Any accounts Petar forwards\n\n**Find:**\n- Viral hooks and formats that are working NOW\n- Business ideas Petar could execute fast\n- Tools and workflows in AI video/dubbing space\n- Interesting monetization angles\n\nSave best finds to docs/business-ideas/twitter-insights-*.md\nSummarize top 3-5 with links. Be opinionated, skip noise."
       },
       "state": {
-        "nextRunAtMs": 1769965200000,
-        "lastRunAtMs": 1769878800002,
-        "lastStatus": "ok",
-        "lastDurationMs": 1334
+        "nextRunAtMs": 1770051600000,
+        "lastRunAtMs": 1769965200003,
+        "lastStatus": "error",
+        "lastDurationMs": 77305,
+        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\"."
       }
     },
     {
@@ -181,7 +182,7 @@
       "name": "IG Tracker",
       "enabled": true,
       "createdAtMs": 1769963559739,
-      "updatedAtMs": 1769964343060,
+      "updatedAtMs": 1769968800000,
       "schedule": {
         "kind": "cron",
         "expr": "0 */6 * * *",
@@ -194,7 +195,10 @@
         "text": "Run IG tracker v2: cd ~/clawd && source .venv/bin/activate && python scripts/ig-tracker-v2.py --run"
       },
       "state": {
-        "nextRunAtMs": 1769968800000
+        "nextRunAtMs": 1769990400000,
+        "lastRunAtMs": 1769968800001,
+        "lastStatus": "ok",
+        "lastDurationMs": 15
       }
     }
   ]
