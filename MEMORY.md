@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory
 
-*Last updated: 2026-01-31*
+*Last updated: 2026-02-01*
 
 ## Petar (The Human)
 
@@ -132,6 +132,16 @@
 - Assuming context from dead threads (ask what they're doing)
 - Pushing API solutions when user wants browser automation
 - Claiming message was sent without verifying delivery
+- Generic text matching for error detection (e.g., "challenge" catches post captions)
+
+## Technical Learnings
+
+### Instagram Browser Scraping (2026-02-01)
+- VPS IPs get blocked fast with direct API calls (instagrapi) - browser automation better
+- Challenge detection: Check URL patterns first (`/challenge/`, `checkpoint`), then specific phrases
+- Instagram DOM changes frequently - always use multiple selector fallbacks
+- Log files with nohup may not flush - check data files directly to verify scraping works
+- Tracker script: `2nd-brain/scripts/ig-browser-tracker.py` (Playwright-based)
 
 ## Pending / Queue
 
