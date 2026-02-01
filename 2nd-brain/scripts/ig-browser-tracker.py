@@ -28,6 +28,7 @@ BROWSER_PROFILE = DATA_DIR / "browser-profile"
 ACCOUNTS_FILE = DATA_DIR / "accounts.json"
 DATA_FILE = DATA_DIR / "data-v2.json"
 STATE_FILE = DATA_DIR / "browser-state.json"
+THUMBNAILS_DIR = DATA_DIR / "thumbnails"
 SCREENSHOTS_DIR = DATA_DIR / "screenshots"
 
 # Timing (in seconds)
@@ -49,6 +50,7 @@ def ensure_dirs():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     BROWSER_PROFILE.mkdir(parents=True, exist_ok=True)
     SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    THUMBNAILS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def load_accounts() -> List[str]:
@@ -289,7 +291,7 @@ class InstagramScraper:
             
             # Extract recent posts if not private
             if not stats['is_private']:
-                stats['recent_posts'] = self.extract_posts()
+                stats['recent_posts'] = self.extract_posts(username=username)
             else:
                 stats['recent_posts'] = []
             
@@ -301,10 +303,11 @@ class InstagramScraper:
             self.page.screenshot(path=str(screenshot_path))
             return {"error": f"Parse error: {str(e)[:50]}"}
     
-    def extract_posts(self, max_posts: int = 100) -> List[Dict]:
+    def extract_posts(self, max_posts: int = 100, username: str = "") -> List[Dict]:
         """Extract ALL posts from profile page by scrolling."""
         posts = []
         seen_shortcodes = set()
+        self._current_username = username  # Store for enrich_video_views
         
         # Scroll to load all posts (up to max_posts)
         last_count = 0
@@ -370,37 +373,78 @@ class InstagramScraper:
         
         log(f"    Found {len(posts)} total posts")
         
-        # Get views for ALL video posts
+        # Get views for ALL video posts (with thumbnails)
         video_posts = [p for p in posts if p['type'] == 'video']
         if video_posts:
-            posts = self.enrich_video_views(posts, video_posts)
+            posts = self.enrich_video_views(posts, video_posts, username=self._current_username)
         
         return posts
     
-    def enrich_video_views(self, all_posts: List[Dict], video_posts: List[Dict]) -> List[Dict]:
-        """Visit ALL video posts to get views."""
-        log(f"    Fetching views for {len(video_posts)} videos...")
+    def enrich_video_views(self, all_posts: List[Dict], video_posts: List[Dict], username: str = "") -> List[Dict]:
+        """Visit ALL video posts to get views, thumbnails, captions, and metadata."""
+        log(f"    Fetching data for {len(video_posts)} videos...")
         
         # Create a map for quick lookup
         post_map = {p['id']: p for p in all_posts}
         
         for i, post in enumerate(video_posts):
             try:
-                self.page.goto(f"https://www.instagram.com/p/{post['id']}/", wait_until="domcontentloaded")
+                post_url = f"https://www.instagram.com/p/{post['id']}/"
+                self.page.goto(post_url, wait_until="domcontentloaded")
                 random_delay(1.5, 2.5)
                 
                 content = self.page.content()
+                p = post_map[post['id']]
+                
+                # Store the direct link
+                p['url'] = post_url
                 
                 # Try to find views
                 views_match = re.search(r'([\d,]+)\s*views?', content, re.I)
                 if views_match:
-                    views = int(views_match.group(1).replace(',', ''))
-                    post_map[post['id']]['views'] = views
+                    p['views'] = int(views_match.group(1).replace(',', ''))
                 
                 # Also grab likes if available
                 likes_match = re.search(r'([\d,]+)\s*likes?', content, re.I)
                 if likes_match:
-                    post_map[post['id']]['likes'] = int(likes_match.group(1).replace(',', ''))
+                    p['likes'] = int(likes_match.group(1).replace(',', ''))
+                
+                # Extract caption/text
+                try:
+                    # Caption is usually in a span or div after the username
+                    caption_elem = self.page.query_selector('article h1, article span[dir="auto"]')
+                    if caption_elem:
+                        caption_text = caption_elem.inner_text().strip()
+                        if caption_text and len(caption_text) > 3:
+                            p['caption'] = caption_text[:500]  # Limit to 500 chars
+                except Exception:
+                    pass
+                
+                # Try to extract post date from meta or time element
+                try:
+                    time_elem = self.page.query_selector('time[datetime]')
+                    if time_elem:
+                        p['posted_at'] = time_elem.get_attribute('datetime')
+                except Exception:
+                    pass
+                
+                # Capture thumbnail of the video post
+                try:
+                    # Try to find the video/image element
+                    media_elem = self.page.query_selector('article video, article img[style*="object-fit"], article div[role="button"] img')
+                    if media_elem:
+                        thumb_path = THUMBNAILS_DIR / f"{username}_{post['id']}.jpg"
+                        media_elem.screenshot(path=str(thumb_path), type="jpeg", quality=70)
+                        p['thumbnail'] = str(thumb_path)
+                    else:
+                        # Fallback: screenshot the main article area
+                        article = self.page.query_selector('article')
+                        if article:
+                            thumb_path = THUMBNAILS_DIR / f"{username}_{post['id']}.jpg"
+                            article.screenshot(path=str(thumb_path), type="jpeg", quality=70)
+                            p['thumbnail'] = str(thumb_path)
+                except Exception:
+                    pass  # Thumbnail capture is best-effort
                 
                 # Progress log every 10 videos
                 if (i + 1) % 10 == 0:
@@ -599,12 +643,52 @@ def cmd_run(headed: bool = False):
                             acc["latest"]["avg_likes"] = sum(p.get("likes", 0) for p in posts) // len(posts) if posts else 0
                             video_posts = [p for p in posts if p.get("type") == "video"]
                             acc["latest"]["avg_views"] = sum(p.get("views", 0) for p in video_posts) // len(video_posts) if video_posts else 0
+                            
+                            # Track total views and 24h growth
+                            now = datetime.now(timezone.utc)
+                            total_views = sum(p.get("views", 0) for p in video_posts)
+                            acc["latest"]["total_views"] = total_views
+                            
+                            # Initialize view_snapshots if needed
+                            if "view_snapshots" not in acc:
+                                acc["view_snapshots"] = []
+                            
+                            # Add current snapshot
+                            acc["view_snapshots"].append({
+                                "timestamp": now.isoformat(),
+                                "total_views": total_views,
+                                "post_views": {p["id"]: p.get("views", 0) for p in video_posts}
+                            })
+                            
+                            # Keep only last 7 days of snapshots
+                            cutoff = now - timedelta(days=7)
+                            acc["view_snapshots"] = [
+                                s for s in acc["view_snapshots"]
+                                if datetime.fromisoformat(s["timestamp"].replace("Z", "+00:00")) > cutoff
+                            ]
+                            
+                            # Calculate 24h view growth
+                            cutoff_24h = now - timedelta(hours=24)
+                            old_snapshots = [
+                                s for s in acc["view_snapshots"]
+                                if datetime.fromisoformat(s["timestamp"].replace("Z", "+00:00")) < cutoff_24h
+                            ]
+                            if old_snapshots:
+                                oldest_24h = old_snapshots[-1]  # Most recent one older than 24h
+                                views_24h_ago = oldest_24h.get("total_views", 0)
+                                acc["latest"]["views_24h"] = total_views - views_24h_ago
+                            else:
+                                acc["latest"]["views_24h"] = 0
+                            
+                            log(f"    Total views: {total_views:,} (+{acc['latest'].get('views_24h', 0):,} 24h)")
                         
                         # Add to history
                         acc["history"].append({
                             "timestamp": datetime.now(timezone.utc).isoformat(),
                             "followers": result.get("followers", 0),
-                            "engagement_rate": acc["latest"].get("engagement_rate", 0)
+                            "engagement_rate": acc["latest"].get("engagement_rate", 0),
+                            "total_views": acc["latest"].get("total_views", 0),
+                            "views_24h": acc["latest"].get("views_24h", 0)
                         })
                         acc["history"] = acc["history"][-180:]
                         

@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "69066d05-4db3-4262-aa1b-2d8afd44cb32",
-    "updatedAt": 1769983200027,
+    "updatedAt": 1769986774052,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28",
+      "label": "Petar (@Rope28) id:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -206,15 +206,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 2,
-    "inputTokens": 10,
-    "outputTokens": 164,
-    "totalTokens": 76246,
+    "inputTokens": 8,
+    "outputTokens": 235,
+    "totalTokens": 149827,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769981499567,
+      "generatedAt": 1769986727455,
       "sessionId": "69066d05-4db3-4262-aa1b-2d8afd44cb32",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 29499,
+        "chars": 29815,
         "projectContextChars": 16755,
-        "nonProjectContextChars": 12744
+        "nonProjectContextChars": 13060
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -510,7 +510,7 @@
     "lastAccountId": "default",
     "memoryFlushAt": 1769964640935,
     "memoryFlushCompactionCount": 1,
-    "lastHeartbeatText": "Evening check (20:37 CET): - IG checker hit `challenge_required` on @nolablaa - expected VPS IP issue, not urgent - 2nd-brain processes running but API not responding (port 3847) - minor maintenance item - Last construction check 13.5h ago but no active alerts - No active chat Nothing urgent requires attention.",
-    "lastHeartbeatSentAt": 1769974643966
+    "lastHeartbeatText": "Tracker restarted fresh with new code. Running at 22:54:23 UTC. The new metadata (url, caption, posted_at, thumbnail) will appear when the next account is checked. Currently at position 13/19, next check in ~18-20 min. Will capture: - `url` - direct link - `caption` - post text - `posted_at` - post date - `thumbnail` - screenshot - `views`, `likes` - engagement Tracker running overnight. Full metadata for all accounts after one complete cycle (~6-7h).",
+    "lastHeartbeatSentAt": 1769986328239
   }
 }
