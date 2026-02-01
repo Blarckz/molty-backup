@@ -33,6 +33,11 @@
 - [x] Phone farm scripts — health checker, bulk ops
 - [x] IG posting tools — schedule generator, hashtag rotator
 - [x] Construction dashboard — Week-over-Week trend component
+- [x] Content generation scripts — ideas, captions, master control CLI
+- [x] VA daily operations workflow guide
+- [x] TikTok Shop affiliate research
+- [x] Instagram affiliate marketing research
+- [x] Scripts README documentation update
 
 ---
-*Updated: 2026-01-31 20:46 UTC*
+*Updated: 2026-02-01 00:25 UTC*
