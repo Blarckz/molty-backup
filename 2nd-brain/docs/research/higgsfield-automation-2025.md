@@ -1,59 +1,51 @@
-# Higgsfield Browser Automation Research
-**Date:** 2026-01-31
-**Goal:** Automate Higgsfield workflows using browser automation (no API available)
+# Higgsfield Browser Automation
 
----
+> **TL;DR:** Higgsfield has NO API. Browser automation is the only path. Session cookie approach works. Auth uses Clerk with 60-sec JWTs (hostile to automation).
 
-## Higgsfield Business Stats (Jan 2026)
-
-- **$100M+ ARR** in under a year 🚀
-- 85% of users = marketers
-- Key to success: practical use cases + no-code creation
-- **Earn program** pays creators for views and campaigns
+**Status:** Research complete, blocked on auth complexity
+**Updated:** 2026-01-31
 
 ---
 
 ## Platform Overview
 
-**URL:** https://higgsfield.ai
-**Type:** Browser-based AI video effects platform
-**API:** ❌ NO PUBLIC API (confirmed)
+**URL:** higgsfield.ai
+**Type:** Browser-based AI video effects
+**API:** ❌ NO PUBLIC API
 
-### Features Available in UI:
-- **Templates library** - prebuilt cinematic effects
-- **Timeline editor** - interactive, layers, effect panels
-- **Presets** - glitch, light leaks, VHS, LUTs, filters
-- **Real-time previews**
-- **Cross-format export** (social media, web, pro tools)
+### Key Products
+- **Nano Banana Pro** — Image generation (your main tool)
+- **Image-to-Video** — Animate still images
+- **Motion Control** — Camera movements
+- **VFX** — Explosions, fire, disintegration
+- **Kling integration** — Video gen via subscription
 
-### Key Products:
-1. **Nano Banana Pro** - Image generation (what Petar uses)
-2. **Image-to-Video** - Animate still images
-3. **Motion Control** - Camera movements (crash zoom, dolly, orbit)
-4. **VFX** - Explosions, fire, disintegration
-5. **Kling integration** - Video generation via Higgsfield subscription
-
-### Higgsfield Navigation (URLs for automation):
-- **Inpaint:** `/edit?model=nano_banana_pro_inpaint`
-- **Cinema Studio v1.5:** `/cinema-studio`
-- **Motion Control:** `/create/motion-control`
-- **AI Influencer (Free):** `/ai-influencer-studio`
-- **Assist (Chat):** `/chat`
-- **Apps:** `/apps`
-- **Community:** `/project/submit`
+### URLs for Automation
+- Inpaint: `/edit?model=nano_banana_pro_inpaint`
+- Motion Control: `/create/motion-control`
+- AI Influencer: `/ai-influencer-studio`
+- Cinema Studio: `/cinema-studio`
 
 ---
 
-## Workflow to Automate (from @pounddz/@casualhyped patterns)
+## Business Stats (Jan 2026)
 
-### Standard Pipeline:
-1. **Upload source image** (AI-generated character)
-2. **Select effect/motion** (Kling motion, Nano Banana, etc.)
-3. **Set parameters** (duration, style, intensity)
-4. **Generate** (wait for processing)
-5. **Download result**
+- **$100M+ ARR** in under a year
+- 85% of users = marketers
+- Earn program pays creators for views
 
-### Batch Workflow:
+---
+
+## Workflow to Automate
+
+**Standard Pipeline:**
+1. Upload source image (AI character)
+2. Select effect/motion
+3. Set parameters
+4. Generate (wait for processing)
+5. Download result
+
+**Batch Workflow:**
 - Same character → multiple motions/styles
 - Queue multiple generations
 - Download all results
@@ -62,105 +54,77 @@
 
 ## Browser Automation Approach
 
-### Tools:
-- **Playwright** (via Clawdbot browser tool)
-- **Puppeteer** (alternative)
-- **Selenium** (fallback)
+### Tools
+- Playwright (via Clawdbot browser tool)
+- Puppeteer (alternative)
+- Selenium (fallback)
 
-### Challenges:
-1. **Authentication** - Need to handle login/session
-2. **Dynamic UI** - React/Vue app, elements may change
-3. **Processing time** - Generations take minutes
-4. **CAPTCHA/bot detection** - Possible but not confirmed
-5. **UI changes** - Updates can break selectors
-
-### Strategy:
-
-#### Phase 1: Session Persistence
-- Use existing logged-in browser session (Chrome profile)
-- Copy cookies/localStorage to maintain auth
-- Avoid login automation (reduces detection)
-
-#### Phase 2: Element Discovery
-- Snapshot UI → identify key buttons/inputs
-- Use aria labels/roles for stable selectors
-- Document the full click path for each workflow
-
-#### Phase 3: Automation Script
-- Record workflow once → generate replayable script
-- Handle waits for generation completion
-- Download results to local folder
-
-#### Phase 4: Error Handling
-- Detect UI changes → alert for manual update
-- Retry failed generations
-- Log all actions for debugging
+### Challenges
+1. **Authentication** — Clerk auth, 60-sec JWT tokens
+2. **Dynamic UI** — React app, elements change
+3. **Processing time** — Generations take minutes
+4. **Bot detection** — Possible but not confirmed
+5. **UI changes** — Updates break selectors
 
 ---
 
-## Shooby's VideoPipeline Approach (from videos)
+## Auth Problem (Blocking)
 
-His dashboard has:
-- **Jobs** - Create named tasks
-- **In Progress** - Queue tracking
-- **Finished** - Results with download
-- **Model Images** - Asset library
-- **Settings**
+Higgsfield uses Clerk authentication:
+- JWTs expire in 60 seconds
+- Google OAuth blocks headless browsers
+- Need manual login → export session
 
-4-step workflow per job:
-1. Upload video
-2. Extract face (frame)
-3. Generate character (HRP)
-4. Run Kling Motion Control
-
-**Key insight:** He built a wrapper dashboard that calls Higgsfield UI via automation, tracks job status, and organizes outputs.
+**Workaround:**
+1. Login manually via browser
+2. Export cookies/session
+3. Import into automation script
 
 ---
 
 ## Implementation Plan
 
-### Step 1: Manual Workflow Documentation
-- [ ] Login to Higgsfield
-- [ ] Record exact click sequence for Nano Banana generation
-- [ ] Record exact click sequence for Kling motion control
+### Step 1: Session Export
+- [ ] Login manually
+- [ ] Export cookies via DevTools
+- [ ] Import into Playwright session
+
+### Step 2: Workflow Recording
+- [ ] Document exact click sequence for Nano Banana
+- [ ] Document exact click sequence for Kling motion
 - [ ] Note element selectors/aria labels
 
-### Step 2: Basic Automation
-- [ ] Create Playwright script for single generation
-- [ ] Test with Clawdbot browser tool
+### Step 3: Basic Automation
+- [ ] Playwright script for single generation
 - [ ] Handle download flow
+- [ ] Test reliability
 
-### Step 3: Job Queue (like Shooby)
-- [ ] Build simple dashboard in 2nd Brain
-- [ ] Store job queue in JSON/SQLite
+### Step 4: Job Queue
+- [ ] Dashboard in 2nd Brain
+- [ ] Store queue in JSON
 - [ ] Trigger automation per job
 - [ ] Track status (pending/processing/done)
 
-### Step 4: Scale
-- [ ] Multiple accounts (if needed)
-- [ ] Parallel processing (multiple browser instances)
-- [ ] Output organization
-
 ---
 
-## Alternative: Muapi.ai (API replacement)
+## Alternative: Muapi.ai
 
-If browser automation too fragile, consider:
-- **Muapi.ai** - REST API that replicates Higgsfield effects
-- **Pricing:** Pay-per-generation
-- **Features:** Motion controls, VFX, AI effects
+If browser automation too fragile:
+- **Muapi.ai** — REST API replicating Higgsfield effects
+- Pay-per-generation
+- Motion controls, VFX, AI effects
 
-But loses Petar's subscription pricing advantage.
+But loses your subscription pricing advantage.
 
 ---
 
 ## Next Steps
 
-1. **Get Petar's Higgsfield login** (or session cookies)
-2. **Manual walkthrough** - I watch him do one generation
-3. **Build automation script**
-4. **Test reliability**
+1. Manual walkthrough — you do one generation while I watch
+2. Export session cookies
+3. Build automation script
+4. Test reliability
 
 ---
 
-*Status: Research complete, awaiting manual walkthrough*
+*Status: Blocked — Clerk auth hostile to automation. Need manual session export.*
