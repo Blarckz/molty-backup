@@ -301,90 +301,118 @@ class InstagramScraper:
             self.page.screenshot(path=str(screenshot_path))
             return {"error": f"Parse error: {str(e)[:50]}"}
     
-    def extract_posts(self) -> List[Dict]:
-        """Extract recent posts from profile page."""
+    def extract_posts(self, max_posts: int = 100) -> List[Dict]:
+        """Extract ALL posts from profile page by scrolling."""
         posts = []
+        seen_shortcodes = set()
         
-        # Scroll to load posts
-        self.human.human_scroll("down", 300)
-        random_delay(1, 2)
+        # Scroll to load all posts (up to max_posts)
+        last_count = 0
+        scroll_attempts = 0
+        max_scroll_attempts = 20  # Safety limit
         
-        # Find post links
-        post_links = self.page.query_selector_all('a[href*="/p/"]')
-        
-        for i, link in enumerate(post_links[:12]):  # Max 12 posts
-            try:
-                href = link.get_attribute('href')
-                if not href:
+        while scroll_attempts < max_scroll_attempts:
+            # Find all post links currently loaded
+            post_links = self.page.query_selector_all('a[href*="/p/"]')
+            
+            for link in post_links:
+                try:
+                    href = link.get_attribute('href')
+                    if not href:
+                        continue
+                    
+                    match = re.search(r'/p/([A-Za-z0-9_-]+)/', href)
+                    if not match:
+                        continue
+                    
+                    shortcode = match.group(1)
+                    if shortcode in seen_shortcodes:
+                        continue
+                    
+                    seen_shortcodes.add(shortcode)
+                    
+                    post_data = {
+                        'id': shortcode,
+                        'type': 'image',
+                        'likes': 0,
+                        'comments': 0,
+                        'views': 0,
+                    }
+                    
+                    # Check if it's a video
+                    parent = link.query_selector('xpath=..')
+                    if parent:
+                        video_icon = parent.query_selector('svg[aria-label*="video"], svg[aria-label*="Reel"]')
+                        if video_icon:
+                            post_data['type'] = 'video'
+                    
+                    posts.append(post_data)
+                    
+                except Exception:
                     continue
-                
-                # Extract shortcode from URL
-                match = re.search(r'/p/([A-Za-z0-9_-]+)/', href)
-                if not match:
-                    continue
-                
-                shortcode = match.group(1)
-                
-                # Try to get basic info from the thumbnail
-                post_data = {
-                    'id': shortcode,
-                    'type': 'image',  # Will update if video
-                    'likes': 0,
-                    'comments': 0,
-                    'views': 0,
-                }
-                
-                # Check if it's a video (has video icon)
-                parent = link.query_selector('xpath=..')
-                if parent:
-                    video_icon = parent.query_selector('svg[aria-label*="video"], svg[aria-label*="Reel"]')
-                    if video_icon:
-                        post_data['type'] = 'video'
-                
-                posts.append(post_data)
-                
-            except Exception:
-                continue
+            
+            # Check if we found new posts
+            if len(posts) >= max_posts:
+                log(f"    Found {len(posts)} posts (max reached)")
+                break
+            
+            if len(posts) == last_count:
+                scroll_attempts += 1
+                if scroll_attempts >= 3:  # No new posts after 3 scrolls = end of feed
+                    break
+            else:
+                scroll_attempts = 0  # Reset if we found new posts
+                last_count = len(posts)
+            
+            # Scroll down to load more
+            self.human.human_scroll("down", 800)
+            random_delay(1, 2)
         
-        # For more detailed stats, visit a few posts
-        if posts and random.random() > 0.5:  # 50% chance to get detailed stats
-            posts = self.enrich_post_data(posts[:3])  # Only first 3 to save time
+        log(f"    Found {len(posts)} total posts")
+        
+        # Get views for ALL video posts
+        video_posts = [p for p in posts if p['type'] == 'video']
+        if video_posts:
+            posts = self.enrich_video_views(posts, video_posts)
         
         return posts
     
-    def enrich_post_data(self, posts: List[Dict]) -> List[Dict]:
-        """Visit individual posts to get likes/comments/views."""
-        log(f"    Checking {len(posts)} posts for detailed stats...")
+    def enrich_video_views(self, all_posts: List[Dict], video_posts: List[Dict]) -> List[Dict]:
+        """Visit ALL video posts to get views."""
+        log(f"    Fetching views for {len(video_posts)} videos...")
         
-        for post in posts:
+        # Create a map for quick lookup
+        post_map = {p['id']: p for p in all_posts}
+        
+        for i, post in enumerate(video_posts):
             try:
                 self.page.goto(f"https://www.instagram.com/p/{post['id']}/", wait_until="domcontentloaded")
-                random_delay(2, 3)
+                random_delay(1.5, 2.5)
                 
                 content = self.page.content()
                 
-                # Try to find likes
-                likes_match = re.search(r'([\d,]+)\s*likes?', content, re.I)
-                if likes_match:
-                    post['likes'] = int(likes_match.group(1).replace(',', ''))
-                
-                # Try to find views (for videos)
+                # Try to find views
                 views_match = re.search(r'([\d,]+)\s*views?', content, re.I)
                 if views_match:
-                    post['views'] = int(views_match.group(1).replace(',', ''))
-                    post['type'] = 'video'
+                    views = int(views_match.group(1).replace(',', ''))
+                    post_map[post['id']]['views'] = views
                 
-                # Try to find comments
-                comments_match = re.search(r'([\d,]+)\s*comments?', content, re.I)
-                if comments_match:
-                    post['comments'] = int(comments_match.group(1).replace(',', ''))
+                # Also grab likes if available
+                likes_match = re.search(r'([\d,]+)\s*likes?', content, re.I)
+                if likes_match:
+                    post_map[post['id']]['likes'] = int(likes_match.group(1).replace(',', ''))
                 
-                random_delay(1, 2)
+                # Progress log every 10 videos
+                if (i + 1) % 10 == 0:
+                    log(f"    ... checked {i + 1}/{len(video_posts)} videos")
                 
-            except Exception:
+            except Exception as e:
                 continue
         
-        return posts
+        total_views = sum(p.get('views', 0) for p in all_posts if p['type'] == 'video')
+        log(f"    Total video views: {total_views:,}")
+        
+        return list(post_map.values())
 
 
 def cmd_login():
