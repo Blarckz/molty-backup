@@ -30,6 +30,11 @@ DATA_FILE = DATA_DIR / "data-v2.json"
 STATE_FILE = DATA_DIR / "browser-state.json"
 THUMBNAILS_DIR = DATA_DIR / "thumbnails"
 SCREENSHOTS_DIR = DATA_DIR / "screenshots"
+ALERTS_FILE = DATA_DIR / "alerts.json"
+
+# Milestones to track
+FOLLOWER_MILESTONES = [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
+VIEW_MILESTONES = [1000, 5000, 10000, 25000, 50000, 100000, 500000, 1000000]
 
 # Timing (in seconds)
 MIN_CHECK_INTERVAL = 18 * 60  # 18 min
@@ -89,6 +94,59 @@ def save_state(state: dict):
 def random_delay(min_s: float = ACTION_DELAY_MIN, max_s: float = ACTION_DELAY_MAX):
     """Human-like random delay."""
     time.sleep(random.uniform(min_s, max_s))
+
+
+def load_alerts() -> dict:
+    """Load milestone alerts tracking."""
+    if ALERTS_FILE.exists():
+        return json.loads(ALERTS_FILE.read_text())
+    return {"sent": {}, "pending": []}
+
+
+def save_alerts(alerts: dict):
+    """Save milestone alerts."""
+    ALERTS_FILE.write_text(json.dumps(alerts, indent=2))
+
+
+def check_milestones(username: str, old_data: dict, new_data: dict, alerts: dict) -> List[str]:
+    """Check if account hit any milestones. Returns list of milestone messages."""
+    messages = []
+    sent_key = f"{username}"
+    
+    if sent_key not in alerts["sent"]:
+        alerts["sent"][sent_key] = {"followers": [], "views": []}
+    
+    sent = alerts["sent"][sent_key]
+    
+    # Check follower milestones
+    old_followers = old_data.get("followers", 0)
+    new_followers = new_data.get("followers", 0)
+    
+    for milestone in FOLLOWER_MILESTONES:
+        if milestone not in sent["followers"] and old_followers < milestone <= new_followers:
+            messages.append(f"🎉 @{username} hit {milestone:,} followers!")
+            sent["followers"].append(milestone)
+    
+    # Check view milestones (total views)
+    old_views = old_data.get("total_views", 0)
+    new_views = new_data.get("total_views", 0)
+    
+    for milestone in VIEW_MILESTONES:
+        if milestone not in sent["views"] and old_views < milestone <= new_views:
+            messages.append(f"🔥 @{username} hit {milestone:,} total views!")
+            sent["views"].append(milestone)
+    
+    return messages
+
+
+def queue_alert(alerts: dict, message: str):
+    """Add alert to pending queue for Telegram delivery."""
+    alerts["pending"].append({
+        "message": message,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    })
+    save_alerts(alerts)
+    log(f"  📢 MILESTONE: {message}")
 
 
 def log(msg: str):
@@ -691,6 +749,14 @@ def cmd_run(headed: bool = False):
                             "views_24h": acc["latest"].get("views_24h", 0)
                         })
                         acc["history"] = acc["history"][-180:]
+                        
+                        # Check for milestones
+                        alerts = load_alerts()
+                        old_data = acc.get("_prev_latest", {})
+                        milestone_msgs = check_milestones(username, old_data, acc["latest"], alerts)
+                        for msg in milestone_msgs:
+                            queue_alert(alerts, msg)
+                        acc["_prev_latest"] = dict(acc["latest"])  # Store for next comparison
                         
                         log(f"  ✓ Updated @{username}")
                     else:

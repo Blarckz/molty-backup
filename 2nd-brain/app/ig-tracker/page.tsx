@@ -294,8 +294,39 @@ export default function IGTrackerPage() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
-          <h1 className="text-2xl font-bold">📊 IG Tracker</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-bold">📊 IG Tracker</h1>
+            <a href="/ig-tracker/overview" className="text-sm text-blue-400 hover:text-blue-300">
+              Open Command Center →
+            </a>
+          </div>
           <div className="flex items-center gap-4">
+            <div className="flex gap-2">
+              <a
+                href="/ig-tracker/posts"
+                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90 px-3 py-2 rounded-lg text-sm font-medium"
+              >
+                📹 Posts
+              </a>
+              <a
+                href="/ig-tracker/health"
+                className="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg text-sm font-medium"
+              >
+                🏥 Health
+              </a>
+              <a
+                href="/ig-tracker/leaderboard"
+                className="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg text-sm font-medium"
+              >
+                🏆 Top
+              </a>
+              <a
+                href="/ig-tracker/insights"
+                className="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg text-sm font-medium"
+              >
+                📈 Insights
+              </a>
+            </div>
             <span className="text-gray-400 text-sm">
               {data?.last_updated 
                 ? new Date(data.last_updated).toLocaleString() 
