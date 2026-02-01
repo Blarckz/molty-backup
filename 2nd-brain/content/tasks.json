@@ -23,15 +23,7 @@
     {
       "id": "doing",
       "title": "Doing",
-      "items": [
-        {
-          "id": "t9",
-          "title": "IG Tracker + Dashboard",
-          "notes": "Standalone tracker using burner account. Track followers, posts, engagement for farm accounts. Dashboard in 2nd-brain.",
-          "assignee": "Molty",
-          "priority": "P1"
-        }
-      ]
+      "items": []
     },
     {
       "id": "waiting",
@@ -49,7 +41,15 @@
     {
       "id": "done",
       "title": "Done",
-      "items": []
+      "items": [
+        {
+          "id": "t9",
+          "title": "IG Tracker + Dashboard",
+          "notes": "Standalone tracker, 17 accounts, v2 with views/posts. Cron every 6h.",
+          "assignee": "Molty",
+          "completedAt": "2026-02-01"
+        }
+      ]
     }
   ],
   "assignees": [
