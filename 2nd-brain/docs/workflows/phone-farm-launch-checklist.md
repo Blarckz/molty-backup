@@ -1,8 +1,8 @@
 # Phone Farm Launch Checklist
 
-**Consolidated from tonight's research (2026-02-01)**
+> **TL;DR:** Step-by-step launch for 30 phones → 90-150 IG accounts → 1 OF. Character setup → account warming → content strategy → engagement → traffic funnel.
 
-Quick reference for launching the 30-phone → 90-150 IG accounts → 1 OF operation.
+**Updated:** 2026-02-01
 
 ---
 
@@ -12,9 +12,9 @@ Quick reference for launching the 30-phone → 90-150 IG accounts → 1 OF opera
 - [ ] Generate 5-10 hero reference images (neutral pose, front-facing)
 - [ ] Select best 5 with consistent features
 - [ ] Choose consistency method:
-  - [ ] Leonardo AI Character Reference (easy, $12-48/mo)
-  - [ ] InstantID + IP-Adapter in ComfyUI (free, more control)
-  - [ ] Train LoRA (ultimate consistency)
+  - Leonardo AI Character Reference (easy, $12-48/mo)
+  - InstantID + IP-Adapter in ComfyUI (free, more control)
+  - Train LoRA (ultimate consistency)
 - [ ] Test consistency across 20+ generations
 - [ ] Document character specs in character bible
 
@@ -38,13 +38,11 @@ Quick reference for launching the 30-phone → 90-150 IG accounts → 1 OF opera
 ### 4-Week Warming Schedule
 
 **Week 1: Foundation**
-| Action | Daily Limit |
-|--------|-------------|
-| Posts | 1 |
-| Stories | 1 |
-| Follows | 5-7 relevant |
-| Comments | 10 genuine |
-| Likes | 15-20 |
+- Posts: 1/day
+- Stories: 1/day
+- Follows: 5-7 relevant
+- Comments: 10 genuine
+- Likes: 15-20
 
 **Week 2: Gentle Increase**
 - Posts: 2-3 (include 1 Reel)
@@ -64,7 +62,7 @@ Quick reference for launching the 30-phone → 90-150 IG accounts → 1 OF opera
 - Engagement: 40-50 likes, 20+ comments
 - Hashtags: 5-15 per post
 
-**Post Week 4:** Safe to scale (stay under 30-50 actions/hour)
+**After Week 4:** Safe to scale (stay under 30-50 actions/hour)
 
 ---
 
@@ -72,15 +70,14 @@ Quick reference for launching the 30-phone → 90-150 IG accounts → 1 OF opera
 
 ### Topic Clarity (Algorithm Critical)
 - [ ] Pick 2-3 content pillars
-- [ ] Stay consistent - last 9-12 posts define account
+- [ ] Stay consistent — last 9-12 posts define account
 - [ ] Never mix unrelated topics
 
 ### Content Mix
-| Format | Purpose |
-|--------|---------|
-| Reels | Discovery/reach |
-| Carousels | Engagement (3.1x) |
-| Stories | Relationship building |
+
+**Reels** — Discovery/reach
+**Carousels** — Engagement (3.1x higher than single images)
+**Stories** — Relationship building
 
 ### Posting Schedule
 - Best days: Friday, Saturday, Sunday
@@ -92,18 +89,22 @@ Quick reference for launching the 30-phone → 90-150 IG accounts → 1 OF opera
 ## Phase 4: Engagement Routine
 
 ### Daily Per Account
-- [ ] Posts: 1-2
-- [ ] Stories: 3-5
-- [ ] Reply to ALL comments within 1 hour
-- [ ] Engage with niche accounts: 15-20 genuine comments
-- [ ] Likes on niche content: 30-50
+- Posts: 1-2
+- Stories: 3-5
+- Reply to ALL comments within 1 hour
+- Engage with niche accounts: 15-20 genuine comments
+- Likes on niche content: 30-50
 
 ### Comment Quality
-✅ Specific, reference content
-✅ Ask follow-up questions
-✅ Add value or insight
-❌ Generic ("Nice!", "🔥🔥🔥")
-❌ Same comment across accounts
+
+✅ **Good:**
+- Specific, reference content
+- Ask follow-up questions
+- Add value or insight
+
+❌ **Bad:**
+- Generic ("Nice!", "🔥🔥🔥")
+- Same comment across accounts
 
 ---
 
@@ -123,11 +124,11 @@ Paid content/PPV
 ```
 
 ### Platform Priority
-1. **Instagram** (primary) - solid ARPU, fits phone farm
-2. **TikTok** (if capacity) - best conversion + lifespan
-3. **Reddit** (high-value) - highest ARPU ($88)
+1. **Instagram** (primary) — solid ARPU, fits phone farm
+2. **TikTok** (if capacity) — best conversion + lifespan
+3. **Reddit** (high-value) — highest ARPU ($88)
 
-### Key Stats to Know
+### Key Stats
 - Only 4.2% of fans ever pay (normal)
 - 0.01% of fans = 20% of revenue (whales)
 - Days 1-2 critical for first purchase
@@ -138,17 +139,17 @@ Paid content/PPV
 ## Tools & Resources
 
 ### Scripts (in /scripts/)
-- `ig-ops.py daily` - Full daily prep
-- `phone-farm-health.py` - Device health check
-- `hashtag-rotator.py` - Generate unique hashtag sets
-- `ig-posting-times.py` - Staggered posting schedules
+- `ig-ops.py daily` — Full daily prep
+- `phone-farm-health.py` — Device health check
+- `hashtag-rotator.py` — Generate unique hashtag sets
+- `ig-posting-times.py` — Staggered posting schedules
 
-### Research Docs (in /2nd-brain/docs/research/)
-- `ai-character-consistency-2026.md`
-- `instagram-account-warming-2026.md`
-- `onlyfans-traffic-sources-2026.md`
-- `instagram-engagement-tactics-2026.md`
-- `phone-farm-management-2026.md`
+### Research Docs
+- ai-character-consistency-2026.md
+- instagram-account-warming-2026.md
+- onlyfans-traffic-sources-2026.md
+- instagram-engagement-tactics-2026.md
+- phone-farm-management-2026.md
 
 ### Automation
 - GeeLark for cloud phones + AI warmup
@@ -175,11 +176,7 @@ Paid content/PPV
 ## Waiting on Petar
 
 - [ ] Character decisions (name, age, niche)
-- [ ] Whether starting fresh or using existing persona
+- [ ] Starting fresh or using existing persona?
 - [ ] Phone allocation confirmation
 - [ ] Go-ahead to create VA tracking spreadsheet
 - [ ] TikTok expansion decision
-
----
-
-*Last updated: 2026-02-01 04:43 CET*

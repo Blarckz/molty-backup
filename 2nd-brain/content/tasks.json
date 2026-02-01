@@ -3,57 +3,30 @@
     {
       "id": "backlog",
       "title": "Backlog",
-      "items": [
-        {
-          "id": "t1",
-          "title": "Set up Google Sheets integration",
-          "notes": "Cashflow tracking for construction",
-          "assignee": "Molty",
-          "priority": "P1"
-        }
-      ]
+      "items": []
     },
     {
       "id": "doing",
       "title": "Doing",
-      "items": []
-    },
-    {
-      "id": "waiting",
-      "title": "Waiting",
       "items": [
         {
-          "id": "t3",
-          "title": "2nd Brain UI rebuild",
-          "notes": "Obsidian-style interface - paused for mobile work",
+          "id": "t8",
+          "title": "Reformat all docs for mobile",
+          "notes": "47 docs total. No tables, better structure, readable on phone.",
           "assignee": "Molty",
           "priority": "P1"
         }
       ]
     },
     {
+      "id": "waiting",
+      "title": "Waiting",
+      "items": []
+    },
+    {
       "id": "done",
       "title": "Done",
-      "items": [
-        {
-          "id": "t7",
-          "title": "Mobile responsive - ALL pages",
-          "notes": "Task doc: content/tasks/2026-01-31-mobile-responsive-all-pages.md",
-          "assignee": "Molty"
-        },
-        {
-          "id": "t4",
-          "title": "Mobile dashboard + Cloudflare access",
-          "notes": "Task doc: content/tasks/2026-01-31-mobile-dashboard-cloudflare.md",
-          "assignee": "Molty"
-        },
-        {
-          "id": "t5",
-          "title": "Claude Pro OAuth setup",
-          "notes": "Connected to Clawdbot via ~/.claude/.credentials.json",
-          "assignee": "Molty"
-        }
-      ]
+      "items": []
     }
   ],
   "assignees": [

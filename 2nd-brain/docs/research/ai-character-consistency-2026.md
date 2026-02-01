@@ -1,150 +1,138 @@
-# AI Character Consistency Techniques (2026)
+# AI Character Consistency (2026)
 
-## Why This Matters for Single-Persona Strategy
+> **TL;DR:** For single-persona strategy, your AI character must look identical across all content. Use IP-Adapter + InstantID for precise face lock, or Leonardo AI for easy cloud-based consistency.
 
-For Petar's single-persona → 30 phones → 90-150 IG accounts → 1 OF strategy, character consistency is **critical**. The AI-generated persona must look identical across:
-- All IG posts (static images)
-- Reels and video content
-- Profile pictures
-- Story content
+**Updated:** 2026-02-01
+
+---
+
+## Why This Matters
+
+Single-persona → 30 phones → 90-150 IG accounts → 1 OF.
+
+The AI persona must look **identical** across all posts, reels, profile pics, stories.
 
 Any facial drift = audience confusion = reduced conversion.
 
 ---
 
-## The Core Problem
+## The Problem
 
-AI image generators (Midjourney, DALL·E, Stable Diffusion) were built to create **one image per prompt**. They have no "memory" of your character between generations. Each new prompt = fresh interpretation.
+AI generators have no "memory" of your character. Each prompt = fresh interpretation.
 
-**Result:** Same character prompt → different eyes, shifted hairstyle, altered proportions.
+Same prompt → different eyes, shifted hairstyle, altered proportions.
 
-## 2024-2025 Breakthroughs
+---
 
-### 1. Character Reference Features
-- **Midjourney**: `--cref` parameter introduced 2024
-- **Leonardo AI**: Character Reference mode (upload few images, lock identity)
-- **OpenArt**: Character profiles that persist across generations
+## Solutions
 
-### 2. IP-Adapter & InstantID (Stable Diffusion)
-The power combo for local/ComfyUI workflows:
-- **IP-Adapter**: Image Prompt Adapter - conditions generation on reference image
-- **InstantID**: Face-specific conditioning using InsightFace embeddings
-- **Combined**: Generate any pose/outfit while maintaining exact face
+### Cloud Tools (Easy)
 
-**Workflow:**
+**Leonardo AI** ⭐ Recommended
+- Upload few images, lock identity
+- $12-48/mo
+- Consistency: ★★★★☆
+- Learning curve: Easy
+
+**Midjourney --cref**
+- Use `--cref [image URL]` in prompts
+- $10-60/mo
+- Consistency: ★★★☆☆
+- Learning curve: Medium
+
+**OpenArt**
+- Character profiles persist across generations
+- Free-$36/mo
+- Consistency: ★★★★☆
+- Learning curve: Easy
+
+### Local Tools (Powerful, Free)
+
+**InstantID + IP-Adapter (Stable Diffusion)**
+- Best combo for precise face lock
+- Consistency: ★★★★★
+- Learning curve: Medium
+- Cost: Free (run locally)
+
+How it works:
 1. Upload reference face → InsightFace extracts embedding
-2. IP-Adapter conditions the generation
+2. IP-Adapter conditions generation on reference
 3. InstantID locks facial features
 4. Vary pose, outfit, background freely
 
-**ComfyUI nodes:** `ComfyUI_IPAdapter_plus`, `ComfyUI_InstantID`
-
-### 3. LoRA Training
-For ultimate consistency, train a custom LoRA on your character:
-- 5-20 reference images
-- ~30 min training
-- Use trigger word in prompts
-- Works across any pose/scene
-
-### 4. Purpose-Built Platforms
-- **Neolemon**: Built specifically for consistent cartoon characters
-- **ConsistentCharacter.ai**: One-upload consistency
-- **Getimg.ai**: Quick model training for mascots/avatars
+**LoRA Training**
+- Train custom model on your character
+- 5-20 reference images, ~30 min training
+- Consistency: ★★★★★
+- Ultimate control
 
 ---
 
-## Tool Comparison
+## 3-Phase Approach
 
-| Tool | Best For | Consistency | Learning Curve | Cost |
-|------|----------|-------------|----------------|------|
-| **Leonardo AI** | All-around | ★★★★☆ | Easy | $12-48/mo |
-| **Midjourney --cref** | Stylized/cinematic | ★★★☆☆ | Medium | $10-60/mo |
-| **Stable Diffusion + LoRA** | Full control | ★★★★★ | Hard | Free (local) |
-| **InstantID + IP-Adapter** | Precise face lock | ★★★★★ | Medium | Free (local) |
-| **Neolemon** | Cartoon/children's books | ★★★★★ | Easy | $29/mo |
-| **OpenArt** | Multi-style versatility | ★★★★☆ | Easy | Free-$36/mo |
+**Phase 1: Create Base Character**
+1. Generate "hero" reference (front-facing, neutral)
+2. Generate 4-8 variations (angles, expressions)
+3. Pick best 5 that already match
+4. These = your training set
 
----
+**Phase 2: Lock Identity**
 
-## Recommended Approach for Single Persona
-
-### Phase 1: Create Base Character
-1. Generate "hero" reference image (front-facing, neutral pose)
-2. Generate 4-8 variations (different angles, expressions)
-3. Select best 5 that are already consistent
-4. These become your "training set"
-
-### Phase 2: Lock Identity
-**Option A - Cloud (Easy)**
-- Use Leonardo AI Character Reference
+Easy path (Leonardo AI):
 - Upload 5 reference images
 - Generate new content with locked identity
 
-**Option B - Local (Powerful)**
-- Set up ComfyUI with InstantID + IP-Adapter
+Power path (Local):
+- ComfyUI with InstantID + IP-Adapter
 - Create workflow: reference face → any scene
-- Full control, no monthly cost
 
-**Option C - Train LoRA (Ultimate)**
-- Use Civitai or local training
-- Train on your 5-20 best images
-- Trigger word gives perfect consistency
+Ultimate path (LoRA):
+- Train on 5-20 images
+- Trigger word = perfect consistency
 
-### Phase 3: Content Production
-- Use locked character for all IG content
-- Same face across posts, reels, stories
+**Phase 3: Content Production**
+- Use locked character for all content
 - Vary: outfits, poses, locations, activities
 - Keep: face, body proportions, distinctive features
 
 ---
 
-## Technical Tips
+## Tips for Nano Banana Pro
 
-### For Nano Banana Pro (Google Gemini)
 - Include character description in every prompt
 - Use "same woman from previous images"
 - Reference specific features: "blue eyes, long blonde hair, slight smile"
-- Generate sets of images together
+- Generate sets together for better consistency
 
-### For Video (Kling, HeyGen)
-- Always use same reference face for video generation
+## Tips for Video (Kling, HeyGen)
+
+- Always use same reference face
 - Lip sync from consistent base video
-- Avoid changing character between video clips
+- Don't change character between clips
 
-### For Stable Diffusion
-- **Checkpoint**: SDXL or Juggernaut-XL for realism
-- **IP-Adapter weight**: 0.5-0.8 (too high = copy, too low = drift)
-- **InstantID weight**: 0.6-1.0
-- **Combine with pose control** (OpenPose) for body consistency
+## Tips for Stable Diffusion
+
+- Checkpoint: SDXL or Juggernaut-XL for realism
+- IP-Adapter weight: 0.5-0.8 (too high = copy, too low = drift)
+- InstantID weight: 0.6-1.0
+- Combine with OpenPose for body consistency
 
 ---
 
 ## Common Pitfalls
 
-1. **Style switching**: Changing art styles breaks consistency
-2. **Prompt variation**: Different adjectives = different interpretation
-3. **Lighting extremes**: Harsh lighting alters perceived features
-4. **Multiple characters**: Adding people confuses identity
-5. **Aging/expression**: Extreme expressions can alter bone structure
+- **Style switching** — changing art style breaks consistency
+- **Prompt variation** — different adjectives = different interpretation
+- **Lighting extremes** — harsh lighting alters perceived features
+- **Multiple characters** — adding people confuses identity
+- **Extreme expressions** — can alter bone structure perception
 
 ---
 
-## Resources
+## Action Items
 
-- [Leonardo AI Character Reference](https://leonardo.ai)
-- [Midjourney Docs - Character Reference](https://docs.midjourney.com/hc/en-us/articles/32162917505293-Character-Reference)
-- [ComfyUI_InstantID GitHub](https://github.com/cubiq/ComfyUI_InstantID)
-- [ComfyUI_IPAdapter_plus GitHub](https://github.com/cubiq/ComfyUI_IPAdapter_plus)
-- [Civitai LoRA Training](https://civitai.com)
-
----
-
-## Action Items for Petar
-
-- [ ] Decide character: existing AI persona or create new?
+- [ ] Decide: existing AI persona or create new?
 - [ ] Generate 5-10 hero reference images
-- [ ] Choose consistency method (Leonardo AI recommended for speed)
-- [ ] Test consistency across 20+ generations before scaling
-- [ ] Document character specs in character bible
-
-*Created: 2026-02-01 | Night shift research*
+- [ ] Choose consistency method (Leonardo AI for speed)
+- [ ] Test across 20+ generations before scaling
+- [ ] Document character specs in bible

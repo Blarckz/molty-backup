@@ -32,7 +32,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718159681,
-      "updatedAtMs": 1769868000001,
+      "updatedAtMs": 1769954400001,
       "schedule": {
         "kind": "cron",
         "expr": "0 14 * * *",
@@ -45,10 +45,11 @@
         "text": "Reminder: Construction Profit Check (15:00 CET). Review /construction dashboard: revenue vs costs, per-site margins, flag any red/yellow."
       },
       "state": {
-        "nextRunAtMs": 1769954400000,
-        "lastRunAtMs": 1769868000001,
-        "lastStatus": "ok",
-        "lastDurationMs": 21065
+        "nextRunAtMs": 1770040800000,
+        "lastRunAtMs": 1769954400001,
+        "lastStatus": "error",
+        "lastDurationMs": 18177,
+        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\"."
       }
     },
     {
