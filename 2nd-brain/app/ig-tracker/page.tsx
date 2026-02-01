@@ -326,6 +326,12 @@ export default function IGTrackerPage() {
               >
                 📈 Insights
               </a>
+              <a
+                href="/ig-tracker/trends"
+                className="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg text-sm font-medium"
+              >
+                📊 Trends
+              </a>
             </div>
             <span className="text-gray-400 text-sm">
               {data?.last_updated 
