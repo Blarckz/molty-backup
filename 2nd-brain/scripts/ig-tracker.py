@@ -154,6 +154,7 @@ def fetch_profile(session: requests.Session, username: str) -> dict:
         }
         
         # Fetch posts via feed endpoint (works better than web_profile_info)
+        # Note: deep scrape fetches all posts, handled in cmd_run
         if user_id and not is_private:
             posts = fetch_user_posts(session, user_id)
             result['recent_posts'] = posts
@@ -205,6 +206,60 @@ def fetch_user_posts(session: requests.Session, user_id: str, count: int = 12) -
         
     except Exception:
         return []
+
+
+def fetch_all_posts(session: requests.Session, user_id: str, max_posts: int = 200) -> list:
+    """Fetch all posts for a user with pagination (for deep scrape)."""
+    all_posts = []
+    max_id = None
+    
+    while len(all_posts) < max_posts:
+        url = f'https://www.instagram.com/api/v1/feed/user/{user_id}/?count=12'
+        if max_id:
+            url += f'&max_id={max_id}'
+        
+        try:
+            resp = session.get(url, timeout=15)
+            
+            if resp.status_code != 200:
+                break
+            
+            data = resp.json()
+            items = data.get('items', [])
+            
+            if not items:
+                break
+            
+            for item in items:
+                post = {
+                    'id': item.get('code', ''),
+                    'type': 'video' if item.get('media_type') == 2 or item.get('video_versions') else 'image',
+                    'taken_at': datetime.fromtimestamp(
+                        item.get('taken_at', 0),
+                        tz=timezone.utc
+                    ).isoformat(),
+                    'likes': item.get('like_count', 0),
+                    'comments': item.get('comment_count', 0),
+                    'views': item.get('play_count', 0) or item.get('view_count', 0) or 0,
+                    'caption': (item.get('caption', {}) or {}).get('text', '')[:100] if item.get('caption') else ''
+                }
+                
+                if post['id']:
+                    all_posts.append(post)
+            
+            # Get next page
+            max_id = data.get('next_max_id')
+            if not max_id or not data.get('more_available', False):
+                break
+            
+            # Rate limit: wait between pages
+            delay(2, 4)
+            
+        except Exception as e:
+            print(f" [pagination error: {e}]", end="")
+            break
+    
+    return all_posts[:max_posts]
 
 
 def delay(min_s: float = MIN_DELAY, max_s: float = MAX_DELAY):
@@ -291,7 +346,7 @@ def cmd_list():
     print()
 
 
-def cmd_run(quick: bool = False):
+def cmd_run(quick: bool = False, deep: bool = False):
     """Run a full scrape cycle."""
     ensure_dirs()
     
@@ -307,9 +362,12 @@ def cmd_run(quick: bool = False):
         print("Set cookies via dashboard Settings tab.")
         return
     
-    print(f"\n📊 IG Tracker - {'Quick' if quick else 'Full'} Run")
+    mode = "Deep" if deep else ("Quick" if quick else "Full")
+    print(f"\n📊 IG Tracker - {mode} Run")
     print("=" * 40)
     print(f"Tracking {len(accounts)} accounts")
+    if deep:
+        print("⚠️  Deep scrape: fetching ALL posts (slow, ~1-2 min per account)")
     print()
     
     data = load_data()
@@ -338,10 +396,19 @@ def cmd_run(quick: bool = False):
             data["accounts"][username]["latest"]["error"] = result['error']
         else:
             followers = result.get('followers', 0)
-            engagement = 0
+            user_id = result.get('user_id', '')
+            is_private = result.get('is_private', False)
             posts = result.get('recent_posts', [])
             
-            # Calculate engagement
+            # For deep scrape, fetch ALL posts
+            all_posts = []
+            if deep and user_id and not is_private:
+                print("(fetching all posts...)", end=" ", flush=True)
+                all_posts = fetch_all_posts(session, user_id, max_posts=200)
+                print(f"({len(all_posts)} posts)", end=" ", flush=True)
+            
+            # Calculate RECENT stats (last 12 posts)
+            engagement = 0
             if posts and followers > 0:
                 total_interactions = sum(p['likes'] + p['comments'] for p in posts)
                 engagement = (total_interactions / len(posts)) / followers * 100
@@ -352,6 +419,25 @@ def cmd_run(quick: bool = False):
             
             video_posts = [p for p in posts if p['type'] == 'video']
             result['avg_views'] = round(sum(p['views'] for p in video_posts) / len(video_posts)) if video_posts else 0
+            
+            # Calculate LIFETIME stats (all posts from deep scrape)
+            if all_posts:
+                lifetime_likes = sum(p['likes'] for p in all_posts)
+                lifetime_comments = sum(p['comments'] for p in all_posts)
+                lifetime_videos = [p for p in all_posts if p['type'] == 'video']
+                lifetime_views = sum(p['views'] for p in lifetime_videos)
+                
+                result['lifetime_posts'] = len(all_posts)
+                result['lifetime_avg_likes'] = round(lifetime_likes / len(all_posts)) if all_posts else 0
+                result['lifetime_avg_comments'] = round(lifetime_comments / len(all_posts)) if all_posts else 0
+                result['lifetime_avg_views'] = round(lifetime_views / len(lifetime_videos)) if lifetime_videos else 0
+                result['lifetime_total_views'] = lifetime_views
+                result['lifetime_total_likes'] = lifetime_likes
+                
+                # Lifetime engagement
+                if followers > 0:
+                    lifetime_eng = ((lifetime_likes + lifetime_comments) / len(all_posts)) / followers * 100
+                    result['lifetime_engagement'] = round(lifetime_eng, 2)
             
             # Count recent posts
             now = datetime.now(timezone.utc)
@@ -445,6 +531,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="List tracked accounts")
     parser.add_argument("--run", action="store_true", help="Run a scrape cycle")
     parser.add_argument("--quick", action="store_true", help="Quick mode (skip post details)")
+    parser.add_argument("--deep", action="store_true", help="Deep scrape (fetch ALL posts for lifetime stats)")
     
     args = parser.parse_args()
     
@@ -455,7 +542,7 @@ def main():
     elif args.list:
         cmd_list()
     elif args.run:
-        cmd_run(quick=args.quick)
+        cmd_run(quick=args.quick, deep=args.deep)
     else:
         parser.print_help()
 
