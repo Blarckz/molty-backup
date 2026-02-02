@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770047733904,
+    "updatedAt": 1770051600031,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "label": "rope28",
+      "provider": "heartbeat",
+      "from": "rope28",
+      "to": "rope28",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -207,14 +207,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 2,
     "inputTokens": 8,
-    "outputTokens": 468,
-    "totalTokens": 60985,
+    "outputTokens": 464,
+    "totalTokens": 117668,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770047713749,
+      "generatedAt": 1770051205474,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
