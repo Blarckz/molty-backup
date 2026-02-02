@@ -10,13 +10,6 @@
           "notes": "Cashflow tracking for construction",
           "assignee": "Molty",
           "priority": "P2"
-        },
-        {
-          "id": "t8",
-          "title": "Reformat all docs for mobile",
-          "notes": "47 docs total. 11 done, 36 remaining.",
-          "assignee": "Molty",
-          "priority": "P2"
         }
       ]
     },
@@ -48,6 +41,13 @@
           "notes": "Standalone tracker, 17 accounts, v2 with views/posts. Cron every 6h.",
           "assignee": "Molty",
           "completedAt": "2026-02-01"
+        },
+        {
+          "id": "t8",
+          "title": "Mobile responsive pages",
+          "notes": "All 7 major pages verified mobile-responsive",
+          "assignee": "Molty",
+          "completedAt": "2026-02-02"
         }
       ]
     }

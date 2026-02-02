@@ -14,12 +14,15 @@ Make ALL 2nd Brain pages mobile responsive, not just the dashboard.
 
 ## Subtasks
 - [x] Dashboard (/dashboard) - DONE
-- [ ] Construction (/construction)
-- [ ] Tasks (/tasks)
-- [ ] Docs (/docs)
-- [ ] Memory (/memory)
-- [ ] People (/people)
-- [ ] Activity (/activity)
+- [x] Construction (/construction) - Already responsive (verified 2026-02-02)
+- [x] Tasks (/tasks) - Already responsive (verified 2026-02-02)
+- [x] Docs (/docs) - Has list/detail mobile toggle (verified 2026-02-02)
+- [x] Memory (/memory) - Has list/detail mobile toggle (verified 2026-02-02)
+- [x] People (/people) - Has list/detail mobile toggle (verified 2026-02-02)
+- [x] Activity (/activity) - Has collapsible filters (verified 2026-02-02)
+
+## Status: COMPLETE ✅
+All major pages verified mobile-responsive with proper Tailwind breakpoints.
 
 ## Timing
 - Created: 2026-01-31 08:09 CET

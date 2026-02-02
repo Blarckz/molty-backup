@@ -35,8 +35,9 @@ export async function GET() {
         totalFollowers += latest.followers || 0;
         views24h += latest.views_24h || 0;
         
-        // Check if needs attention (low engagement or issues)
-        if ((latest.engagement_rate || 0) < 2 || latest.error) {
+        // Check if needs attention (explicit errors OR known low engagement)
+        // Don't flag accounts that simply lack data yet
+        if (latest.error || (latest.engagement_rate !== undefined && latest.engagement_rate < 2)) {
           needsAttention++;
         }
       }

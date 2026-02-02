@@ -5,10 +5,11 @@
     "weather": 1738387980000,
     "twitter": 1738387980000,
     "construction": 1738469000000,
-    "research": 1738470300000
+    "research": 1738470300000,
+    "igTracker": 1738469220000
   },
   "lastMorningBrief": "2026-02-01-draft",
   "lastNightWorkStart": 1738354980000,
   "tokensUsedThisWeek": "unknown",
-  "notes": "2026-02-01 04:13 UTC: Morning brief prepped. Weather checked. Twitter watchlist checked."
+  "notes": "2026-02-02 04:15 UTC: Verified mobile responsive pages. IG tracker stable at 8,064 followers."
 }
