@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { TopNav } from './_components/TopNav';
+import BottomNav from '@/components/BottomNav';
 
 export const metadata: Metadata = {
   title: 'Molty Mission Control',
@@ -21,9 +22,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="overflow-x-hidden">
+      <body className="overflow-x-hidden pb-20 md:pb-0">
         <TopNav />
         {children}
+        <BottomNav />
       </body>
     </html>
   );
