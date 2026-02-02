@@ -133,7 +133,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1770010575894,
+      "updatedAtMs": 1770051600005,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -146,11 +146,10 @@
         "text": "X/Twitter Scout (18:00 CET). Use bird CLI to check watchlist accounts and search topics. Save to docs, then use message tool with target=575019323 to send top 3-5 finds to Petar."
       },
       "state": {
-        "nextRunAtMs": 1770051600000,
-        "lastRunAtMs": 1769965200003,
-        "lastStatus": "error",
-        "lastDurationMs": 77305,
-        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\"."
+        "nextRunAtMs": 1770138000000,
+        "lastRunAtMs": 1770051600005,
+        "lastStatus": "ok",
+        "lastDurationMs": 55249
       }
     },
     {
@@ -181,7 +180,7 @@
       "name": "IG Tracker",
       "enabled": true,
       "createdAtMs": 1769963559739,
-      "updatedAtMs": 1770033600000,
+      "updatedAtMs": 1770055200001,
       "schedule": {
         "kind": "cron",
         "expr": "0 */6 * * *",
@@ -194,10 +193,10 @@
         "text": "Run IG tracker v2: cd ~/clawd && source .venv/bin/activate && python scripts/ig-tracker-v2.py --run"
       },
       "state": {
-        "nextRunAtMs": 1770055200000,
-        "lastRunAtMs": 1770033600000,
+        "nextRunAtMs": 1770076800000,
+        "lastRunAtMs": 1770055200001,
         "lastStatus": "ok",
-        "lastDurationMs": 8
+        "lastDurationMs": 12
       }
     },
     {

@@ -440,20 +440,42 @@ class InstagramScraper:
                         continue
                     shortcode = shortcode_match.group(1)
                     
-                    # Get container HTML to find view count
-                    container = reel.evaluate('el => el.closest("div")?.parentElement?.innerHTML || ""')
+                    # Get THIS reel's inner text (not parent container - that includes all reels!)
+                    reel_text = reel.evaluate('el => el.innerText || ""')
                     
-                    # Find view count (number with K/M)
-                    view_matches = re.findall(r'>(\d+(?:,\d+)*(?:\.\d+)?[KkMm]?)<', container)
-                    
+                    # Find view count - can be "15K", "3,529", "272K", etc
                     views = 0
-                    for m in view_matches:
+                    
+                    # Pattern 1: Numbers with K/M suffix (15K, 17.3K, 1.2M)
+                    km_matches = re.findall(r'(\d+(?:\.\d+)?[KkMm])', reel_text)
+                    for m in km_matches:
                         try:
                             v = self._parse_count(m)
                             if v > views:
                                 views = v
                         except:
                             pass
+                    
+                    # Pattern 2: Numbers with commas (3,529)
+                    comma_matches = re.findall(r'(\d{1,3}(?:,\d{3})+)', reel_text)
+                    for m in comma_matches:
+                        try:
+                            v = self._parse_count(m)
+                            if v > views:
+                                views = v
+                        except:
+                            pass
+                    
+                    # Pattern 3: Plain numbers if no other match
+                    if views == 0:
+                        plain_matches = re.findall(r'(\d+)', reel_text)
+                        for m in plain_matches:
+                            try:
+                                v = int(m)
+                                if v > views and v > 10:  # Skip tiny numbers like likes/comments
+                                    views = v
+                            except:
+                                pass
                     
                     if views > 0:
                         views_map[shortcode] = views
