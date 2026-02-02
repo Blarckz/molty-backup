@@ -48,7 +48,7 @@
         "ttl": "1h"
       },
       "compaction": {
-        "mode": "safeguard"
+        "mode": "auto"
       },
       "heartbeat": {
         "every": "30m"

@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770033600266,
+    "updatedAt": 1770036599990,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -206,15 +206,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 2,
-    "inputTokens": 8,
-    "outputTokens": 147,
-    "totalTokens": 52531,
+    "inputTokens": 10,
+    "outputTokens": 62,
+    "totalTokens": 117957,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770033460242,
+      "generatedAt": 1770036593437,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 30259,
+        "chars": 29943,
         "projectContextChars": 17199,
-        "nonProjectContextChars": 13060
+        "nonProjectContextChars": 12744
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
