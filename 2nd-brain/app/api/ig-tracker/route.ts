@@ -135,6 +135,25 @@ export async function GET() {
         }
       }
 
+      // Get total views from latest (stored as total_views, not total_views_recent)
+      const totalViews = (latest as any).total_views || latest.total_views_recent || 0;
+      const views24h = (latest as any).views_24h || 0;
+      
+      // Enrich recent_posts with data from posts_history if available
+      const enrichedPosts = recentPosts.slice(0, 10).map((post: any) => {
+        const postHistory = data.posts_history?.[post.id];
+        if (postHistory?.snapshots?.length) {
+          const latestSnapshot = postHistory.snapshots[postHistory.snapshots.length - 1];
+          return {
+            ...post,
+            views: latestSnapshot.views || post.views || 0,
+            likes: latestSnapshot.likes || post.likes || 0,
+            comments: latestSnapshot.comments || post.comments || 0,
+          };
+        }
+        return post;
+      });
+
       return {
         username,
         followers: latest.followers || 0,
@@ -145,7 +164,8 @@ export async function GET() {
         avg_likes: latest.avg_likes || 0,
         avg_comments: latest.avg_comments || 0,
         avg_views: latest.avg_views || 0,
-        total_views_recent: latest.total_views_recent || 0,
+        total_views_recent: totalViews,
+        views_24h: views24h,
         engagement_rate: latest.engagement_rate || 0,
         bio: latest.bio,
         is_private: latest.is_private,
@@ -154,7 +174,12 @@ export async function GET() {
         growth_24h: growth24h,
         growth_7d: growth7d,
         history: history.slice(-30),
-        recent_posts: recentPosts.slice(0, 5)
+        recent_posts: enrichedPosts,
+        latest: {
+          total_views: totalViews,
+          views_24h: views24h,
+          last_browser_check: (latest as any).last_browser_check
+        }
       };
     });
 
@@ -162,9 +187,10 @@ export async function GET() {
     accounts.sort((a, b) => b.followers - a.followers);
 
     // Calculate summary
-    const totalFollowers = accounts.reduce((sum, a) => sum + (a.followers || 0), 0);
+    const summaryTotalFollowers = accounts.reduce((sum, a) => sum + (a.followers || 0), 0);
     const totalGrowth24h = accounts.reduce((sum, a) => sum + (a.growth_24h || 0), 0);
-    const totalViews = accounts.reduce((sum, a) => sum + (a.total_views_recent || 0), 0);
+    const summaryTotalViews = accounts.reduce((sum, a) => sum + (a.total_views_recent || 0), 0);
+    const summaryViews24h = accounts.reduce((sum, a) => sum + (a.views_24h || 0), 0);
     const totalPosts24h = accounts.reduce((sum, a) => sum + (a.posts_24h || 0), 0);
     const totalPosts7d = accounts.reduce((sum, a) => sum + (a.posts_7d || 0), 0);
     const avgEngagement = accounts.length > 0
@@ -209,11 +235,12 @@ export async function GET() {
       tracked_count: accountsList.length,
       summary: {
         total_accounts: accounts.length,
-        total_followers: totalFollowers,
+        total_followers: summaryTotalFollowers,
         growth_24h: totalGrowth24h,
         avg_engagement: Math.round(avgEngagement * 100) / 100,
         avg_views: Math.round(avgViews),
-        total_views_recent: totalViews,
+        total_views_recent: summaryTotalViews,
+        views_24h: summaryViews24h,
         posts_24h: totalPosts24h,
         posts_7d: totalPosts7d
       },

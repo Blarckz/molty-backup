@@ -13,13 +13,15 @@ export async function GET() {
     let processorPid = null;
     
     try {
-      const { stdout } = await execAsync('pgrep -f "job_processor.py" || true');
+      // Use ps + grep to avoid pgrep matching itself
+      const { stdout } = await execAsync('ps aux | grep "[j]ob_processor.py" | head -1 || true');
       if (stdout.trim()) {
         processorRunning = true;
-        processorPid = stdout.trim().split('\n')[0];
+        const parts = stdout.trim().split(/\s+/);
+        processorPid = parts[1]; // PID is second column
       }
     } catch (e) {
-      // pgrep not found or no process
+      // ps/grep not found or no process
     }
     
     // Check for screen session
