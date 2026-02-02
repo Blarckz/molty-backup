@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory
 
-*Last updated: 2026-02-01*
+*Last updated: 2026-02-02*
 
 ## Petar (The Human)
 
@@ -142,6 +142,15 @@
 - Instagram DOM changes frequently - always use multiple selector fallbacks
 - Log files with nohup may not flush - check data files directly to verify scraping works
 - Tracker script: `2nd-brain/scripts/ig-browser-tracker.py` (Playwright-based)
+
+### Night Build Session (2026-02-02)
+- **Shipped ~5,500 lines in one night** - 18 new pages/endpoints
+- Dashboard suite: Health, Leaderboard, Insights, Trends, Reports, Settings
+- Mobile: Bottom nav added to layout, responsive design
+- bird CLI works reliably for Twitter watchlist scraping
+- Tracker state file is more reliable than logs for status checks (Python buffering)
+- When tracker gets stuck: kill and restart, will auto-resume from state file
+- Milestone alerts: Queue to file, poll via API, Telegram pickup via cron
 
 ## Pending / Queue
 
