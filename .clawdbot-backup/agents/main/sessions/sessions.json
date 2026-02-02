@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "69066d05-4db3-4262-aa1b-2d8afd44cb32",
-    "updatedAt": 1769986774052,
+    "updatedAt": 1769990213604,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "label": "rope28",
+      "provider": "heartbeat",
+      "from": "rope28",
+      "to": "rope28",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -206,15 +206,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 2,
-    "inputTokens": 8,
-    "outputTokens": 235,
-    "totalTokens": 149827,
+    "inputTokens": 10,
+    "outputTokens": 700,
+    "totalTokens": 159598,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1769986727455,
+      "generatedAt": 1769986878978,
       "sessionId": "69066d05-4db3-4262-aa1b-2d8afd44cb32",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -510,7 +510,7 @@
     "lastAccountId": "default",
     "memoryFlushAt": 1769964640935,
     "memoryFlushCompactionCount": 1,
-    "lastHeartbeatText": "Tracker restarted fresh with new code. Running at 22:54:23 UTC. The new metadata (url, caption, posted_at, thumbnail) will appear when the next account is checked. Currently at position 13/19, next check in ~18-20 min. Will capture: - `url` - direct link - `caption` - post text - `posted_at` - post date - `thumbnail` - screenshot - `views`, `likes` - engagement Tracker running overnight. Full metadata for all accounts after one complete cycle (~6-7h).",
-    "lastHeartbeatSentAt": 1769986328239
+    "lastHeartbeatText": "⚠️ Agent failed before reply: No available auth profile for anthropic (all in cooldown or unavailable).\nLogs: clawdbot logs --follow",
+    "lastHeartbeatSentAt": 1769988413582
   }
 }
