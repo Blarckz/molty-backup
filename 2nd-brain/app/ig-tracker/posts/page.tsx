@@ -373,7 +373,7 @@ export default function PostsGridPage() {
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-2 pt-6">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-white font-medium">👁 {formatNumber(post.views || 0)}</span>
-                    <span className="text-gray-400">❤️ {formatNumber(post.likes || 0)}</span>
+                    <span className="text-gray-400">{post.posted_at ? formatDate(post.posted_at) : `❤️ ${formatNumber(post.likes || 0)}`}</span>
                   </div>
                 </div>
               </div>

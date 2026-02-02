@@ -137,7 +137,20 @@ export async function GET() {
 
       return {
         username,
-        ...latest,
+        followers: latest.followers || 0,
+        following: latest.following || 0,
+        posts: latest.posts || 0,
+        posts_24h: latest.posts_24h || 0,
+        posts_7d: latest.posts_7d || 0,
+        avg_likes: latest.avg_likes || 0,
+        avg_comments: latest.avg_comments || 0,
+        avg_views: latest.avg_views || 0,
+        total_views_recent: latest.total_views_recent || 0,
+        engagement_rate: latest.engagement_rate || 0,
+        bio: latest.bio,
+        is_private: latest.is_private,
+        is_verified: latest.is_verified,
+        error: latest.error,
         growth_24h: growth24h,
         growth_7d: growth7d,
         history: history.slice(-30),
@@ -146,7 +159,7 @@ export async function GET() {
     });
 
     // Sort by followers descending
-    accounts.sort((a, b) => (b.followers || 0) - (a.followers || 0));
+    accounts.sort((a, b) => b.followers - a.followers);
 
     // Calculate summary
     const totalFollowers = accounts.reduce((sum, a) => sum + (a.followers || 0), 0);

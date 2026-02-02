@@ -37,8 +37,8 @@ FOLLOWER_MILESTONES = [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
 VIEW_MILESTONES = [1000, 5000, 10000, 25000, 50000, 100000, 500000, 1000000]
 
 # Timing (in seconds)
-MIN_CHECK_INTERVAL = 18 * 60  # 18 min
-MAX_CHECK_INTERVAL = 22 * 60  # 22 min
+MIN_CHECK_INTERVAL = 5 * 60  # 5 min
+MAX_CHECK_INTERVAL = 8 * 60  # 8 min
 ACTION_DELAY_MIN = 1.5
 ACTION_DELAY_MAX = 4.0
 SCROLL_DELAY_MIN = 0.5
@@ -350,6 +350,20 @@ class InstagramScraper:
             # Extract recent posts if not private
             if not stats['is_private']:
                 stats['recent_posts'] = self.extract_posts(username=username)
+                
+                # Get view counts from the reels grid page (more reliable)
+                views_map = self.extract_views_from_reels_page(username)
+                
+                # Merge views into posts
+                for post in stats['recent_posts']:
+                    if post['id'] in views_map:
+                        post['views'] = views_map[post['id']]
+                        post['type'] = 'video'  # If it has views, it's a reel/video
+                
+                # Calculate total views
+                total_views = sum(p.get('views', 0) for p in stats['recent_posts'])
+                stats['total_views'] = total_views
+                log(f"    Total views: {total_views:,}")
             else:
                 stats['recent_posts'] = []
             
@@ -361,7 +375,76 @@ class InstagramScraper:
             self.page.screenshot(path=str(screenshot_path))
             return {"error": f"Parse error: {str(e)[:50]}"}
     
-    def extract_posts(self, max_posts: int = 100, username: str = "") -> List[Dict]:
+    def extract_views_from_reels_page(self, username: str) -> Dict[str, int]:
+        """Extract view counts from the /username/reels/ page grid."""
+        views_map = {}
+        
+        try:
+            # Go to reels tab
+            reels_url = f"https://www.instagram.com/{username}/reels/"
+            self.page.goto(reels_url, wait_until="domcontentloaded", timeout=20000)
+            random_delay(2, 3)
+            
+            # Close any popups
+            try:
+                self.page.keyboard.press("Escape")
+                time.sleep(0.5)
+            except:
+                pass
+            
+            # Scroll to load more reels
+            for _ in range(5):
+                self.human.human_scroll("down", 1000)
+                random_delay(0.5, 1)
+            
+            # Find all reel links
+            reels = self.page.query_selector_all('a[href*="/reel/"]')
+            
+            for reel in reels:
+                try:
+                    href = reel.get_attribute('href')
+                    shortcode_match = re.search(r'/reel/([^/]+)', href)
+                    if not shortcode_match:
+                        continue
+                    shortcode = shortcode_match.group(1)
+                    
+                    # Get container HTML to find view count
+                    container = reel.evaluate('el => el.closest("div")?.parentElement?.innerHTML || ""')
+                    
+                    # Find view count (number with K/M)
+                    view_matches = re.findall(r'>(\d+(?:,\d+)*(?:\.\d+)?[KkMm]?)<', container)
+                    
+                    views = 0
+                    for m in view_matches:
+                        try:
+                            v = self._parse_count(m)
+                            if v > views:
+                                views = v
+                        except:
+                            pass
+                    
+                    if views > 0:
+                        views_map[shortcode] = views
+                except:
+                    continue
+            
+            log(f"    Extracted views for {len(views_map)} reels from grid")
+        except Exception as e:
+            log(f"    ⚠️ Could not get views from reels page: {str(e)[:50]}")
+        
+        return views_map
+    
+    def _parse_count(self, s: str) -> int:
+        """Convert 15.4K to 15400, 255K to 255000, 1.2M to 1200000."""
+        s = s.strip().upper()
+        if 'M' in s:
+            return int(float(s.replace('M', '').replace(',', '')) * 1000000)
+        elif 'K' in s:
+            return int(float(s.replace('K', '').replace(',', '')) * 1000)
+        else:
+            return int(s.replace(',', ''))
+    
+    def extract_posts(self, max_posts: int = 50, username: str = "") -> List[Dict]:
         """Extract ALL posts from profile page by scrolling."""
         posts = []
         seen_shortcodes = set()
@@ -370,11 +453,11 @@ class InstagramScraper:
         # Scroll to load all posts (up to max_posts)
         last_count = 0
         scroll_attempts = 0
-        max_scroll_attempts = 20  # Safety limit
+        max_scroll_attempts = 50  # More scrolls for full history
         
         while scroll_attempts < max_scroll_attempts:
-            # Find all post links currently loaded
-            post_links = self.page.query_selector_all('a[href*="/p/"]')
+            # Find all post links - both /p/ (posts) and /reel/ (reels)
+            post_links = self.page.query_selector_all('a[href*="/p/"], a[href*="/reel/"]')
             
             for link in post_links:
                 try:
@@ -382,7 +465,8 @@ class InstagramScraper:
                     if not href:
                         continue
                     
-                    match = re.search(r'/p/([A-Za-z0-9_-]+)/', href)
+                    # Match both /p/ and /reel/ URLs
+                    match = re.search(r'/(?:p|reel)/([A-Za-z0-9_-]+)/', href)
                     if not match:
                         continue
                     
@@ -392,20 +476,35 @@ class InstagramScraper:
                     
                     seen_shortcodes.add(shortcode)
                     
+                    # Determine type from URL
+                    is_reel = '/reel/' in href
+                    
                     post_data = {
                         'id': shortcode,
-                        'type': 'image',
+                        'type': 'video' if is_reel else 'image',
                         'likes': 0,
                         'comments': 0,
                         'views': 0,
                     }
                     
-                    # Check if it's a video
-                    parent = link.query_selector('xpath=..')
-                    if parent:
-                        video_icon = parent.query_selector('svg[aria-label*="video"], svg[aria-label*="Reel"]')
-                        if video_icon:
-                            post_data['type'] = 'video'
+                    # Also check for video icon in grid (for non-reel videos)
+                    if not is_reel:
+                        try:
+                            parent = link.query_selector('xpath=ancestor::div[contains(@class, "_a")]')
+                            if parent:
+                                # Look for any video/reel indicators
+                                video_indicators = parent.query_selector_all('svg, span[aria-label]')
+                                for indicator in video_indicators:
+                                    label = indicator.get_attribute('aria-label') or ''
+                                    if any(x in label.lower() for x in ['video', 'reel', 'clip']):
+                                        post_data['type'] = 'video'
+                                        break
+                                # Also check for play icon or views text
+                                inner_html = parent.inner_html().lower()
+                                if 'video' in inner_html or 'viewcount' in inner_html or 'play' in inner_html:
+                                    post_data['type'] = 'video'
+                        except:
+                            pass
                     
                     posts.append(post_data)
                     
@@ -419,48 +518,76 @@ class InstagramScraper:
             
             if len(posts) == last_count:
                 scroll_attempts += 1
-                if scroll_attempts >= 3:  # No new posts after 3 scrolls = end of feed
+                if scroll_attempts >= 5:  # More attempts before giving up
                     break
             else:
                 scroll_attempts = 0  # Reset if we found new posts
                 last_count = len(posts)
             
-            # Scroll down to load more
-            self.human.human_scroll("down", 800)
-            random_delay(1, 2)
+            # Scroll down more aggressively to load more
+            self.human.human_scroll("down", 1500)
+            random_delay(0.8, 1.5)
         
-        log(f"    Found {len(posts)} total posts")
+        log(f"    Found {len(posts)} total posts ({len([p for p in posts if p['type'] == 'video'])} videos)")
         
-        # Get views for ALL video posts (with thumbnails)
-        video_posts = [p for p in posts if p['type'] == 'video']
+        # Enrich top 12 videos with thumbnails, dates, and captions
+        video_posts = [p for p in posts if p['type'] == 'video'][:12]
         if video_posts:
             posts = self.enrich_video_views(posts, video_posts, username=self._current_username)
         
         return posts
     
     def enrich_video_views(self, all_posts: List[Dict], video_posts: List[Dict], username: str = "") -> List[Dict]:
-        """Visit ALL video posts to get views, thumbnails, captions, and metadata."""
-        log(f"    Fetching data for {len(video_posts)} videos...")
+        """Visit video posts to get views, thumbnails, captions, and metadata."""
+        # Already limited by caller - just log
+        log(f"    Enriching {len(video_posts)} videos with thumbnails & dates...")
         
         # Create a map for quick lookup
         post_map = {p['id']: p for p in all_posts}
         
         for i, post in enumerate(video_posts):
             try:
-                post_url = f"https://www.instagram.com/p/{post['id']}/"
-                self.page.goto(post_url, wait_until="domcontentloaded")
-                random_delay(1.5, 2.5)
+                if (i + 1) % 5 == 0:
+                    log(f"    ... checked {i + 1}/{len(video_posts)} videos")
+                
+                # Try /reel/ first (most videos are reels), fallback to /p/
+                post_id = post['id']
+                post_url = f"https://www.instagram.com/reel/{post_id}/"
+                self.page.goto(post_url, wait_until="domcontentloaded", timeout=15000)
+                random_delay(1, 2)
+                
+                # If redirected to /p/, that's fine - it's the same content
+                current_url = self.page.url
                 
                 content = self.page.content()
                 p = post_map[post['id']]
                 
-                # Store the direct link
-                p['url'] = post_url
+                # Store the actual URL (might be /p/ or /reel/)
+                p['url'] = current_url
                 
-                # Try to find views
-                views_match = re.search(r'([\d,]+)\s*views?', content, re.I)
+                # Try multiple patterns to find views
+                views = 0
+                # Pattern 1: "X views" or "X,XXX views"
+                views_match = re.search(r'([\d,\.]+)\s*views?', content, re.I)
                 if views_match:
-                    p['views'] = int(views_match.group(1).replace(',', ''))
+                    views = int(views_match.group(1).replace(',', '').replace('.', ''))
+                # Pattern 2: "viewCount":"X" in JSON/script
+                if views == 0:
+                    json_match = re.search(r'"viewCount"[:\s]*["\']?(\d+)', content)
+                    if json_match:
+                        views = int(json_match.group(1))
+                # Pattern 3: "video_view_count":X
+                if views == 0:
+                    json_match2 = re.search(r'video_view_count["\s:]+(\d+)', content)
+                    if json_match2:
+                        views = int(json_match2.group(1))
+                # Pattern 4: plays count
+                if views == 0:
+                    plays_match = re.search(r'([\d,]+)\s*plays?', content, re.I)
+                    if plays_match:
+                        views = int(plays_match.group(1).replace(',', ''))
+                
+                p['views'] = views
                 
                 # Also grab likes if available
                 likes_match = re.search(r'([\d,]+)\s*likes?', content, re.I)
@@ -509,6 +636,7 @@ class InstagramScraper:
                     log(f"    ... checked {i + 1}/{len(video_posts)} videos")
                 
             except Exception as e:
+                log(f"    ⚠️ Error on video {i+1}: {str(e)[:50]}")
                 continue
         
         total_views = sum(p.get('views', 0) for p in all_posts if p['type'] == 'video')
@@ -609,10 +737,9 @@ def cmd_run(headed: bool = False):
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         )
         
-        # Inject cookies from file
-        log("Loading cookies...")
-        if not load_and_inject_cookies(context):
-            log("⚠️ No cookies file found. Set cookies via dashboard or send them.")
+        # Skip cookie injection - persistent context already has session from --login
+        # Old code was overwriting fresh login with stale cookies.json
+        log("Using persistent browser session...")
         
         page = context.new_page()
         scraper = InstagramScraper(page)

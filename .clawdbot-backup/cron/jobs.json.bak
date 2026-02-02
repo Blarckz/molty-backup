@@ -109,7 +109,7 @@
       "name": "Construction Alerts",
       "enabled": true,
       "createdAtMs": 1769754643804,
-      "updatedAtMs": 1769925600000,
+      "updatedAtMs": 1770012000000,
       "schedule": {
         "kind": "cron",
         "expr": "0 7 * * *",
@@ -122,10 +122,10 @@
         "text": "Run: cd ~/clawd/2nd-brain && node scripts/construction-alerts.js — if output has alerts, summarize and send to Petar. If OK, stay silent."
       },
       "state": {
-        "nextRunAtMs": 1770012000000,
-        "lastRunAtMs": 1769925600000,
+        "nextRunAtMs": 1770098400000,
+        "lastRunAtMs": 1770012000000,
         "lastStatus": "ok",
-        "lastDurationMs": 18281
+        "lastDurationMs": 18951
       }
     },
     {
@@ -182,7 +182,7 @@
       "name": "IG Tracker",
       "enabled": true,
       "createdAtMs": 1769963559739,
-      "updatedAtMs": 1769990400001,
+      "updatedAtMs": 1770012000000,
       "schedule": {
         "kind": "cron",
         "expr": "0 */6 * * *",
@@ -195,10 +195,10 @@
         "text": "Run IG tracker v2: cd ~/clawd && source .venv/bin/activate && python scripts/ig-tracker-v2.py --run"
       },
       "state": {
-        "nextRunAtMs": 1770012000000,
-        "lastRunAtMs": 1769990400001,
+        "nextRunAtMs": 1770033600000,
+        "lastRunAtMs": 1770012018953,
         "lastStatus": "ok",
-        "lastDurationMs": 16
+        "lastDurationMs": 0
       }
     },
     {

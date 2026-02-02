@@ -7,10 +7,10 @@ const THUMBNAILS_DIR = join(homedir(), '.clawdbot', 'ig-tracker', 'thumbnails');
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { filename: string } }
+  { params }: { params: Promise<{ filename: string }> }
 ) {
   try {
-    const filename = params.filename;
+    const { filename } = await params;
     
     // Security: only allow jpg/png files, no path traversal
     if (!filename.match(/^[\w\-_.]+\.(jpg|jpeg|png)$/i)) {
