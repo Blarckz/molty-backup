@@ -24,7 +24,7 @@ from playwright.sync_api import sync_playwright, Page, BrowserContext
 
 # Paths
 DATA_DIR = Path.home() / ".clawdbot" / "ig-tracker"
-BROWSER_PROFILE = DATA_DIR / "browser-profile"
+BROWSER_PROFILE = Path.home() / ".clawdbot" / "ig-tracker-profile"  # Dedicated tracker profile
 ACCOUNTS_FILE = DATA_DIR / "accounts.json"
 DATA_FILE = DATA_DIR / "data-v2.json"
 STATE_FILE = DATA_DIR / "browser-state.json"
