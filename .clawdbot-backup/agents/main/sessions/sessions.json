@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770030001761,
+    "updatedAt": 1770033600266,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "label": "rope28",
+      "provider": "heartbeat",
+      "from": "rope28",
+      "to": "rope28",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -206,15 +206,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 2,
-    "inputTokens": 10,
-    "outputTokens": 313,
-    "totalTokens": 158900,
+    "inputTokens": 8,
+    "outputTokens": 147,
+    "totalTokens": 52531,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770029280456,
+      "generatedAt": 1770033460242,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 29943,
+        "chars": 30259,
         "projectContextChars": 17199,
-        "nonProjectContextChars": 12744
+        "nonProjectContextChars": 13060
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
