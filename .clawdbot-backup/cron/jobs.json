@@ -57,7 +57,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718162406,
-      "updatedAtMs": 1770010575921,
+      "updatedAtMs": 1770066000004,
       "schedule": {
         "kind": "cron",
         "expr": "0 21 * * *",
@@ -70,11 +70,10 @@
         "text": "Shutdown Routine (22:00 CET). Quick review: what shipped, what's blocked, tomorrow's top 3. Use message tool with target=575019323 to send to Petar."
       },
       "state": {
-        "nextRunAtMs": 1770066000000,
-        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\".",
-        "lastRunAtMs": 1769979600000,
-        "lastStatus": "error",
-        "lastDurationMs": 12751
+        "nextRunAtMs": 1770152400000,
+        "lastRunAtMs": 1770066000004,
+        "lastStatus": "ok",
+        "lastDurationMs": 10919
       }
     },
     {
