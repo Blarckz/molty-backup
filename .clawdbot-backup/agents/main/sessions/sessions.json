@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770062349760,
+    "updatedAt": 1770066000038,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -206,15 +206,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 4,
-    "inputTokens": 10,
-    "outputTokens": 59,
-    "totalTokens": 54691,
+    "inputTokens": 8,
+    "outputTokens": 179,
+    "totalTokens": 128746,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770062345859,
+      "generatedAt": 1770065966248,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 29943,
+        "chars": 30259,
         "projectContextChars": 17199,
-        "nonProjectContextChars": 12744
+        "nonProjectContextChars": 13060
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -508,8 +508,8 @@
     },
     "lastChannel": "telegram",
     "lastAccountId": "default",
-    "lastHeartbeatText": "Instagram only loading ~40 posts despite extensive scrolling. Profile says 150 but won't load them all. Possible issues: 1. **Tracker session rate limited** - too many requests today 2. **Instagram blocking automation** - detecting headless browser 3. **Posts actually hidden/archived** Can you quickly scroll nolakender on your phone and count roughly how many posts load? If you can load 100+ manually but we can't automated, the session needs a fresh login.",
-    "lastHeartbeatSentAt": 1770060622601,
+    "lastHeartbeatText": "*(Instaloader running in background)*\n\nBack to you - waiting on your answer: **Would you try 5 phones for a week to test?**",
+    "lastHeartbeatSentAt": 1770065520261,
     "memoryFlushAt": 1770061283421,
     "memoryFlushCompactionCount": 4
   }

@@ -223,6 +223,30 @@
         "lastStatus": "ok",
         "lastDurationMs": 10
       }
+    },
+    {
+      "id": "b5ab2dff-af69-4e96-b5dc-f2184ca01535",
+      "agentId": "main",
+      "name": "instaloader-nolakender",
+      "enabled": true,
+      "createdAtMs": 1770063872081,
+      "updatedAtMs": 1770065520001,
+      "schedule": {
+        "expr": "52 20 2 2 *",
+        "kind": "cron"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Reminder: Run Instaloader to get ALL nolakender views - rate limit cleared now."
+      },
+      "state": {
+        "nextRunAtMs": 1801601520000,
+        "lastRunAtMs": 1770065520001,
+        "lastStatus": "ok",
+        "lastDurationMs": 10
+      }
     }
   ]
 }

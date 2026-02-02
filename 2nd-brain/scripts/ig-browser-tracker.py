@@ -24,7 +24,12 @@ from playwright.sync_api import sync_playwright, Page, BrowserContext
 
 # Paths
 DATA_DIR = Path.home() / ".clawdbot" / "ig-tracker"
-BROWSER_PROFILE = Path.home() / ".clawdbot" / "ig-tracker-profile"  # Dedicated tracker profile
+# Dual profiles for load splitting - alternate to avoid rate limits
+BROWSER_PROFILES = [
+    Path.home() / ".clawdbot" / "ig-tracker-profile-1",
+    Path.home() / ".clawdbot" / "ig-tracker-profile-2",
+]
+BROWSER_PROFILE = BROWSER_PROFILES[0]  # Default, will alternate in tracker loop
 ACCOUNTS_FILE = DATA_DIR / "accounts.json"
 DATA_FILE = DATA_DIR / "data-v2.json"
 STATE_FILE = DATA_DIR / "browser-state.json"
@@ -753,7 +758,7 @@ def load_and_inject_cookies(context) -> bool:
 
 
 def cmd_run(headed: bool = False):
-    """Main tracking loop."""
+    """Main tracking loop with dual-profile load splitting."""
     ensure_dirs()
     
     accounts = load_accounts()
@@ -764,8 +769,10 @@ def cmd_run(headed: bool = False):
     log(f"Starting IG Browser Tracker")
     log(f"Tracking {len(accounts)} accounts, ~20 min intervals")
     log(f"Mode: {'Headed' if headed else 'Headless'}")
+    log(f"Using {len(BROWSER_PROFILES)} profiles for load splitting")
     
     state = load_state()
+    profile_index = state.get("profile_index", 0)
     
     # Reset daily counter if new day
     today = datetime.now().strftime("%Y-%m-%d")
@@ -774,8 +781,12 @@ def cmd_run(headed: bool = False):
         state["today_date"] = today
     
     with sync_playwright() as p:
+        # Alternate between profiles
+        current_profile = BROWSER_PROFILES[profile_index % len(BROWSER_PROFILES)]
+        log(f"Using profile {profile_index % len(BROWSER_PROFILES) + 1}: {current_profile.name}")
+        
         context = p.chromium.launch_persistent_context(
-            str(BROWSER_PROFILE),
+            str(current_profile),
             headless=not headed,
             viewport={"width": 1280, "height": 720},
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -961,9 +972,16 @@ def cmd_run(headed: bool = False):
                     save_data(data)
                 
                 # Update state
-                state["queue_position"] = (queue_pos + 1) % len(accounts)
+                new_pos = (queue_pos + 1) % len(accounts)
+                state["queue_position"] = new_pos
                 state["checks_today"] = state.get("checks_today", 0) + 1
                 state["last_check"] = time.time()
+                
+                # Switch profile after completing a full cycle
+                if new_pos == 0 and len(BROWSER_PROFILES) > 1:
+                    state["profile_index"] = (state.get("profile_index", 0) + 1) % len(BROWSER_PROFILES)
+                    log(f"Cycle complete - will use profile {state['profile_index'] + 1} next restart")
+                
                 save_state(state)
                 
                 # Wait for next check
