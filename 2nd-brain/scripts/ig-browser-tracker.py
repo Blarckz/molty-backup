@@ -279,7 +279,7 @@ class InstagramScraper:
         
         return None
     
-    def extract_profile_stats(self, username: str) -> Optional[Dict]:
+    def extract_profile_stats(self, username: str, deep_scan: bool = False) -> Optional[Dict]:
         """Navigate to profile and extract stats."""
         log(f"  Visiting @{username}...")
         
@@ -356,7 +356,7 @@ class InstagramScraper:
                 stats['recent_posts'] = self.extract_posts(username=username)
                 
                 # Get view counts from the reels grid page (more reliable)
-                views_map = self.extract_views_from_reels_page(username)
+                views_map = self.extract_views_from_reels_page(username, deep_scan=deep_scan)
                 
                 # Merge views into posts
                 for post in stats['recent_posts']:
@@ -379,8 +379,14 @@ class InstagramScraper:
             self.page.screenshot(path=str(screenshot_path))
             return {"error": f"Parse error: {str(e)[:50]}"}
     
-    def extract_views_from_reels_page(self, username: str) -> Dict[str, int]:
-        """Extract view counts from the /username/reels/ page grid."""
+    def extract_views_from_reels_page(self, username: str, deep_scan: bool = False) -> Dict[str, int]:
+        """Extract view counts from the /username/reels/ page grid.
+        
+        Args:
+            username: Instagram username
+            deep_scan: If True, scroll through ALL reels (slower but complete)
+                      If False, only get latest ~21 reels (faster)
+        """
         views_map = {}
         
         try:
@@ -396,10 +402,32 @@ class InstagramScraper:
             except:
                 pass
             
-            # Scroll to load more reels
-            for _ in range(5):
-                self.human.human_scroll("down", 1000)
-                random_delay(0.5, 1)
+            if deep_scan:
+                # Deep scan: scroll until no new content
+                log(f"    🔍 Deep scan - loading all reels...")
+                last_count = 0
+                no_change_count = 0
+                max_no_change = 5  # Stop after 5 scrolls with no new content
+                
+                while no_change_count < max_no_change:
+                    self.human.human_scroll("down", 1500)
+                    random_delay(1, 2)
+                    
+                    current_reels = self.page.query_selector_all('a[href*="/reel/"]')
+                    current_count = len(current_reels)
+                    
+                    if current_count == last_count:
+                        no_change_count += 1
+                    else:
+                        no_change_count = 0
+                        last_count = current_count
+                
+                log(f"    📊 Deep scan found {last_count} reels")
+            else:
+                # Quick scan: just get latest ~21 reels (3 rows)
+                for _ in range(3):
+                    self.human.human_scroll("down", 800)
+                    random_delay(0.5, 1)
             
             # Find all reel links
             reels = self.page.query_selector_all('a[href*="/reel/"]')
@@ -776,12 +804,30 @@ def cmd_run(headed: bool = False):
                 
                 log(f"[{queue_pos + 1}/{len(accounts)}] Checking @{username}")
                 
+                # Decide if we need a deep scan (once per day per account)
+                do_deep_scan = False
+                acc_data = data.get("accounts", {}).get(username, {})
+                last_deep = acc_data.get("last_deep_scan")
+                
+                if last_deep:
+                    try:
+                        last_deep_time = datetime.fromisoformat(last_deep.replace("Z", "+00:00"))
+                        hours_since_deep = (datetime.now(timezone.utc) - last_deep_time).total_seconds() / 3600
+                        do_deep_scan = hours_since_deep >= 24
+                    except:
+                        do_deep_scan = True
+                else:
+                    do_deep_scan = True  # Never done deep scan
+                
+                if do_deep_scan:
+                    log(f"    📊 Performing daily deep scan...")
+                
                 # Maybe browse feed first (30% chance)
                 if random.random() > 0.7:
                     scraper.human.browse_feed(duration_sec=random.randint(15, 30))
                 
                 # Scrape the account
-                result = scraper.extract_profile_stats(username)
+                result = scraper.extract_profile_stats(username, deep_scan=do_deep_scan)
                 
                 if result:
                     # Check for challenges
@@ -807,6 +853,11 @@ def cmd_run(headed: bool = False):
                         posts = result.pop("recent_posts", [])
                         acc["latest"] = result
                         acc["latest"]["last_browser_check"] = datetime.now(timezone.utc).isoformat()
+                        
+                        # Record deep scan time if we did one
+                        if do_deep_scan:
+                            acc["last_deep_scan"] = datetime.now(timezone.utc).isoformat()
+                            log(f"    ✅ Deep scan complete")
                         
                         # Calculate engagement if we have post data
                         if posts and result.get("followers", 0) > 0:

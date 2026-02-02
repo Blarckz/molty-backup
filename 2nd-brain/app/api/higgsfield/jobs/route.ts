@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readFile, writeFile, mkdir } from 'fs/promises';
 import { existsSync } from 'fs';
+import { spawn, exec } from 'child_process';
 import path from 'path';
+
+const PIPELINE_DIR = '/home/petar/higgsfield-pipeline';
 
 const DATA_DIR = '/home/petar/higgsfield-pipeline/data';
 const JOBS_FILE = path.join(DATA_DIR, 'jobs.json');
@@ -86,6 +89,52 @@ export async function updateJob(id: string, updates: Partial<HiggsfieldJob>): Pr
   return jobs[idx];
 }
 
+// Trigger background processing (runs queue processor if not already running)
+function triggerProcessing() {
+  // Check if queue processor is running, start if not
+  exec('pgrep -f "process_queued.py"', (error) => {
+    if (error) {
+      // Not running, start it
+      console.log('[Higgsfield] Starting queue processor...');
+      const proc = spawn('python3', ['process_queued.py'], {
+        cwd: PIPELINE_DIR,
+        detached: true,
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
+      
+      proc.stdout?.on('data', (data) => {
+        console.log(`[Queue] ${data.toString().trim()}`);
+      });
+      
+      proc.stderr?.on('data', (data) => {
+        console.error(`[Queue Error] ${data.toString().trim()}`);
+      });
+      
+      proc.unref();
+    } else {
+      console.log('[Higgsfield] Queue processor already running');
+    }
+  });
+  
+  // Also check job processor
+  exec('pgrep -f "job_processor.py"', (error) => {
+    if (error) {
+      console.log('[Higgsfield] Starting job processor...');
+      const proc = spawn('python3', ['job_processor.py'], {
+        cwd: PIPELINE_DIR,
+        detached: true,
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
+      
+      proc.stdout?.on('data', (data) => {
+        console.log(`[Nano] ${data.toString().trim()}`);
+      });
+      
+      proc.unref();
+    }
+  });
+}
+
 // Extract shortcode from Instagram URL
 function extractShortcode(url: string): string | null {
   // Handle various Instagram URL formats
@@ -151,6 +200,9 @@ export async function POST(request: NextRequest) {
     
     jobs.unshift(newJob);
     await saveJobs(jobs);
+    
+    // Trigger background processing immediately
+    triggerProcessing();
     
     return NextResponse.json({ job: newJob });
   } catch (error) {

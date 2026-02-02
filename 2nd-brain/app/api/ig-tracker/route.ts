@@ -3,53 +3,39 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import os from 'os';
 
-const DATA_FILE = path.join(os.homedir(), '.clawdbot', 'ig-tracker', 'data.json');
 const DATA_FILE_V2 = path.join(os.homedir(), '.clawdbot', 'ig-tracker', 'data-v2.json');
 const ACCOUNTS_FILE = path.join(os.homedir(), '.clawdbot', 'ig-tracker', 'accounts.json');
 
-interface AccountMetrics {
-  followers: number;
-  following: number;
-  posts: number;
-  posts_24h?: number;
-  posts_7d?: number;
-  avg_likes: number;
-  avg_comments: number;
-  avg_views?: number;
-  total_views_recent?: number;
-  engagement_rate: number;
-  bio?: string;
-  is_private?: boolean;
-  is_verified?: boolean;
-  error?: string;
+interface ViewSnapshot {
+  timestamp: string;
+  total_views: number;
+  post_views?: Record<string, number>;
 }
 
-interface PostStats {
+interface HistoryEntry {
+  timestamp: string;
+  followers: number;
+  engagement_rate?: number;
+  total_views?: number;
+  views_24h?: number;
+}
+
+interface RawPost {
   id: string;
   type: string;
-  taken_at: string;
+  url?: string;
   likes: number;
   comments: number;
   views: number;
-  caption: string;
-}
-
-interface AccountData {
-  latest?: AccountMetrics;
-  history?: Array<{
-    timestamp: string;
-    followers: number;
-    engagement_rate: number;
-    posts_24h?: number;
-    avg_views?: number;
-  }>;
-  recent_posts?: PostStats[];
+  thumbnail?: string;
+  caption?: string;
+  taken_at?: string;
 }
 
 interface PostHistoryEntry {
   username: string;
   type: string;
-  taken_at: string;
+  taken_at?: string;
   snapshots: Array<{
     timestamp: string;
     views: number;
@@ -58,194 +44,380 @@ interface PostHistoryEntry {
   }>;
 }
 
+interface RawAccountData {
+  latest?: {
+    followers: number;
+    following: number;
+    posts: number;
+    is_private?: boolean;
+    total_views?: number;
+    views_24h?: number;
+    avg_likes?: number;
+    avg_views?: number;
+    last_browser_check?: string;
+  };
+  history?: HistoryEntry[];
+  recent_posts?: RawPost[];
+  view_snapshots?: ViewSnapshot[];
+}
+
 interface TrackerData {
   last_updated?: string;
-  accounts: Record<string, AccountData>;
+  accounts: Record<string, RawAccountData>;
   posts_history?: Record<string, PostHistoryEntry>;
-  snapshots?: Array<{
-    timestamp: string;
-    metrics: Record<string, AccountMetrics>;
-  }>;
 }
 
 export async function GET() {
   try {
-    // Try v2 data first, fall back to v1
     let dataRaw: string;
-    let isV2 = false;
     
     try {
       await fs.access(DATA_FILE_V2);
       dataRaw = await fs.readFile(DATA_FILE_V2, 'utf-8');
-      isV2 = true;
     } catch {
-      try {
-        await fs.access(DATA_FILE);
-        dataRaw = await fs.readFile(DATA_FILE, 'utf-8');
-      } catch {
-        return NextResponse.json({
-          status: 'not_configured',
-          message: 'IG Tracker not configured. Run: python scripts/ig-tracker.py --login',
-          accounts: [],
-          summary: null
-        });
-      }
+      return NextResponse.json({
+        status: 'not_configured',
+        message: 'IG Tracker not configured',
+        accounts: [],
+        summary: null
+      });
     }
 
     const data: TrackerData = JSON.parse(dataRaw);
+    const now = Date.now();
+    const h24 = 24 * 60 * 60 * 1000;
+    const h7d = 7 * 24 * 60 * 60 * 1000;
 
     // Load accounts list
     let accountsList: string[] = [];
     try {
       const accountsRaw = await fs.readFile(ACCOUNTS_FILE, 'utf-8');
       accountsList = JSON.parse(accountsRaw);
-    } catch {
-      // No accounts file
-    }
+    } catch {}
 
-    // Build response
+    // Process each account
     const accounts = Object.entries(data.accounts || {}).map(([username, accData]) => {
-      const latest: AccountMetrics = accData.latest || {} as AccountMetrics;
+      const latest = accData.latest ?? {
+        followers: 0,
+        following: 0,
+        posts: 0,
+        total_views: 0,
+        views_24h: 0,
+        avg_likes: 0,
+        avg_views: 0
+      };
       const history = accData.history || [];
+      const viewSnapshots = accData.view_snapshots || [];
       const recentPosts = accData.recent_posts || [];
       
-      // Calculate 24h growth
-      let growth24h = 0;
-      if (history.length >= 2) {
-        const now = history[history.length - 1];
-        const yesterday = history.find(h => {
-          const diff = new Date(now.timestamp).getTime() - new Date(h.timestamp).getTime();
-          return diff >= 20 * 60 * 60 * 1000;
-        });
-        if (yesterday) {
-          growth24h = now.followers - yesterday.followers;
+      // Get latest view snapshot with per-post data
+      const latestViewSnapshot = viewSnapshots.length > 0 ? viewSnapshots[viewSnapshots.length - 1] : null;
+      const postViewsMap = latestViewSnapshot?.post_views || {};
+      
+      // Get posts_history data for this user
+      const userPostsHistory: Record<string, PostHistoryEntry> = {};
+      if (data.posts_history) {
+        for (const [postId, postData] of Object.entries(data.posts_history)) {
+          if (postData.username === username) {
+            userPostsHistory[postId] = postData;
+          }
         }
       }
-
-      // Calculate 7d growth
+      
+      // Enrich posts with view data from view_snapshots and likes/comments from posts_history
+      const enrichedPosts = recentPosts.map(post => {
+        const viewsFromSnapshot = postViewsMap[post.id] || 0;
+        const postHistory = userPostsHistory[post.id];
+        const latestPostSnapshot = postHistory?.snapshots?.[postHistory.snapshots.length - 1];
+        
+        return {
+          ...post,
+          views: viewsFromSnapshot || post.views || 0,
+          likes: latestPostSnapshot?.likes || post.likes || 0,
+          comments: latestPostSnapshot?.comments || post.comments || 0,
+        };
+      }).sort((a, b) => b.views - a.views); // Sort by views desc
+      
+      // Calculate total views and engagement from enriched posts
+      const totalViewsFromPosts = enrichedPosts.reduce((sum, p) => sum + p.views, 0);
+      const totalLikes = enrichedPosts.reduce((sum, p) => sum + p.likes, 0);
+      const totalComments = enrichedPosts.reduce((sum, p) => sum + p.comments, 0);
+      const postCount = enrichedPosts.length;
+      
+      // Use the higher of calculated or stored total views
+      const totalViews = Math.max(totalViewsFromPosts, latest.total_views || 0);
+      
+      // Calculate averages
+      const avgViewsAllTime = postCount > 0 ? Math.round(totalViews / postCount) : 0;
+      const avgLikes = postCount > 0 ? Math.round(totalLikes / postCount) : 0;
+      const avgComments = postCount > 0 ? Math.round(totalComments / postCount) : 0;
+      
+      // Calculate engagement rate: (likes + comments) / followers * 100
+      const followers = latest.followers || 0;
+      const engagementRate = followers > 0 && postCount > 0
+        ? ((totalLikes + totalComments) / postCount) / followers * 100
+        : 0;
+      
+      // Calculate views gained from view_snapshots (use first non-zero to latest)
+      let views24h = 0;
+      let viewsToday = 0;
+      if (viewSnapshots.length >= 2) {
+        const latestSnapshot = viewSnapshots[viewSnapshots.length - 1];
+        const latestViews = latestSnapshot.total_views || 0;
+        const latestTime = new Date(latestSnapshot.timestamp).getTime();
+        
+        // Find first snapshot with meaningful data (>0 views or first of today)
+        const firstValidSnapshot = viewSnapshots.find(s => (s.total_views || 0) > 0) || viewSnapshots[0];
+        const firstViews = firstValidSnapshot.total_views || 0;
+        
+        // Views gained since first snapshot (effectively "today" since tracking just started)
+        viewsToday = latestViews - firstViews;
+        
+        // Try to find 24h ago snapshot
+        const snapshot24hAgo = [...viewSnapshots].reverse().find(s => {
+          const sTime = new Date(s.timestamp).getTime();
+          return latestTime - sTime >= h24 * 0.8;
+        });
+        
+        if (snapshot24hAgo && (snapshot24hAgo.total_views || 0) > 0) {
+          views24h = latestViews - (snapshot24hAgo.total_views || 0);
+        } else {
+          // Fallback to views gained today
+          views24h = viewsToday;
+        }
+      }
+      
+      // Also check history for view deltas
+      if (views24h === 0 && history.length >= 2) {
+        const historyWithViews = history.filter(h => (h.total_views || 0) > 0);
+        if (historyWithViews.length >= 2) {
+          const first = historyWithViews[0];
+          const last = historyWithViews[historyWithViews.length - 1];
+          views24h = (last.total_views || 0) - (first.total_views || 0);
+        }
+      }
+      
+      // Calculate follower growth from history
+      let growth24h = 0;
       let growth7d = 0;
       if (history.length >= 2) {
-        const now = history[history.length - 1];
-        const weekAgo = history.find(h => {
-          const diff = new Date(now.timestamp).getTime() - new Date(h.timestamp).getTime();
-          return diff >= 6 * 24 * 60 * 60 * 1000;
+        const latestHistory = history[history.length - 1];
+        const latestTime = new Date(latestHistory.timestamp).getTime();
+        
+        // 24h growth
+        const history24hAgo = history.find(h => {
+          const hTime = new Date(h.timestamp).getTime();
+          return latestTime - hTime >= h24 * 0.8;
         });
-        if (weekAgo) {
-          growth7d = now.followers - weekAgo.followers;
+        if (history24hAgo) {
+          growth24h = latestHistory.followers - history24hAgo.followers;
+        }
+        
+        // 7d growth
+        const history7dAgo = history.find(h => {
+          const hTime = new Date(h.timestamp).getTime();
+          return latestTime - hTime >= h7d * 0.8;
+        });
+        if (history7dAgo) {
+          growth7d = latestHistory.followers - history7dAgo.followers;
         }
       }
-
-      // Get total views from latest (stored as total_views, not total_views_recent)
-      const totalViews = (latest as any).total_views || latest.total_views_recent || 0;
-      const views24h = (latest as any).views_24h || 0;
       
-      // Enrich recent_posts with data from posts_history if available
-      const enrichedPosts = recentPosts.slice(0, 10).map((post: any) => {
-        const postHistory = data.posts_history?.[post.id];
-        if (postHistory?.snapshots?.length) {
-          const latestSnapshot = postHistory.snapshots[postHistory.snapshots.length - 1];
-          return {
-            ...post,
-            views: latestSnapshot.views || post.views || 0,
-            likes: latestSnapshot.likes || post.likes || 0,
-            comments: latestSnapshot.comments || post.comments || 0,
-          };
+      // Calculate avg views for different periods from view_snapshots
+      let avgViews7d = avgViewsAllTime;
+      if (viewSnapshots.length >= 2) {
+        const latestSnapshot = viewSnapshots[viewSnapshots.length - 1];
+        const latestTime = new Date(latestSnapshot.timestamp).getTime();
+        
+        const snapshot7dAgo = viewSnapshots.find(s => {
+          const sTime = new Date(s.timestamp).getTime();
+          return latestTime - sTime >= h7d * 0.8;
+        });
+        
+        if (snapshot7dAgo && postCount > 0) {
+          const viewsGained7d = (latestSnapshot.total_views || 0) - (snapshot7dAgo.total_views || 0);
+          // Estimate posts in 7d (rough: assume consistent posting)
+          avgViews7d = Math.round(viewsGained7d / Math.max(1, Math.min(postCount, 7)));
         }
-        return post;
-      });
-
+      }
+      
+      // Top post
+      const topPost = enrichedPosts.length > 0 ? enrichedPosts[0] : null;
+      
+      // Viral score: how much top post outperforms average
+      const viralScore = topPost && avgViewsAllTime > 0 
+        ? Math.round((topPost.views / avgViewsAllTime) * 100) / 100 
+        : 1;
+      
+      // Views velocity (views per hour in last 24h)
+      const viewsVelocity = views24h > 0 ? Math.round(views24h / 24) : 0;
+      
       return {
         username,
         followers: latest.followers || 0,
         following: latest.following || 0,
-        posts: latest.posts || 0,
-        posts_24h: latest.posts_24h || 0,
-        posts_7d: latest.posts_7d || 0,
-        avg_likes: latest.avg_likes || 0,
-        avg_comments: latest.avg_comments || 0,
-        avg_views: latest.avg_views || 0,
-        total_views_recent: totalViews,
+        posts: latest.posts || postCount,
+        
+        // Views
+        total_views: totalViews,
         views_24h: views24h,
-        engagement_rate: latest.engagement_rate || 0,
-        bio: latest.bio,
-        is_private: latest.is_private,
-        is_verified: latest.is_verified,
-        error: latest.error,
+        views_velocity: viewsVelocity,
+        
+        // Averages
+        avg_views_all_time: avgViewsAllTime,
+        avg_views_7d: avgViews7d,
+        avg_likes: avgLikes,
+        avg_comments: avgComments,
+        
+        // Engagement
+        engagement_rate: Math.round(engagementRate * 100) / 100,
+        total_likes: totalLikes,
+        total_comments: totalComments,
+        
+        // Growth
         growth_24h: growth24h,
         growth_7d: growth7d,
-        history: history.slice(-30),
-        recent_posts: enrichedPosts,
-        latest: {
-          total_views: totalViews,
-          views_24h: views24h,
-          last_browser_check: (latest as any).last_browser_check
-        }
+        
+        // Performance
+        top_post_views: topPost?.views || 0,
+        viral_score: viralScore,
+        
+        // Posts
+        recent_posts: enrichedPosts.slice(0, 12),
+        
+        // History for charts
+        history: history.slice(-30).map(h => ({
+          timestamp: h.timestamp,
+          followers: h.followers,
+          total_views: h.total_views || 0
+        })),
+        
+        // Metadata
+        is_private: latest.is_private,
+        last_updated: latest.last_browser_check,
+        error: undefined
       };
     });
 
-    // Sort by followers descending
-    accounts.sort((a, b) => b.followers - a.followers);
+    // Sort by total views descending by default
+    accounts.sort((a, b) => b.total_views - a.total_views);
 
-    // Calculate summary
-    const summaryTotalFollowers = accounts.reduce((sum, a) => sum + (a.followers || 0), 0);
-    const totalGrowth24h = accounts.reduce((sum, a) => sum + (a.growth_24h || 0), 0);
-    const summaryTotalViews = accounts.reduce((sum, a) => sum + (a.total_views_recent || 0), 0);
-    const summaryViews24h = accounts.reduce((sum, a) => sum + (a.views_24h || 0), 0);
-    const totalPosts24h = accounts.reduce((sum, a) => sum + (a.posts_24h || 0), 0);
-    const totalPosts7d = accounts.reduce((sum, a) => sum + (a.posts_7d || 0), 0);
-    const avgEngagement = accounts.length > 0
-      ? accounts.reduce((sum, a) => sum + (a.engagement_rate || 0), 0) / accounts.length
-      : 0;
-    const avgViews = accounts.length > 0
-      ? accounts.reduce((sum, a) => sum + (a.avg_views || 0), 0) / accounts.length
-      : 0;
-
-    // Build posts_history response (only posts with multiple snapshots)
-    const postsHistory: Record<string, {
-      username: string;
-      type: string;
-      taken_at: string;
-      snapshots: Array<{ timestamp: string; views: number; likes: number; comments: number }>;
-      growth?: { views: number; likes: number };
-    }> = {};
+    // Calculate summary stats
+    const totalAccounts = accounts.length;
+    const totalFollowers = accounts.reduce((sum, a) => sum + a.followers, 0);
+    const totalViews = accounts.reduce((sum, a) => sum + a.total_views, 0);
+    const totalViews24h = accounts.reduce((sum, a) => sum + a.views_24h, 0);
+    const totalGrowth24h = accounts.reduce((sum, a) => sum + a.growth_24h, 0);
+    const totalGrowth7d = accounts.reduce((sum, a) => sum + a.growth_7d, 0);
+    const totalLikes = accounts.reduce((sum, a) => sum + a.total_likes, 0);
+    const totalComments = accounts.reduce((sum, a) => sum + a.total_comments, 0);
+    const totalPosts = accounts.reduce((sum, a) => sum + a.posts, 0);
     
-    if (data.posts_history) {
-      for (const [postId, postData] of Object.entries(data.posts_history)) {
-        if (postData.snapshots && postData.snapshots.length >= 1) {
-          const snapshots = postData.snapshots.slice(-30); // Last 30 snapshots
-          const first = snapshots[0];
-          const last = snapshots[snapshots.length - 1];
-          
-          postsHistory[postId] = {
-            ...postData,
-            snapshots,
-            growth: {
-              views: last.views - first.views,
-              likes: last.likes - first.likes
-            }
-          };
+    const avgEngagement = totalAccounts > 0
+      ? accounts.reduce((sum, a) => sum + a.engagement_rate, 0) / totalAccounts
+      : 0;
+    
+    const avgViewsPerPost = totalPosts > 0 ? Math.round(totalViews / totalPosts) : 0;
+    const avgViewsPerAccount = totalAccounts > 0 ? Math.round(totalViews / totalAccounts) : 0;
+    
+    // Top performer
+    const topPerformer = accounts.length > 0 ? accounts[0] : null;
+    
+    // Fastest growing
+    const fastestGrowing = [...accounts].sort((a, b) => b.growth_24h - a.growth_24h)[0] || null;
+    
+    // Most viral (highest single post)
+    const mostViral = [...accounts].sort((a, b) => b.top_post_views - a.top_post_views)[0] || null;
+
+    // Build DAILY views data (for day-by-day graph)
+    const dailyDataMap = new Map<string, { views: number; followers: number; viewsGained: number }>();
+    
+    for (const acc of accounts) {
+      for (const h of acc.history || []) {
+        const day = h.timestamp.slice(0, 10); // YYYY-MM-DD
+        const existing = dailyDataMap.get(day) || { views: 0, followers: 0, viewsGained: 0 };
+        // Use max views for that day (end of day total)
+        dailyDataMap.set(day, {
+          views: Math.max(existing.views, h.total_views || 0),
+          followers: Math.max(existing.followers, h.followers),
+          viewsGained: 0 // Will calculate below
+        });
+      }
+    }
+    
+    // Convert to sorted array and calculate daily gains
+    const dailyTimeline: Array<{ date: string; views: number; followers: number; viewsGained: number; followersGained: number }> = [];
+    const sortedDays = Array.from(dailyDataMap.keys()).sort();
+    
+    for (let i = 0; i < sortedDays.length; i++) {
+      const day = sortedDays[i];
+      const data = dailyDataMap.get(day)!;
+      const prevData = i > 0 ? dailyDataMap.get(sortedDays[i - 1]) : null;
+      
+      dailyTimeline.push({
+        date: day,
+        views: data.views,
+        followers: data.followers,
+        viewsGained: prevData ? data.views - prevData.views : data.views,
+        followersGained: prevData ? data.followers - prevData.followers : data.followers
+      });
+    }
+    
+    // Also build hourly timeline for today (more granular view)
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const hourlyTimeline: Array<{ timestamp: string; views: number }> = [];
+    const hourlyMap = new Map<string, number>();
+    
+    for (const acc of accounts) {
+      for (const h of acc.history || []) {
+        if (h.timestamp.startsWith(todayKey) && (h.total_views || 0) > 0) {
+          const hourKey = h.timestamp.slice(0, 13);
+          const existing = hourlyMap.get(hourKey) || 0;
+          hourlyMap.set(hourKey, Math.max(existing, h.total_views || 0));
         }
       }
+    }
+    
+    for (const [hour, views] of Array.from(hourlyMap.entries()).sort()) {
+      hourlyTimeline.push({ timestamp: hour + ':00:00Z', views });
     }
 
     return NextResponse.json({
       status: 'ok',
-      version: isV2 ? 'v2' : 'v1',
       last_updated: data.last_updated || null,
       tracked_count: accountsList.length,
       summary: {
-        total_accounts: accounts.length,
-        total_followers: summaryTotalFollowers,
-        growth_24h: totalGrowth24h,
+        total_accounts: totalAccounts,
+        total_followers: totalFollowers,
+        total_views: totalViews,
+        total_views_24h: totalViews24h,
+        total_growth_24h: totalGrowth24h,
+        total_growth_7d: totalGrowth7d,
+        total_likes: totalLikes,
+        total_comments: totalComments,
+        total_posts: totalPosts,
         avg_engagement: Math.round(avgEngagement * 100) / 100,
-        avg_views: Math.round(avgViews),
-        total_views_recent: summaryTotalViews,
-        views_24h: summaryViews24h,
-        posts_24h: totalPosts24h,
-        posts_7d: totalPosts7d
+        avg_views_per_post: avgViewsPerPost,
+        avg_views_per_account: avgViewsPerAccount,
+        top_performer: topPerformer ? {
+          username: topPerformer.username,
+          views: topPerformer.total_views,
+          growth: topPerformer.growth_24h
+        } : null,
+        fastest_growing: fastestGrowing ? {
+          username: fastestGrowing.username,
+          growth_24h: fastestGrowing.growth_24h,
+          growth_7d: fastestGrowing.growth_7d
+        } : null,
+        most_viral: mostViral ? {
+          username: mostViral.username,
+          top_post_views: mostViral.top_post_views,
+          viral_score: mostViral.viral_score
+        } : null,
+        daily_timeline: dailyTimeline.slice(-30), // Last 30 days
+        hourly_timeline: hourlyTimeline // Today's hourly data
       },
-      accounts,
-      posts_history: postsHistory
+      accounts
     });
   } catch (error) {
     console.error('IG Tracker API error:', error);
