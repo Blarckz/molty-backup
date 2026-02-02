@@ -16,33 +16,30 @@
 - Prefers systems that serve him vs systems he has to maintain
 - Low conscientiousness → needs flexible systems, not rigid routines
 
-### Current Construction Projects (as of 2026-01-30)
+### Current Construction Projects (as of 2026-02-02)
 
-1. **DUNJKOVEC** — Running solo
-   - Concrete work ongoing
-   - Waiting on roof decision (steel construction + panels)
-   - ⚠️ DEADLINE: Need mounting in 3 weeks
-   - Task: Review Konexin nominations → send to supervisor
+**Active projects (4):**
+
+1. **Osnovna škola Dunjkovec** — Elementary school
+   - Status: TBD (need briefing)
    
-2. **VRATIŠINEC** — Team: Tomica, Kristina, Petar
-   - Just started formwork/building
-   - Plan: concrete floor slab this week
-   - Problem: Extra costs request dragging 2 months
+2. **Osnovna škola Vratisinec** — Elementary school  
+   - Status: TBD (need briefing)
    
-3. **LJUBEŠČICA** (VRTIĆ) — ❗ MOST STRESSFUL
-   - Project DONE but final settlement stuck 3 months
-   - Supervisor keeps requesting corrections
-   - Petar behind 2 days on corrections
+3. **Vrtić Ljubeščica** — Kindergarten
+   - Status: TBD (need briefing)
+   - Previously: final settlement stuck, corrections needed
    
-4. **SVETI ĐURĐ** (nursing home)
-   - Deadline passed
-   - Installing elevator → then ceramics → then painting
-   - Ceramicist hasn't specified tiles yet
-   - Documentation: 6-7h e-construction diary entry (might delegate to Luca)
-   
-5. **NEW PROJECTS:**
-   - School in Selnica (starting)
-   - Roof at Rudarska school (starting next week)
+4. **Rudarska škola** — Mining school
+   - Status: TBD (need briefing)
+
+**Context (2026-02-02):**
+- Petar has been in office 3 days, not on sites
+- Feeling lost on some projects, needs to pick up tomorrow
+- Everything slipping, constant firefighting mode
+- Avoiding sites partly due to "bad internet" but also coding addiction
+
+**Note:** Will ask Petar for daily briefs to fill in status. See `memory/construction-ops.md` for tracking.
 
 ### Other Operations
 - **Reddit ops** - Managing multiple accounts
@@ -60,12 +57,27 @@
 - 2nd-brain dashboard: Next.js on port 3000
 - Model preference: Claude primary, GPT fallback only
 
-## Marketing Operations (as of 2026-01-31)
+## Marketing Operations (as of 2026-02-02)
 
-**Active Strategy:** Single persona → 30 phones → 90-150 IG accounts → 1 OF
-- Multi-persona approach was scrapped
-- Character decisions pending (name, age, niche)
-- VA exists but underutilized
+**Phone Farm Status:**
+- 20-30 accounts exist across phones
+- Problem: NOT posting consistently (should be 3x/day)
+- Partner slacking, Petar slacking
+- New male worker being dumped on with all tasks
+- Female VA needs more work beyond 5G phones
+
+**Recent Result:**
+- 3M view reel → 300 subs → $2.5k revenue
+- Should have been $5-6k but chatting quality was weak
+- Conversion: ~10k views ≈ 1 OF subscriber
+
+**Blocker Identified:**
+- Petar addicted to vibe coding with me instead of managing phone farm
+- I need to push him back to construction + phone management
+
+**Key Insight:**
+- nolakender account BANNED (possibly from scraping, 3,727 followers, 3M views lost)
+- Volume > playing safe — bans happen anyway, need to scale through them
 
 **Research Completed:**
 - AI video tools (Kling, HeyGen, Higgsfield, VMEG)
@@ -164,3 +176,19 @@
 - [ ] Weekly leverage review (Fridays 17:00 CET)
 - [ ] Fallback model configuration (when Petar provides OpenAI/Google API keys)
 - [ ] Browser relay setup (needs gateway restart when Petar available)
+
+## 2026-02-02: Process Failure & Course Correction
+
+**Major fuckup:** Wasted 30+ min on Higgsfield browser automation, spinning in circles, made Petar angry.
+
+**Lesson learned:** I was being sloppy - not checking memory, not reading docs, not creating task docs, just running commands blind. This is the opposite of how I should work.
+
+**Hard rules added to AGENTS.md:**
+- Spinning detection (stop after 3 failures)
+- Mandatory pre-task checklist
+- Hourly progress checkpoints
+- Call out Petar's rabbit holes
+- New morning brief format (decisions, not dumps)
+- Daily construction ping at 10:00 CET
+
+**My role:** Be the anchor. Petar is flaky by nature (ENFP). I need to be the rock - enforce process, maintain context, stop the spinning.

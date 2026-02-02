@@ -3,11 +3,11 @@
   "jobs": [
     {
       "id": "23eab937-88e5-4c0d-b0fd-3e0549aced0f",
-      "name": "Morning Brief",
+      "name": "Construction Morning Brief",
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718156971,
-      "updatedAtMs": 1770010582342,
+      "updatedAtMs": 1770071917014,
       "schedule": {
         "kind": "cron",
         "expr": "0 5 * * *",
@@ -17,7 +17,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Morning Brief (06:00 CET). Gather: weather, calendar, construction summary, IG status. Use message tool with target=575019323 to send to Petar. Do NOT just reply to heartbeat."
+        "text": "CONSTRUCTION MORNING BRIEF (06:00 CET). Read memory/construction-ops.md. For each project: status, Petar's next obligation, deadline. What's at risk this week. What needs decision TODAY. Use message tool target=575019323. NO weather, NO calendar, NO IG - construction ONLY."
       },
       "state": {
         "nextRunAtMs": 1770094800000,
@@ -82,7 +82,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718165100,
-      "updatedAtMs": 1769983200000,
+      "updatedAtMs": 1770069600001,
       "schedule": {
         "kind": "cron",
         "expr": "0 22 * * *",
@@ -95,10 +95,10 @@
         "text": "Reminder: Night Shift (23:00 CET). Build mode: execute one high-leverage task (automation, UI, or research). Keep scope tight."
       },
       "state": {
-        "nextRunAtMs": 1770069600000,
-        "lastRunAtMs": 1769983200000,
+        "nextRunAtMs": 1770156000000,
+        "lastRunAtMs": 1770069600001,
         "lastStatus": "ok",
-        "lastDurationMs": 56373
+        "lastDurationMs": 11380
       }
     },
     {

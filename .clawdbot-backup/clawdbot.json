@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.1.24-3",
-    "lastTouchedAt": "2026-01-31T17:06:50.065Z"
+    "lastTouchedAt": "2026-02-02T22:04:15.885Z"
   },
   "wizard": {
     "lastRunAt": "2026-01-31T17:06:50.048Z",
@@ -43,12 +43,25 @@
         }
       },
       "workspace": "/home/petar/clawd",
+      "memorySearch": {
+        "enabled": true,
+        "sources": [
+          "memory",
+          "sessions"
+        ],
+        "experimental": {
+          "sessionMemory": true
+        }
+      },
       "contextPruning": {
         "mode": "cache-ttl",
         "ttl": "1h"
       },
       "compaction": {
-        "mode": "default"
+        "mode": "default",
+        "memoryFlush": {
+          "enabled": true
+        }
       },
       "heartbeat": {
         "every": "30m"

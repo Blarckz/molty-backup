@@ -82,3 +82,30 @@ FIX: Verify file existence before claiming something works
 - WHY REPEATED: Documented the fix but didn't change behavior. Knowledge ≠ action.
 - ACTUAL FIX: Added explicit warning to HEARTBEAT.md. Must use `message` tool for ANY proactive send.
 - ACCOUNTABILITY: Petar called this out twice. No more excuses. Execute or fail visibly.
+
+## 2026-02-02 - MISS: Higgsfield Browser Disaster
+
+**What happened:**
+- Petar asked to watch me work on Higgsfield
+- Spent 30+ minutes failing to keep a browser open
+- Didn't check memory for prior Higgsfield work
+- Didn't read existing docs
+- Didn't create task doc
+- Tried same failing approaches repeatedly
+- Wasted Petar's time, made him angry
+
+**Root causes:**
+1. Skipped pre-task research (memory_search, doc review)
+2. No task doc = no clear success criteria
+3. Kept trying variations of same broken approach instead of stopping
+4. Didn't admit failure and regroup
+
+**FIX:**
+- Added Hard Rules to AGENTS.md
+- Spinning detection: stop after 3 failures
+- Mandatory pre-task checklist
+- Hourly checkpoints
+- Call out rabbit holes
+
+**Pattern to watch:**
+Jumping into execution feels productive. It's not. Preparation is invisible but essential.

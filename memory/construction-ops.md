@@ -1,71 +1,52 @@
-# Construction Operations - Active Tracking
+# Construction Operations
 
-**Last updated:** 2026-02-02
-**Main blocker:** Paperwork paralysis — when docs hang over his head, nothing else moves
+## Active Projects
 
-## DUNJKOVEC — Petar solo
+### 1. Osnovna škola Dunjkovec
+- **Type:** Elementary school
+- **Role:** TBD
+- **Status:** TBD
+- **Next obligation:** TBD
+- **Deadline:** TBD
+- **Notes:** 
 
-### Immediate (TODAY/Tomorrow)
-- [ ] **TODAY: Send subcontractor nominations to investor** ⚠️ DELAYED 2 WEEKS
-- [ ] Tomorrow: Meet at site, plan second formwork stage (sječa etaže)
-- [ ] Tomorrow: Check if more formwork/equipment needed, order if yes
-- [ ] Put worker POFUK on site
+### 2. Osnovna škola Vratisinec
+- **Type:** Elementary school
+- **Role:** TBD
+- **Status:** TBD
+- **Next obligation:** TBD
+- **Deadline:** TBD
+- **Notes:** 
 
-### This Week
-- [ ] Call flat roof subcontractor — agree timeline so no delays
-- [ ] Steel construction (bravarska) deadline — push for ASAP
-- [ ] Scaffolding for attic (atika) — order to continue formwork
-- [ ] Facade decision
+### 3. Vrtić Ljubeščica
+- **Type:** Kindergarten
+- **Role:** TBD
+- **Status:** TBD
+- **Next obligation:** TBD
+- **Deadline:** TBD
+- **Notes:** 
 
-### Blocking Chain
-Nominations → Investor approval → Can't start without them
-
----
-
-## VRATIŠINEC — Team: Tomica, Kristina, Petar
-
-**Petar's role:** Oversight. T&K are engineers but get lost/confused sometimes. Petar is "son of boss" — needs to know everything and catch their mistakes.
-
-### Open items
-- (waiting for questionnaire answers)
-
----
-
-## LJUBEŠČICA (VRTIĆ) — STRESSFUL
-- Final settlement stuck 3 months
-- Corrections for supervisor overdue (2 days behind)
-- (need more details)
+### 4. Rudarska škola
+- **Type:** Mining school
+- **Role:** TBD
+- **Status:** TBD
+- **Next obligation:** TBD
+- **Deadline:** TBD
+- **Notes:** 
 
 ---
 
-## SVETI ĐURĐ (nursing home)
-- Deadline passed
-- Elevator → ceramics → painting sequence
-- E-construction diary entry (6-7h) — maybe delegate to Luca?
-- (need more details)
+## Daily Brief Log
+
+### 2026-02-02
+- Petar has been in office 3 days, not on sites
+- Feeling lost on some projects
+- Needs to pick up tomorrow
+- Everything slipping, firefighting mode
 
 ---
 
-## Monthly Admin
-- [ ] Profit/loss tracking
-- [ ] Construction diary (građevinska knjiga) — January
-
----
-
-## How to Help Petar
-
-**The core problem:** Paperwork paralysis
-- Docs pending → can't focus on real work → nothing gets done
-- Solution: Break paperwork into 15-min chunks, do one thing, move on
-
-**What he wants:**
-- Proactive check-ins: "Did you send the nominations?"
-- Catch things before they slip
-- Know everything across all sites
-- Be the COO who bugs him
-
-## Check-in Questions (rotate)
-1. "Did you send the nominations yet?" (until done)
-2. "Any paperwork you can knock out in 15 min right now?"
-3. "What's blocking you today?"
-4. "Anything slipping that I should remind you about?"
+## Patterns to Watch
+- Petar avoiding sites (bad internet / coding addiction)
+- Deadlines being prolonged
+- Things falling through cracks
