@@ -26,13 +26,13 @@ export interface HiggsfieldJob {
   // Frame extraction results
   frames?: {
     frame05s: string;  // Path to 0.5s frame
-    frame07s: string;  // Path to 0.7s frame
+    frame15s: string;  // Path to 1.5s frame
   };
   
   // Generated photos (8 total)
   generatedPhotos?: {
     fromFrame05s: string[];  // 4 photos from 0.5s frame
-    fromFrame07s: string[];  // 4 photos from 0.7s frame
+    fromFrame15s: string[];  // 4 photos from 1.5s frame
   };
   
   // User selection

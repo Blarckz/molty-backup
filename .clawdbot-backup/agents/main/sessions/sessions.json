@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770026392632,
+    "updatedAt": 1770030001761,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -206,15 +206,15 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 2,
-    "inputTokens": 8,
-    "outputTokens": 81,
-    "totalTokens": 66011,
+    "inputTokens": 10,
+    "outputTokens": 313,
+    "totalTokens": 158900,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770026363508,
+      "generatedAt": 1770029280456,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 30259,
+        "chars": 29943,
         "projectContextChars": 17199,
-        "nonProjectContextChars": 13060
+        "nonProjectContextChars": 12744
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -508,8 +508,8 @@
     },
     "lastChannel": "telegram",
     "lastAccountId": "default",
-    "lastHeartbeatText": "Higgsfield automation complete. Script ran successfully — 4 generations queued (1 in progress, 3 in queue). Dashboard ready at `localhost:3000/higgsfield`. Waiting for Petar's feedback.",
-    "lastHeartbeatSentAt": 1770025047754,
+    "lastHeartbeatText": "⚠️ Agent failed before reply: No available auth profile for anthropic (all in cooldown or unavailable).\nLogs: clawdbot logs --follow",
+    "lastHeartbeatSentAt": 1770029982086,
     "memoryFlushAt": 1770019568186,
     "memoryFlushCompactionCount": 2
   }

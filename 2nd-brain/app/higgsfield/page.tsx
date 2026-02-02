@@ -11,11 +11,11 @@ interface HiggsfieldJob {
   status: string;
   frames?: {
     frame05s: string;
-    frame07s: string;
+    frame15s: string;
   };
   generatedPhotos?: {
     fromFrame05s: string[];
-    fromFrame07s: string[];
+    fromFrame15s: string[];
   };
   selectedPhoto?: string;
   error?: string;
@@ -135,7 +135,12 @@ export default function HiggsfieldDashboard() {
 
   const getPhotoUrl = (path: string) => {
     // Convert local path to API URL
-    return `/api/higgsfield/outputs/${encodeURIComponent(path.split('/').pop() || '')}`;
+    // Path is like: /home/petar/higgsfield-pipeline/outputs/job_xxx/frame05s_1.jpg
+    // Need to extract: job_xxx/frame05s_1.jpg
+    const parts = path.split('/');
+    const filename = parts.pop() || '';
+    const jobFolder = parts.pop() || '';
+    return `/api/higgsfield/outputs/${jobFolder}/${filename}`;
   };
 
   return (
@@ -217,7 +222,7 @@ export default function HiggsfieldDashboard() {
                 const statusConfig = STATUS_CONFIG[job.status] || STATUS_CONFIG.queued;
                 const isExpanded = expandedJob === job.id;
                 const hasPhotos = job.generatedPhotos && 
-                  (job.generatedPhotos.fromFrame05s?.length > 0 || job.generatedPhotos.fromFrame07s?.length > 0);
+                  (job.generatedPhotos.fromFrame05s?.length > 0 || job.generatedPhotos.fromFrame15s?.length > 0);
                 
                 return (
                   <div 
@@ -259,7 +264,7 @@ export default function HiggsfieldDashboard() {
                         {hasPhotos && (
                           <span className="text-gray-500 text-xs">
                             {(job.generatedPhotos?.fromFrame05s?.length || 0) + 
-                             (job.generatedPhotos?.fromFrame07s?.length || 0)} photos
+                             (job.generatedPhotos?.fromFrame15s?.length || 0)} photos
                           </span>
                         )}
                         
@@ -318,11 +323,11 @@ export default function HiggsfieldDashboard() {
                         )}
                         
                         {/* From 0.7s Frame */}
-                        {job.generatedPhotos?.fromFrame07s && job.generatedPhotos.fromFrame07s.length > 0 && (
+                        {job.generatedPhotos?.fromFrame15s && job.generatedPhotos.fromFrame15s.length > 0 && (
                           <div className="mb-4">
-                            <div className="text-xs text-gray-500 mb-2">From 0.7s frame</div>
+                            <div className="text-xs text-gray-500 mb-2">From 1.5s frame</div>
                             <div className="grid grid-cols-4 gap-2">
-                              {job.generatedPhotos.fromFrame07s.map((photo, idx) => (
+                              {job.generatedPhotos.fromFrame15s.map((photo, idx) => (
                                 <div 
                                   key={idx}
                                   className={`relative cursor-pointer rounded-lg overflow-hidden border-2 transition ${
