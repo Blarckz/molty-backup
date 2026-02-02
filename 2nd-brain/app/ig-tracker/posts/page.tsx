@@ -136,7 +136,7 @@ export default function PostsGridPage() {
     ([, a], [, b]) => (b.latest?.total_views || 0) - (a.latest?.total_views || 0)
   ) : [];
   
-  const currentAccount = selectedAccount && data?.accounts?.[selectedAccount];
+  const currentAccount = selectedAccount ? data?.accounts?.[selectedAccount] : null;
   const posts = currentAccount?.recent_posts || [];
   
   // Sort posts

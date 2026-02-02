@@ -105,7 +105,7 @@ export async function GET() {
 
     // Build response
     const accounts = Object.entries(data.accounts || {}).map(([username, accData]) => {
-      const latest = accData.latest || {};
+      const latest: AccountMetrics = accData.latest || {} as AccountMetrics;
       const history = accData.history || [];
       const recentPosts = accData.recent_posts || [];
       

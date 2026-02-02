@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770015573859,
+    "updatedAt": 1770019123015,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -207,14 +207,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 1,
     "inputTokens": 8,
-    "outputTokens": 160,
-    "totalTokens": 20990,
+    "outputTokens": 36,
+    "totalTokens": 166531,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770015299148,
+      "generatedAt": 1770019079296,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -508,7 +508,7 @@
     },
     "lastChannel": "telegram",
     "lastAccountId": "default",
-    "lastHeartbeatText": "⚠️ Agent failed before reply: No available auth profile for anthropic (all in cooldown or unavailable).\nLogs: clawdbot logs --follow",
-    "lastHeartbeatSentAt": 1770013993178
+    "lastHeartbeatText": "Firefox should be open on your VNC now! 🦊\n\nCheck your VNC - Higgsfield should be loading. Login and let me know when done.",
+    "lastHeartbeatSentAt": 1770017084219
   }
 }

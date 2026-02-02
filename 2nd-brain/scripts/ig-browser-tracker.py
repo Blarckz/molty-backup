@@ -283,7 +283,11 @@ class InstagramScraper:
         """Navigate to profile and extract stats."""
         log(f"  Visiting @{username}...")
         
-        self.page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded")
+        try:
+            self.page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded", timeout=30000)
+        except Exception as e:
+            log(f"    ⚠️ Page load timeout: {str(e)[:50]}")
+            return {"error": "timeout"}
         random_delay(2, 4)
         
         # Check for errors
@@ -445,18 +449,18 @@ class InstagramScraper:
             return int(s.replace(',', ''))
     
     def extract_posts(self, max_posts: int = 50, username: str = "") -> List[Dict]:
-        """Extract ALL posts from profile page by scrolling."""
+        """Extract posts from profile grid with thumbnails."""
         posts = []
         seen_shortcodes = set()
-        self._current_username = username  # Store for enrich_video_views
+        self._current_username = username
         
-        # Scroll to load all posts (up to max_posts)
+        # Scroll to load posts (limited scrolls for speed)
         last_count = 0
         scroll_attempts = 0
-        max_scroll_attempts = 50  # More scrolls for full history
+        max_scroll_attempts = 10  # Reduced for speed
         
         while scroll_attempts < max_scroll_attempts:
-            # Find all post links - both /p/ (posts) and /reel/ (reels)
+            # Find all post links
             post_links = self.page.query_selector_all('a[href*="/p/"], a[href*="/reel/"]')
             
             for link in post_links:
@@ -465,7 +469,6 @@ class InstagramScraper:
                     if not href:
                         continue
                     
-                    # Match both /p/ and /reel/ URLs
                     match = re.search(r'/(?:p|reel)/([A-Za-z0-9_-]+)/', href)
                     if not match:
                         continue
@@ -475,34 +478,33 @@ class InstagramScraper:
                         continue
                     
                     seen_shortcodes.add(shortcode)
-                    
-                    # Determine type from URL
                     is_reel = '/reel/' in href
                     
                     post_data = {
                         'id': shortcode,
                         'type': 'video' if is_reel else 'image',
+                        'url': f"https://www.instagram.com/{'reel' if is_reel else 'p'}/{shortcode}/",
                         'likes': 0,
                         'comments': 0,
                         'views': 0,
                     }
                     
-                    # Also check for video icon in grid (for non-reel videos)
+                    # Capture thumbnail from grid (only first 12 posts)
+                    if len(posts) < 12:
+                        try:
+                            thumb_path = THUMBNAILS_DIR / f"{username}_{shortcode}.jpg"
+                            if not thumb_path.exists():
+                                link.screenshot(path=str(thumb_path), type="jpeg", quality=75)
+                            post_data['thumbnail'] = str(thumb_path)
+                        except Exception:
+                            pass
+                    
+                    # Check for video indicators
                     if not is_reel:
                         try:
-                            parent = link.query_selector('xpath=ancestor::div[contains(@class, "_a")]')
-                            if parent:
-                                # Look for any video/reel indicators
-                                video_indicators = parent.query_selector_all('svg, span[aria-label]')
-                                for indicator in video_indicators:
-                                    label = indicator.get_attribute('aria-label') or ''
-                                    if any(x in label.lower() for x in ['video', 'reel', 'clip']):
-                                        post_data['type'] = 'video'
-                                        break
-                                # Also check for play icon or views text
-                                inner_html = parent.inner_html().lower()
-                                if 'video' in inner_html or 'viewcount' in inner_html or 'play' in inner_html:
-                                    post_data['type'] = 'video'
+                            inner = link.inner_html().lower()
+                            if 'video' in inner or 'reel' in inner or 'clip' in inner:
+                                post_data['type'] = 'video'
                         except:
                             pass
                     
@@ -511,30 +513,22 @@ class InstagramScraper:
                 except Exception:
                     continue
             
-            # Check if we found new posts
+            # Exit conditions
             if len(posts) >= max_posts:
-                log(f"    Found {len(posts)} posts (max reached)")
                 break
             
             if len(posts) == last_count:
                 scroll_attempts += 1
-                if scroll_attempts >= 5:  # More attempts before giving up
+                if scroll_attempts >= 3:  # Faster exit
                     break
             else:
-                scroll_attempts = 0  # Reset if we found new posts
+                scroll_attempts = 0
                 last_count = len(posts)
             
-            # Scroll down more aggressively to load more
-            self.human.human_scroll("down", 1500)
-            random_delay(0.8, 1.5)
+            self.human.human_scroll("down", 1000)
+            random_delay(0.5, 1.0)
         
-        log(f"    Found {len(posts)} total posts ({len([p for p in posts if p['type'] == 'video'])} videos)")
-        
-        # Enrich top 12 videos with thumbnails, dates, and captions
-        video_posts = [p for p in posts if p['type'] == 'video'][:12]
-        if video_posts:
-            posts = self.enrich_video_views(posts, video_posts, username=self._current_username)
-        
+        log(f"    Found {len(posts)} posts, {sum(1 for p in posts if p.get('thumbnail'))} thumbnails")
         return posts
     
     def enrich_video_views(self, all_posts: List[Dict], video_posts: List[Dict], username: str = "") -> List[Dict]:

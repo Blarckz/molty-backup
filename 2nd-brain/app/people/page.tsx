@@ -158,7 +158,7 @@ export default function PeoplePage() {
                   <div key={key}>
                     <label className="block text-xs mb-1 text-[#6e7681]">{label}</label>
                     <input
-                      value={(editing as Record<string, string>)[key] || ''}
+                      value={(editing as unknown as Record<string, string>)[key] || ''}
                       onChange={(e) => setEditing({ ...editing, [key]: e.target.value })}
                       className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3] focus:border-[#58a6ff] outline-none"
                     />
