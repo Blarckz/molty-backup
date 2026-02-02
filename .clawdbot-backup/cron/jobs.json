@@ -7,7 +7,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718156971,
-      "updatedAtMs": 1769922000001,
+      "updatedAtMs": 1770010582342,
       "schedule": {
         "kind": "cron",
         "expr": "0 5 * * *",
@@ -17,13 +17,13 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Reminder: Morning Brief (06:00 CET). Send Petar today's top 3 priorities, calendar next 24h, weather, and construction dashboard highlights."
+        "text": "Morning Brief (06:00 CET). Gather: weather, calendar, construction summary, IG status. Use message tool with target=575019323 to send to Petar. Do NOT just reply to heartbeat."
       },
       "state": {
-        "nextRunAtMs": 1770008400000,
-        "lastRunAtMs": 1769922000001,
+        "nextRunAtMs": 1770094800000,
+        "lastRunAtMs": 1770008400001,
         "lastStatus": "ok",
-        "lastDurationMs": 16682
+        "lastDurationMs": 62928
       }
     },
     {
@@ -32,7 +32,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718159681,
-      "updatedAtMs": 1769954400001,
+      "updatedAtMs": 1770010575862,
       "schedule": {
         "kind": "cron",
         "expr": "0 14 * * *",
@@ -42,7 +42,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Reminder: Construction Profit Check (15:00 CET). Review /construction dashboard: revenue vs costs, per-site margins, flag any red/yellow."
+        "text": "Construction Profit Check (15:00 CET). Review /construction dashboard, summarize margins. Use message tool with target=575019323 to send to Petar."
       },
       "state": {
         "nextRunAtMs": 1770040800000,
@@ -58,7 +58,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718162406,
-      "updatedAtMs": 1769979600000,
+      "updatedAtMs": 1770010575921,
       "schedule": {
         "kind": "cron",
         "expr": "0 21 * * *",
@@ -68,7 +68,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Reminder: Shutdown Routine (22:00 CET). Quick review: what shipped today, what's blocked, set tomorrow's top 3. No big decisions."
+        "text": "Shutdown Routine (22:00 CET). Quick review: what shipped, what's blocked, tomorrow's top 3. Use message tool with target=575019323 to send to Petar."
       },
       "state": {
         "nextRunAtMs": 1770066000000,
@@ -134,7 +134,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1769965200003,
+      "updatedAtMs": 1770010575894,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -144,7 +144,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Daily X/Twitter scout (18:00 CET). Use bird CLI with AUTH_TOKEN and CT0 env vars.\n\n**Search topics:**\n- AI video generation, Higgsfield, Kling, Runway\n- Content automation, faceless pages, AI avatars\n- TikTok Shop, affiliate marketing, grey hat ideas\n- Phone farm, OF automation, digital marketing\n- Clawdbot, AI agents, moltbook\n\n**Check accounts:**\n- @AnthropicAI, @steipete, @mattprd, @alexalbert__\n- @casualhyped, @pounddz, @danielhangan_ (viral hooks)\n- Any accounts Petar forwards\n\n**Find:**\n- Viral hooks and formats that are working NOW\n- Business ideas Petar could execute fast\n- Tools and workflows in AI video/dubbing space\n- Interesting monetization angles\n\nSave best finds to docs/business-ideas/twitter-insights-*.md\nSummarize top 3-5 with links. Be opinionated, skip noise."
+        "text": "X/Twitter Scout (18:00 CET). Use bird CLI to check watchlist accounts and search topics. Save to docs, then use message tool with target=575019323 to send top 3-5 finds to Petar."
       },
       "state": {
         "nextRunAtMs": 1770051600000,
@@ -199,6 +199,28 @@
         "lastRunAtMs": 1769990400001,
         "lastStatus": "ok",
         "lastDurationMs": 16
+      }
+    },
+    {
+      "id": "7602eaa8-34a3-4a69-b0c9-1d70a44b4796",
+      "agentId": "main",
+      "name": "Midday Check-in",
+      "enabled": true,
+      "createdAtMs": 1770010965270,
+      "updatedAtMs": 1770010965270,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 11 * * 1-5",
+        "tz": "Europe/Zagreb"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Midday check-in (12:00 CET). Read memory/construction-ops.md for Petar's obligations. Ask ONE specific question about today's priority. Use message tool target=575019323."
+      },
+      "state": {
+        "nextRunAtMs": 1770026400000
       }
     }
   ]

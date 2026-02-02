@@ -1,19 +1,24 @@
 {
   "agent:main:main": {
     "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
-    "updatedAt": 1770008400030,
+    "updatedAt": 1770012000025,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
-      "to": "rope28"
+      "channel": "telegram",
+      "to": "rope28",
+      "accountId": "default"
     },
     "lastTo": "rope28",
     "origin": {
       "label": "rope28",
       "provider": "heartbeat",
       "from": "rope28",
-      "to": "rope28"
+      "to": "rope28",
+      "surface": "telegram",
+      "chatType": "direct",
+      "accountId": "default"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/c85c7b11-4d61-466c-a318-5dc37abe1e93.jsonl",
     "compactionCount": 0,
@@ -202,14 +207,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
     "inputTokens": 8,
-    "outputTokens": 243,
-    "totalTokens": 67333,
+    "outputTokens": 53,
+    "totalTokens": 85354,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770007410013,
+      "generatedAt": 1770011205494,
       "sessionId": "c85c7b11-4d61-466c-a318-5dc37abe1e93",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -221,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 29499,
-        "projectContextChars": 16755,
-        "nonProjectContextChars": 12744
+        "chars": 30259,
+        "projectContextChars": 17199,
+        "nonProjectContextChars": 13060
       },
       "injectedWorkspaceFiles": [
         {
@@ -270,8 +275,8 @@
           "name": "HEARTBEAT.md",
           "path": "/home/petar/clawd/HEARTBEAT.md",
           "missing": false,
-          "rawChars": 2573,
-          "injectedChars": 2573,
+          "rawChars": 3017,
+          "injectedChars": 3017,
           "truncated": false
         },
         {
@@ -416,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -500,6 +505,8 @@
           }
         ]
       }
-    }
+    },
+    "lastChannel": "telegram",
+    "lastAccountId": "default"
   }
 }

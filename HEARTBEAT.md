@@ -5,10 +5,11 @@
 
 ### Every Heartbeat
 1. Check time (CET) — night shift = 23:00-06:00
-2. Check work queue below
-3. Pick something and DO IT
-4. Log to activity.jsonl
-5. Only reply HEARTBEAT_OK if genuinely nothing to do AND it's quiet hours
+2. **Check memory/pending-tasks.json** — execute any queued scheduled tasks FIRST
+3. Check work queue below
+4. Pick something and DO IT
+5. Log to activity.jsonl
+6. Only reply HEARTBEAT_OK if genuinely nothing to do AND it's quiet hours
 
 ### Work Queue (Priority Order)
 
@@ -64,6 +65,16 @@ Log as MISS/FIX entries.
 3. Any urgent emails (if accessible)
 4. Construction project statuses
 5. Twitter overnight activity from watchlist
+
+## ⚠️ CRITICAL: Proactive Messages
+**Heartbeat replies DO NOT reach Petar!**
+
+When sending morning briefs, alerts, or any scheduled communication:
+1. Use `message` tool with `action=send`, `channel=telegram`, `target=575019323`
+2. Confirm you get `messageId` back
+3. Only then is it actually sent
+
+DO NOT just type a reply to heartbeat — it won't be delivered.
 
 ## Never HEARTBEAT_OK When:
 - It's night shift (23:00-06:00)

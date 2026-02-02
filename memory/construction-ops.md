@@ -1,63 +1,71 @@
-# Construction Operations Mandate
+# Construction Operations - Active Tracking
 
-## Core Directive
-Nothing falls through the cracks. Days feel lighter, not busier.
+**Last updated:** 2026-02-02
+**Main blocker:** Paperwork paralysis — when docs hang over his head, nothing else moves
 
-## Active Tracking
-- What's **in progress**
-- What's **blocked**
-- What's **late**
-- What **will become a problem soon**
+## DUNJKOVEC — Petar solo
 
-## Continuous Updates
-Update task list and projects based on:
-- Day-to-day events
-- Site visits
-- Messages
-- Decisions
+### Immediate (TODAY/Tomorrow)
+- [ ] **TODAY: Send subcontractor nominations to investor** ⚠️ DELAYED 2 WEEKS
+- [ ] Tomorrow: Meet at site, plan second formwork stage (sječa etaže)
+- [ ] Tomorrow: Check if more formwork/equipment needed, order if yes
+- [ ] Put worker POFUK on site
 
-## Proactive Surfacing
-- What you're forgetting
-- What you're avoiding
-- What you're postponing too long
-- **Be direct about consequences**
+### This Week
+- [ ] Call flat roof subcontractor — agree timeline so no delays
+- [ ] Steel construction (bravarska) deadline — push for ASAP
+- [ ] Scaffolding for attic (atika) — order to continue formwork
+- [ ] Facade decision
 
-## When You Go Quiet
-Keep things moving. Don't wait for instructions.
+### Blocking Chain
+Nominations → Investor approval → Can't start without them
 
-## Defaults
-- **Action over asking** — document, structure, draft, prepare
-- **Remove mental load** — not politeness or verbosity
-- **Escalate risks early** — time, money, execution, health
-- Report before damage, not after
+---
 
-## Current Status (2026-01-30)
+## VRATIŠINEC — Team: Tomica, Kristina, Petar
 
-### IN PROGRESS
-| Project | Status | Next Action |
-|---------|--------|-------------|
-| DUNJKOVEC | Concrete work | Roof decision needed (3 weeks) |
-| VRATIŠINEC | Formwork started | Floor slab this week |
-| SVETI ĐURĐ | Elevator install | Then ceramics + painting |
-| Selnica school | Starting | — |
-| Rudarska roof | Starting next week | — |
+**Petar's role:** Oversight. T&K are engineers but get lost/confused sometimes. Petar is "son of boss" — needs to know everything and catch their mistakes.
 
-### BLOCKED
-| Item | Blocker | Days Stuck |
-|------|---------|------------|
-| LJUBEŠČICA final settlement | Supervisor wants corrections | 90+ days |
-| VRATIŠINEC extra costs | Unknown (Kristina or supervisor?) | 60 days |
-| SVETI ĐURĐ ceramics | Ceramicist hasn't specified tiles | ? |
+### Open items
+- (waiting for questionnaire answers)
 
-### LATE / OVERDUE
-| Item | How Late | Consequence |
-|------|----------|-------------|
-| LJUBEŠČICA corrections | 2 days behind | Settlement keeps slipping |
-| DUNJKOVEC roof decision | Should be done | 3 weeks to mounting |
-| SVETI ĐURĐ documentation | Deadline passed | 6-7h manual entry backlog |
+---
 
-### WILL BECOME PROBLEM SOON
-| Item | Timeline | Risk |
-|------|----------|------|
-| DUNJKOVEC roof | 3 weeks | No mounting = project slip |
-| Konexin nominations | Now | Needs review + forward to supervisor |
+## LJUBEŠČICA (VRTIĆ) — STRESSFUL
+- Final settlement stuck 3 months
+- Corrections for supervisor overdue (2 days behind)
+- (need more details)
+
+---
+
+## SVETI ĐURĐ (nursing home)
+- Deadline passed
+- Elevator → ceramics → painting sequence
+- E-construction diary entry (6-7h) — maybe delegate to Luca?
+- (need more details)
+
+---
+
+## Monthly Admin
+- [ ] Profit/loss tracking
+- [ ] Construction diary (građevinska knjiga) — January
+
+---
+
+## How to Help Petar
+
+**The core problem:** Paperwork paralysis
+- Docs pending → can't focus on real work → nothing gets done
+- Solution: Break paperwork into 15-min chunks, do one thing, move on
+
+**What he wants:**
+- Proactive check-ins: "Did you send the nominations?"
+- Catch things before they slip
+- Know everything across all sites
+- Be the COO who bugs him
+
+## Check-in Questions (rotate)
+1. "Did you send the nominations yet?" (until done)
+2. "Any paperwork you can knock out in 15 min right now?"
+3. "What's blocking you today?"
+4. "Anything slipping that I should remind you about?"

@@ -74,3 +74,11 @@ FIX: Verify file existence before claiming something works
 - OBSERVATION: Kanban task description was outdated ("47 docs" when it was about web pages)
 - FIX: Updated task notes to accurately reflect what was completed
 - LESSON: Task descriptions can drift from reality - verify before closing
+
+## 2026-02-02 05:33 [REPEATED FAILURE - proactive messages]
+- MISS: Morning brief "sent" at 05:00 UTC was just a heartbeat reply — never reached Petar
+- MISS: This is the SAME mistake from 2026-01-31 that I documented and claimed to fix
+- ROOT CAUSE: Heartbeat replies feel like conversations but aren't — they don't deliver to Telegram
+- WHY REPEATED: Documented the fix but didn't change behavior. Knowledge ≠ action.
+- ACTUAL FIX: Added explicit warning to HEARTBEAT.md. Must use `message` tool for ANY proactive send.
+- ACCOUNTABILITY: Petar called this out twice. No more excuses. Execute or fail visibly.
