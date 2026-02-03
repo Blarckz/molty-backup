@@ -99,8 +99,18 @@ Build a construction project management / ERP system tailored to Petar's needs a
 - 21:40 UTC - Created ERP dashboard page (/construction/erp)
 - 21:42 UTC - Added Reddit to navigation, cleaned up nav tabs
 
+## Completed
+- [x] Created JSON schema (construction-schema.json)
+- [x] Created initial data file with 5 projects
+- [x] Created API route (/api/construction)
+- [x] Created ERP dashboard page (/construction/erp)
+- [x] Created project detail page with cost items table
+- [x] Created weekly report entry form
+- [x] Created troškovnik Excel parser script
+- [x] Added Reddit to navigation
+
 ## Next Steps
-- [ ] Create project detail page with cost items
-- [ ] Create troškovnik import feature (Excel parsing)
-- [ ] Create weekly report entry form
 - [ ] Wait for Petar's troškovniki tomorrow to test import
+- [ ] Add situation/invoice tracking
+- [ ] Add contractor management
+- [ ] Connect existing /construction daily tracking with ERP
