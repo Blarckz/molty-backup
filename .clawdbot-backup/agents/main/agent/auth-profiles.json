@@ -14,9 +14,9 @@
     "anthropic:claude-cli": {
       "type": "oauth",
       "provider": "anthropic",
-      "access": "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",
-      "refresh": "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",
-      "expires": 1770088680763
+      "access": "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",
+      "refresh": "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",
+      "expires": 1770117900869
     },
     "openai-codex:codex-cli": {
       "type": "oauth",
@@ -52,7 +52,7 @@
       "cooldownUntil": 1769716302378
     },
     "anthropic:claude-cli": {
-      "lastUsed": 1770085804825,
+      "lastUsed": 1770089404511,
       "errorCount": 0,
       "lastFailureAt": 1770076357465
     }
