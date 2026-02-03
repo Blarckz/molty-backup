@@ -359,10 +359,29 @@ export default function HiggsfieldDashboard() {
                     {/* Expanded Content */}
                     {isExpanded && hasPhotos && (
                       <div className="border-t border-gray-700 p-4 bg-gray-800/50">
-                        {/* Reference Frames */}
+                        {/* Reference Frames + Video */}
                         {job.frames && (
                           <div className="mb-4">
-                            <div className="text-xs text-gray-500 mb-2">📷 Reference Frames (from video)</div>
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="text-xs text-gray-500">📷 Reference Frames (from video)</div>
+                              <div className="flex gap-2">
+                                <a
+                                  href={`/api/higgsfield/frames/${job.id}/video.mp4`}
+                                  download={`${job.instagramShortcode}.mp4`}
+                                  className="bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-xs font-medium"
+                                >
+                                  📥 Download Video
+                                </a>
+                                <a
+                                  href={`https://fastdl.app/p/${job.instagramShortcode}`}
+                                  target="_blank"
+                                  rel="noopener"
+                                  className="bg-gray-600 hover:bg-gray-500 px-3 py-1 rounded text-xs font-medium"
+                                >
+                                  🔗 FastDL
+                                </a>
+                              </div>
+                            </div>
                             <div className="flex gap-3">
                               {job.frames.frame05s && (
                                 <div className="flex-shrink-0">
@@ -389,22 +408,40 @@ export default function HiggsfieldDashboard() {
                         )}
                         
                         {/* Generated Photos - Horizontal Scroll */}
-                        <div className="text-xs text-gray-500 mb-2">🎨 Generated Photos (click to select)</div>
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="text-xs text-gray-500">🎨 Generated Photos (click to select)</div>
+                          {allPhotos.length > 0 && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                allPhotos.forEach((photo, idx) => {
+                                  const link = document.createElement('a');
+                                  link.href = getPhotoUrl(photo);
+                                  link.download = `${job.instagramShortcode}_${idx + 1}.jpg`;
+                                  link.click();
+                                });
+                              }}
+                              className="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-xs font-medium"
+                            >
+                              📥 Download All ({allPhotos.length})
+                            </button>
+                          )}
+                        </div>
                         <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-thin scrollbar-thumb-gray-600">
                           {allPhotos.map((photo, idx) => (
                             <div 
                               key={idx}
-                              className={`relative flex-shrink-0 cursor-pointer rounded-lg overflow-hidden border-2 transition ${
+                              className={`relative flex-shrink-0 rounded-lg overflow-hidden border-2 transition ${
                                 job.selectedPhoto === photo 
                                   ? 'border-green-500 ring-2 ring-green-500/50' 
                                   : 'border-gray-600 hover:border-blue-500'
                               }`}
-                              onClick={() => selectPhoto(job.id, photo)}
                             >
                               <img 
                                 src={getPhotoUrl(photo)}
                                 alt={`Output ${idx + 1}`}
-                                className="h-48 w-auto object-cover"
+                                className="h-48 w-auto object-cover cursor-pointer"
+                                onClick={() => selectPhoto(job.id, photo)}
                               />
                               <div className="absolute bottom-1 left-1 bg-black/70 text-white text-xs px-1.5 py-0.5 rounded">
                                 #{idx + 1}
@@ -414,6 +451,16 @@ export default function HiggsfieldDashboard() {
                                   ✓
                                 </div>
                               )}
+                              {/* Individual download button */}
+                              <a
+                                href={getPhotoUrl(photo)}
+                                download={`${job.instagramShortcode}_${idx + 1}.jpg`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="absolute top-1 left-1 bg-black/70 hover:bg-black text-white rounded p-1 text-xs"
+                                title="Download this photo"
+                              >
+                                ⬇
+                              </a>
                             </div>
                           ))}
                         </div>

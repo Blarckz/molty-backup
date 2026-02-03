@@ -132,7 +132,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1770051600005,
+      "updatedAtMs": 1770138000000,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -145,10 +145,10 @@
         "text": "X/Twitter Scout (18:00 CET). Use bird CLI to check watchlist accounts and search topics. Save to docs, then use message tool with target=575019323 to send top 3-5 finds to Petar."
       },
       "state": {
-        "nextRunAtMs": 1770138000000,
-        "lastRunAtMs": 1770051600005,
+        "nextRunAtMs": 1770224400000,
+        "lastRunAtMs": 1770138000001,
         "lastStatus": "ok",
-        "lastDurationMs": 55249
+        "lastDurationMs": 5759
       }
     },
     {
@@ -179,7 +179,7 @@
       "name": "IG Tracker",
       "enabled": true,
       "createdAtMs": 1769963559739,
-      "updatedAtMs": 1770120000002,
+      "updatedAtMs": 1770141600001,
       "schedule": {
         "kind": "cron",
         "expr": "0 */6 * * *",
@@ -192,10 +192,10 @@
         "text": "Run IG tracker v2: cd ~/clawd && python3 scripts/ig-tracker-v2.py --run 2>&1 | tee /tmp/ig-tracker-last.log"
       },
       "state": {
-        "nextRunAtMs": 1770141600000,
-        "lastRunAtMs": 1770120000002,
+        "nextRunAtMs": 1770163200000,
+        "lastRunAtMs": 1770141600001,
         "lastStatus": "ok",
-        "lastDurationMs": 14
+        "lastDurationMs": 10
       }
     },
     {

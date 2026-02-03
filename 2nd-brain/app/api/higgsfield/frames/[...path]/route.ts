@@ -29,6 +29,7 @@ export async function GET(
       '.png': 'image/png',
       '.jpg': 'image/jpeg',
       '.jpeg': 'image/jpeg',
+      '.mp4': 'video/mp4',
     };
     
     return new NextResponse(imageBuffer, {

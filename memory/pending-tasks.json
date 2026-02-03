@@ -1,14 +1,6 @@
 {
   "queue": [
     {
-      "task": "Check: How did Dunjkovec + Vratišinec coordination go?",
-      "triggerTime": "2026-02-03T16:00:00Z",
-      "triggerCET": "17:00",
-      "context": "Both had meetings today - already got updates, low priority",
-      "priority": "low",
-      "status": "pending"
-    },
-    {
       "task": "Tomorrow AM: Did Jani meeting happen? Nomination for slivnici?",
       "triggerTime": "2026-02-04T08:00:00Z",
       "triggerCET": "09:00",
