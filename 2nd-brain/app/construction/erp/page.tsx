@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Plus, Building2, Users, FileText, TrendingUp, AlertCircle, ChevronRight } from 'lucide-react';
 
 type Project = {
@@ -123,7 +124,7 @@ export default function ConstructionERPPage() {
           <h2 className="text-sm font-semibold text-white mb-3">Quick Actions</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <QuickAction label="Import Troškovnik" desc="Upload Excel/PDF" />
-            <QuickAction label="Weekly Report" desc="Add progress update" />
+            <QuickAction label="Weekly Report" desc="Add progress update" href="/construction/erp/weekly-report" />
             <QuickAction label="New Situation" desc="Create invoice" />
             <QuickAction label="Add Contractor" desc="New partner" />
           </div>
@@ -157,7 +158,7 @@ function ProjectCard({ project }: { project: Project }) {
     : null;
 
   return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4 hover:border-[#30363d] transition cursor-pointer">
+    <Link href={`/construction/erp/${project.id}`} className="rounded-lg bg-[#161b22] border border-[#21262d] p-4 hover:border-[#30363d] transition cursor-pointer block">
       <div className="flex items-start justify-between mb-3">
         <div>
           <div className="flex items-center gap-2">
@@ -199,15 +200,29 @@ function ProjectCard({ project }: { project: Project }) {
           <p className="text-xs text-[#8b949e]">{project.notes}</p>
         </div>
       )}
-    </div>
+    </Link>
   );
 }
 
-function QuickAction({ label, desc }: { label: string; desc: string }) {
-  return (
-    <button className="p-3 rounded-lg bg-[#21262d] hover:bg-[#30363d] transition text-left">
+function QuickAction({ label, desc, href }: { label: string; desc: string; href?: string }) {
+  const content = (
+    <>
       <div className="text-sm text-white">{label}</div>
       <div className="text-xs text-[#6e7681] mt-0.5">{desc}</div>
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className="p-3 rounded-lg bg-[#21262d] hover:bg-[#30363d] transition text-left block">
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button className="p-3 rounded-lg bg-[#21262d] hover:bg-[#30363d] transition text-left">
+      {content}
     </button>
   );
 }
