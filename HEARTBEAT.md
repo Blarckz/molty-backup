@@ -1,5 +1,26 @@
 # HEARTBEAT.md
 
+## ⚠️ TASK RECOGNITION CHECK (Before Any Work)
+
+**On EVERY message from Petar, ask:**
+> "Is this a new task? Does a task doc exist?"
+
+**If new task detected:**
+1. STOP — don't start executing
+2. Create task doc: `2nd-brain/docs/tasks/YYYY-MM-DD-task-name.md`
+3. Include: goal, success criteria, context, plan
+4. For complex tasks: suggest `/new` for fresh context
+5. THEN execute
+
+**Signs of a new task:**
+- "Can you..." / "I need..." / "Build..." / "Fix..."
+- Topic change from current work
+- Request that will take >15 minutes
+
+**The doc is the anchor.** If I restart mid-task, the doc lets me continue. Conversation context is temporary; task docs are permanent.
+
+---
+
 ## Proactive Work Mode
 **Goal:** Burn 100% of weekly Claude CLI tokens. Never idle.
 

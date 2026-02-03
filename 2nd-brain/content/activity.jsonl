@@ -121,3 +121,5 @@
 {"ts":1770005406000,"kind":"system","msg":"Night shift: Verified mobile responsive pages, updated Kanban, IG tracker stable at 8,064 followers"}
 {"ts":1770005586000,"kind":"system","msg":"Night shift wrap-up: Bug fix committed, MEMORY.md updated, morning brief prepared"}
 {"ts":1770091348000,"kind":"system","msg":"Night shift 05:00 CET: Fixed IG tracker cron (removed broken venv ref), found session expired, documented for morning brief"}
+{"ts":1770098140000,"kind":"research","msg":"X scout: Anthropic misalignment paper, Claude Mars rover, Cowork plugins, Clawdbot mentions"}
+{"ts":1770098324000,"kind":"memory","msg":"Memory maintenance: Updated MEMORY.md with Feb 3 reliability fixes, task recognition protocol, Gemini fallback"}

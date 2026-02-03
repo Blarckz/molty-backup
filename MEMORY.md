@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory
 
-*Last updated: 2026-02-02*
+*Last updated: 2026-02-03*
 
 ## Petar (The Human)
 
@@ -55,7 +55,8 @@
 - VPS: 91.99.223.156
 - Auth: Claude CLI OAuth (Pro), OpenAI Codex OAuth (Plus), Google API key
 - 2nd-brain dashboard: Next.js on port 3000
-- Model preference: Claude primary, GPT fallback only
+- Model preference: Claude primary, **Gemini fallback** (configured 2026-02-03)
+- Context TTL: 30m (reduced from 1h on 2026-02-03)
 
 ## Marketing Operations (as of 2026-02-02)
 
@@ -174,8 +175,9 @@
 - [ ] MS Project XML → terminski plan tracker (waiting for file)
 - [x] ~~"Last 7 days" trend view on construction dashboard~~ → Week-over-Week component added
 - [ ] Weekly leverage review (Fridays 17:00 CET)
-- [ ] Fallback model configuration (when Petar provides OpenAI/Google API keys)
+- [x] ~~Fallback model configuration~~ → Gemini 2.5 Pro added (2026-02-03)
 - [ ] Browser relay setup (needs gateway restart when Petar available)
+- [ ] IG tracker re-login (session expired)
 
 ## 2026-02-02: Process Failure & Course Correction
 
@@ -192,3 +194,25 @@
 - Daily construction ping at 10:00 CET
 
 **My role:** Be the anchor. Petar is flaky by nature (ENFP). I need to be the rock - enforce process, maintain context, stop the spinning.
+
+## 2026-02-03: Reliability Fixes
+
+**Problem:** Recurring errors - "Context overflow" and "No available auth profile (all in cooldown)" happening 20x/day.
+
+**Root cause:** 
+1. Large context + burst requests = hit rate limits fast
+2. Fallback model (openai/gpt-5.2) had no working auth profile
+3. Both Claude profiles in cooldown = dead
+
+**Fixes applied:**
+1. Added `google/gemini-2.5-pro` as working fallback
+2. Reduced context TTL from 1h to 30m
+3. Added task recognition protocol to HEARTBEAT.md
+
+**Task Recognition Protocol:**
+Every message from Petar → ask "Is this a new task?"
+If yes → create task doc FIRST, then execute
+Task doc = anchor that survives context loss
+
+**Key insight from Petar:** "Maybe you should start a new context window every time I give you a new task"
+→ Task docs + `/new` for complex tasks = better than long-running sessions
