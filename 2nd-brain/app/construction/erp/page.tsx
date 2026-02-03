@@ -125,8 +125,8 @@ export default function ConstructionERPPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <QuickAction label="Import Troškovnik" desc="Upload Excel/PDF" />
             <QuickAction label="Weekly Report" desc="Add progress update" href="/construction/erp/weekly-report" />
-            <QuickAction label="New Situation" desc="Create invoice" />
-            <QuickAction label="Add Contractor" desc="New partner" />
+            <QuickAction label="Situations" desc="View/create invoices" href="/construction/erp/situations" />
+            <QuickAction label="Contractors" desc="Manage partners" href="/construction/erp/contractors" />
           </div>
         </div>
       </div>
