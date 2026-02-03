@@ -1,13 +1,4 @@
 {
-  "queue": [
-    {
-      "task": "Check if Petar sent nominations",
-      "triggerTime": "2026-02-02T10:00:00Z",
-      "triggerCET": "11:00",
-      "message": "Did you send the nominations to the investor?",
-      "target": "575019323",
-      "priority": "high"
-    }
-  ],
-  "notes": "Check this file every heartbeat. Execute tasks when triggerTime is passed."
+  "queue": [],
+  "notes": "Cleared stale task from Feb 2. Check this file every heartbeat."
 }
