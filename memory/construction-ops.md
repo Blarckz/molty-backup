@@ -13,6 +13,7 @@
   - **Bravar:** Rješava REI 30/60 požarnu zaštitu krova ⚠️
   - **Sutra:** Radioničke nacrte → nadzoru
   - **Sutra:** Betonaža zida, pa viši zidovi dvorane + ploča
+  - **Beton:** ✅ Ispitivanje naručeno (2026-02-03)
   - **Petar zadaci:** Građ. knjiga, izvješće izvršenosti, provjera višeradova
 
 ### 2. Osnovna škola Vratisinec
@@ -39,19 +40,16 @@
 
 ### 4. Rudarska škola
 - **Type:** Mining school (roof work)
-- **Status (2026-02-03):** 🆕 Contract signing TODAY
-- **Today:** Potpis ugovora
+- **Status (2026-02-03 15:26):** ✅ UGOVOR POTPISAN
+- **Next:** Onboarding, planning
 
 ### 5. Sveti Đurđ
 - **Type:** Unknown (has lift)
-- **Status (2026-02-03 12:24):** ⚠️ Više problema
-  - **Električar:** Problemi, možda nedovoljno zakupljene struje za lift
-  - **Lift:** Naknadno uveden u projekt, nadzor nije pravilno vodio
-  - **Ispitivanja lifta:** U tijeku
-  - **DANAS:** Upisati A-teste u dnevnik ⚡ KRITIČNO
-  - **DANAS:** Naručiti ispitivanje betona (2 dana čekanja) ⚡
-  - **DANAS:** Poslati inženjeru
-  - **Problem:** Struja + Siemens — treba riješiti
+- **Status (2026-02-03 15:26):** Djelomično riješeno
+  - **HEP:** ✅ RIJEŠENO
+  - **Lift:** Naknadno uveden u projekt, ispitivanja u tijeku
+  - **A-tests:** ❓ Čeka potvrdu (upisani u dnevnik?)
+  - **Beton:** ❓ Sveti Đurđ beton — čeka potvrdu (Dunjkovec naručen)
 
 ---
 
