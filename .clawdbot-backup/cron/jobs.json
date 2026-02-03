@@ -204,7 +204,7 @@
       "name": "Midday Check-in",
       "enabled": true,
       "createdAtMs": 1770010965270,
-      "updatedAtMs": 1770026400001,
+      "updatedAtMs": 1770112800001,
       "schedule": {
         "kind": "cron",
         "expr": "0 11 * * 1-5",
@@ -217,10 +217,10 @@
         "text": "Midday check-in (12:00 CET). Read memory/construction-ops.md for Petar's obligations. Ask ONE specific question about today's priority. Use message tool target=575019323."
       },
       "state": {
-        "nextRunAtMs": 1770112800000,
-        "lastRunAtMs": 1770026400001,
+        "nextRunAtMs": 1770199200000,
+        "lastRunAtMs": 1770112800002,
         "lastStatus": "ok",
-        "lastDurationMs": 10
+        "lastDurationMs": 35
       }
     },
     {

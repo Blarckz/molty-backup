@@ -8,21 +8,24 @@
 - **Value:** €1,985,848
 - **External deadline:** ~2027
 - **Internal deadline:** 1. prosinca 2026
-- **Status (2026-02-03):** ⚠️ Pricing dispute at 9am meeting
+- **Status (2026-02-03 10:30):** ✅ VTR cijena — pristup definiran
+  - Isti nadzor + voditelj projekta kao Vratišinec. Šefica rješava — očekuje se OK
   - Preparing roof slab (stropna ploča) - final piece
   - Next: Attic walls + tall concrete hall walls
   - Tomorrow 8am: Meeting with Jani (Conexin engineer)
   - Need: Nomination for roof drains (slivnici krovni) + flat roof work
-  - **Petar was on site, took pictures, knows status**
-- **Today:** Coordination + pricing meeting at 9am
 
 ### 2. Osnovna škola Vratisinec
 - **Type:** School expansion + sports hall
 - **Investor:** Međimurska županija
 - **Value:** €3,026,364
 - **Internal deadline:** 1. prosinca 2026
-- **Status (2026-02-03):** TBD (coordination today)
-- **Today:** Coordination meeting
+- **Status (2026-02-03 10:30):** ✅ Koordinacija održana
+  - **VTR cijena:** Isti nadzor + voditelj projekta kao Dunjkovec. Pristup definiran, šefica preuzela — očekuje se OK
+  - **Stolarija:** ⚠️ Projektant nije dostavio specifikacije (2 mj kasni). Nazvati projektanta DANAS prije ugovaranja
+  - **Plin:** Čekamo Međimurje Plin rješenje (nije na nama)
+  - **ZNR:** Upload podataka zaposlenika na OneDrive
+  - **Bravarska (Jura):** ✅ Potvrđeno završetak do 4. mjeseca. Mijenja detalj ankera.
 
 ### 3. Vrtić Ljubeščica
 - **Type:** Kindergarten

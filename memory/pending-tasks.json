@@ -1,14 +1,6 @@
 {
   "queue": [
     {
-      "task": "Check: Did Dunjkovec morning meeting resolve the price dispute?",
-      "triggerTime": "2026-02-03T11:00:00Z",
-      "triggerCET": "12:00",
-      "context": "Nadzor picking lowest satnica instead of realistic rate",
-      "priority": "high",
-      "status": "pending"
-    },
-    {
       "task": "Check: Did Rudarska contract signing happen?",
       "triggerTime": "2026-02-03T14:00:00Z",
       "triggerCET": "15:00",
@@ -38,7 +30,12 @@
       "task": "Ask Petar for Dunjkovec supervisor email",
       "completedAt": "2026-02-03T10:00:00Z",
       "note": "Sent via Telegram - corrected location from Ljubeščica to Dunjkovec"
+    },
+    {
+      "task": "Check: Did Dunjkovec morning meeting resolve the price dispute?",
+      "completedAt": "2026-02-03T11:00:00Z",
+      "note": "Covered by 11:00 CET message - asked about meeting resolution + supervisor email together"
     }
   ],
-  "notes": "Corrected: price dispute is DUNJKOVEC not Ljubeščica"
+  "notes": "Corrected: price dispute is DUNJKOVEC not Ljubeščica. Awaiting Petar's response to 11:00 follow-up."
 }
