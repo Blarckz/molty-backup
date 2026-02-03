@@ -1,0 +1,82 @@
+{
+  "projects": [
+    {
+      "id": "dnj",
+      "name": "Osnovna škola Dunjkovec",
+      "shortCode": "DNJ",
+      "client": "Općina Dunjkovec",
+      "location": "Dunjkovec",
+      "type": "school",
+      "status": "active",
+      "startDate": null,
+      "plannedEndDate": null,
+      "budget": null,
+      "spent": null,
+      "notes": "Krov slivnici + ravni krov - Jani"
+    },
+    {
+      "id": "vrt",
+      "name": "Osnovna škola Vratišinec",
+      "shortCode": "VRT",
+      "client": null,
+      "location": "Vratišinec",
+      "type": "school",
+      "status": "active",
+      "startDate": null,
+      "plannedEndDate": null,
+      "budget": null,
+      "spent": null,
+      "notes": null
+    },
+    {
+      "id": "ljub",
+      "name": "Vrtić Ljubeščica",
+      "shortCode": "LJUB",
+      "client": null,
+      "location": "Ljubeščica",
+      "type": "kindergarten",
+      "status": "active",
+      "startDate": null,
+      "plannedEndDate": null,
+      "budget": null,
+      "spent": null,
+      "notes": "Cijena dispute - DUNJKOVEC lokacija"
+    },
+    {
+      "id": "rud",
+      "name": "Rudarska škola",
+      "shortCode": "RUD",
+      "client": null,
+      "location": null,
+      "type": "school",
+      "status": "active",
+      "startDate": null,
+      "plannedEndDate": null,
+      "budget": null,
+      "spent": null,
+      "notes": "Potpisan ugovor!"
+    },
+    {
+      "id": "sdj",
+      "name": "Sveti Đurđ",
+      "shortCode": "SDJ",
+      "client": null,
+      "location": "Sveti Đurđ",
+      "type": "other",
+      "status": "active",
+      "startDate": null,
+      "plannedEndDate": null,
+      "budget": null,
+      "spent": null,
+      "notes": "A-tests + beton"
+    }
+  ],
+  "costCategories": [],
+  "costItems": [],
+  "contractors": [],
+  "contractorAssignments": [],
+  "weeklyReports": [],
+  "situations": [],
+  "documents": [],
+  "teams": []
+}

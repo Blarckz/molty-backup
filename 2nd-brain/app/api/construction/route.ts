@@ -1,125 +1,149 @@
-import { NextResponse } from 'next/server';
-import fs from 'fs';
+import { NextRequest, NextResponse } from 'next/server';
+import { readFile, writeFile } from 'fs/promises';
+import { existsSync } from 'fs';
 import path from 'path';
 
-const dataPath = path.join(process.cwd(), 'content', 'construction.json');
-
-type CostBreakdown = {
-  materials: number;
-  labor: number;
-  equipment: number;
-  subcontractors: number;
-  other: number;
-};
-
-type Site = {
-  id: string;
-  name: string;
-  client: string;
-  status: 'active' | 'completed' | 'paused';
-  startDate: string;
-  expectedEnd: string;
-  contractValue: number;
-  costs: CostBreakdown;
-  invoiced: number;
-  paid: number;
-  notes?: string;
-};
+const DATA_FILE = path.join(process.cwd(), 'content', 'construction-data.json');
 
 type ConstructionData = {
-  lastUpdated: string;
-  currency: string;
-  summary: {
-    totalRevenue: number;
-    totalCosts: number;
-    totalProfit: number;
-    sitesActive: number;
-    sitesCompleted: number;
-  };
-  sites: Site[];
+  projects: any[];
+  costCategories: any[];
+  costItems: any[];
+  contractors: any[];
+  contractorAssignments: any[];
+  weeklyReports: any[];
+  situations: any[];
+  documents: any[];
+  teams: any[];
 };
 
-function load(): ConstructionData {
-  if (!fs.existsSync(dataPath)) {
+async function loadData(): Promise<ConstructionData> {
+  if (!existsSync(DATA_FILE)) {
     return {
-      lastUpdated: new Date().toISOString(),
-      currency: 'EUR',
-      summary: { totalRevenue: 0, totalCosts: 0, totalProfit: 0, sitesActive: 0, sitesCompleted: 0 },
-      sites: [],
+      projects: [],
+      costCategories: [],
+      costItems: [],
+      contractors: [],
+      contractorAssignments: [],
+      weeklyReports: [],
+      situations: [],
+      documents: [],
+      teams: []
     };
   }
+  const content = await readFile(DATA_FILE, 'utf-8');
+  return JSON.parse(content);
+}
+
+async function saveData(data: ConstructionData): Promise<void> {
+  await writeFile(DATA_FILE, JSON.stringify(data, null, 2));
+}
+
+export async function GET(request: NextRequest) {
   try {
-    return JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-  } catch {
-    return {
-      lastUpdated: new Date().toISOString(),
-      currency: 'EUR',
-      summary: { totalRevenue: 0, totalCosts: 0, totalProfit: 0, sitesActive: 0, sitesCompleted: 0 },
-      sites: [],
+    const data = await loadData();
+    const { searchParams } = new URL(request.url);
+    const type = searchParams.get('type');
+    const projectId = searchParams.get('projectId');
+    
+    // Return specific type if requested
+    if (type && type in data) {
+      let items = (data as any)[type];
+      
+      // Filter by projectId if provided
+      if (projectId && Array.isArray(items)) {
+        items = items.filter((item: any) => item.projectId === projectId);
+      }
+      
+      return NextResponse.json({ ok: true, [type]: items });
+    }
+    
+    // Return summary/dashboard data
+    const summary = {
+      ok: true,
+      stats: {
+        totalProjects: data.projects.length,
+        activeProjects: data.projects.filter(p => p.status === 'active').length,
+        totalContractors: data.contractors.length,
+        totalCostItems: data.costItems.length
+      },
+      projects: data.projects,
+      recentReports: data.weeklyReports.slice(-5),
+      pendingSituations: data.situations.filter(s => s.status !== 'paid')
     };
+    
+    return NextResponse.json(summary);
+  } catch (error) {
+    console.error('Error loading construction data:', error);
+    return NextResponse.json({ ok: false, error: 'Failed to load data' }, { status: 500 });
   }
 }
 
-function save(data: ConstructionData) {
-  fs.mkdirSync(path.dirname(dataPath), { recursive: true });
-  fs.writeFileSync(dataPath, JSON.stringify(data, null, 2), 'utf8');
-}
-
-function recalcSummary(data: ConstructionData): ConstructionData {
-  let totalRevenue = 0;
-  let totalCosts = 0;
-  let sitesActive = 0;
-  let sitesCompleted = 0;
-
-  for (const site of data.sites) {
-    totalRevenue += site.invoiced;
-    const siteCosts = Object.values(site.costs).reduce((a, b) => a + b, 0);
-    totalCosts += siteCosts;
-    if (site.status === 'active') sitesActive++;
-    if (site.status === 'completed') sitesCompleted++;
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { action, type, item } = body;
+    
+    const data = await loadData();
+    
+    if (action === 'add' && type && item) {
+      if (!(type in data)) {
+        return NextResponse.json({ ok: false, error: 'Invalid type' }, { status: 400 });
+      }
+      
+      // Generate ID if not provided
+      if (!item.id) {
+        item.id = `${type.slice(0, 3)}_${Date.now()}`;
+      }
+      item.createdAt = new Date().toISOString();
+      item.updatedAt = new Date().toISOString();
+      
+      (data as any)[type].push(item);
+      await saveData(data);
+      
+      return NextResponse.json({ ok: true, item });
+    }
+    
+    if (action === 'update' && type && item && item.id) {
+      if (!(type in data)) {
+        return NextResponse.json({ ok: false, error: 'Invalid type' }, { status: 400 });
+      }
+      
+      const arr = (data as any)[type];
+      const idx = arr.findIndex((i: any) => i.id === item.id);
+      
+      if (idx === -1) {
+        return NextResponse.json({ ok: false, error: 'Item not found' }, { status: 404 });
+      }
+      
+      item.updatedAt = new Date().toISOString();
+      arr[idx] = { ...arr[idx], ...item };
+      await saveData(data);
+      
+      return NextResponse.json({ ok: true, item: arr[idx] });
+    }
+    
+    if (action === 'delete' && type && body.id) {
+      if (!(type in data)) {
+        return NextResponse.json({ ok: false, error: 'Invalid type' }, { status: 400 });
+      }
+      
+      const arr = (data as any)[type];
+      const idx = arr.findIndex((i: any) => i.id === body.id);
+      
+      if (idx === -1) {
+        return NextResponse.json({ ok: false, error: 'Item not found' }, { status: 404 });
+      }
+      
+      arr.splice(idx, 1);
+      await saveData(data);
+      
+      return NextResponse.json({ ok: true });
+    }
+    
+    return NextResponse.json({ ok: false, error: 'Invalid action' }, { status: 400 });
+  } catch (error) {
+    console.error('Error processing construction request:', error);
+    return NextResponse.json({ ok: false, error: 'Failed to process request' }, { status: 500 });
   }
-
-  data.summary = {
-    totalRevenue,
-    totalCosts,
-    totalProfit: totalRevenue - totalCosts,
-    sitesActive,
-    sitesCompleted,
-  };
-  data.lastUpdated = new Date().toISOString();
-  return data;
-}
-
-function log(kind: string, msg: string) {
-  const p = path.join(process.cwd(), 'content', 'activity.jsonl');
-  fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.appendFileSync(p, JSON.stringify({ ts: Date.now(), kind, msg }) + '\n', 'utf8');
-}
-
-export async function GET() {
-  const data = load();
-  return NextResponse.json(recalcSummary(data));
-}
-
-export async function PUT(req: Request) {
-  const body = (await req.json()) as ConstructionData;
-  const updated = recalcSummary(body);
-  save(updated);
-  log('construction.save', 'Saved Construction Data');
-  return NextResponse.json({ ok: true });
-}
-
-export async function POST(req: Request) {
-  const site = (await req.json()) as Site;
-  const data = load();
-  const idx = data.sites.findIndex((s) => s.id === site.id);
-  if (idx >= 0) {
-    data.sites[idx] = site;
-  } else {
-    data.sites.push(site);
-  }
-  const updated = recalcSummary(data);
-  save(updated);
-  log('construction.site', `Updated site: ${site.name}`);
-  return NextResponse.json({ ok: true });
 }

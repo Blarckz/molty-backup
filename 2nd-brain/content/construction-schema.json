@@ -1,0 +1,204 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Construction ERP Schema",
+  "description": "Data model for construction project management",
+  
+  "definitions": {
+    "Project": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Project name" },
+        "shortCode": { "type": "string", "description": "Short code for quick reference (e.g., DNJ, VRT)" },
+        "client": { "type": "string", "description": "Client/investor name" },
+        "location": { "type": "string" },
+        "type": { 
+          "type": "string", 
+          "enum": ["school", "kindergarten", "residential", "commercial", "infrastructure", "other"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["planning", "active", "paused", "complete", "warranty"]
+        },
+        "startDate": { "type": "string", "format": "date" },
+        "plannedEndDate": { "type": "string", "format": "date" },
+        "actualEndDate": { "type": "string", "format": "date" },
+        "budget": { "type": "number", "description": "Total budget in EUR" },
+        "spent": { "type": "number", "description": "Total spent so far" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    
+    "CostCategory": {
+      "type": "object",
+      "description": "Category of work (e.g., Zemljani radovi, Betonski radovi)",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "code": { "type": "string", "description": "Category code (e.g., 1., 2., 3.)" },
+        "name": { "type": "string" },
+        "plannedTotal": { "type": "number" },
+        "actualTotal": { "type": "number" }
+      },
+      "required": ["id", "projectId", "name"]
+    },
+    
+    "CostItem": {
+      "type": "object",
+      "description": "Individual line item from troškovnik",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "code": { "type": "string", "description": "Item code (e.g., 1.1, 1.2)" },
+        "description": { "type": "string" },
+        "unit": { 
+          "type": "string",
+          "description": "Unit of measure",
+          "examples": ["m²", "m³", "m'", "kom", "kg", "sat", "pau"]
+        },
+        "quantityPlanned": { "type": "number" },
+        "quantityCompleted": { "type": "number", "default": 0 },
+        "unitPricePlanned": { "type": "number" },
+        "unitPriceActual": { "type": "number" },
+        "notes": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "completed", "on_hold"]
+        }
+      },
+      "required": ["id", "projectId", "description", "unit"]
+    },
+    
+    "Contractor": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Company name" },
+        "contactPerson": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "trade": { 
+          "type": "string",
+          "description": "Specialty/trade",
+          "examples": ["general", "electrical", "plumbing", "hvac", "roofing", "flooring", "painting"]
+        },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    
+    "ContractorAssignment": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "contractorId": { "type": "string" },
+        "categoryIds": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "Which cost categories they're responsible for"
+        },
+        "contractValue": { "type": "number" },
+        "paid": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["negotiating", "active", "completed", "disputed"]
+        }
+      },
+      "required": ["id", "projectId", "contractorId"]
+    },
+    
+    "WeeklyReport": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "weekNumber": { "type": "integer" },
+        "year": { "type": "integer" },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "workCompleted": { "type": "string", "description": "Summary of work done" },
+        "issues": { "type": "string", "description": "Problems encountered" },
+        "nextWeekPlan": { "type": "string" },
+        "weather": { "type": "string" },
+        "workersOnSite": { "type": "integer" },
+        "photos": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "weekNumber", "year"]
+    },
+    
+    "Situation": {
+      "type": "object",
+      "description": "Monthly progress billing (situacija)",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "contractorId": { "type": "string" },
+        "number": { "type": "integer", "description": "Situation number (1, 2, 3...)" },
+        "month": { "type": "string", "format": "date" },
+        "amount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "submitted", "approved", "paid", "disputed"]
+        },
+        "submittedDate": { "type": "string", "format": "date" },
+        "approvedDate": { "type": "string", "format": "date" },
+        "paidDate": { "type": "string", "format": "date" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "costItemId": { "type": "string" },
+              "quantityThisPeriod": { "type": "number" },
+              "amountThisPeriod": { "type": "number" }
+            }
+          }
+        }
+      },
+      "required": ["id", "projectId", "number"]
+    },
+    
+    "Document": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["troskovnik", "situacija", "ugovor", "projekt", "dozvola", "zapisnik", "photo", "other"]
+        },
+        "name": { "type": "string" },
+        "filePath": { "type": "string" },
+        "uploadedAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "projectId", "type", "name"]
+    },
+    
+    "Team": {
+      "type": "object",
+      "description": "Work crew/team",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contractorId": { "type": "string" },
+        "leadWorker": { "type": "string" },
+        "workerCount": { "type": "integer" },
+        "currentProjectId": { "type": "string" },
+        "currentTask": { "type": "string" },
+        "phone": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    }
+  }
+}
