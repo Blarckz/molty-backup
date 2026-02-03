@@ -82,7 +82,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718165100,
-      "updatedAtMs": 1770069600001,
+      "updatedAtMs": 1770156000000,
       "schedule": {
         "kind": "cron",
         "expr": "0 22 * * *",
@@ -95,10 +95,11 @@
         "text": "Reminder: Night Shift (23:00 CET). Build mode: execute one high-leverage task (automation, UI, or research). Keep scope tight."
       },
       "state": {
-        "nextRunAtMs": 1770156000000,
-        "lastRunAtMs": 1770069600001,
-        "lastStatus": "ok",
-        "lastDurationMs": 11380
+        "nextRunAtMs": 1770242400000,
+        "lastRunAtMs": 1770156000000,
+        "lastStatus": "error",
+        "lastDurationMs": 69474,
+        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\"."
       }
     },
     {
