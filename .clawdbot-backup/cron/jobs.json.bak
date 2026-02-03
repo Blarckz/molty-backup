@@ -32,7 +32,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718159681,
-      "updatedAtMs": 1770040800000,
+      "updatedAtMs": 1770127200000,
       "schedule": {
         "kind": "cron",
         "expr": "0 14 * * *",
@@ -45,10 +45,10 @@
         "text": "Construction Profit Check (15:00 CET). Review /construction dashboard, summarize margins. Use message tool with target=575019323 to send to Petar."
       },
       "state": {
-        "nextRunAtMs": 1770127200000,
-        "lastRunAtMs": 1770040800001,
+        "nextRunAtMs": 1770213600000,
+        "lastRunAtMs": 1770127200001,
         "lastStatus": "ok",
-        "lastDurationMs": 25295
+        "lastDurationMs": 11146
       }
     },
     {
