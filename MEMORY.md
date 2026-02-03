@@ -41,6 +41,18 @@
 
 **Note:** Will ask Petar for daily briefs to fill in status. See `memory/construction-ops.md` for tracking.
 
+### Higgsfield Automation (2026-02-03) ✅
+- **Nano Banana** (`job_processor_v2.py`): Generates 8 AI photos per IG reel
+  - Clear selector: `img[alt="object image"]` → parent div → button
+  - Waits for In queue=0 AND In progress=0
+- **Motion Control** (`motion_control_processor.py`): Creates motion videos from selected photo
+  - Clear selector: `button.button-xs.button-primary` (y 250-450)
+  - X buttons appear on hover only
+  - Max 8 in queue, resume at ≤6
+  - DON'T click "Video" button in verify_settings (triggers nav menu)
+- **Profile**: `/tmp/higgsfield-pw` (Playwright-specific, not shared)
+- **Dashboard**: `http://localhost:3000/higgsfield` (SSH tunnel required)
+
 ### Other Operations
 - **Reddit ops** - Managing multiple accounts
   - Karma tracking, upvote sync, removal monitoring
