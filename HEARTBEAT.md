@@ -19,6 +19,12 @@
 
 **The doc is the anchor.** If I restart mid-task, the doc lets me continue. Conversation context is temporary; task docs are permanent.
 
+**ALSO: Update Kanban (`2nd-brain/content/tasks.json`)**
+- Add task to "Doing" column
+- Link task doc in notes field
+- Move to "Done" when complete
+- Don't let tasks rot in Backlog/Waiting — either do them or delete them
+
 ---
 
 ## Proactive Work Mode
@@ -62,6 +68,14 @@ Every few heartbeats, quick reflection:
 - What assumption did I not pressure-test?
 
 Log as MISS/FIX entries.
+
+### Spinning Detection (EVERY HEARTBEAT)
+1. Read `memory/current-task.json`
+2. If task active >1 hour → ALERT Petar
+3. If attempts >3 on same approach → STOP and escalate
+4. If status=spinning → Do NOT continue. Ask for help.
+
+**This exists because:** Higgsfield cost 8-10 hours across 3 days. I kept trying same failing approaches without realizing it.
 
 ## Current Night Work Focus
 (Updated 2026-01-31)

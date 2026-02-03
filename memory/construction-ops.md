@@ -2,58 +2,62 @@
 
 ## Active Projects
 
-### 1. Osnovna škola Dunjkovec (PŠ Dunjkovec)
-- **Type:** Sports hall construction at elementary school
+### 1. Osnovna škola Dunjkovec
+- **Type:** Sports hall at elementary school
 - **Investor:** Međimurska županija
-- **Value:** €1,985,848 (EU co-funded €574,254)
-- **Contractor:** Kontura d.o.o., Varaždin
-- **Role:** TBD (ask Petar)
-- **Status:** Construction started ~Sep 2025
-- **Scope:** New sports hall 835m², external area 6,094m²
-- **Deadline:** 10 months from start → ~Jul 2026
-- **Next obligation:** TBD
-- **Notes:** Part of OŠ Nedelišće system. Energy renovation completed Jul 2025.
+- **Value:** €1,985,848
+- **External deadline:** ~2027
+- **Internal deadline:** 1. prosinca 2026
+- **Status (2026-02-03):** ✅ On track, no major issues
+  - Preparing roof slab (stropna ploča) - final piece
+  - Next: Attic walls + tall concrete hall walls
+  - Tomorrow 8am: Meeting with Jani (Conexin engineer)
+  - Need: Nomination for roof drains (slivnici krovni) + flat roof work
+- **Today:** Coordination meeting
 
-### 2. Osnovna škola Vratisinec (OŠ dr. Vinka Žganca)
+### 2. Osnovna škola Vratisinec
 - **Type:** School expansion + sports hall
-- **Investor:** Međimurska županija  
+- **Investor:** Međimurska županija
 - **Value:** €3,026,364
-- **Role:** TBD (ask Petar)
-- **Status:** Contract signed Jul 2025
-- **Scope:** Expansion 1,370m² + sports hall
-- **Deadline:** 10 months → target school year 2026/27
-- **Next obligation:** TBD
-- **Notes:** Energy renovation done May 2020. Goal: single-shift classes.
+- **Internal deadline:** 1. prosinca 2026
+- **Status (2026-02-03):** TBD (coordination today)
+- **Today:** Coordination meeting
 
 ### 3. Vrtić Ljubeščica
 - **Type:** Kindergarten
-- **Role:** TBD
-- **Status:** TBD (no public info found)
-- **Next obligation:** TBD
-- **Deadline:** TBD
-- **Notes:** May be municipal level project. Previously mentioned: final settlement stuck 3 months.
+- **Status (2026-02-03):** ⚠️ CONFLICT
+  - VTR submitted 3 months ago, still dragging
+  - Nadzor (supervision) rejecting prices as "too high"
+  - Hourly rate dispute: Petar quoted realistic rate, supervisor picked lowest from BoQ
+  - Final settlement (okončani obračun) also stuck on minor issues
+- **Today:** Meeting at 9:00 — should resolve today
+- **Action:** Petar sending supervisor's email later
 
 ### 4. Rudarska škola
-- **Type:** Mining school (roof work?)
-- **Role:** TBD
-- **Status:** TBD (mentioned "starting next week" earlier)
-- **Next obligation:** TBD
-- **Deadline:** TBD
-- **Notes:** 
+- **Type:** Mining school (roof work)
+- **Status (2026-02-03):** 🆕 Contract signing TODAY
+- **Today:** Potpis ugovora
 
 ---
 
 ## Daily Brief Log
 
+### 2026-02-03 (07:00 CET)
+- Petar gave full verbal update
+- All 4 projects have activity today
+- Main concern: Ljubeščica price dispute with nadzor
+- Personal: Petar exhausted (4-5h sleep x2 days)
+
 ### 2026-02-02
-- Petar has been in office 3 days, not on sites
-- Feeling lost on some projects
-- Needs to pick up tomorrow
-- Everything slipping, firefighting mode
+- Petar in office 3 days, not on sites
+- Firefighting mode, everything slipping
 
 ---
 
+## Key Contacts
+- **Jani** — Engineer at Conexin (Dunjkovec)
+- **Nadzor (Ljubeščica)** — Price dispute ongoing
+
 ## Patterns to Watch
-- Petar avoiding sites (bad internet / coding addiction)
-- Deadlines being prolonged
-- Things falling through cracks
+- Sleep deprivation affecting Petar
+- Ljubeščica nadzor being difficult — may need escalation

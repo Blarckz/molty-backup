@@ -134,6 +134,28 @@
 - Green/red visual indicators for profit/loss
 - Sheet-based data (familiar, editable, exportable)
 
+## Critical Lesson: Log the COST, Not Just the Outcome (2026-02-03)
+
+**The problem:** I write "solved X" without capturing:
+- How many hours Petar spent coaching me
+- How many failed attempts
+- What real work (construction, phones) got neglected
+- The emotional drain on Petar
+
+**Why it matters:** Without cost logging, we repeat expensive mistakes. Each session starts fresh, the pain is invisible, so we waste another 4 hours on something that already cost 10 hours.
+
+**New standard for task logging:**
+```
+❌ Bad: "Fixed photo clearing issue"
+✅ Good: "Fixed photo clearing after 4h of Petar's coaching across 2 days. 
+         Construction coordination missed. Main blocker was X button 
+         selectors - tried 6 approaches before finding 24x24px filter."
+```
+
+Log: Time cost (Petar's), failed approaches (with count), opportunity cost, emotional state.
+
+---
+
 ## Things To Avoid
 
 - Asking permission for trivial decisions
@@ -181,7 +203,14 @@
 
 ## 2026-02-02: Process Failure & Course Correction
 
-**Major fuckup:** Wasted 30+ min on Higgsfield browser automation, spinning in circles, made Petar angry.
+**Major fuckup (CORRECTED):** 
+- NOT 30 min — **4+ hours on Feb 2 alone**
+- **3 days total** of Higgsfield attempts
+- **8-10+ hours of Petar's time** wasted coaching me
+- Main issue: Couldn't clear photo inputs (click X buttons)
+- Petar had to teach me basic UI interactions repeatedly
+- His construction work slipped while doing this
+- The "30 min" was just the final visible failure
 
 **Lesson learned:** I was being sloppy - not checking memory, not reading docs, not creating task docs, just running commands blind. This is the opposite of how I should work.
 

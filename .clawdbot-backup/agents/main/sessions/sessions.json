@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "9488229f-d194-466d-8129-61852ce42955",
-    "updatedAt": 1770098400037,
+    "updatedAt": 1770101547095,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28",
+      "label": "Petar (@Rope28) id:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -207,14 +207,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
     "inputTokens": 8,
-    "outputTokens": 152,
-    "totalTokens": 71011,
+    "outputTokens": 158,
+    "totalTokens": 164820,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770098283993,
+      "generatedAt": 1770101487793,
       "sessionId": "9488229f-d194-466d-8129-61852ce42955",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,8 +226,8 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 33154,
-        "projectContextChars": 20094,
+        "chars": 35261,
+        "projectContextChars": 22201,
         "nonProjectContextChars": 13060
       },
       "injectedWorkspaceFiles": [
@@ -235,8 +235,8 @@
           "name": "AGENTS.md",
           "path": "/home/petar/clawd/AGENTS.md",
           "missing": false,
-          "rawChars": 10998,
-          "injectedChars": 10998,
+          "rawChars": 12528,
+          "injectedChars": 12528,
           "truncated": false
         },
         {
@@ -275,8 +275,8 @@
           "name": "HEARTBEAT.md",
           "path": "/home/petar/clawd/HEARTBEAT.md",
           "missing": false,
-          "rawChars": 3689,
-          "injectedChars": 3689,
+          "rawChars": 4266,
+          "injectedChars": 4266,
           "truncated": false
         },
         {
@@ -507,6 +507,8 @@
       }
     },
     "lastChannel": "telegram",
-    "lastAccountId": "default"
+    "lastAccountId": "default",
+    "lastHeartbeatText": "**Construction Alerts:**\n\n⚠️ **DUNJKOVEC** — No entries for 47 days (last: Dec 18, 2025)\n⚠️ **VRATIŠINEC** — No entries for 47 days (last: Dec 18, 2025)\n\nBoth schools haven't had updates in 7 weeks. What's the actual status?",
+    "lastHeartbeatSentAt": 1770098400018
   }
 }

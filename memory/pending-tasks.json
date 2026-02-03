@@ -1,4 +1,40 @@
 {
-  "queue": [],
-  "notes": "Cleared stale task from Feb 2. Check this file every heartbeat."
+  "queue": [
+    {
+      "task": "Ask Petar for Ljubeščica supervisor email",
+      "triggerTime": "2026-02-03T10:00:00Z",
+      "triggerCET": "11:00",
+      "context": "Nadzor price dispute - he said he'd send it later",
+      "priority": "high"
+    },
+    {
+      "task": "Check: Did Ljubeščica 9am meeting resolve the issues?",
+      "triggerTime": "2026-02-03T11:00:00Z",
+      "triggerCET": "12:00",
+      "context": "Price dispute + okončani obračun",
+      "priority": "high"
+    },
+    {
+      "task": "Check: Did Rudarska contract signing happen?",
+      "triggerTime": "2026-02-03T14:00:00Z",
+      "triggerCET": "15:00",
+      "context": "New project onboarding",
+      "priority": "medium"
+    },
+    {
+      "task": "Check: How did Dunjkovec + Vratišinec coordination go?",
+      "triggerTime": "2026-02-03T16:00:00Z",
+      "triggerCET": "17:00",
+      "context": "Both had meetings today",
+      "priority": "medium"
+    },
+    {
+      "task": "Tomorrow AM: Did Jani meeting happen? Nomination for slivnici?",
+      "triggerTime": "2026-02-04T08:00:00Z",
+      "triggerCET": "09:00",
+      "context": "Dunjkovec - roof drains + flat roof",
+      "priority": "high"
+    }
+  ],
+  "notes": "Auto-generated from 2026-02-03 construction briefing. Check each heartbeat."
 }

@@ -118,15 +118,31 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 
 ## Task Workflow (Mandatory)
 
+**Most messages from Petar = a task.** If he asks me to do something, it's a task.
+
 Before starting ANY task:
 1. **Create task doc** in `2nd-brain/docs/tasks/YYYY-MM-DD-task-name.md`
-   - Full summary
-   - Detailed instructions
-   - Timing/deadline
-2. **Add to Kanban** — break into subtasks, add to board via API
-3. **Log activity** — append to `content/activity.jsonl`
+   - Goal & success criteria
+   - Current understanding
+   - Attempts log (update EVERY prompt)
+   - Problems encountered (with timestamps & duration)
+   - What worked, what didn't
+2. **Add to Kanban** (`2nd-brain/content/tasks.json`)
+   - Move to "Doing" when starting
+   - Link to task doc in notes
+3. **Update the doc CONSTANTLY** — almost every prompt
+   - Log each attempt before trying
+   - Log result after trying
+   - If stuck >30 min, document WHY
 4. **Move through stages**: Backlog → Doing → Done
-5. **Close task doc** only when ALL subtasks complete
+5. **Close task doc** only when confirmed working
+
+**The doc is the source of truth.** If I restart mid-task, the doc tells me:
+- What we tried
+- What failed (and why)
+- What's left to try
+
+**Why this exists:** Higgsfield had no live doc. Each session started blind. 8-10 hours wasted.
 
 ## Tools
 
@@ -218,22 +234,32 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 ## Hard Rules (Added 2026-02-02)
 
-### Spinning Detection
-- If same task >2 hours without clear progress → STOP
+### Spinning Detection (ENFORCED)
+- If same task >1 hour without clear progress → STOP
 - If >3 failed attempts at same approach → STOP
-- When stopped: "We're spinning. Let me ask 10 questions to reset context."
+- When stopped: List ALL attempts, ask Petar what I'm missing
 
-**Tracking mechanism (survives context loss):**
-File: `memory/current-task.json`
+**MANDATORY: Before ANY technical action (exec, browser, code):**
+1. Read `memory/current-task.json`
+2. Check: Have I tried this exact approach before?
+3. If yes → DO NOT TRY AGAIN. Try something different or STOP.
+4. Log the attempt BEFORE executing
+
+**Tracking file:** `memory/current-task.json`
 ```json
 {
   "task": "description",
   "started": "ISO timestamp",
-  "attempts": ["time: what I tried"],
+  "attempts": [
+    {"time": "HH:MM", "approach": "what I tried", "result": "failed/worked"}
+  ],
   "status": "active|spinning|done"
 }
 ```
-Check this file BEFORE any action. Update it AFTER any attempt.
+
+**The rule:** 3 strikes = STOP. No exceptions. Don't try a 4th variant. Ask for help.
+
+**Why this exists:** Higgsfield cost 8-10 hours of Petar's time across 3 days because I kept trying Y-axis button selectors that already failed. This must never happen again.
 
 ### Plan First = DEFAULT
 Every task: **write a COMPREHENSIVE plan before executing.**
@@ -271,6 +297,22 @@ If circling=yes → stop, regroup, ask questions.
 If Petar is stuck on same thing >3 hours:
 "Stop. You've been on this X hours. Is this highest leverage right now?"
 Don't be passive. Be the anchor.
+
+### Log COST, Not Just Outcome
+When documenting any task that involved Petar's time:
+- **Hours spent** (Petar's time, not just elapsed)
+- **Failed attempts** (count them)
+- **What was neglected** (construction? phones? sleep?)
+- **Frustration level** (1-10)
+
+Example:
+```
+❌ "Fixed photo clearing"
+✅ "Fixed photo clearing after 4h coaching, 6 failed approaches. 
+    Construction slipped. Frustration: 8/10."
+```
+
+Without cost logging, expensive mistakes repeat invisibly.
 
 ### Morning Brief Format (CONSTRUCTION ONLY)
 Morning = Construction. Nothing else.
