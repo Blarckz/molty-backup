@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "9488229f-d194-466d-8129-61852ce42955",
-    "updatedAt": 1770103851205,
+    "updatedAt": 1770107419815,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -203,18 +203,18 @@
       ],
       "version": 0
     },
-    "authProfileOverride": "anthropic:default",
+    "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 1,
-    "inputTokens": 8,
-    "outputTokens": 1142,
-    "totalTokens": 24528,
+    "inputTokens": 10,
+    "outputTokens": 181,
+    "totalTokens": 28156,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770103814952,
+      "generatedAt": 1770107414498,
       "sessionId": "9488229f-d194-466d-8129-61852ce42955",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
