@@ -5,74 +5,34 @@
       "title": "Backlog",
       "items": [
         {
-          "id": "t12",
-          "title": "Higgsfield: Fix Input Clearing Logic",
-          "notes": "REAL PROBLEM: Clear before every picture, not just reference frame. Review job_processor.py. Then do 30-sec VNC login.",
-          "assignee": "Molty",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-higgsfield-input-fix.md"
-        },
-        {
           "id": "t15",
-          "title": "Reddit Posting: VA Starts Today",
-          "notes": "Female VA starts Reddit posting today via QtScrcpy. Target: 2-3 subs/day minimum.",
+          "title": "Reddit Posting: VA Setup",
+          "notes": "VA Reddit posting via QtScrcpy. Target: 2-3 subs/day.",
           "assignee": "Petar",
-          "priority": "P0",
+          "priority": "P1",
           "doc": null
         },
         {
           "id": "t13",
-          "title": "Phone Farm Setup: 8 Phones Today",
-          "notes": "Buy USB hub, plug in 8 phones, QtScrcpy ready. VA can connect via Rustdesk.",
-          "assignee": "Petar",
-          "priority": "P0",
-          "doc": null
-        },
-        {
-          "id": "t14",
-          "title": "Construction Data Input (15:00)",
-          "notes": "Petar inputs today's site data. Was at Dunjkovec, going to other sites.",
-          "assignee": "Petar",
-          "priority": "P1",
-          "doc": null
-        },
-        {
-          "id": "t25",
-          "title": "Dunjkovec Pricing Meeting (9am)",
-          "notes": "CORRECTION: Pricing dispute is at Dunjkovec, not Ljubeščica.",
-          "assignee": "Petar",
-          "priority": "P0",
-          "doc": null
-        },
-        {
-          "id": "t29",
-          "title": "Rudarska Contract Signing",
-          "notes": "New project. Capture terms, timeline, scope after signing.",
+          "title": "Phone Farm Setup",
+          "notes": "USB hub + 8 phones + QtScrcpy. VA connects via Rustdesk.",
           "assignee": "Petar",
           "priority": "P1",
           "doc": null
         },
         {
           "id": "t20",
-          "title": "MS Project XML → Građevina Tracking",
-          "notes": "Petar will provide XML today. Focus on construction depth.",
+          "title": "MS Project XML → Construction Tracking",
+          "notes": "Petar will provide XML. Parse into ERP.",
           "assignee": "Molty",
           "priority": "P2",
           "doc": null
         },
         {
           "id": "t21",
-          "title": "Chatting Quality (AFTER posting works)",
-          "notes": "Need constant sub stream first. Then optimize chatting. Not now.",
+          "title": "Chatting Quality Optimization",
+          "notes": "After posting works. Not urgent.",
           "assignee": "Petar",
-          "priority": "P3",
-          "doc": null
-        },
-        {
-          "id": "t26",
-          "title": "Dashboard Consolidation",
-          "notes": "Multiple dashboards confusing. Need ONE view.",
-          "assignee": "Molty",
           "priority": "P3",
           "doc": null
         },
@@ -83,36 +43,66 @@
           "assignee": "Molty",
           "priority": "P3",
           "doc": null
+        },
+        {
+          "id": "t30",
+          "title": "Troškovnik Import Testing",
+          "notes": "Wait for Petar's Excel files to test parser",
+          "assignee": "Molty",
+          "priority": "P2",
+          "doc": null
         }
       ]
     },
     {
       "id": "doing",
       "title": "Doing",
-      "items": [
-        {
-          "id": "t10",
-          "title": "Deep Dive v2: Refined Task List",
-          "notes": "Iterating with Petar to get actionable priorities",
-          "assignee": "Molty",
-          "priority": "P0",
-          "startedAt": "2026-02-03"
-        }
-      ]
+      "items": []
     },
     {
       "id": "waiting",
       "title": "Waiting",
-      "items": []
+      "items": [
+        {
+          "id": "t31",
+          "title": "Jani Meeting Follow-up",
+          "notes": "Tomorrow 09:00 CET - confirm slivnici nomination",
+          "assignee": "Molty",
+          "waitingFor": "2026-02-04T08:00:00Z"
+        }
+      ]
     },
     {
       "id": "done",
       "title": "Done",
       "items": [
         {
+          "id": "t32",
+          "title": "Construction ERP Foundation",
+          "notes": "Schema, API, dashboard, project detail, weekly reports, situations, contractors pages",
+          "completedAt": "2026-02-03"
+        },
+        {
+          "id": "t12",
+          "title": "Higgsfield Motion Control Automation",
+          "notes": "Fixed queue counting, upload fallback, generate button. 18 jobs processed.",
+          "completedAt": "2026-02-03"
+        },
+        {
+          "id": "t29",
+          "title": "Rudarska Contract Signed",
+          "notes": "New project onboarded",
+          "completedAt": "2026-02-03"
+        },
+        {
+          "id": "t25",
+          "title": "Dunjkovec Pricing Meeting",
+          "completedAt": "2026-02-03"
+        },
+        {
           "id": "t17",
           "title": "Character Decisions",
-          "notes": "DONE: One model, multiple characters of her.",
+          "notes": "One model, multiple characters",
           "completedAt": "2026-02-03"
         },
         {
@@ -128,14 +118,6 @@
       ]
     }
   ],
-  "assignees": ["Petar", "Molty", "VA", "Partner"],
-  "removed": {
-    "reason": "Deprioritized or clarified as not needed",
-    "items": [
-      "IG Tracker Re-Login - deprioritized, account ban risk",
-      "Account Assignments - Petar doesn't know what this means",
-      "VA Tracking Spreadsheet - not needed right now",
-      "Research Docs Review - low priority busywork"
-    ]
-  }
+  "assignees": ["Petar", "Molty", "VA"],
+  "lastUpdated": "2026-02-03T22:45:00Z"
 }
