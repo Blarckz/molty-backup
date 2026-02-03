@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "9488229f-d194-466d-8129-61852ce42955",
-    "updatedAt": 1770152393897,
+    "updatedAt": 1770156000025,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "label": "rope28",
+      "provider": "heartbeat",
+      "from": "rope28",
+      "to": "rope28",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -207,14 +207,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 1,
     "inputTokens": 8,
-    "outputTokens": 161,
-    "totalTokens": 153699,
+    "outputTokens": 207,
+    "totalTokens": 79857,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770152167790,
+      "generatedAt": 1770155084972,
       "sessionId": "9488229f-d194-466d-8129-61852ce42955",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 35261,
+        "chars": 34945,
         "projectContextChars": 22201,
-        "nonProjectContextChars": 13060
+        "nonProjectContextChars": 12744
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -508,8 +508,8 @@
     },
     "lastChannel": "telegram",
     "lastAccountId": "default",
-    "lastHeartbeatText": "Teško nalazim X button automatski. \n\nMožeš li mi pokazati/opisati gdje točno je X za brisanje uploada? Ili klikni na njega na VNC pa napravim screenshot da vidim?",
-    "lastHeartbeatSentAt": 1770142292125,
+    "lastHeartbeatText": "⚠️ Agent failed before reply: The AI service is temporarily overloaded. Please try again in a moment.\nLogs: clawdbot logs --follow",
+    "lastHeartbeatSentAt": 1770154407406,
     "memoryFlushAt": 1770102690000,
     "memoryFlushCompactionCount": 1
   }
