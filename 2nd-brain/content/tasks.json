@@ -5,163 +5,83 @@
       "title": "Backlog",
       "items": [
         {
-          "id": "t11",
-          "title": "IG Tracker Re-Login",
-          "notes": "Session expired. Run: python3 scripts/ig-tracker-v2.py --login",
-          "assignee": "Petar",
+          "id": "t12",
+          "title": "Higgsfield: Fix Input Clearing Logic",
+          "notes": "REAL PROBLEM: Clear before every picture, not just reference frame. Review job_processor.py. Then do 30-sec VNC login.",
+          "assignee": "Molty",
           "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-ig-tracker-relogin.md"
+          "doc": "2nd-brain/docs/tasks/2026-02-03-higgsfield-input-fix.md"
         },
         {
-          "id": "t12",
-          "title": "Higgsfield Manual VNC Login",
-          "notes": "30-sec task blocking 20 pending jobs. VNC: 91.99.223.156:5901",
+          "id": "t15",
+          "title": "Reddit Posting: VA Starts Today",
+          "notes": "Female VA starts Reddit posting today via QtScrcpy. Target: 2-3 subs/day minimum.",
           "assignee": "Petar",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-higgsfield-login.md"
+          "priority": "P0",
+          "doc": null
         },
         {
           "id": "t13",
-          "title": "Phone Farm: Connect Devices",
-          "notes": "Dashboard works. Needs phones connected via USB+ADB.",
+          "title": "Phone Farm Setup: 8 Phones Today",
+          "notes": "Buy USB hub, plug in 8 phones, QtScrcpy ready. VA can connect via Rustdesk.",
           "assignee": "Petar",
-          "priority": "P2",
+          "priority": "P0",
           "doc": null
         },
         {
           "id": "t14",
-          "title": "Construction Status Tracking",
-          "notes": "4 projects have TBD status. Need Petar to update after meetings.",
-          "assignee": "Molty",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-construction-tracking.md"
-        },
-        {
-          "id": "t15",
-          "title": "Phone Farm Consistent Posting",
-          "notes": "Should be 3x/day, currently sporadic. Partner + Petar slacking.",
+          "title": "Construction Data Input (15:00)",
+          "notes": "Petar inputs today's site data. Was at Dunjkovec, going to other sites.",
           "assignee": "Petar",
           "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-posting-consistency.md"
-        },
-        {
-          "id": "t16",
-          "title": "VA Tracking Spreadsheet",
-          "notes": "Mentioned multiple times but never created. VA needs work structure.",
-          "assignee": "Molty",
-          "priority": "P2",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-va-spreadsheet.md"
-        },
-        {
-          "id": "t17",
-          "title": "Character Decisions for AI Reels",
-          "notes": "Single-persona strategy decided but character not defined. Name, age, niche?",
-          "assignee": "Petar",
-          "priority": "P2",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-character-decisions.md"
-        },
-        {
-          "id": "t18",
-          "title": "Reddit Ops — VERIFIED WORKING",
-          "notes": "27 rows, 13 updated hourly, 0 blocked. All good.",
-          "assignee": "Molty",
-          "priority": "DONE",
-          "doc": null
-        },
-        {
-          "id": "t19",
-          "title": "Higgsfield Select Photos (9 jobs)",
-          "notes": "9 jobs have photos_ready but no selection. Need to pick best photos.",
-          "assignee": "Petar",
-          "priority": "P2",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-higgsfield-select.md"
-        },
-        {
-          "id": "t20",
-          "title": "MS Project XML Import",
-          "notes": "terminski plan tracker - waiting for file from Petar",
-          "assignee": "Petar",
-          "priority": "P3",
-          "doc": null
-        },
-        {
-          "id": "t21",
-          "title": "Chatting Quality Improvement",
-          "notes": "3M views = 300 subs = $2.5k (should be $5-6k). Chatting weak.",
-          "assignee": "Petar",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-chatting-quality.md"
-        },
-        {
-          "id": "t22",
-          "title": "Account Warming Strategy",
-          "notes": "20-30 accounts but not warmed properly. Research doc exists.",
-          "assignee": "Molty",
-          "priority": "P2",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-account-warming.md"
-        },
-        {
-          "id": "t23",
-          "title": "Construction Sheet Integration",
-          "notes": "Cashflow tracking via Google Sheets. Needs structure design.",
-          "assignee": "Molty",
-          "priority": "P2",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-construction-sheets.md"
-        },
-        {
-          "id": "t24",
-          "title": "Female VA Workload",
-          "notes": "Female VA needs more work beyond 5G phones. Underutilized.",
-          "assignee": "Petar",
-          "priority": "P2",
           "doc": null
         },
         {
           "id": "t25",
-          "title": "Ljubeščica Price Dispute",
-          "notes": "Nadzor rejecting prices. Need to draft response to supervisor.",
-          "assignee": "Molty",
+          "title": "Dunjkovec Pricing Meeting (9am)",
+          "notes": "CORRECTION: Pricing dispute is at Dunjkovec, not Ljubeščica.",
+          "assignee": "Petar",
+          "priority": "P0",
+          "doc": null
+        },
+        {
+          "id": "t29",
+          "title": "Rudarska Contract Signing",
+          "notes": "New project. Capture terms, timeline, scope after signing.",
+          "assignee": "Petar",
           "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-ljubescica-dispute.md"
+          "doc": null
+        },
+        {
+          "id": "t20",
+          "title": "MS Project XML → Građevina Tracking",
+          "notes": "Petar will provide XML today. Focus on construction depth.",
+          "assignee": "Molty",
+          "priority": "P2",
+          "doc": null
+        },
+        {
+          "id": "t21",
+          "title": "Chatting Quality (AFTER posting works)",
+          "notes": "Need constant sub stream first. Then optimize chatting. Not now.",
+          "assignee": "Petar",
+          "priority": "P3",
+          "doc": null
         },
         {
           "id": "t26",
           "title": "Dashboard Consolidation",
-          "notes": "Multiple dashboards: Mission Control, Home, Overview. Confusing. Need ONE.",
+          "notes": "Multiple dashboards confusing. Need ONE view.",
           "assignee": "Molty",
           "priority": "P3",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-dashboard-consolidation.md"
+          "doc": null
         },
         {
           "id": "t27",
-          "title": "Scripts Documentation",
-          "notes": "40 scripts but no usage guide. Which ones work? Which are stale?",
+          "title": "Scripts Audit",
+          "notes": "40 scripts - which work, which are stale?",
           "assignee": "Molty",
           "priority": "P3",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-scripts-audit.md"
-        },
-        {
-          "id": "t28",
-          "title": "Research Docs Review",
-          "notes": "31 research docs created. Are they being used? Action items done?",
-          "assignee": "Molty",
-          "priority": "P3",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-research-review.md"
-        },
-        {
-          "id": "t29",
-          "title": "Rudarska Contract Follow-up",
-          "notes": "Contract signing today. Need to capture terms, timeline, scope.",
-          "assignee": "Molty",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-03-rudarska-contract.md"
-        },
-        {
-          "id": "t30",
-          "title": "Sleep Schedule Fix",
-          "notes": "Petar: 4-5h sleep for 2 days. Coding addiction contributing. Enforce bedtime.",
-          "assignee": "Molty",
-          "priority": "P0",
           "doc": null
         }
       ]
@@ -172,8 +92,8 @@
       "items": [
         {
           "id": "t10",
-          "title": "Deep Dive Audit",
-          "notes": "Doc: 2nd-brain/docs/tasks/2026-02-03-deep-dive-audit.md",
+          "title": "Deep Dive v2: Refined Task List",
+          "notes": "Iterating with Petar to get actionable priorities",
           "assignee": "Molty",
           "priority": "P0",
           "startedAt": "2026-02-03"
@@ -190,19 +110,32 @@
       "title": "Done",
       "items": [
         {
+          "id": "t17",
+          "title": "Character Decisions",
+          "notes": "DONE: One model, multiple characters of her.",
+          "completedAt": "2026-02-03"
+        },
+        {
           "id": "t9",
           "title": "IG Tracker + Dashboard",
-          "assignee": "Molty",
           "completedAt": "2026-02-01"
         },
         {
           "id": "t8",
           "title": "Mobile responsive pages",
-          "assignee": "Molty",
           "completedAt": "2026-02-02"
         }
       ]
     }
   ],
-  "assignees": ["Petar", "Molty", "VA", "Partner"]
+  "assignees": ["Petar", "Molty", "VA", "Partner"],
+  "removed": {
+    "reason": "Deprioritized or clarified as not needed",
+    "items": [
+      "IG Tracker Re-Login - deprioritized, account ban risk",
+      "Account Assignments - Petar doesn't know what this means",
+      "VA Tracking Spreadsheet - not needed right now",
+      "Research Docs Review - low priority busywork"
+    ]
+  }
 }

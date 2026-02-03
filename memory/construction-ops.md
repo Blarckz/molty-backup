@@ -8,12 +8,13 @@
 - **Value:** €1,985,848
 - **External deadline:** ~2027
 - **Internal deadline:** 1. prosinca 2026
-- **Status (2026-02-03):** ✅ On track, no major issues
+- **Status (2026-02-03):** ⚠️ Pricing dispute at 9am meeting
   - Preparing roof slab (stropna ploča) - final piece
   - Next: Attic walls + tall concrete hall walls
   - Tomorrow 8am: Meeting with Jani (Conexin engineer)
   - Need: Nomination for roof drains (slivnici krovni) + flat roof work
-- **Today:** Coordination meeting
+  - **Petar was on site, took pictures, knows status**
+- **Today:** Coordination + pricing meeting at 9am
 
 ### 2. Osnovna škola Vratisinec
 - **Type:** School expansion + sports hall

@@ -12,8 +12,17 @@ Log into Higgsfield via VNC so the automation pipeline can process 20 pending jo
 ## Why This Is Blocking
 - 20 jobs queued with status "pending"
 - Pipeline v7 is PRODUCTION READY
-- Only missing: valid browser session
+- Missing: valid browser session (30-sec fix)
 - Auth uses Google OAuth with 60-sec JWTs → can't automate login
+
+## REAL PROBLEM (from Petar 2026-02-03)
+Login is just one issue. The bigger problem:
+- **Input clearing not done properly**
+- Need to clear photos BEFORE EVERY PICTURE, not just before reference frame
+- I did 200 generates without toggling properly → wasted money
+- This is what the 4+ hours were actually spent on
+
+The login is quick. The input logic needs review in `job_processor.py`.
 
 ## The Problem (Historical Context)
 - **Day 1 (Jan 30):** Discovered Clerk auth uses 60-sec JWTs
