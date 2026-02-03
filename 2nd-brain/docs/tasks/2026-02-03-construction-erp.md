@@ -93,3 +93,14 @@ Build a construction project management / ERP system tailored to Petar's needs a
 
 ## Attempts Log
 - 21:25 UTC - Started research, created task doc
+- 21:35 UTC - Created JSON schema (construction-schema.json)
+- 21:36 UTC - Created initial data file with 5 projects
+- 21:38 UTC - Created API route (/api/construction)
+- 21:40 UTC - Created ERP dashboard page (/construction/erp)
+- 21:42 UTC - Added Reddit to navigation, cleaned up nav tabs
+
+## Next Steps
+- [ ] Create project detail page with cost items
+- [ ] Create troškovnik import feature (Excel parsing)
+- [ ] Create weekly report entry form
+- [ ] Wait for Petar's troškovniki tomorrow to test import
