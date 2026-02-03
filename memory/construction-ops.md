@@ -8,12 +8,12 @@
 - **Value:** €1,985,848
 - **External deadline:** ~2027
 - **Internal deadline:** 1. prosinca 2026
-- **Status (2026-02-03 10:30):** ✅ VTR cijena — pristup definiran
-  - Isti nadzor + voditelj projekta kao Vratišinec. Šefica rješava — očekuje se OK
-  - Preparing roof slab (stropna ploča) - final piece
-  - Next: Attic walls + tall concrete hall walls
-  - Tomorrow 8am: Meeting with Jani (Conexin engineer)
-  - Need: Nomination for roof drains (slivnici krovni) + flat roof work
+- **Status (2026-02-03 12:20):** ✅ Koordinacija završena
+  - VTR cijena: Šefica rješava
+  - **Bravar:** Rješava REI 30/60 požarnu zaštitu krova ⚠️
+  - **Sutra:** Radioničke nacrte → nadzoru
+  - **Sutra:** Betonaža zida, pa viši zidovi dvorane + ploča
+  - **Petar zadaci:** Građ. knjiga, izvješće izvršenosti, provjera višeradova
 
 ### 2. Osnovna škola Vratisinec
 - **Type:** School expansion + sports hall
@@ -22,25 +22,36 @@
 - **Internal deadline:** 1. prosinca 2026
 - **Status (2026-02-03 10:30):** ✅ Koordinacija održana
   - **VTR cijena:** Isti nadzor + voditelj projekta kao Dunjkovec. Pristup definiran, šefica preuzela — očekuje se OK
-  - **Stolarija:** ⚠️ Projektant nije dostavio specifikacije (2 mj kasni). Nazvati projektanta DANAS prije ugovaranja
+  - **Stolarija:** ✅ Stolar nazvan, zove projektanta — RIJEŠENO
+  - **Petar zadatak:** Provjeriti status građevinske knjige
   - **Plin:** Čekamo Međimurje Plin rješenje (nije na nama)
   - **ZNR:** Upload podataka zaposlenika na OneDrive
   - **Bravarska (Jura):** ✅ Potvrđeno završetak do 4. mjeseca. Mijenja detalj ankera.
 
 ### 3. Vrtić Ljubeščica
 - **Type:** Kindergarten
-- **Status (2026-02-03):** ⚠️ CONFLICT
-  - VTR submitted 3 months ago, still dragging
-  - Nadzor (supervision) rejecting prices as "too high"
-  - Hourly rate dispute: Petar quoted realistic rate, supervisor picked lowest from BoQ
-  - Final settlement (okončani obračun) also stuck on minor issues
-- **Today:** Meeting at 9:00 — should resolve today
-- **Action:** Petar sending supervisor's email later
+- **Status (2026-02-03 12:24):** ⚠️ Još problemi
+  - **Okončani obračun:** Još stoji
+  - **Nadzor:** Traži dokaznice (nejasno kakve)
+  - Dodatna ispitivanja riješena (nije trebao)
+  - **Podizvođač:** Svađa, sud — troškovi za naplatiti
+  - **Ventilacija:** Treba papir iako već pušteno u pogon
 
 ### 4. Rudarska škola
 - **Type:** Mining school (roof work)
 - **Status (2026-02-03):** 🆕 Contract signing TODAY
 - **Today:** Potpis ugovora
+
+### 5. Sveti Đurđ
+- **Type:** Unknown (has lift)
+- **Status (2026-02-03 12:24):** ⚠️ Više problema
+  - **Električar:** Problemi, možda nedovoljno zakupljene struje za lift
+  - **Lift:** Naknadno uveden u projekt, nadzor nije pravilno vodio
+  - **Ispitivanja lifta:** U tijeku
+  - **DANAS:** Upisati A-teste u dnevnik ⚡ KRITIČNO
+  - **DANAS:** Naručiti ispitivanje betona (2 dana čekanja) ⚡
+  - **DANAS:** Poslati inženjeru
+  - **Problem:** Struja + Siemens — treba riješiti
 
 ---
 

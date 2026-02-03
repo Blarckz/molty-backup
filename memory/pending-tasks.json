@@ -1,6 +1,14 @@
 {
   "queue": [
     {
+      "task": "Check: Sveti Đurđ A-tests + beton naručen?",
+      "triggerTime": "2026-02-03T14:00:00Z",
+      "triggerCET": "15:00",
+      "context": "A-tests in diary CRITICAL, beton testing order (2 day wait)",
+      "priority": "high",
+      "status": "pending"
+    },
+    {
       "task": "Check: Did Rudarska contract signing happen?",
       "triggerTime": "2026-02-03T14:00:00Z",
       "triggerCET": "15:00",
@@ -12,8 +20,8 @@
       "task": "Check: How did Dunjkovec + Vratišinec coordination go?",
       "triggerTime": "2026-02-03T16:00:00Z",
       "triggerCET": "17:00",
-      "context": "Both had meetings today",
-      "priority": "medium",
+      "context": "Both had meetings today - DONE, just follow-up",
+      "priority": "low",
       "status": "pending"
     },
     {
@@ -29,13 +37,18 @@
     {
       "task": "Ask Petar for Dunjkovec supervisor email",
       "completedAt": "2026-02-03T10:00:00Z",
-      "note": "Sent via Telegram - corrected location from Ljubeščica to Dunjkovec"
+      "note": "Sent via Telegram"
     },
     {
       "task": "Check: Did Dunjkovec morning meeting resolve the price dispute?",
       "completedAt": "2026-02-03T11:00:00Z",
-      "note": "Covered by 11:00 CET message - asked about meeting resolution + supervisor email together"
+      "note": "Covered by 11:00 CET message"
+    },
+    {
+      "task": "12:00 stolarija check",
+      "completedAt": "2026-02-03T11:00:00Z",
+      "note": "DONE - stolar nazvan, zove projektanta"
     }
   ],
-  "notes": "Corrected: price dispute is DUNJKOVEC not Ljubeščica. Awaiting Petar's response to 11:00 follow-up."
+  "notes": "Sveti Đurđ added as 5th project. A-tests + beton = critical today."
 }
