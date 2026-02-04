@@ -53,12 +53,12 @@
     },
     "anthropic:claude-cli": {
       "lastUsed": 1770177669973,
-      "errorCount": 2,
-      "lastFailureAt": 1770180932662,
+      "errorCount": 4,
+      "lastFailureAt": 1770184046364,
       "failureCounts": {
-        "format": 2
+        "format": 4
       },
-      "cooldownUntil": 1770181232662
+      "cooldownUntil": 1770187646364
     }
   }
 }
