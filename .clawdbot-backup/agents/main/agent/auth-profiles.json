@@ -25,6 +25,11 @@
       "refresh": "rt_nRCWFjdpKB90ohtLcEJ9bZirom6NuS-l2glc9b5waUU.Jlf7bBoh8P-alULn01BSYbv_fB9c2Q3sxQOnymfGUEA",
       "expires": 1770614868705,
       "accountId": "81e7b759-ec3b-465d-b7bb-1f1c33380eae"
+    },
+    "anthropic:max20": {
+      "type": "token",
+      "provider": "anthropic",
+      "token": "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"
     }
   },
   "lastGood": {
@@ -52,13 +57,9 @@
       "cooldownUntil": 1769716302378
     },
     "anthropic:claude-cli": {
-      "lastUsed": 1770177669973,
-      "errorCount": 4,
-      "lastFailureAt": 1770184046364,
-      "failureCounts": {
-        "format": 4
-      },
-      "cooldownUntil": 1770187646364
+      "lastUsed": 1770188366023,
+      "errorCount": 0,
+      "lastFailureAt": 1770184046364
     }
   }
 }
