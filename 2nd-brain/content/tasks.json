@@ -37,14 +37,6 @@
           "doc": null
         },
         {
-          "id": "t27",
-          "title": "Scripts Audit",
-          "notes": "40 scripts - which work, which are stale?",
-          "assignee": "Molty",
-          "priority": "P3",
-          "doc": null
-        },
-        {
           "id": "t30",
           "title": "Troškovnik Import Testing",
           "notes": "Wait for Petar's Excel files to test parser",
@@ -57,7 +49,16 @@
     {
       "id": "doing",
       "title": "Doing",
-      "items": []
+      "items": [
+        {
+          "id": "t27",
+          "title": "Scripts Audit",
+          "notes": "40 scripts - which work, which are stale?",
+          "assignee": "Molty",
+          "priority": "P3",
+          "doc": "2nd-brain/docs/tasks/2026-02-04-scripts-audit.md"
+        }
+      ]
     },
     {
       "id": "waiting",
