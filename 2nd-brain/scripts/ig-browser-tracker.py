@@ -363,14 +363,27 @@ class InstagramScraper:
                 # Get view counts from the reels grid page (more reliable)
                 views_map = self.extract_views_from_reels_page(username, deep_scan=deep_scan)
                 
-                # Merge views into posts
+                # Merge views into existing posts
+                existing_ids = {p['id'] for p in stats['recent_posts']}
                 for post in stats['recent_posts']:
                     if post['id'] in views_map:
                         post['views'] = views_map[post['id']]
                         post['type'] = 'video'  # If it has views, it's a reel/video
                 
-                # Calculate total views
-                total_views = sum(p.get('views', 0) for p in stats['recent_posts'])
+                # Add missing reels from views_map (older viral content not in main grid)
+                for reel_id, views in views_map.items():
+                    if reel_id not in existing_ids:
+                        stats['recent_posts'].append({
+                            'id': reel_id,
+                            'type': 'video',
+                            'url': f"https://www.instagram.com/reel/{reel_id}/",
+                            'likes': 0,
+                            'comments': 0,
+                            'views': views,
+                        })
+                
+                # Calculate total views from ALL reels (views_map is complete)
+                total_views = sum(views_map.values()) if views_map else 0
                 stats['total_views'] = total_views
                 log(f"    Total views: {total_views:,}")
             else:
@@ -408,26 +421,63 @@ class InstagramScraper:
                 pass
             
             if deep_scan:
-                # Deep scan: scroll until no new content
+                # Deep scan: scroll and capture views AS WE GO (IG unloads old content!)
                 log(f"    🔍 Deep scan - loading all reels...")
-                last_count = 0
-                no_change_count = 0
-                max_no_change = 5  # Stop after 5 scrolls with no new content
+                total_scrolls = 0
+                no_new_count = 0
+                max_no_new = 8
                 
-                while no_change_count < max_no_change:
-                    self.human.human_scroll("down", 1500)
-                    random_delay(1, 2)
-                    
+                while no_new_count < max_no_new:
+                    # Capture views from currently visible reels BEFORE scrolling
                     current_reels = self.page.query_selector_all('a[href*="/reel/"]')
-                    current_count = len(current_reels)
+                    new_found = 0
                     
-                    if current_count == last_count:
-                        no_change_count += 1
+                    for reel in current_reels:
+                        try:
+                            href = reel.get_attribute('href')
+                            match = re.search(r'/reel/([^/]+)', href)
+                            if not match:
+                                continue
+                            shortcode = match.group(1)
+                            
+                            # Skip if already captured
+                            if shortcode in views_map:
+                                continue
+                            
+                            # Extract views from this reel
+                            reel_text = reel.evaluate('el => el.innerText || ""')
+                            views = 0
+                            
+                            # K/M format
+                            km_match = re.search(r'(\d+(?:\.\d+)?[KkMm])', reel_text)
+                            if km_match:
+                                views = self._parse_count(km_match.group(1))
+                            else:
+                                # Comma format
+                                comma_match = re.search(r'(\d{1,3}(?:,\d{3})+)', reel_text)
+                                if comma_match:
+                                    views = self._parse_count(comma_match.group(1))
+                            
+                            if views > 0:
+                                views_map[shortcode] = views
+                                new_found += 1
+                        except:
+                            continue
+                    
+                    if new_found == 0:
+                        no_new_count += 1
                     else:
-                        no_change_count = 0
-                        last_count = current_count
+                        no_new_count = 0
+                    
+                    # Scroll down slowly
+                    self.human.human_scroll("down", 800)
+                    random_delay(2, 3)
+                    total_scrolls += 1
+                    
+                    if total_scrolls > 40:
+                        break
                 
-                log(f"    📊 Deep scan found {last_count} reels")
+                log(f"    📊 Deep scan found {len(views_map)} reels ({total_scrolls} scrolls)")
             else:
                 # Quick scan: just get latest ~21 reels (3 rows)
                 for _ in range(3):
@@ -544,8 +594,8 @@ class InstagramScraper:
                         'views': 0,
                     }
                     
-                    # Capture thumbnail from grid (only first 12 posts)
-                    if len(posts) < 12:
+                    # Capture thumbnail from grid (all posts)
+                    if True:  # Capture all thumbnails
                         try:
                             thumb_path = THUMBNAILS_DIR / f"{username}_{shortcode}.jpg"
                             if not thumb_path.exists():
