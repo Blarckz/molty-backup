@@ -1,14 +1,9 @@
 {
   "lastChecks": {
-    "email": 1738328920000,
-    "calendar": 1738328920000,
-    "weather": 1770145285000,
-    "twitter": 1770145285000,
-    "construction": 1770145285000,
-    "research": 1770145285000,
-    "igTracker": 1770094800000
+    "email": null,
+    "calendar": null,
+    "weather": null,
+    "twitter": 1738688400
   },
-  "lastMorningBrief": "2026-02-04",
-  "lastNightWorkStart": 1770094815000,
-  "notes": "2026-02-04 08:21 CET: Morning brief sent. Construction check-in for Jani meeting sent."
+  "lastTwitterScout": "2026-02-04T17:00:00Z"
 }
