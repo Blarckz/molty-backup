@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     // Handle stop action
     if (action === 'stop') {
       try {
-        await execAsync('pkill -f job_processor.py || true');
+        await execAsync('pkill -f job_processor || true');
         await execAsync('pkill -f motion_control_processor.py || true');
         return NextResponse.json({ 
           message: 'Processors stopped',
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       scriptPath = `${pipelineDir}/motion_control_processor.py`;
       logPath = '/tmp/motion.log';
     } else {
-      scriptPath = `${pipelineDir}/job_processor.py`;
+      scriptPath = `${pipelineDir}/job_processor_v2.py`;
       logPath = '/tmp/nano.log';
     }
     

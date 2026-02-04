@@ -29,7 +29,7 @@ export async function GET() {
     let nanoPid = null;
     
     try {
-      const { stdout } = await execAsync('ps aux | grep "[j]ob_processor.py" | head -1 || true');
+      const { stdout } = await execAsync('ps aux | grep "[j]ob_processor" | grep -v grep | head -1 || true');
       if (stdout.trim()) {
         nanoRunning = true;
         const parts = stdout.trim().split(/\s+/);

@@ -22,27 +22,29 @@ interface HiggsfieldJob {
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; process: string }> = {
-  // Waiting for photos to be generated
-  pending: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
-  queued: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
-  extracting: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
-  frames_ready: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
-  generating: { label: 'Generating photos...', color: 'text-yellow-300', bg: 'bg-yellow-900', process: 'nano' },
-  nano_queued: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  // Step 1: Download video & extract frames
+  pending: { label: 'Waiting to download video', color: 'text-gray-300', bg: 'bg-gray-700', process: 'download' },
+  queued: { label: 'Waiting to download video', color: 'text-gray-300', bg: 'bg-gray-700', process: 'download' },
+  extracting: { label: 'Downloading video now...', color: 'text-blue-300', bg: 'bg-blue-900', process: 'download' },
   
-  // Photos ready, pick one
-  photos_ready: { label: 'Pick a photo', color: 'text-green-300', bg: 'bg-green-900', process: 'select' },
+  // Step 2: Nano Banana generates AI photos
+  frames_ready: { label: 'Waiting for Nano Banana to generate photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  generating: { label: 'Nano Banana generating photos now...', color: 'text-yellow-300', bg: 'bg-yellow-900', process: 'nano' },
+  nano_queued: { label: 'Waiting for Nano Banana to generate photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
   
-  // Motion control
-  selected: { label: 'Waiting to send to HF', color: 'text-blue-300', bg: 'bg-blue-900', process: 'motion' },
-  motion_control: { label: 'Uploading to HF...', color: 'text-pink-300', bg: 'bg-pink-900', process: 'motion' },
-  motion_queued: { label: 'Sent to HF ✓', color: 'text-emerald-300', bg: 'bg-emerald-900', process: 'done' },
+  // Step 3: User picks a photo
+  photos_ready: { label: 'Photos ready - pick one', color: 'text-green-300', bg: 'bg-green-900', process: 'select' },
   
-  // Failed
+  // Step 4: Motion control sends to Higgsfield
+  selected: { label: 'Photo picked - waiting for Motion Control', color: 'text-blue-300', bg: 'bg-blue-900', process: 'motion' },
+  motion_control: { label: 'Motion Control sending to Higgsfield...', color: 'text-pink-300', bg: 'bg-pink-900', process: 'motion' },
+  motion_queued: { label: 'Sent to Higgsfield - done ✓', color: 'text-emerald-300', bg: 'bg-emerald-900', process: 'done' },
+  
+  // Done / Failed
   complete: { label: 'Done', color: 'text-emerald-300', bg: 'bg-emerald-900', process: 'done' },
   failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
-  nano_failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
-  motion_failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
+  nano_failed: { label: 'Nano Banana failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
+  motion_failed: { label: 'Motion Control failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
 };
 
 const ALL_STATUSES = [
