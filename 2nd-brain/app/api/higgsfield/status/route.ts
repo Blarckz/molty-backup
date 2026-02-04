@@ -11,6 +11,19 @@ const STALE_THRESHOLD_MS = 30 * 60 * 1000; // 30 minutes
 
 export async function GET() {
   try {
+    // Check if process_queued (downloader) is running
+    let downloaderRunning = false;
+    let downloaderPid = null;
+    
+    try {
+      const { stdout } = await execAsync('ps aux | grep "[p]rocess_queued.py" | head -1 || true');
+      if (stdout.trim()) {
+        downloaderRunning = true;
+        const parts = stdout.trim().split(/\s+/);
+        downloaderPid = parts[1];
+      }
+    } catch (e) {}
+    
     // Check if job_processor (nano) is running
     let nanoRunning = false;
     let nanoPid = null;
@@ -38,9 +51,9 @@ export async function GET() {
     } catch (e) {}
     
     // Determine active processor
-    const processorRunning = nanoRunning || motionRunning;
-    const activeProcessor = nanoRunning ? 'nano' : motionRunning ? 'motion' : null;
-    const processorPid = nanoPid || motionPid;
+    const processorRunning = nanoRunning || motionRunning || downloaderRunning;
+    const activeProcessor = downloaderRunning ? 'downloader' : nanoRunning ? 'nano' : motionRunning ? 'motion' : null;
+    const processorPid = downloaderPid || nanoPid || motionPid;
     
     // Auto-reset stale jobs if no processor running
     let staleJobsReset: string[] = [];
@@ -85,10 +98,11 @@ export async function GET() {
       }
     } catch (e) {}
     
-    // Get last log lines (check both logs, prefer the active one)
+    // Get last log lines from all processors
     let lastLog: string[] = [];
     let logAge = null;
-    const logPath = activeProcessor === 'motion' ? '/tmp/motion.log' : '/tmp/nano.log';
+    const logPath = activeProcessor === 'motion' ? '/tmp/motion.log' : 
+                    activeProcessor === 'downloader' ? '/tmp/queued.log' : '/tmp/nano.log';
     
     if (existsSync(logPath)) {
       try {
@@ -100,6 +114,12 @@ export async function GET() {
         lastLog = lines.slice(-10);
       } catch (e) {}
     }
+    
+    // Build status summary
+    const runningProcesses: string[] = [];
+    if (downloaderRunning) runningProcesses.push('📥 Downloading videos');
+    if (nanoRunning) runningProcesses.push('🍌 Generating photos');
+    if (motionRunning) runningProcesses.push('🎥 Motion control');
     
     // Get Higgsfield queue status
     let higgsfieldQueue = null;
@@ -114,6 +134,10 @@ export async function GET() {
       processorRunning,
       activeProcessor,
       processorPid,
+      runningProcesses,
+      downloaderRunning,
+      nanoRunning,
+      motionRunning,
       screenSession,
       lastLog,
       logAge,

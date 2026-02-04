@@ -57,7 +57,11 @@ export default function HiggsfieldDashboard() {
   const [submitting, setSubmitting] = useState(false);
   const [processorStatus, setProcessorStatus] = useState<{
     processorRunning: boolean;
-    activeProcessor?: 'nano' | 'motion' | null;
+    activeProcessor?: 'nano' | 'motion' | 'downloader' | null;
+    runningProcesses?: string[];
+    downloaderRunning?: boolean;
+    nanoRunning?: boolean;
+    motionRunning?: boolean;
     lastLog: string[];
     logAge: number | null;
     higgsfieldQueue?: {
@@ -211,6 +215,26 @@ export default function HiggsfieldDashboard() {
     }
   };
 
+  const stopProcessor = async () => {
+    setRunningProcessor('stop' as any);
+    try {
+      const res = await fetch('/api/higgsfield/run-processor?action=stop', { method: 'POST' });
+      const data = await res.json();
+      
+      if (res.ok) {
+        alert('Processor stopped');
+        loadProcessorStatus();
+      } else {
+        alert(data.error || 'Failed to stop processor');
+      }
+    } catch (err) {
+      console.error('Failed to stop processor:', err);
+      alert('Failed to stop processor');
+    } finally {
+      setRunningProcessor(null);
+    }
+  };
+
   // Stats - simple counts
   const stats = {
     total: jobs.length,
@@ -300,28 +324,52 @@ export default function HiggsfieldDashboard() {
           >
             {activeProcessor === 'motion' ? '🎥 Motion Running...' : '▶ Run Motion Control'}
           </button>
+          <button
+            onClick={stopProcessor}
+            disabled={!activeProcessor || runningProcessor === 'stop'}
+            className="px-6 py-3 rounded-lg font-semibold text-sm bg-red-600 hover:bg-red-700 text-white disabled:opacity-50 disabled:bg-gray-700"
+          >
+            {runningProcessor === 'stop' ? '⏳ Stopping...' : '⏹ Stop'}
+          </button>
         </div>
 
         {/* Processor Status */}
         <div className="bg-gray-800 rounded-lg p-4 mb-6">
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-semibold flex items-center gap-2">
-              🤖 Processor
-              {processorStatus?.processorRunning ? (
-                <span className="flex items-center gap-1 text-sm font-normal text-green-400">
-                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                  {activeProcessor === 'nano' ? '🍌 Nano' : '🎥 Motion'}
-                </span>
-              ) : (
-                <span className="flex items-center gap-1 text-sm font-normal text-gray-500">
-                  <span className="w-2 h-2 bg-gray-500 rounded-full"></span>
-                  Idle
-                </span>
-              )}
+              🤖 Status
             </h2>
-            {processorStatus?.logAge != null && (
+            {processorStatus?.logAge != null && processorStatus.logAge < 300 && (
               <span className="text-xs text-gray-500">
                 {processorStatus?.logAge}s ago
+              </span>
+            )}
+          </div>
+          
+          {/* Running processes */}
+          <div className="flex flex-wrap gap-2 mb-3">
+            {processorStatus?.downloaderRunning && (
+              <span className="flex items-center gap-1 px-2 py-1 bg-blue-900 text-blue-300 rounded text-xs">
+                <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                📥 Downloading videos
+              </span>
+            )}
+            {processorStatus?.nanoRunning && (
+              <span className="flex items-center gap-1 px-2 py-1 bg-orange-900 text-orange-300 rounded text-xs">
+                <span className="w-2 h-2 bg-orange-400 rounded-full animate-pulse"></span>
+                🍌 Generating photos
+              </span>
+            )}
+            {processorStatus?.motionRunning && (
+              <span className="flex items-center gap-1 px-2 py-1 bg-pink-900 text-pink-300 rounded text-xs">
+                <span className="w-2 h-2 bg-pink-400 rounded-full animate-pulse"></span>
+                🎥 Motion control
+              </span>
+            )}
+            {!processorStatus?.processorRunning && (
+              <span className="flex items-center gap-1 px-2 py-1 bg-gray-700 text-gray-400 rounded text-xs">
+                <span className="w-2 h-2 bg-gray-500 rounded-full"></span>
+                Idle
               </span>
             )}
           </div>
