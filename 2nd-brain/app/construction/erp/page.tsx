@@ -72,10 +72,16 @@ export default function ConstructionERPPage() {
             <h1 className="text-xl font-semibold text-white">Construction ERP</h1>
             <p className="text-sm text-[#8b949e] mt-1">Project & cost tracking</p>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm font-medium">
-            <Plus size={16} />
-            New Project
-          </button>
+          <div className="flex gap-2">
+            <Link href="/construction/erp/schedule" className="flex items-center gap-2 px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm font-medium">
+              <Calendar size={16} />
+              Schedule
+            </Link>
+            <button className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm font-medium">
+              <Plus size={16} />
+              New Project
+            </button>
+          </div>
         </div>
 
         {/* Stats */}
@@ -125,8 +131,8 @@ export default function ConstructionERPPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <QuickAction label="Import Troškovnik" desc="Upload Excel/PDF" href="/construction/erp/parser" />
             <QuickAction label="Financial Dashboard" desc="View profit/loss" href="/construction/erp/financial" />
-            <QuickAction label="Documents" desc="Manage files" href="/construction/erp/documents" />
-            <QuickAction label="Contractors" desc="Manage partners" href="/construction/erp/contractors" />
+            <QuickAction label="Field Reports" desc="Document progress" href="/construction/erp/field-reports" />
+            <QuickAction label="Contractor Performance" desc="Track quality & timeliness" href="/construction/erp/contractors/performance" />
           </div>
         </div>
       </div>

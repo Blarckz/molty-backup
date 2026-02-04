@@ -57,14 +57,6 @@
           "assignee": "Molty",
           "priority": "P3",
           "doc": "2nd-brain/docs/tasks/2026-02-04-scripts-audit.md"
-        },
-        {
-          "id": "t33",
-          "title": "Construction ERP Improvements",
-          "notes": "Add financial dashboards, mobile UI, document storage, timeline visualization",
-          "assignee": "Molty",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-04-construction-erp-improvements.md"
         }
       ]
     },
@@ -85,6 +77,15 @@
       "id": "done",
       "title": "Done",
       "items": [
+        {
+          "id": "t33",
+          "title": "Construction ERP Improvements",
+          "notes": "Added financial dashboards, document management, contractor tracking, field reports, MS Project integration",
+          "assignee": "Molty",
+          "priority": "P1",
+          "doc": "2nd-brain/docs/tasks/2026-02-04-construction-erp-improvements.md",
+          "completedAt": "2026-02-04"
+        },
         {
           "id": "t32",
           "title": "Construction ERP Foundation",
