@@ -96,6 +96,46 @@ The troškovnik parser currently has limitations handling inconsistent formats f
    - Dependency management
    - Milestone highlighting
 
+### Phase 9: Change Order Management ✅
+1. Track scope changes with full workflow:
+   - Cost and schedule impact tracking
+   - Approval workflow (draft → submitted → approved)
+   - Priority levels and status tracking
+   - Full audit trail
+
+### Phase 10: Inspections & QC Checklists ✅
+1. Quality control inspection system:
+   - Configurable checklists by inspection type
+   - Pass/fail/NA tracking with notes
+   - Photo documentation
+   - Follow-up scheduling
+   - Multiple inspection types (foundation, framing, electrical, safety, final)
+
+### Phase 11: Daily Site Log ✅
+1. Complete site diary system:
+   - Weather tracking with workable hours
+   - Labor breakdown by category
+   - Equipment usage tracking
+   - Work completed/planned sections
+   - Delay reporting with reasons
+   - Safety incident logging
+   - Visitor logging
+
+### Phase 12: Alerts & Notifications Dashboard ✅
+1. Centralized alert system:
+   - Priority-based organization (critical, high, normal, low)
+   - Multiple alert types (deadline, inspection, approval, budget, safety)
+   - Quick actions to resolve alerts
+   - Read/unread and dismiss functionality
+
+### Phase 13: Punch List Management ✅
+1. Close-out item tracking:
+   - Grouping by location, category, or assignee
+   - Status workflow (open → in_progress → completed → verified)
+   - Priority levels and due dates
+   - Photo documentation
+   - Notes and assignment tracking
+
 ## Potential Problems and Mitigations
 1. **Data inconsistency:** 
    - Implement robust validation
@@ -119,8 +159,13 @@ The troškovnik parser currently has limitations handling inconsistent formats f
 - Phase 6 (Contractor Tracking): 1 day ✅ (Completed in 0.5 day)
 - Phase 7 (Field Reporting): 1 day ✅ (Completed in 0.5 day)
 - Phase 8 (MS Project): 1 day ✅ (Completed in 0.5 day)
+- Phase 9 (Change Orders): 0.5 day ✅
+- Phase 10 (Inspections/QC): 0.5 day ✅
+- Phase 11 (Daily Log): 0.5 day ✅
+- Phase 12 (Alerts): 0.5 day ✅
+- Phase 13 (Punch List): 0.5 day ✅
 
-Total: 8-11 days of focused work (Completed in 4 days)
+Total: Now 13 phases complete
 
 ## Attempts Log
 
@@ -140,6 +185,17 @@ Total: 8-11 days of focused work (Completed in 4 days)
 - 17:00: Updated main ERP navigation and integrated all new features
 - 17:15: Sent final update to Petar
 
+### Continuation
+- Created Change Orders management system with full workflow
+- Built Inspections & QC checklist system with expandable details
+- Added Daily Site Log with comprehensive tracking
+- Created Alerts & Notifications dashboard
+- Built Punch List management for close-out tracking
+- Updated main ERP navigation with 3 organized sections:
+  - Daily Operations (Daily Log, Field Reports, Inspections, Alerts)
+  - Project Management (Change Orders, Punch List, Documents, Schedule)
+  - Finance & Resources (Financial Dashboard, Contractors, Troškovnik, Projects)
+
 ## Results
 All planned improvements were successfully implemented and integrated into the Construction ERP system. The system now provides:
 
@@ -157,6 +213,7 @@ All planned improvements were successfully implemented and integrated into the C
    - Mobile-optimized field reports
    - Photo documentation with categories
    - Weather and personnel tracking
+   - Daily site log / diary
 
 4. **Contractor management:**
    - Performance evaluation system
@@ -174,4 +231,29 @@ All planned improvements were successfully implemented and integrated into the C
    - MS Project XML import
    - CSV export capabilities
 
-The ERP system is now a comprehensive solution for construction project management, covering all aspects from planning to execution and monitoring.
+7. **Change Order Management:**
+   - Full workflow (draft → submitted → approved → implemented)
+   - Cost and schedule impact tracking
+   - Approval audit trail
+   - Priority-based organization
+
+8. **Quality Control:**
+   - Configurable inspection checklists
+   - Pass/fail tracking with notes
+   - Follow-up scheduling
+   - Photo documentation
+   - Multiple inspection types
+
+9. **Alerts & Notifications:**
+   - Priority-based alert dashboard
+   - Multiple alert types (deadline, approval, safety, budget)
+   - Quick action links
+   - Read/dismiss management
+
+10. **Punch List Management:**
+    - Close-out item tracking
+    - Status workflow (open → completed → verified)
+    - Grouping by location/category/assignee
+    - Due date and priority tracking
+
+The ERP system is now a comprehensive solution for construction project management, covering all aspects from planning to execution, quality control, and close-out.

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Plus, Building2, Users, FileText, TrendingUp, AlertCircle, ChevronRight } from 'lucide-react';
+import { Plus, Building2, Users, FileText, TrendingUp, AlertCircle, ChevronRight, Calendar } from 'lucide-react';
 
 type Project = {
   id: string;
@@ -127,12 +127,28 @@ export default function ConstructionERPPage() {
 
         {/* Quick Actions */}
         <div className="mt-8 p-4 rounded-lg bg-[#161b22] border border-[#21262d]">
-          <h2 className="text-sm font-semibold text-white mb-3">Quick Actions</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <QuickAction label="Import Troškovnik" desc="Upload Excel/PDF" href="/construction/erp/parser" />
-            <QuickAction label="Financial Dashboard" desc="View profit/loss" href="/construction/erp/financial" />
+          <h2 className="text-sm font-semibold text-white mb-3">Daily Operations</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            <QuickAction label="Daily Log" desc="Site diary & records" href="/construction/erp/daily-log" />
             <QuickAction label="Field Reports" desc="Document progress" href="/construction/erp/field-reports" />
-            <QuickAction label="Contractor Performance" desc="Track quality & timeliness" href="/construction/erp/contractors/performance" />
+            <QuickAction label="Inspections" desc="QC checklists" href="/construction/erp/inspections" />
+            <QuickAction label="Alerts" desc="Action items" href="/construction/erp/alerts" />
+          </div>
+          
+          <h2 className="text-sm font-semibold text-white mb-3 mt-6">Project Management</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            <QuickAction label="Change Orders" desc="Scope changes" href="/construction/erp/change-orders" />
+            <QuickAction label="Punch List" desc="Close-out items" href="/construction/erp/punch-list" />
+            <QuickAction label="Documents" desc="Files & contracts" href="/construction/erp/documents" />
+            <QuickAction label="Schedule" desc="MS Project import" href="/construction/erp/schedule" />
+          </div>
+          
+          <h2 className="text-sm font-semibold text-white mb-3 mt-6">Finance & Resources</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <QuickAction label="Financial Dashboard" desc="Budget & costs" href="/construction/erp/financial" />
+            <QuickAction label="Contractors" desc="Performance tracking" href="/construction/erp/contractors/performance" />
+            <QuickAction label="Import Troškovnik" desc="Upload Excel/PDF" href="/construction/erp/parser" />
+            <QuickAction label="Project Details" desc="Edit project info" href="/construction/erp/dnj" />
           </div>
         </div>
       </div>
