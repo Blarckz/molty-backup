@@ -81,8 +81,38 @@ function parsePostId(redditUrl) {
   return m ? m[1] : '';
 }
 
+async function resolveShareUrl(url, cookieHeader) {
+  // Mobile share URLs like reddit.com/r/sub/s/xxxxx need to be resolved
+  if (!url.includes('/s/')) return url;
+
+  try {
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ClawdbotRemovalSync/1.0',
+        'Cookie': cookieHeader,
+      },
+      redirect: 'manual',
+    });
+
+    const location = res.headers.get('location');
+    if (location && location.includes('/comments/')) {
+      return location;
+    }
+  } catch {}
+
+  return url;
+}
+
 async function fetchPostData(redditUrl, cookieHeader) {
-  const jsonUrl = redditUrl.split('?')[0].replace(/\/$/, '') + '.json?raw_json=1';
+  // Resolve mobile share URLs first
+  const resolvedUrl = await resolveShareUrl(redditUrl, cookieHeader);
+  
+  // Only process if it's a comments URL
+  if (!resolvedUrl.includes('/comments/')) {
+    return { ok: false, status: 0 };
+  }
+  
+  const jsonUrl = resolvedUrl.split('?')[0].replace(/\/$/, '') + '.json?raw_json=1';
   const res = await fetch(jsonUrl, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ClawdbotRemovalSync/1.0',

@@ -8,6 +8,7 @@ import SubredditAnalysis from './SubredditAnalysis';
 import PostInsights from './PostInsights';
 import AccountHealth from './AccountHealth';
 import KarmaHistorySheet from './KarmaHistorySheet';
+import PostsTable from './PostsTable';
 
 type Stats = {
   totalAccounts: number;
@@ -83,7 +84,7 @@ export default function RedditPage() {
   const [timeAnalysis, setTimeAnalysis] = useState<TimeAnalysis[]>([]);
   const [karmaHistory, setKarmaHistory] = useState<KarmaHistory[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'overview' | 'accounts' | 'insights'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'accounts' | 'posts' | 'insights'>('overview');
   const [timeframe, setTimeframe] = useState<'7d' | '30d' | '90d' | 'all'>('30d');
 
   useEffect(() => {
@@ -192,6 +193,16 @@ export default function RedditPage() {
               }`}
             >
               Account Health
+            </button>
+            <button
+              onClick={() => setActiveTab('posts')}
+              className={`px-4 py-2 whitespace-nowrap font-medium text-sm ${
+                activeTab === 'posts'
+                  ? 'text-[#e6edf3] border-b-2 border-[#f78166] -mb-px'
+                  : 'text-[#8b949e] hover:text-[#c9d1d9] border-b-2 border-transparent'
+              }`}
+            >
+              All Posts
             </button>
             <button
               onClick={() => setActiveTab('insights')}
@@ -308,6 +319,13 @@ export default function RedditPage() {
         {activeTab === 'accounts' && (
           <div className="space-y-6">
             <AccountHealth accounts={accounts} title="Account Health Dashboard" />
+          </div>
+        )}
+        
+        {/* All Posts Tab */}
+        {activeTab === 'posts' && (
+          <div className="space-y-6">
+            <PostsTable posts={recentPosts} />
           </div>
         )}
         

@@ -1,24 +1,24 @@
 {
   "agent:main:main": {
     "sessionId": "9a0ba9fe-fa71-4237-990a-9cce927418e4",
-    "updatedAt": 1770199200273,
+    "updatedAt": 1770202734368,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
     "lastChannel": "telegram",
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
+      "label": "Petar",
+      "provider": "telegram",
       "surface": "telegram",
       "chatType": "direct",
-      "from": "rope28",
-      "to": "rope28",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/9a0ba9fe-fa71-4237-990a-9cce927418e4.jsonl",
@@ -208,14 +208,14 @@
     "modelOverride": "claude-opus-4-5",
     "providerOverride": "anthropic",
     "inputTokens": 10,
-    "outputTokens": 180,
-    "totalTokens": 25837,
+    "outputTokens": 442,
+    "totalTokens": 96099,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770198503534,
+      "generatedAt": 1770201358432,
       "sessionId": "9a0ba9fe-fa71-4237-990a-9cce927418e4",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -227,9 +227,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 34976,
+        "chars": 35292,
         "projectContextChars": 22201,
-        "nonProjectContextChars": 12775
+        "nonProjectContextChars": 13091
       },
       "injectedWorkspaceFiles": [
         {
@@ -422,7 +422,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -509,6 +509,8 @@
     },
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
-    "authProfileOverrideCompactionCount": 0
+    "authProfileOverrideCompactionCount": 0,
+    "lastHeartbeatText": "⚠️ Agent failed before reply: All models failed (3): anthropic/claude-opus-4-5: The AI service is temporarily overloaded. Please try again in a moment. (rate_limit) | openai/gpt-5.2: 401 Incorrect API key provided: sk-proj-********************************************************************************************************************************************************RYEA. You can find your API key at https://platform.openai.com/account/api-keys. (auth) | anthropic/claude-3-7-sonnet-latest: No available auth profile for anthropic (all in cooldown or unavailable). (rate_limit).\nLogs: clawdbot logs --follow",
+    "lastHeartbeatSentAt": 1770202630455
   }
 }

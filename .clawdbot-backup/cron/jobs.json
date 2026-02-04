@@ -247,6 +247,28 @@
         "lastStatus": "ok",
         "lastDurationMs": 10
       }
+    },
+    {
+      "id": "692d65a9-4354-4968-a4a2-33a8e8af5c16",
+      "agentId": "main",
+      "name": "Reddit Sync",
+      "enabled": true,
+      "createdAtMs": 1770200411388,
+      "updatedAtMs": 1770200411388,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 */6 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run Reddit sync: cd ~/clawd/2nd-brain && node scripts/reddit-upvote-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g --n 300 && node scripts/reddit-karma-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g && node scripts/reddit-removal-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g"
+      },
+      "state": {
+        "nextRunAtMs": 1770208200000
+      }
     }
   ]
 }

@@ -8,28 +8,48 @@ function num(v: unknown) {
   return Number.isFinite(n) ? n : 0;
 }
 
+// Parse European date format: DD.MM.YYYY. or DD.MM.YYYY
+function parseEuroDate(dateStr: string): Date {
+  const cleaned = dateStr.replace(/\.$/, '').trim();
+  const parts = cleaned.split('.');
+  if (parts.length >= 3) {
+    const day = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1; // JS months are 0-indexed
+    const year = parseInt(parts[2], 10);
+    if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+      return new Date(year, month, day);
+    }
+  }
+  return new Date(0); // fallback to epoch if parse fails
+}
+
 export async function GET() {
   const sheets = await sheetsClient();
 
-  // Get accounts from Accounts sheet
+  // Get accounts from ACCOUNTS sheet
+  // Columns: account(0), of_tracking_link(1), infloww_pipeline(2), status(3), 
+  //          link_karma(4), comment_karma(5), total_karma(6), reddit_created_utc(7), karma_checked_at(8)
   const accountsRes = await sheets.spreadsheets.values.get({
     spreadsheetId: REDDIT_SPREADSHEET_ID,
-    range: `'Accounts'!A2:Z`, // Extended range to capture more fields
+    range: `'ACCOUNTS'!A2:Z`,
     valueRenderOption: 'UNFORMATTED_VALUE',
   });
 
   const accounts = (accountsRes.data.values || []).map((r) => {
-    // Basic account data
+    // Calculate account age from reddit_created_utc (Unix timestamp)
+    const createdUtc = num(r[7]);
+    const ageInDays = createdUtc ? Math.floor((Date.now() / 1000 - createdUtc) / 86400) : undefined;
+    
     const account = {
       username: String(r[0] || ''),
-      status: String(r[1] || ''),
-      karma: num(r[2]),
-      postKarma: num(r[3]),
-      commentKarma: num(r[4]),
-      lastChecked: String(r[5] || ''),
-      notes: String(r[6] || ''),
-      lastPostDate: r[7] ? String(r[7]) : undefined, // New field (if exists in sheet)
-      age: r[8] ? num(r[8]) : undefined, // Account age in days (if exists in sheet)
+      status: String(r[3] || ''),           // Column 3: status
+      karma: num(r[6]),                      // Column 6: total_karma
+      postKarma: num(r[4]),                  // Column 4: link_karma
+      commentKarma: num(r[5]),               // Column 5: comment_karma
+      lastChecked: String(r[8] || ''),       // Column 8: karma_checked_at
+      notes: String(r[1] || ''),             // Column 1: of_tracking_link (use as notes/reference)
+      lastPostDate: undefined as string | undefined,
+      age: ageInDays,
       
       // Health metrics will be calculated later
       inactivityDays: 0,
@@ -244,22 +264,19 @@ export async function GET() {
   const totalScore = posts.reduce((sum, p) => sum + p.score, 0);
   const avgScore = totalPosts > 0 ? totalScore / totalPosts : 0;
   
-  // Post time analysis
+  // Post time analysis (note: we only have date, not time, so this won't be useful)
+  // Keeping for compatibility but it will show hour 0 for all posts
   const postsByHour: Record<number, { count: number; score: number }> = {};
   posts.forEach(post => {
-    try {
-      const postDate = new Date(post.date);
-      const hour = postDate.getHours();
-      
-      if (!postsByHour[hour]) {
-        postsByHour[hour] = { count: 0, score: 0 };
-      }
-      
-      postsByHour[hour].count++;
-      postsByHour[hour].score += post.score;
-    } catch (e) {
-      // Skip invalid dates
+    const postDate = parseEuroDate(post.date);
+    const hour = postDate.getHours(); // Will be 0 since we only have date
+    
+    if (!postsByHour[hour]) {
+      postsByHour[hour] = { count: 0, score: 0 };
     }
+    
+    postsByHour[hour].count++;
+    postsByHour[hour].score += post.score;
   });
   
   const timeAnalysis = Object.entries(postsByHour).map(([hour, data]) => ({
@@ -269,16 +286,9 @@ export async function GET() {
     avgScore: data.count > 0 ? data.score / data.count : 0
   })).sort((a, b) => b.avgScore - a.avgScore);
   
-  // Recent posts (with more context)
+  // All posts - sorted by date descending (for Posts tab)
   const recentPosts = enhancedPosts
-    .sort((a, b) => {
-      try {
-        return new Date(b.date).getTime() - new Date(a.date).getTime();
-      } catch (e) {
-        return 0;
-      }
-    })
-    .slice(0, 30);
+    .sort((a, b) => parseEuroDate(b.date).getTime() - parseEuroDate(a.date).getTime());
 
   return NextResponse.json({
     ok: true,
