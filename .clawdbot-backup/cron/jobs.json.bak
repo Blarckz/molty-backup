@@ -57,7 +57,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718162406,
-      "updatedAtMs": 1770152400000,
+      "updatedAtMs": 1770238800000,
       "schedule": {
         "kind": "cron",
         "expr": "0 21 * * *",
@@ -70,10 +70,10 @@
         "text": "Shutdown Routine (22:00 CET). Quick review: what shipped, what's blocked, tomorrow's top 3. Use message tool with target=575019323 to send to Petar."
       },
       "state": {
-        "nextRunAtMs": 1770238800000,
-        "lastRunAtMs": 1770152400000,
+        "nextRunAtMs": 1770325200000,
+        "lastRunAtMs": 1770238800000,
         "lastStatus": "ok",
-        "lastDurationMs": 33574
+        "lastDurationMs": 22546
       }
     },
     {
