@@ -57,6 +57,14 @@
           "assignee": "Molty",
           "priority": "P3",
           "doc": "2nd-brain/docs/tasks/2026-02-04-scripts-audit.md"
+        },
+        {
+          "id": "t33",
+          "title": "Construction ERP Improvements",
+          "notes": "Add financial dashboards, mobile UI, document storage, timeline visualization",
+          "assignee": "Molty",
+          "priority": "P1",
+          "doc": "2nd-brain/docs/tasks/2026-02-04-construction-erp-improvements.md"
         }
       ]
     },
@@ -120,5 +128,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-03T22:45:00Z"
+  "lastUpdated": "2026-02-04T07:45:00Z"
 }

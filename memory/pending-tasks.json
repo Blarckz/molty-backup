@@ -1,15 +1,15 @@
 {
-  "queue": [
+  "queue": [],
+  "completed": [
     {
       "task": "Tomorrow AM: Did Jani meeting happen? Nomination for slivnici?",
       "triggerTime": "2026-02-04T08:00:00Z",
       "triggerCET": "09:00",
       "context": "Dunjkovec - roof drains + flat roof",
       "priority": "high",
-      "status": "pending"
-    }
-  ],
-  "completed": [
+      "completedAt": "2026-02-04T07:21:00Z",
+      "note": "Sent message to Petar asking about meeting outcome and nominations"
+    },
     {
       "task": "Ask Petar for Dunjkovec supervisor email",
       "completedAt": "2026-02-03T10:00:00Z",
@@ -31,5 +31,5 @@
       "note": "Sent consolidated check-in covering HEP crisis, A-tests, beton, Rudarska"
     }
   ],
-  "notes": "Petar was in HEP crisis mode. 17:00 check is low priority since already got coordination updates."
+  "notes": "2026-02-04 08:21 CET: Morning brief sent. All pending tasks handled."
 }

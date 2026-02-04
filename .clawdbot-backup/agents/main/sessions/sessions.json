@@ -1,24 +1,24 @@
 {
   "agent:main:main": {
     "sessionId": "ec87bd26-9ad4-4c09-a0d4-b6ef36a1cbb4",
-    "updatedAt": 1770188366039,
+    "updatedAt": 1770191923052,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
     "lastChannel": "telegram",
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
+      "label": "rope28",
+      "provider": "heartbeat",
       "surface": "telegram",
       "chatType": "direct",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "from": "rope28",
+      "to": "rope28",
       "accountId": "default"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/ec87bd26-9ad4-4c09-a0d4-b6ef36a1cbb4.jsonl",
@@ -204,21 +204,21 @@
       ],
       "version": 0
     },
-    "lastHeartbeatText": "⚠️ Agent failed before reply: No available auth profile for anthropic (all in cooldown or unavailable).\nLogs: clawdbot logs --follow",
-    "lastHeartbeatSentAt": 1770184800013,
+    "lastHeartbeatText": "I'm actively working on the Construction ERP improvements task, which is a high priority. I've completed several major features (financial dashboard, troškovnik parser, document management, mobile views) and am continuing to implement additional enhancements. Given this active task and that it's daytime (8:58 AM CET), I'll continue working on these improvements rather than sending HEARTBEAT_OK.",
+    "lastHeartbeatSentAt": 1770191892826,
     "lastAccountId": "default",
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
-    "inputTokens": 10,
-    "outputTokens": 921,
-    "totalTokens": 26413,
+    "inputTokens": 3,
+    "outputTokens": 89,
+    "totalTokens": 132231,
     "modelProvider": "anthropic",
     "model": "claude-3-7-sonnet-latest",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770188348269,
+      "generatedAt": 1770191892906,
       "sessionId": "ec87bd26-9ad4-4c09-a0d4-b6ef36a1cbb4",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -230,9 +230,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 35301,
+        "chars": 34985,
         "projectContextChars": 22201,
-        "nonProjectContextChars": 13100
+        "nonProjectContextChars": 12784
       },
       "injectedWorkspaceFiles": [
         {
@@ -425,7 +425,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
