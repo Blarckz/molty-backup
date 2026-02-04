@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "9a0ba9fe-fa71-4237-990a-9cce927418e4",
-    "updatedAt": 1770213600029,
+    "updatedAt": 1770217024420,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -208,14 +208,14 @@
     "modelOverride": "claude-opus-4-5",
     "providerOverride": "anthropic",
     "inputTokens": 8,
-    "outputTokens": 236,
-    "totalTokens": 163598,
+    "outputTokens": 35,
+    "totalTokens": 132454,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770213130994,
+      "generatedAt": 1770216992887,
       "sessionId": "9a0ba9fe-fa71-4237-990a-9cce927418e4",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -227,9 +227,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 35292,
+        "chars": 34976,
         "projectContextChars": 22201,
-        "nonProjectContextChars": 13091
+        "nonProjectContextChars": 12775
       },
       "injectedWorkspaceFiles": [
         {
@@ -422,7 +422,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -507,7 +507,7 @@
         ]
       }
     },
-    "authProfileOverride": "anthropic:max20",
+    "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 1,
     "lastHeartbeatText": "⚠️ Agent failed before reply: All models failed (3): anthropic/claude-opus-4-5: The AI service is temporarily overloaded. Please try again in a moment. (rate_limit) | openai/gpt-5.2: 401 Incorrect API key provided: sk-proj-********************************************************************************************************************************************************RYEA. You can find your API key at https://platform.openai.com/account/api-keys. (auth) | anthropic/claude-3-7-sonnet-latest: No available auth profile for anthropic (all in cooldown or unavailable). (rate_limit).\nLogs: clawdbot logs --follow",

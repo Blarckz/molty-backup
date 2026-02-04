@@ -100,9 +100,46 @@ export async function POST(
         return NextResponse.json({ error: 'selectedPhoto required' }, { status: 400 });
       }
       
+      const currentStatus = jobs[idx].status;
+      
+      // Only allow selection from photos_ready status
+      if (currentStatus !== 'photos_ready') {
+        return NextResponse.json({ 
+          error: `Cannot select photo from status '${currentStatus}'. Change status to 'Select Photo' first.` 
+        }, { status: 400 });
+      }
+      
       jobs[idx].selectedPhoto = selectedPhoto;
       jobs[idx].status = 'selected';
       jobs[idx].updatedAt = new Date().toISOString();
+      
+      await saveJobs(jobs);
+      return NextResponse.json({ job: jobs[idx] });
+    }
+    
+    if (action === 'status') {
+      const { status: newStatus } = body;
+      if (!newStatus) {
+        return NextResponse.json({ error: 'status required' }, { status: 400 });
+      }
+      
+      const validStatuses = [
+        'queued', 'extracting', 'frames_ready', 'generating', 'nano_queued', 'nano_failed',
+        'photos_ready', 'selected', 'motion_queued', 'motion_control', 'motion_failed',
+        'complete', 'failed'
+      ];
+      
+      if (!validStatuses.includes(newStatus)) {
+        return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
+      }
+      
+      jobs[idx].status = newStatus;
+      jobs[idx].updatedAt = new Date().toISOString();
+      
+      // Clear error if retrying
+      if (['frames_ready', 'selected', 'queued'].includes(newStatus)) {
+        delete jobs[idx].error;
+      }
       
       await saveJobs(jobs);
       return NextResponse.json({ job: jobs[idx] });

@@ -1,42 +1,94 @@
 import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import { promisify } from 'util';
-import { readFile, stat } from 'fs/promises';
+import { readFile, writeFile, stat } from 'fs/promises';
 import { existsSync } from 'fs';
 
 const execAsync = promisify(exec);
+const QUEUE_STATUS_FILE = '/home/petar/higgsfield-pipeline/data/higgsfield-queue.json';
+const JOBS_FILE = '/home/petar/higgsfield-pipeline/data/jobs.json';
+const STALE_THRESHOLD_MS = 30 * 60 * 1000; // 30 minutes
 
 export async function GET() {
   try {
-    // Check if job_processor is running
-    let processorRunning = false;
-    let processorPid = null;
+    // Check if job_processor (nano) is running
+    let nanoRunning = false;
+    let nanoPid = null;
     
     try {
-      // Use ps + grep to avoid pgrep matching itself
       const { stdout } = await execAsync('ps aux | grep "[j]ob_processor.py" | head -1 || true');
       if (stdout.trim()) {
-        processorRunning = true;
+        nanoRunning = true;
         const parts = stdout.trim().split(/\s+/);
-        processorPid = parts[1]; // PID is second column
+        nanoPid = parts[1];
       }
-    } catch (e) {
-      // ps/grep not found or no process
+    } catch (e) {}
+    
+    // Check if motion_control_processor is running
+    let motionRunning = false;
+    let motionPid = null;
+    
+    try {
+      const { stdout } = await execAsync('ps aux | grep "[m]otion_control_processor.py" | head -1 || true');
+      if (stdout.trim()) {
+        motionRunning = true;
+        const parts = stdout.trim().split(/\s+/);
+        motionPid = parts[1];
+      }
+    } catch (e) {}
+    
+    // Determine active processor
+    const processorRunning = nanoRunning || motionRunning;
+    const activeProcessor = nanoRunning ? 'nano' : motionRunning ? 'motion' : null;
+    const processorPid = nanoPid || motionPid;
+    
+    // Auto-reset stale jobs if no processor running
+    let staleJobsReset: string[] = [];
+    if (!processorRunning && existsSync(JOBS_FILE)) {
+      try {
+        const jobsContent = await readFile(JOBS_FILE, 'utf-8');
+        const jobs = JSON.parse(jobsContent);
+        const now = Date.now();
+        let modified = false;
+        
+        for (const job of jobs) {
+          const updatedAt = job.updatedAt ? new Date(job.updatedAt).getTime() : 0;
+          const age = now - updatedAt;
+          
+          if (job.status === 'generating' && age > STALE_THRESHOLD_MS) {
+            job.status = 'frames_ready';
+            job.updatedAt = new Date().toISOString();
+            staleJobsReset.push(`${job.instagramShortcode}: generating → frames_ready`);
+            modified = true;
+          } else if (job.status === 'motion_control' && age > STALE_THRESHOLD_MS) {
+            job.status = 'selected';
+            job.updatedAt = new Date().toISOString();
+            staleJobsReset.push(`${job.instagramShortcode}: motion_control → selected`);
+            modified = true;
+          }
+        }
+        
+        if (modified) {
+          await writeFile(JOBS_FILE, JSON.stringify(jobs, null, 2));
+        }
+      } catch (e) {
+        console.error('Stale job check failed:', e);
+      }
     }
     
     // Check for screen session
     let screenSession = null;
     try {
-      const { stdout } = await execAsync('screen -ls 2>/dev/null | grep nano || true');
+      const { stdout } = await execAsync('screen -ls 2>/dev/null | grep -E "nano|motion" || true');
       if (stdout.trim()) {
         screenSession = stdout.trim();
       }
     } catch (e) {}
     
-    // Get last log lines
+    // Get last log lines (check both logs, prefer the active one)
     let lastLog: string[] = [];
     let logAge = null;
-    const logPath = '/tmp/nano.log';
+    const logPath = activeProcessor === 'motion' ? '/tmp/motion.log' : '/tmp/nano.log';
     
     if (existsSync(logPath)) {
       try {
@@ -49,12 +101,24 @@ export async function GET() {
       } catch (e) {}
     }
     
+    // Get Higgsfield queue status
+    let higgsfieldQueue = null;
+    if (existsSync(QUEUE_STATUS_FILE)) {
+      try {
+        const content = await readFile(QUEUE_STATUS_FILE, 'utf-8');
+        higgsfieldQueue = JSON.parse(content);
+      } catch (e) {}
+    }
+    
     return NextResponse.json({
       processorRunning,
+      activeProcessor,
       processorPid,
       screenSession,
       lastLog,
       logAge,
+      higgsfieldQueue,
+      staleJobsReset: staleJobsReset.length > 0 ? staleJobsReset : undefined,
       timestamp: new Date().toISOString()
     });
   } catch (error) {

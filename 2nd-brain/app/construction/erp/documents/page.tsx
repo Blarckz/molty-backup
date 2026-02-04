@@ -10,8 +10,7 @@ import {
   FilePlus, 
   File, 
   FileCode,
-  FileImage, 
-  FilePdf,
+  FileImage,
   FileArchive,
   Filter, 
   Search, 
@@ -67,7 +66,7 @@ function formatDate(dateString: string): string {
 function getDocumentIcon(type: string, name: string) {
   const extension = name.split('.').pop()?.toLowerCase();
   
-  if (extension === 'pdf') return <FilePdf size={20} className="text-[#f85149]" />;
+  if (extension === 'pdf') return <FileText size={20} className="text-[#f85149]" />;
   if (['doc', 'docx'].includes(extension || '')) return <FileText size={20} className="text-[#58a6ff]" />;
   if (['xls', 'xlsx', 'csv'].includes(extension || '')) return <FileSpreadsheet size={20} className="text-[#3fb950]" />;
   if (['jpg', 'jpeg', 'png', 'gif'].includes(extension || '')) return <FileImage size={20} className="text-[#f0883e]" />;

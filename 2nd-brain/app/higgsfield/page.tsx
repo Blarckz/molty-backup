@@ -21,17 +21,33 @@ interface HiggsfieldJob {
   error?: string;
 }
 
-const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  queued: { label: 'In Queue', color: 'text-gray-300', bg: 'bg-gray-700' },
-  extracting: { label: 'Extracting Frames', color: 'text-blue-300', bg: 'bg-blue-900' },
-  frames_ready: { label: 'Frames Ready', color: 'text-blue-300', bg: 'bg-blue-900' },
-  generating: { label: 'Generating Photos', color: 'text-yellow-300', bg: 'bg-yellow-900' },
-  photos_ready: { label: '8 Photos Ready', color: 'text-green-300', bg: 'bg-green-900' },
-  selected: { label: 'Photo Selected', color: 'text-purple-300', bg: 'bg-purple-900' },
-  motion_control: { label: 'Motion Control', color: 'text-pink-300', bg: 'bg-pink-900' },
-  complete: { label: 'Complete', color: 'text-emerald-300', bg: 'bg-emerald-900' },
-  failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900' },
+const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; process: string }> = {
+  // Waiting for photos to be generated
+  pending: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  queued: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  extracting: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  frames_ready: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  generating: { label: 'Generating photos...', color: 'text-yellow-300', bg: 'bg-yellow-900', process: 'nano' },
+  nano_queued: { label: 'Waiting for photos', color: 'text-orange-300', bg: 'bg-orange-900', process: 'nano' },
+  
+  // Photos ready, pick one
+  photos_ready: { label: 'Pick a photo', color: 'text-green-300', bg: 'bg-green-900', process: 'select' },
+  
+  // Motion control
+  selected: { label: 'Waiting to send to HF', color: 'text-blue-300', bg: 'bg-blue-900', process: 'motion' },
+  motion_control: { label: 'Uploading to HF...', color: 'text-pink-300', bg: 'bg-pink-900', process: 'motion' },
+  motion_queued: { label: 'Sent to HF ✓', color: 'text-emerald-300', bg: 'bg-emerald-900', process: 'done' },
+  
+  // Failed
+  complete: { label: 'Done', color: 'text-emerald-300', bg: 'bg-emerald-900', process: 'done' },
+  failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
+  nano_failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
+  motion_failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-900', process: 'error' },
 };
+
+const ALL_STATUSES = [
+  'pending', 'photos_ready', 'selected', 'complete', 'failed'
+];
 
 export default function HiggsfieldDashboard() {
   const [jobs, setJobs] = useState<HiggsfieldJob[]>([]);
@@ -41,9 +57,23 @@ export default function HiggsfieldDashboard() {
   const [submitting, setSubmitting] = useState(false);
   const [processorStatus, setProcessorStatus] = useState<{
     processorRunning: boolean;
+    activeProcessor?: 'nano' | 'motion' | null;
     lastLog: string[];
     logAge: number | null;
+    higgsfieldQueue?: {
+      inQueue: number;
+      inProgress: number;
+      total: number;
+      maxQueue: number;
+      lastUpdated: string | null;
+      source: string | null;
+    } | null;
   } | null>(null);
+  const [runningProcessor, setRunningProcessor] = useState<'nano' | 'motion' | null>(null);
+  
+  // Derive active processor from status
+  const activeProcessor = processorStatus?.activeProcessor || null;
+  const hfQueue = processorStatus?.higgsfieldQueue;
 
   useEffect(() => {
     loadJobs();
@@ -134,13 +164,61 @@ export default function HiggsfieldDashboard() {
     }
   };
 
-  // Stats
+  const changeStatus = async (jobId: string, newStatus: string) => {
+    try {
+      const res = await fetch(`/api/higgsfield/jobs/${jobId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'status', status: newStatus })
+      });
+      
+      if (res.ok) {
+        loadJobs();
+      } else {
+        alert('Failed to change status');
+      }
+    } catch (err) {
+      console.error('Failed to change status:', err);
+    }
+  };
+
+  const retryJob = async (jobId: string, stage: 'nano' | 'motion') => {
+    const newStatus = stage === 'nano' ? 'frames_ready' : 'selected';
+    await changeStatus(jobId, newStatus);
+  };
+
+  const runProcessor = async (type: 'nano' | 'motion') => {
+    setRunningProcessor(type);
+    try {
+      const endpoint = type === 'nano' 
+        ? '/api/higgsfield/run-processor?type=nano'
+        : '/api/higgsfield/run-processor?type=motion';
+      
+      const res = await fetch(endpoint, { method: 'POST' });
+      const data = await res.json();
+      
+      if (res.ok) {
+        alert(`${type === 'nano' ? 'Nano Banana' : 'Motion Control'} processor started! PID: ${data.pid}`);
+        loadProcessorStatus();
+      } else {
+        alert(data.error || 'Failed to start processor');
+      }
+    } catch (err) {
+      console.error('Failed to start processor:', err);
+      alert('Failed to start processor');
+    } finally {
+      setRunningProcessor(null);
+    }
+  };
+
+  // Stats - simple counts
   const stats = {
     total: jobs.length,
-    queued: jobs.filter(j => ['queued', 'extracting', 'frames_ready'].includes(j.status)).length,
-    generating: jobs.filter(j => j.status === 'generating').length,
-    photosReady: jobs.filter(j => j.status === 'photos_ready').length,
-    selected: jobs.filter(j => ['selected', 'motion_control', 'complete'].includes(j.status)).length,
+    nanoQueued: jobs.filter(j => ['pending', 'queued', 'extracting', 'frames_ready', 'generating', 'nano_queued'].includes(j.status)).length,
+    selectPhoto: jobs.filter(j => j.status === 'photos_ready').length,
+    motionQueued: jobs.filter(j => ['selected', 'motion_queued', 'motion_control'].includes(j.status)).length,
+    complete: jobs.filter(j => j.status === 'complete').length,
+    failed: jobs.filter(j => ['failed', 'nano_failed', 'motion_failed'].includes(j.status)).length,
   };
 
   const formatDate = (iso: string) => {
@@ -176,50 +254,74 @@ export default function HiggsfieldDashboard() {
           <p className="text-gray-400 mt-1">AI Model Image Generation Pipeline</p>
         </div>
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-5 gap-2 md:gap-4 mb-6">
-          <div className="bg-gray-800 rounded-lg p-3 text-center">
-            <div className="text-xl md:text-2xl font-bold">{stats.total}</div>
-            <div className="text-gray-400 text-xs">Total Jobs</div>
+        {/* Queue Displays */}
+        <div className="mb-4 grid grid-cols-4 gap-2 text-center">
+          <div className="bg-orange-900/50 rounded-lg p-3">
+            <div className="text-2xl font-bold text-orange-400">{stats.nanoQueued}</div>
+            <div className="text-orange-300 text-xs">Waiting for photos</div>
           </div>
-          <div className="bg-gray-800 rounded-lg p-3 text-center">
-            <div className="text-xl md:text-2xl font-bold text-gray-400">{stats.queued}</div>
-            <div className="text-gray-400 text-xs">Queued</div>
+          <div className="bg-green-900/50 rounded-lg p-3">
+            <div className="text-2xl font-bold text-green-400">{stats.selectPhoto}</div>
+            <div className="text-green-300 text-xs">Pick a photo</div>
           </div>
-          <div className="bg-gray-800 rounded-lg p-3 text-center">
-            <div className="text-xl md:text-2xl font-bold text-yellow-400">{stats.generating}</div>
-            <div className="text-gray-400 text-xs">Generating</div>
+          <div className="bg-blue-900/50 rounded-lg p-3">
+            <div className="text-2xl font-bold text-blue-400">{stats.motionQueued}</div>
+            <div className="text-blue-300 text-xs">Waiting to send</div>
           </div>
-          <div className="bg-gray-800 rounded-lg p-3 text-center">
-            <div className="text-xl md:text-2xl font-bold text-green-400">{stats.photosReady}</div>
-            <div className="text-gray-400 text-xs">Ready</div>
+          <div className="bg-cyan-900/50 rounded-lg p-3">
+            <div className="text-2xl font-bold text-cyan-400">
+              {hfQueue ? `${hfQueue.total}/8` : '—'}
+            </div>
+            <div className="text-cyan-300 text-xs">On Higgsfield</div>
           </div>
-          <div className="bg-gray-800 rounded-lg p-3 text-center">
-            <div className="text-xl md:text-2xl font-bold text-purple-400">{stats.selected}</div>
-            <div className="text-gray-400 text-xs">Selected</div>
-          </div>
+        </div>
+
+        {/* Run Buttons */}
+        <div className="mb-6 flex gap-3">
+          <button
+            onClick={() => runProcessor('nano')}
+            disabled={runningProcessor !== null || activeProcessor === 'nano'}
+            className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all ${
+              activeProcessor === 'nano'
+                ? 'bg-orange-600 text-white'
+                : 'bg-orange-600 hover:bg-orange-700 text-white'
+            } disabled:opacity-50`}
+          >
+            {activeProcessor === 'nano' ? '🍌 Nano Running...' : '▶ Run Nano Banana'}
+          </button>
+          <button
+            onClick={() => runProcessor('motion')}
+            disabled={runningProcessor !== null || activeProcessor === 'motion'}
+            className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all ${
+              activeProcessor === 'motion'
+                ? 'bg-pink-600 text-white'
+                : 'bg-pink-600 hover:bg-pink-700 text-white'
+            } disabled:opacity-50`}
+          >
+            {activeProcessor === 'motion' ? '🎥 Motion Running...' : '▶ Run Motion Control'}
+          </button>
         </div>
 
         {/* Processor Status */}
         <div className="bg-gray-800 rounded-lg p-4 mb-6">
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-lg font-semibold flex items-center gap-2">
-              🤖 Processor Status
+              🤖 Processor
               {processorStatus?.processorRunning ? (
                 <span className="flex items-center gap-1 text-sm font-normal text-green-400">
                   <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                  Running
+                  {activeProcessor === 'nano' ? '🍌 Nano' : '🎥 Motion'}
                 </span>
               ) : (
-                <span className="flex items-center gap-1 text-sm font-normal text-red-400">
-                  <span className="w-2 h-2 bg-red-400 rounded-full"></span>
-                  Stopped
+                <span className="flex items-center gap-1 text-sm font-normal text-gray-500">
+                  <span className="w-2 h-2 bg-gray-500 rounded-full"></span>
+                  Idle
                 </span>
               )}
             </h2>
             {processorStatus?.logAge != null && (
               <span className="text-xs text-gray-500">
-                Log updated {processorStatus?.logAge}s ago
+                {processorStatus?.logAge}s ago
               </span>
             )}
           </div>
@@ -229,12 +331,6 @@ export default function HiggsfieldDashboard() {
               {processorStatus.lastLog.map((line, i) => (
                 <div key={i} className="truncate">{line}</div>
               ))}
-            </div>
-          )}
-          
-          {!processorStatus?.processorRunning && (
-            <div className="mt-2 text-sm text-yellow-400">
-              ⚠️ Processor not running. Jobs won't be processed automatically.
             </div>
           )}
         </div>
@@ -311,10 +407,27 @@ export default function HiggsfieldDashboard() {
                           {hasPhotos ? (isExpanded ? '▼' : '▶') : '○'}
                         </span>
                         
-                        {/* Status badge */}
-                        <span className={`px-2 py-1 rounded text-xs font-medium whitespace-nowrap ${statusConfig.bg} ${statusConfig.color}`}>
-                          {statusConfig.label}
-                        </span>
+                        {/* Status badge with dropdown */}
+                        <div className="relative group">
+                          <span className={`px-2 py-1 rounded text-xs font-medium whitespace-nowrap cursor-pointer ${statusConfig.bg} ${statusConfig.color}`}>
+                            {statusConfig.label}
+                          </span>
+                          {/* Dropdown on hover */}
+                          <div className="absolute left-0 top-full mt-1 bg-gray-800 border border-gray-600 rounded shadow-lg z-10 hidden group-hover:block min-w-[140px]">
+                            <div className="text-xs text-gray-500 px-2 py-1 border-b border-gray-700">Change status:</div>
+                            {ALL_STATUSES.map(s => (
+                              <button
+                                key={s}
+                                onClick={(e) => { e.stopPropagation(); changeStatus(job.id, s); }}
+                                className={`block w-full text-left px-2 py-1 text-xs hover:bg-gray-700 ${
+                                  s === job.status ? 'bg-gray-700 text-white' : 'text-gray-300'
+                                }`}
+                              >
+                                {STATUS_CONFIG[s]?.label || s}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                         
                         {/* Shortcode / URL */}
                         <a 
@@ -326,6 +439,13 @@ export default function HiggsfieldDashboard() {
                         >
                           {job.instagramShortcode}
                         </a>
+                        
+                        {/* Error reason for failed jobs */}
+                        {job.error && job.status === 'failed' && (
+                          <span className="text-red-400 text-xs truncate max-w-[200px]" title={job.error}>
+                            — {job.error}
+                          </span>
+                        )}
                       </div>
                       
                       <div className="flex items-center gap-3">
@@ -468,9 +588,6 @@ export default function HiggsfieldDashboard() {
                         {/* Actions */}
                         {job.selectedPhoto && (
                           <div className="flex gap-2 mt-4 pt-4 border-t border-gray-700">
-                            <button className="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg text-sm font-medium">
-                              → Motion Control
-                            </button>
                             <a 
                               href={getPhotoUrl(job.selectedPhoto)}
                               download
@@ -481,10 +598,42 @@ export default function HiggsfieldDashboard() {
                           </div>
                         )}
                         
-                        {/* Error display */}
+                        {/* Error display with retry buttons */}
                         {job.error && (
                           <div className="mt-2 p-2 bg-red-900/50 border border-red-700 rounded text-red-300 text-sm">
-                            {job.error}
+                            <div className="flex items-start justify-between gap-2">
+                              <span>{job.error}</span>
+                              <div className="flex gap-1 flex-shrink-0">
+                                {(job.status === 'nano_failed' || job.status === 'failed') && (
+                                  <button
+                                    onClick={(e) => { e.stopPropagation(); retryJob(job.id, 'nano'); }}
+                                    className="bg-orange-600 hover:bg-orange-700 px-2 py-1 rounded text-xs text-white"
+                                  >
+                                    🔄 Retry Nano
+                                  </button>
+                                )}
+                                {job.status === 'motion_failed' && (
+                                  <button
+                                    onClick={(e) => { e.stopPropagation(); retryJob(job.id, 'motion'); }}
+                                    className="bg-pink-600 hover:bg-pink-700 px-2 py-1 rounded text-xs text-white"
+                                  >
+                                    🔄 Retry Motion
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* Quick retry buttons for non-error states that might be stuck */}
+                        {['selected', 'motion_queued', 'motion_control'].includes(job.status) && (
+                          <div className="mt-2 flex gap-2">
+                            <button
+                              onClick={(e) => { e.stopPropagation(); retryJob(job.id, 'motion'); }}
+                              className="bg-pink-600 hover:bg-pink-700 px-3 py-1 rounded text-xs text-white"
+                            >
+                              🔄 Re-queue Motion Control
+                            </button>
                           </div>
                         )}
                       </div>
