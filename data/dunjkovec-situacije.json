@@ -1,0 +1,814 @@
+[
+  {
+    "file": "bd438bc4-ec36-48ee-88b4-8f8ca28642b8.xlsx",
+    "sheets": [
+      "1.priv.sit.",
+      "REKAPITULACIJA",
+      "GRAĐEVINSKI I OBRTNIČKI",
+      "VODOVOD I ODVODNJA",
+      "ELEKTROTEHNIČKI RADOVI",
+      "STROJARSKI RADOVI"
+    ],
+    "categories": [],
+    "rekapitulacija": [
+      {
+        "rb": "1.0.",
+        "opis": "RUŠENJE, RAZGRAĐIVANJE I PRIPREMNI RADOVI",
+        "ugovoreno": 15816.0,
+        "prethodno": 2459.25,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "2.0.",
+        "opis": "ZEMLJANI RADOVI",
+        "ugovoreno": 42825.0,
+        "prethodno": 22279.239999999998,
+        "ovaj_mjesec": 1107.9900000000002
+      },
+      {
+        "rb": "3.0.",
+        "opis": "BETONSKI I AB RADOVI",
+        "ugovoreno": 353025.6000000001,
+        "prethodno": 76051.662,
+        "ovaj_mjesec": 68288.464
+      },
+      {
+        "rb": "4.0.",
+        "opis": "IZOLATERSKI RADOVI",
+        "ugovoreno": 94341.20000000001,
+        "prethodno": 910.5600000000001,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "5.0.",
+        "opis": "ZIDARSKI RADOVI",
+        "ugovoreno": 3693.35,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "6.0.",
+        "opis": "ČELIČNA KONSTRUKCIJA",
+        "ugovoreno": 47040.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "7.0.",
+        "opis": "KROVOPOKRIVAČKI RADOVI",
+        "ugovoreno": 39420.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "8.0.",
+        "opis": "ASFALTERSKI RADOVI",
+        "ugovoreno": 8247.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "9.0.",
+        "opis": "OSTALI GRAĐEVINSKI RADOVI",
+        "ugovoreno": 1167.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.1.",
+        "opis": "AL BRAVARIJA",
+        "ugovoreno": 168043.15,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.2.",
+        "opis": "ČELIČNA BRAVARIJA",
+        "ugovoreno": 3370.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.3.",
+        "opis": "DRVENA STOLARIJA",
+        "ugovoreno": 13970.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.4.",
+        "opis": "LIMARSKI RADOVI",
+        "ugovoreno": 7717.1,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.5.",
+        "opis": "KERAMIČARSKI RADOVI",
+        "ugovoreno": 39736.7,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.6.",
+        "opis": "PODOPOLAGAČKI RADOVI",
+        "ugovoreno": 92200.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.7.",
+        "opis": "TERACERSKI RADOVI",
+        "ugovoreno": 2688.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.8.",
+        "opis": "SOBOSLIKARSKO-LIČILAČKI RADOVI",
+        "ugovoreno": 20520.5,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.9.",
+        "opis": "FASADERSKI RADOVI",
+        "ugovoreno": 68711.20000000001,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.10.",
+        "opis": "MONTAŽERSKI RADOVI",
+        "ugovoreno": 47874.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.11.",
+        "opis": "OSTALI ZANATSKI RADOVI",
+        "ugovoreno": 63517.45,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.1.",
+        "opis": "HORTIKULTURA",
+        "ugovoreno": 9829.3,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.2.",
+        "opis": "URBANA OPREMA",
+        "ugovoreno": 5896.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "4.1.",
+        "opis": "VODOVOD - MONTERSKI RADOVI",
+        "ugovoreno": 32809.899999999994,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 1765.5750000000003
+      },
+      {
+        "rb": "4.2.",
+        "opis": "KANALIZACIJA - MONTERSKI RADOVI",
+        "ugovoreno": 24045.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.3.",
+        "opis": "SANITARNI UREÐAJI I PRIBOR",
+        "ugovoreno": 29858.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.4.",
+        "opis": "GRAÐEVINSKI RADOVI VODOVODA I KANALIZACIJE",
+        "ugovoreno": 55052.5,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 1928.098
+      },
+      {
+        "rb": "4.5.",
+        "opis": "PROJEKT IZVEDENOG STANJA",
+        "ugovoreno": 515.0,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      }
+    ]
+  },
+  {
+    "file": "fc87ae6c-acbb-4518-94f4-fff9c4eb7913.xlsx",
+    "sheets": [
+      "1.priv.sit.",
+      "REKAPITULACIJA",
+      "GRAĐEVINSKI I OBRTNIČKI",
+      "VODOVOD I ODVODNJA",
+      "ELEKTROTEHNIČKI RADOVI",
+      "STROJARSKI RADOVI"
+    ],
+    "categories": [],
+    "rekapitulacija": [
+      {
+        "rb": "1.0.",
+        "opis": "RUŠENJE, RAZGRAĐIVANJE I PRIPREMNI RADOVI",
+        "ugovoreno": 15816.0,
+        "prethodno": 2459.25,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "2.0.",
+        "opis": "ZEMLJANI RADOVI",
+        "ugovoreno": 42825.0,
+        "prethodno": 23387.23,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "3.0.",
+        "opis": "BETONSKI I AB RADOVI",
+        "ugovoreno": 353025.6000000001,
+        "prethodno": 144340.126,
+        "ovaj_mjesec": 53478.566
+      },
+      {
+        "rb": "4.0.",
+        "opis": "IZOLATERSKI RADOVI",
+        "ugovoreno": 94341.20000000001,
+        "prethodno": 910.5600000000001,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "5.0.",
+        "opis": "ZIDARSKI RADOVI",
+        "ugovoreno": 3693.35,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "6.0.",
+        "opis": "ČELIČNA KONSTRUKCIJA",
+        "ugovoreno": 47040.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "7.0.",
+        "opis": "KROVOPOKRIVAČKI RADOVI",
+        "ugovoreno": 39420.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "8.0.",
+        "opis": "ASFALTERSKI RADOVI",
+        "ugovoreno": 8247.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "9.0.",
+        "opis": "OSTALI GRAĐEVINSKI RADOVI",
+        "ugovoreno": 1167.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.1.",
+        "opis": "AL BRAVARIJA",
+        "ugovoreno": 168043.15,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.2.",
+        "opis": "ČELIČNA BRAVARIJA",
+        "ugovoreno": 3370.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.3.",
+        "opis": "DRVENA STOLARIJA",
+        "ugovoreno": 13970.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.4.",
+        "opis": "LIMARSKI RADOVI",
+        "ugovoreno": 7717.1,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.5.",
+        "opis": "KERAMIČARSKI RADOVI",
+        "ugovoreno": 39736.7,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.6.",
+        "opis": "PODOPOLAGAČKI RADOVI",
+        "ugovoreno": 92200.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.7.",
+        "opis": "TERACERSKI RADOVI",
+        "ugovoreno": 2688.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.8.",
+        "opis": "SOBOSLIKARSKO-LIČILAČKI RADOVI",
+        "ugovoreno": 20520.5,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.9.",
+        "opis": "FASADERSKI RADOVI",
+        "ugovoreno": 68711.20000000001,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.10.",
+        "opis": "MONTAŽERSKI RADOVI",
+        "ugovoreno": 47874.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.11.",
+        "opis": "OSTALI ZANATSKI RADOVI",
+        "ugovoreno": 63517.45,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.1.",
+        "opis": "HORTIKULTURA",
+        "ugovoreno": 9829.3,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.2.",
+        "opis": "URBANA OPREMA",
+        "ugovoreno": 5896.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "4.1.",
+        "opis": "VODOVOD - MONTERSKI RADOVI",
+        "ugovoreno": 32809.899999999994,
+        "prethodno": 1765.5750000000003,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.2.",
+        "opis": "KANALIZACIJA - MONTERSKI RADOVI",
+        "ugovoreno": 24045.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.3.",
+        "opis": "SANITARNI UREÐAJI I PRIBOR",
+        "ugovoreno": 29858.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.4.",
+        "opis": "GRAÐEVINSKI RADOVI VODOVODA I KANALIZACIJE",
+        "ugovoreno": 55052.5,
+        "prethodno": 1928.098,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.5.",
+        "opis": "PROJEKT IZVEDENOG STANJA",
+        "ugovoreno": 515.0,
+        "prethodno": 1030.0,
+        "ovaj_mjesec": 0.0
+      }
+    ]
+  },
+  {
+    "file": "0cd7d0d3-5071-4103-95d2-80dc3ebc4237.xlsx",
+    "sheets": [
+      "1.priv.sit.",
+      "REKAPITULACIJA",
+      "GRAĐEVINSKI I OBRTNIČKI",
+      "VODOVOD I ODVODNJA",
+      "ELEKTROTEHNIČKI RADOVI",
+      "STROJARSKI RADOVI"
+    ],
+    "categories": [],
+    "rekapitulacija": [
+      {
+        "rb": "1.0.",
+        "opis": "RUŠENJE, RAZGRAĐIVANJE I PRIPREMNI RADOVI",
+        "ugovoreno": 15816.0,
+        "prethodno": 2459.25,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "2.0.",
+        "opis": "ZEMLJANI RADOVI",
+        "ugovoreno": 42825.0,
+        "prethodno": 23387.23,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "3.0.",
+        "opis": "BETONSKI I AB RADOVI",
+        "ugovoreno": 353025.6000000001,
+        "prethodno": 144340.126,
+        "ovaj_mjesec": 53478.566
+      },
+      {
+        "rb": "4.0.",
+        "opis": "IZOLATERSKI RADOVI",
+        "ugovoreno": 94341.20000000001,
+        "prethodno": 910.5600000000001,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "5.0.",
+        "opis": "ZIDARSKI RADOVI",
+        "ugovoreno": 3693.35,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "6.0.",
+        "opis": "ČELIČNA KONSTRUKCIJA",
+        "ugovoreno": 47040.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "7.0.",
+        "opis": "KROVOPOKRIVAČKI RADOVI",
+        "ugovoreno": 39420.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "8.0.",
+        "opis": "ASFALTERSKI RADOVI",
+        "ugovoreno": 8247.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "9.0.",
+        "opis": "OSTALI GRAĐEVINSKI RADOVI",
+        "ugovoreno": 1167.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.1.",
+        "opis": "AL BRAVARIJA",
+        "ugovoreno": 168043.15,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.2.",
+        "opis": "ČELIČNA BRAVARIJA",
+        "ugovoreno": 3370.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.3.",
+        "opis": "DRVENA STOLARIJA",
+        "ugovoreno": 13970.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.4.",
+        "opis": "LIMARSKI RADOVI",
+        "ugovoreno": 7717.1,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.5.",
+        "opis": "KERAMIČARSKI RADOVI",
+        "ugovoreno": 39736.7,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.6.",
+        "opis": "PODOPOLAGAČKI RADOVI",
+        "ugovoreno": 92200.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.7.",
+        "opis": "TERACERSKI RADOVI",
+        "ugovoreno": 2688.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.8.",
+        "opis": "SOBOSLIKARSKO-LIČILAČKI RADOVI",
+        "ugovoreno": 20520.5,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.9.",
+        "opis": "FASADERSKI RADOVI",
+        "ugovoreno": 68711.20000000001,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.10.",
+        "opis": "MONTAŽERSKI RADOVI",
+        "ugovoreno": 47874.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.11.",
+        "opis": "OSTALI ZANATSKI RADOVI",
+        "ugovoreno": 63517.45,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.1.",
+        "opis": "HORTIKULTURA",
+        "ugovoreno": 9829.3,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.2.",
+        "opis": "URBANA OPREMA",
+        "ugovoreno": 5896.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "4.1.",
+        "opis": "VODOVOD - MONTERSKI RADOVI",
+        "ugovoreno": 32809.899999999994,
+        "prethodno": 1765.5750000000003,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.2.",
+        "opis": "KANALIZACIJA - MONTERSKI RADOVI",
+        "ugovoreno": 24045.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.3.",
+        "opis": "SANITARNI UREÐAJI I PRIBOR",
+        "ugovoreno": 29858.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.4.",
+        "opis": "GRAÐEVINSKI RADOVI VODOVODA I KANALIZACIJE",
+        "ugovoreno": 55052.5,
+        "prethodno": 1928.098,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.5.",
+        "opis": "PROJEKT IZVEDENOG STANJA",
+        "ugovoreno": 515.0,
+        "prethodno": 1030.0,
+        "ovaj_mjesec": 0.0
+      }
+    ]
+  },
+  {
+    "file": "5c702420-197b-4f13-be01-503cb6587b74.xlsx",
+    "sheets": [
+      "1.priv.sit.",
+      "REKAPITULACIJA",
+      "GRAĐEVINSKI I OBRTNIČKI",
+      "VODOVOD I ODVODNJA",
+      "ELEKTROTEHNIČKI RADOVI",
+      "STROJARSKI RADOVI"
+    ],
+    "categories": [],
+    "rekapitulacija": [
+      {
+        "rb": "1.0.",
+        "opis": "RUŠENJE, RAZGRAĐIVANJE I PRIPREMNI RADOVI",
+        "ugovoreno": 15816.0,
+        "prethodno": 2459.25,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "2.0.",
+        "opis": "ZEMLJANI RADOVI",
+        "ugovoreno": 42825.0,
+        "prethodno": 22279.239999999998,
+        "ovaj_mjesec": 1107.9900000000002
+      },
+      {
+        "rb": "3.0.",
+        "opis": "BETONSKI I AB RADOVI",
+        "ugovoreno": 353025.6000000001,
+        "prethodno": 76051.662,
+        "ovaj_mjesec": 68288.464
+      },
+      {
+        "rb": "4.0.",
+        "opis": "IZOLATERSKI RADOVI",
+        "ugovoreno": 94341.20000000001,
+        "prethodno": 910.5600000000001,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "5.0.",
+        "opis": "ZIDARSKI RADOVI",
+        "ugovoreno": 3693.35,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "6.0.",
+        "opis": "ČELIČNA KONSTRUKCIJA",
+        "ugovoreno": 47040.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "7.0.",
+        "opis": "KROVOPOKRIVAČKI RADOVI",
+        "ugovoreno": 39420.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "8.0.",
+        "opis": "ASFALTERSKI RADOVI",
+        "ugovoreno": 8247.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "9.0.",
+        "opis": "OSTALI GRAĐEVINSKI RADOVI",
+        "ugovoreno": 1167.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.1.",
+        "opis": "AL BRAVARIJA",
+        "ugovoreno": 168043.15,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.2.",
+        "opis": "ČELIČNA BRAVARIJA",
+        "ugovoreno": 3370.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.3.",
+        "opis": "DRVENA STOLARIJA",
+        "ugovoreno": 13970.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.4.",
+        "opis": "LIMARSKI RADOVI",
+        "ugovoreno": 7717.1,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.5.",
+        "opis": "KERAMIČARSKI RADOVI",
+        "ugovoreno": 39736.7,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.6.",
+        "opis": "PODOPOLAGAČKI RADOVI",
+        "ugovoreno": 92200.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.7.",
+        "opis": "TERACERSKI RADOVI",
+        "ugovoreno": 2688.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.8.",
+        "opis": "SOBOSLIKARSKO-LIČILAČKI RADOVI",
+        "ugovoreno": 20520.5,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.9.",
+        "opis": "FASADERSKI RADOVI",
+        "ugovoreno": 68711.20000000001,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.10.",
+        "opis": "MONTAŽERSKI RADOVI",
+        "ugovoreno": 47874.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "2.11.",
+        "opis": "OSTALI ZANATSKI RADOVI",
+        "ugovoreno": 63517.45,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.1.",
+        "opis": "HORTIKULTURA",
+        "ugovoreno": 9829.3,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "3.2.",
+        "opis": "URBANA OPREMA",
+        "ugovoreno": 5896.0,
+        "prethodno": null,
+        "ovaj_mjesec": null
+      },
+      {
+        "rb": "4.1.",
+        "opis": "VODOVOD - MONTERSKI RADOVI",
+        "ugovoreno": 32809.899999999994,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 1765.5750000000003
+      },
+      {
+        "rb": "4.2.",
+        "opis": "KANALIZACIJA - MONTERSKI RADOVI",
+        "ugovoreno": 24045.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.3.",
+        "opis": "SANITARNI UREÐAJI I PRIBOR",
+        "ugovoreno": 29858.299999999996,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      },
+      {
+        "rb": "4.4.",
+        "opis": "GRAÐEVINSKI RADOVI VODOVODA I KANALIZACIJE",
+        "ugovoreno": 55052.5,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 1928.098
+      },
+      {
+        "rb": "4.5.",
+        "opis": "PROJEKT IZVEDENOG STANJA",
+        "ugovoreno": 515.0,
+        "prethodno": 0.0,
+        "ovaj_mjesec": 0.0
+      }
+    ]
+  }
+]

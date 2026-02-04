@@ -1,0 +1,443 @@
+[
+  {
+    "id": 0,
+    "name": "Dunjkovec",
+    "start": "2025-11-24",
+    "finish": "2026-11-04",
+    "duration": "235.0d"
+  },
+  {
+    "id": 1,
+    "name": "Izvedba Zidova",
+    "start": "2025-11-24",
+    "finish": "2026-01-22",
+    "duration": "31.0d"
+  },
+  {
+    "id": 2,
+    "name": "Os 1 ",
+    "start": "2025-11-24",
+    "finish": "2025-11-24",
+    "duration": "1.0d"
+  },
+  {
+    "id": 3,
+    "name": "Os D",
+    "start": "2025-11-26",
+    "finish": "2025-11-26",
+    "duration": "1.0d"
+  },
+  {
+    "id": 4,
+    "name": "Os 2",
+    "start": "2025-11-27",
+    "finish": "2025-11-27",
+    "duration": "1.0d"
+  },
+  {
+    "id": 5,
+    "name": "Os 3",
+    "start": "2025-11-28",
+    "finish": "2025-12-01",
+    "duration": "2.0d"
+  },
+  {
+    "id": 6,
+    "name": "os x prvi dio",
+    "start": "2025-12-02",
+    "finish": "2025-12-02",
+    "duration": "1.0d"
+  },
+  {
+    "id": 7,
+    "name": "Os E",
+    "start": "2025-12-03",
+    "finish": "2025-12-05",
+    "duration": "3.0d"
+  },
+  {
+    "id": 8,
+    "name": "Os F",
+    "start": "2025-12-08",
+    "finish": "2025-12-10",
+    "duration": "3.0d"
+  },
+  {
+    "id": 9,
+    "name": "OS 7",
+    "start": "2025-12-11",
+    "finish": "2025-12-11",
+    "duration": "1.0d"
+  },
+  {
+    "id": 10,
+    "name": "Os h",
+    "start": "2025-12-12",
+    "finish": "2025-12-12",
+    "duration": "1.0d"
+  },
+  {
+    "id": 11,
+    "name": "os g",
+    "start": "2025-12-15",
+    "finish": "2025-12-15",
+    "duration": "1.0d"
+  },
+  {
+    "id": 12,
+    "name": "Os 10",
+    "start": "2025-12-16",
+    "finish": "2025-12-18",
+    "duration": "3.0d"
+  },
+  {
+    "id": 13,
+    "name": "os 9",
+    "start": "2025-12-19",
+    "finish": "2026-01-09",
+    "duration": "3.0d"
+  },
+  {
+    "id": 14,
+    "name": "os 8",
+    "start": "2026-01-12",
+    "finish": "2026-01-13",
+    "duration": "2.0d"
+  },
+  {
+    "id": 15,
+    "name": "os c",
+    "start": "2026-01-14",
+    "finish": "2026-01-14",
+    "duration": "1.0d"
+  },
+  {
+    "id": 16,
+    "name": "Os b - os 8 kocka",
+    "start": "2026-01-15",
+    "finish": "2026-01-19",
+    "duration": "3.0d"
+  },
+  {
+    "id": 17,
+    "name": "os a",
+    "start": "2026-01-20",
+    "finish": "2026-01-20",
+    "duration": "1.0d"
+  },
+  {
+    "id": 18,
+    "name": "os X ",
+    "start": "2026-01-21",
+    "finish": "2026-01-22",
+    "duration": "2.0d"
+  },
+  {
+    "id": 19,
+    "name": "Izvedba AB ploče ",
+    "start": "2025-12-03",
+    "finish": "2026-01-29",
+    "duration": "29.0d"
+  },
+  {
+    "id": 20,
+    "name": "ploča os 1-3 cca 150 m2",
+    "start": "2025-12-03",
+    "finish": "2025-12-08",
+    "duration": "4.0d"
+  },
+  {
+    "id": 21,
+    "name": "ploča os E-F cca 60m2",
+    "start": "2025-12-12",
+    "finish": "2025-12-15",
+    "duration": "2.0d"
+  },
+  {
+    "id": 22,
+    "name": "Ploča ostalo cca 150m2",
+    "start": "2026-01-23",
+    "finish": "2026-01-29",
+    "duration": "5.0d"
+  },
+  {
+    "id": 23,
+    "name": "Izvedba zidova dvorane",
+    "start": "2026-01-30",
+    "finish": "2026-03-05",
+    "duration": "25.0d"
+  },
+  {
+    "id": 24,
+    "name": "OS e",
+    "start": "2026-01-30",
+    "finish": "2026-02-05",
+    "duration": "5.0d"
+  },
+  {
+    "id": 25,
+    "name": "Os 8",
+    "start": "2026-02-06",
+    "finish": "2026-02-11",
+    "duration": "4.0d"
+  },
+  {
+    "id": 26,
+    "name": "Os B",
+    "start": "2026-02-12",
+    "finish": "2026-02-18",
+    "duration": "5.0d"
+  },
+  {
+    "id": 27,
+    "name": "Os  3",
+    "start": "2026-02-19",
+    "finish": "2026-02-24",
+    "duration": "4.0d"
+  },
+  {
+    "id": 28,
+    "name": "Izvedba AB atike ",
+    "start": "2026-02-25",
+    "finish": "2026-03-05",
+    "duration": "7.0d"
+  },
+  {
+    "id": 29,
+    "name": "Izvedba AB atike ",
+    "start": "2026-02-25",
+    "finish": "2026-03-05",
+    "duration": "7.0d"
+  },
+  {
+    "id": 30,
+    "name": "Bravarska konstrukcija krova",
+    "start": "2026-02-25",
+    "finish": "2026-04-07",
+    "duration": "30.0d"
+  },
+  {
+    "id": 31,
+    "name": "Bravarska konstrukcija krova",
+    "start": "2026-02-25",
+    "finish": "2026-03-17",
+    "duration": "15.0d"
+  },
+  {
+    "id": 32,
+    "name": "Paneli",
+    "start": "2026-03-18",
+    "finish": "2026-04-07",
+    "duration": "15.0d"
+  },
+  {
+    "id": 33,
+    "name": "Ravni krov",
+    "start": "2026-03-06",
+    "finish": "2026-04-17",
+    "duration": "31.0d"
+  },
+  {
+    "id": 34,
+    "name": "Ravni krov AB",
+    "start": "2026-03-06",
+    "finish": "2026-03-17",
+    "duration": "8.0d"
+  },
+  {
+    "id": 35,
+    "name": "Ravni krov konstrukcija",
+    "start": "2026-04-08",
+    "finish": "2026-04-17",
+    "duration": "8.0d"
+  },
+  {
+    "id": 36,
+    "name": "Stolarija vanjska",
+    "start": "2026-02-25",
+    "finish": "2026-05-13",
+    "duration": "56.0d"
+  },
+  {
+    "id": 37,
+    "name": "Izmjera",
+    "start": "2026-02-25",
+    "finish": "2026-02-25",
+    "duration": "1.0d"
+  },
+  {
+    "id": 38,
+    "name": "Ugradnja",
+    "start": "2026-04-30",
+    "finish": "2026-05-13",
+    "duration": "10.0d"
+  },
+  {
+    "id": 39,
+    "name": "Gipskartonski",
+    "start": "2026-03-18",
+    "finish": "2026-09-30",
+    "duration": "141.0d"
+  },
+  {
+    "id": 40,
+    "name": "1. laga",
+    "start": "2026-03-18",
+    "finish": "2026-03-26",
+    "duration": "7.0d"
+  },
+  {
+    "id": 41,
+    "name": "2. laga",
+    "start": "2026-04-24",
+    "finish": "2026-04-30",
+    "duration": "5.0d"
+  },
+  {
+    "id": 42,
+    "name": "strop konstrukcija",
+    "start": "2026-06-18",
+    "finish": "2026-07-15",
+    "duration": "20.0d"
+  },
+  {
+    "id": 43,
+    "name": "Strop zatvaranje",
+    "start": "2026-09-17",
+    "finish": "2026-09-30",
+    "duration": "10.0d"
+  },
+  {
+    "id": 44,
+    "name": "Podovi",
+    "start": "2026-05-01",
+    "finish": "2026-06-17",
+    "duration": "34.0d"
+  },
+  {
+    "id": 45,
+    "name": "Hidroizolacije + stiropori",
+    "start": "2026-05-01",
+    "finish": "2026-05-21",
+    "duration": "15.0d"
+  },
+  {
+    "id": 46,
+    "name": "instalacije",
+    "start": "2026-05-22",
+    "finish": "2026-06-11",
+    "duration": "15.0d"
+  },
+  {
+    "id": 47,
+    "name": "Estrihđ",
+    "start": "2026-06-12",
+    "finish": "2026-06-17",
+    "duration": "4.0d"
+  },
+  {
+    "id": 48,
+    "name": "Keramika",
+    "start": "2026-06-18",
+    "finish": "2026-09-23",
+    "duration": "70.0d"
+  },
+  {
+    "id": 49,
+    "name": "izvedba keramika",
+    "start": "2026-06-18",
+    "finish": "2026-09-23",
+    "duration": "70.0d"
+  },
+  {
+    "id": 50,
+    "name": "Parket",
+    "start": "2026-08-27",
+    "finish": "2026-09-16",
+    "duration": "15.0d"
+  },
+  {
+    "id": 51,
+    "name": "Izvedba parketa",
+    "start": "2026-08-27",
+    "finish": "2026-09-16",
+    "duration": "15.0d"
+  },
+  {
+    "id": 52,
+    "name": "Soboslikarski radovi",
+    "start": "2025-11-24",
+    "finish": "2026-11-04",
+    "duration": "235.0d"
+  },
+  {
+    "id": 53,
+    "name": "gletanje",
+    "start": "2026-07-16",
+    "finish": "2026-10-07",
+    "duration": "60.0d"
+  },
+  {
+    "id": 54,
+    "name": "malanje",
+    "start": "2026-10-08",
+    "finish": "2026-11-04",
+    "duration": "20.0d"
+  },
+  {
+    "id": 55,
+    "name": "Zidne obloge ",
+    "start": "2025-11-24",
+    "finish": "2025-11-24",
+    "duration": "1.0d"
+  },
+  {
+    "id": 56,
+    "name": "ostali radovi",
+    "start": "2025-11-24",
+    "finish": "2025-11-24",
+    "duration": "1.0d"
+  },
+  {
+    "id": 57,
+    "name": "Fasaderski radovi",
+    "start": "2026-04-20",
+    "finish": "2026-07-10",
+    "duration": "60.0d"
+  },
+  {
+    "id": 58,
+    "name": "Fasada",
+    "start": "2026-04-20",
+    "finish": "2026-07-10",
+    "duration": "60.0d"
+  },
+  {
+    "id": 59,
+    "name": "Vanjsko uređenje",
+    "start": "2025-11-24",
+    "finish": "2025-12-05",
+    "duration": "10.0d"
+  },
+  {
+    "id": 60,
+    "name": "Kanalizacija",
+    "start": "2025-11-24",
+    "finish": "2025-12-05",
+    "duration": "10.0d"
+  },
+  {
+    "id": 61,
+    "name": "Iskop za parking",
+    "start": "2025-11-24",
+    "finish": "2025-11-28",
+    "duration": "5.0d"
+  },
+  {
+    "id": 62,
+    "name": "Iskop za tlakavce",
+    "start": "2025-11-24",
+    "finish": "2025-11-28",
+    "duration": "5.0d"
+  }
+]

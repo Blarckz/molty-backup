@@ -40,8 +40,17 @@
 
 ### 4. Rudarska škola
 - **Type:** Mining school (roof work)
-- **Status (2026-02-03 15:26):** ✅ UGOVOR POTPISAN
-- **Next:** Onboarding, planning
+- **Rok:** 1. lipnja 2026
+- **Status (2026-02-04 11:16):** 🚀 KREĆE SUTRA
+  - **Skelar:** Vjerojatno kreće utorak (jedna strana)
+  - **Krovopokrivač:** Čekamo sutra potvrdu cijene
+  - **Petak:** Demontaža stropa
+  - **Utorak/Srijeda:** Ako skela gotova → rušenje krovišta
+  - **SUTRA koordinacija:** Pripremiti terminski plan ⚠️
+  - **VTR:** Treba ponuda za demontažu lampi + elektroinstalacija (Petar zove elektroinstalatera)
+  - **Grijanje:** Sutra/prekosutra dolazi firma za demontažu radijatora
+  - **⚠️ Carnet ormar:** Veliki strujni ormar sa serverima za cijeli objekt. Treba premjestiti ALI ograničeno duljinom kablova — FAKTOR
+  - **⚠️ Prozori:** Konzervatori moraju biti uključeni. Stolar mora PRVO dati šeme + izjave o svojstvima → nadzor odobri → tek onda konzervator
 
 ### 5. Sveti Đurđ
 - **Type:** Unknown (has lift)

@@ -1,312 +1,272 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Plus, Settings, TrendingUp, TrendingDown, Calendar, FolderOpen } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronDown, ChevronRight, Search, FileText, Calendar, Euro } from 'lucide-react';
 
-type DayData = {
-  date: string;
-  naplativo: number;
-  mat: number;
-  labor: number;
-  profit: number;
-  rows: number;
+type Stavka = {
+  rb: string;
+  opis: string;
+  jm: string | null;
+  kolicina: number | null;
+  jed_cijena: number | null;
+  ugovoreno: number | null;
+  prethodno_kol: number | null;
+  ovaj_mj_kol: number | null;
+  ukupno_kol: number | null;
 };
 
-type HistoryData = {
-  days: number;
-  totals: { naplativo: number; mat: number; labor: number; profit: number; rows: number };
-  history: DayData[];
-  sites: string[];
+type Kategorija = {
+  naziv: string;
+  stavke: Stavka[];
 };
 
-type CalendarEvent = {
-  id: string;
-  summary: string;
-  start: string;
-  end: string;
-  location?: string;
+type Project = {
+  naziv: string;
+  situacija: number;
+  datum: string;
+  kategorije: Kategorija[];
 };
 
-function money(n: number) {
-  return Number.isFinite(n) ? n.toFixed(2) : '—';
+function formatMoney(n: number | null): string {
+  if (n === null || n === undefined) return '—';
+  return `€${n.toLocaleString('hr-HR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-function pct(n: number) {
-  return Number.isFinite(n) ? n.toFixed(1) + '%' : '—';
+function formatNum(n: number | null): string {
+  if (n === null || n === undefined) return '—';
+  return n.toLocaleString('hr-HR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-export default function ConstructionDashboard() {
-  const [data, setData] = useState<HistoryData | null>(null);
-  const [events, setEvents] = useState<CalendarEvent[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    Promise.all([
-      fetch('/api/construction-history?days=14', { cache: 'no-store' }).then((r) => r.json()),
-      fetch('/api/calendar?hours=48', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ events: [] })),
-    ]).then(([histData, calData]) => {
-      setData(histData);
-      setEvents(calData.events || []);
-      setLoading(false);
-    });
-  }, []);
-
-  if (loading) {
-    return (
-      <main className="min-h-[calc(100vh-48px)] bg-[#0d1117] p-4 md:p-6">
-        <div className="text-[#8b949e]">Loading…</div>
-      </main>
-    );
-  }
-
-  const totals = data?.totals || { naplativo: 0, mat: 0, labor: 0, profit: 0, rows: 0 };
-  const history = data?.history || [];
-  const margin = totals.naplativo > 0 ? (totals.profit / totals.naplativo) * 100 : 0;
-
-  const sparkData = [...history].reverse().map((d) => d.profit);
-  const maxAbs = Math.max(...sparkData.map(Math.abs), 1);
-
+function CategorySection({ kategorija, search }: { kategorija: Kategorija; search: string }) {
+  const [expanded, setExpanded] = useState(true);
+  
+  const filtered = search 
+    ? kategorija.stavke.filter(s => 
+        s.rb.toLowerCase().includes(search.toLowerCase()) ||
+        s.opis.toLowerCase().includes(search.toLowerCase())
+      )
+    : kategorija.stavke;
+  
+  const total = kategorija.stavke.reduce((sum, s) => sum + (s.ugovoreno || 0), 0);
+  
+  if (search && filtered.length === 0) return null;
+  
   return (
-    <main className="min-h-[calc(100vh-48px)] bg-[#0d1117]">
-      <div className="p-3 md:p-6 max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 md:mb-6">
-          <div>
-            <h1 className="text-lg md:text-xl font-semibold text-[#e6edf3]">Construction</h1>
-            <div className="text-xs md:text-sm text-[#8b949e] mt-1">Daily tracking • {data?.sites?.length || 0} sites</div>
-          </div>
-          <div className="flex gap-2">
-            <Link
-              href="/construction/daily"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#238636] text-white hover:bg-[#2ea043] text-sm font-medium"
-            >
-              <Plus size={16} />
-              <span className="hidden sm:inline">Daily Entry</span>
-              <span className="sm:hidden">Add</span>
-            </Link>
-            <Link
-              href="/construction/projects"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] text-sm"
-            >
-              <FolderOpen size={16} />
-              <span className="hidden sm:inline">Projects</span>
-            </Link>
-            <Link
-              href="/construction/config"
-              className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] text-sm"
-            >
-              <Settings size={16} />
-            </Link>
-          </div>
+    <div className="bg-[#161b22] border border-[#30363d] rounded-lg overflow-hidden mb-4">
+      <button 
+        onClick={() => setExpanded(!expanded)}
+        className="w-full px-3 py-3 flex items-center justify-between hover:bg-[#1c2128]"
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          {expanded ? <ChevronDown size={18} className="shrink-0" /> : <ChevronRight size={18} className="shrink-0" />}
+          <span className="font-semibold text-[#e6edf3] text-sm truncate">{kategorija.naziv}</span>
+          <span className="text-xs text-[#8b949e] shrink-0">({filtered.length})</span>
         </div>
-
-        {/* Summary Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4 mb-4 md:mb-6">
-          <SummaryCard label="Naplativo" value={totals.naplativo} subtitle={`${totals.rows} entries`} />
-          <SummaryCard label="Material" value={totals.mat} tone="cost" />
-          <SummaryCard label="Labor" value={totals.labor} tone="cost" />
-          <SummaryCard label="Profit" value={totals.profit} tone={totals.profit >= 0 ? 'good' : 'bad'} />
-          <div className="col-span-2 md:col-span-1 rounded-lg bg-[#161b22] border border-[#21262d] p-3 md:p-4">
-            <div className="text-xs uppercase tracking-wider text-[#6e7681]">Margin</div>
-            <div className={`mt-1 text-xl md:text-2xl font-semibold ${margin >= 15 ? 'text-[#3fb950]' : margin >= 0 ? 'text-[#f0883e]' : 'text-[#f85149]'}`}>
-              {pct(margin)}
-            </div>
-            <div className="mt-2 flex items-end gap-[2px] h-6">
-              {sparkData.map((v, i) => {
-                const h = Math.abs(v) / maxAbs * 20 + 4;
-                const color = v >= 0 ? 'bg-[#3fb950]' : 'bg-[#f85149]';
-                return <div key={i} className={`w-2 rounded-sm ${color}`} style={{ height: h }} />;
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Week-over-Week Trend */}
-        <WeekTrend history={history} />
-
-        {/* Calendar Section */}
-        {events.length > 0 && (
-          <div className="rounded-lg bg-[#161b22] border border-[#21262d] mb-4 md:mb-6 overflow-hidden">
-            <div className="px-3 md:px-4 py-2 md:py-3 border-b border-[#21262d] flex items-center gap-2">
-              <Calendar size={16} className="text-[#8b949e]" />
-              <span className="font-semibold text-sm md:text-base text-[#e6edf3]">Next 48h</span>
-            </div>
-            <div className="divide-y divide-[#21262d]">
-              {events.slice(0, 5).map((e) => (
-                <div key={e.id} className="px-3 md:px-4 py-2 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                  <div className="text-xs font-mono text-[#8b949e] sm:w-32">
-                    {new Date(e.start).toLocaleString('hr-HR', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}
-                  </div>
-                  <div className="text-sm text-[#e6edf3]">{e.summary}</div>
-                  {e.location && <div className="text-xs text-[#6e7681]">📍 {e.location}</div>}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Daily History */}
-        <div className="rounded-lg bg-[#161b22] border border-[#21262d] overflow-hidden">
-          <div className="px-3 md:px-4 py-2 md:py-3 border-b border-[#21262d] flex items-center justify-between">
-            <div className="font-semibold text-sm md:text-base text-[#e6edf3]">Last {history.length} days</div>
-            <div className="text-xs text-[#6e7681]">Newest first</div>
-          </div>
-
-          <div className="divide-y divide-[#21262d]">
-            {history.length === 0 && (
-              <div className="p-4 md:p-6 text-center text-[#8b949e]">
-                No entries yet.{' '}
-                <Link href="/construction/daily" className="text-[#58a6ff] hover:underline">
-                  Add your first daily entry →
-                </Link>
-              </div>
-            )}
-
-            {history.map((day) => {
-              const dayMargin = day.naplativo > 0 ? (day.profit / day.naplativo) * 100 : 0;
+        <span className="text-[#3fb950] font-mono text-sm shrink-0 ml-2">{formatMoney(total)}</span>
+      </button>
+      
+      {expanded && (
+        <div className="border-t border-[#30363d]">
+          {/* Mobile: Card layout */}
+          <div className="md:hidden divide-y divide-[#21262d] max-h-[60vh] overflow-y-auto">
+            {filtered.map((stavka, i) => {
+              const pct = stavka.kolicina && stavka.ukupno_kol 
+                ? (stavka.ukupno_kol / stavka.kolicina * 100) 
+                : 0;
+              const isHeader = !stavka.ugovoreno && stavka.opis && !stavka.jm;
+              
               return (
-                <div key={day.date} className="px-3 md:px-4 py-2 md:py-3 hover:bg-[#21262d]/30">
-                  {/* Mobile layout */}
-                  <div className="md:hidden">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="text-sm font-mono text-[#e6edf3]">{day.date}</div>
-                      <div className={`text-sm font-mono flex items-center gap-1 ${day.profit >= 0 ? 'text-[#3fb950]' : 'text-[#f85149]'}`}>
-                        {day.profit >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                        {money(day.profit)}
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-[#6e7681]">
-                      <span>{day.rows} items • {money(day.naplativo)}</span>
-                      <span>{pct(dayMargin)} margin</span>
-                    </div>
+                <div 
+                  key={`${stavka.rb}-${i}`}
+                  className={`px-3 py-2 ${isHeader ? 'bg-[#0d1117]' : ''}`}
+                >
+                  {/* Row 1: RB + Opis */}
+                  <div className="flex gap-2 mb-1">
+                    <span className="text-[#8b949e] font-mono text-xs shrink-0">{stavka.rb}</span>
+                    <span className={`text-xs ${isHeader ? 'font-semibold text-[#e6edf3]' : 'text-[#c9d1d9]'}`}>
+                      {stavka.opis.substring(0, 80)}{stavka.opis.length > 80 ? '...' : ''}
+                    </span>
                   </div>
-                  
-                  {/* Desktop layout */}
-                  <div className="hidden md:flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div className="text-sm font-mono text-[#e6edf3] w-24">{day.date}</div>
-                      <div className="text-xs text-[#6e7681]">{day.rows} items</div>
-                    </div>
-                    <div className="flex items-center gap-6">
-                      <div className="text-right">
-                        <div className="text-xs text-[#6e7681]">Naplativo</div>
-                        <div className="text-sm font-mono text-[#e6edf3]">{money(day.naplativo)}</div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-xs text-[#6e7681]">Costs</div>
-                        <div className="text-sm font-mono text-[#f0883e]">{money(day.mat + day.labor)}</div>
-                      </div>
-                      <div className="text-right min-w-[80px]">
-                        <div className="text-xs text-[#6e7681]">Profit</div>
-                        <div className={`text-sm font-mono flex items-center justify-end gap-1 ${day.profit >= 0 ? 'text-[#3fb950]' : 'text-[#f85149]'}`}>
-                          {day.profit >= 0 ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                          {money(day.profit)}
-                        </div>
-                      </div>
-                      <div className="text-right w-16">
-                        <div className="text-xs text-[#6e7681]">Margin</div>
-                        <div className={`text-sm font-mono ${dayMargin >= 15 ? 'text-[#3fb950]' : dayMargin >= 0 ? 'text-[#f0883e]' : 'text-[#f85149]'}`}>
-                          {pct(dayMargin)}
-                        </div>
+                  {/* Row 2: Values (only if not header) */}
+                  {!isHeader && stavka.ugovoreno && (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#8b949e]">
+                        {stavka.jm && stavka.kolicina ? `${formatNum(stavka.kolicina)} ${stavka.jm}` : ''}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-[#e6edf3]">{formatMoney(stavka.ugovoreno)}</span>
+                        {pct > 0 && (
+                          <span className={`font-mono ${pct >= 100 ? 'text-[#3fb950]' : 'text-[#d29922]'}`}>
+                            {pct.toFixed(0)}%
+                          </span>
+                        )}
                       </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })}
           </div>
+
+          {/* Desktop: Table layout */}
+          <div className="hidden md:block">
+            <div className="grid grid-cols-12 gap-2 px-4 py-2 bg-[#0d1117] text-xs text-[#8b949e] font-medium">
+              <div className="col-span-1">R.B.</div>
+              <div className="col-span-4">Opis</div>
+              <div className="col-span-1 text-center">J.M.</div>
+              <div className="col-span-1 text-right">Kol.</div>
+              <div className="col-span-1 text-right">Jed.Cij.</div>
+              <div className="col-span-2 text-right">Ugovoreno</div>
+              <div className="col-span-1 text-right">Izvršeno</div>
+              <div className="col-span-1 text-right">%</div>
+            </div>
+            
+            <div className="max-h-96 overflow-y-auto">
+              {filtered.map((stavka, i) => {
+                const pct = stavka.kolicina && stavka.ukupno_kol 
+                  ? (stavka.ukupno_kol / stavka.kolicina * 100) 
+                  : 0;
+                const isHeader = !stavka.ugovoreno && stavka.opis && !stavka.jm;
+                
+                return (
+                  <div 
+                    key={`${stavka.rb}-${i}`}
+                    className={`grid grid-cols-12 gap-2 px-4 py-2 border-t border-[#21262d] text-sm hover:bg-[#1c2128] ${
+                      isHeader ? 'bg-[#0d1117] font-medium' : ''
+                    }`}
+                  >
+                    <div className="col-span-1 text-[#8b949e] font-mono text-xs">{stavka.rb}</div>
+                    <div className="col-span-4 text-[#e6edf3] truncate" title={stavka.opis}>
+                      {stavka.opis.substring(0, 60)}{stavka.opis.length > 60 ? '...' : ''}
+                    </div>
+                    <div className="col-span-1 text-center text-[#8b949e]">{stavka.jm || ''}</div>
+                    <div className="col-span-1 text-right font-mono text-[#8b949e]">
+                      {stavka.kolicina ? formatNum(stavka.kolicina) : ''}
+                    </div>
+                    <div className="col-span-1 text-right font-mono text-[#8b949e]">
+                      {stavka.jed_cijena ? formatMoney(stavka.jed_cijena) : ''}
+                    </div>
+                    <div className="col-span-2 text-right font-mono text-[#e6edf3]">
+                      {stavka.ugovoreno ? formatMoney(stavka.ugovoreno) : ''}
+                    </div>
+                    <div className="col-span-1 text-right font-mono text-[#8b949e]">
+                      {stavka.ukupno_kol ? formatNum(stavka.ukupno_kol) : ''}
+                    </div>
+                    <div className={`col-span-1 text-right font-mono ${
+                      pct >= 100 ? 'text-[#3fb950]' : pct > 0 ? 'text-[#d29922]' : 'text-[#8b949e]'
+                    }`}>
+                      {pct > 0 ? `${pct.toFixed(0)}%` : ''}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+export default function ConstructionPage() {
+  const [project, setProject] = useState<Project | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch('/api/construction/troskovnik')
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          setError(data.error);
+        } else {
+          setProject(data);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-[#0d1117] p-6">
+        <div className="text-[#8b949e]">Učitavam troškovnik...</div>
+      </main>
+    );
+  }
+
+  if (error || !project) {
+    return (
+      <main className="min-h-screen bg-[#0d1117] p-6">
+        <div className="text-[#f85149]">Greška: {error || 'Nema podataka'}</div>
+      </main>
+    );
+  }
+
+  const totalUgovoreno = project.kategorije.reduce(
+    (sum, k) => sum + k.stavke.reduce((s, st) => s + (st.ugovoreno || 0), 0), 
+    0
+  );
+  const totalStavki = project.kategorije.reduce((sum, k) => sum + k.stavke.length, 0);
+
+  return (
+    <main className="min-h-screen bg-[#0d1117]">
+      <div className="max-w-7xl mx-auto p-4 md:p-6">
+        {/* Header */}
+        <div className="mb-6">
+          <div className="flex items-center gap-2 text-[#8b949e] text-sm mb-2">
+            <Link href="/" className="hover:text-[#58a6ff]">Dashboard</Link>
+            <span>/</span>
+            <span>Construction</span>
+          </div>
+          <h1 className="text-2xl font-bold text-[#e6edf3]">{project.naziv}</h1>
+          <p className="text-[#8b949e]">Situacija {project.situacija} • {project.datum}</p>
+        </div>
+
+        {/* Stats - compact on mobile */}
+        <div className="grid grid-cols-2 gap-2 md:gap-4 mb-4 md:mb-6">
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
+            <div className="text-[#8b949e] text-xs mb-1">Ugovoreno</div>
+            <div className="text-base md:text-xl font-bold text-[#e6edf3]">{formatMoney(totalUgovoreno)}</div>
+          </div>
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
+            <div className="text-[#8b949e] text-xs mb-1">Stavki</div>
+            <div className="text-base md:text-xl font-bold text-[#e6edf3]">{totalStavki}</div>
+          </div>
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
+            <div className="text-[#8b949e] text-xs mb-1">Kategorija</div>
+            <div className="text-base md:text-xl font-bold text-[#e6edf3]">{project.kategorije.length}</div>
+          </div>
+          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
+            <div className="text-[#8b949e] text-xs mb-1">Izvršenost</div>
+            <div className="text-base md:text-xl font-bold text-[#d29922]">~15%</div>
+          </div>
+        </div>
+
+        {/* Search */}
+        <div className="mb-4">
+          <div className="relative">
+            <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8b949e]" />
+            <input
+              type="text"
+              placeholder="Pretraži stavke..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 bg-[#161b22] border border-[#30363d] rounded-lg text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#58a6ff]"
+            />
+          </div>
+        </div>
+
+        {/* Categories */}
+        {project.kategorije.map((kat, i) => (
+          <CategorySection key={i} kategorija={kat} search={search} />
+        ))}
       </div>
     </main>
-  );
-}
-
-function SummaryCard({
-  label,
-  value,
-  subtitle,
-  tone,
-}: {
-  label: string;
-  value: number;
-  subtitle?: string;
-  tone?: 'good' | 'bad' | 'cost';
-}) {
-  const color =
-    tone === 'good' ? 'text-[#3fb950]' : tone === 'bad' ? 'text-[#f85149]' : tone === 'cost' ? 'text-[#f0883e]' : 'text-[#e6edf3]';
-
-  return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-3 md:p-4">
-      <div className="text-xs uppercase tracking-wider text-[#6e7681]">{label}</div>
-      <div className={`mt-1 text-lg md:text-2xl font-semibold ${color}`}>{money(value)}</div>
-      {subtitle && <div className="mt-1 text-xs text-[#6e7681]">{subtitle}</div>}
-    </div>
-  );
-}
-
-function WeekTrend({ history }: { history: DayData[] }) {
-  // Split into this week (first 7 days) and last week (next 7 days)
-  const thisWeek = history.slice(0, 7);
-  const lastWeek = history.slice(7, 14);
-
-  if (thisWeek.length === 0) return null;
-
-  const sumWeek = (days: DayData[]) => days.reduce(
-    (acc, d) => ({
-      naplativo: acc.naplativo + d.naplativo,
-      mat: acc.mat + d.mat,
-      labor: acc.labor + d.labor,
-      profit: acc.profit + d.profit,
-      rows: acc.rows + d.rows,
-    }),
-    { naplativo: 0, mat: 0, labor: 0, profit: 0, rows: 0 }
-  );
-
-  const thisWeekTotals = sumWeek(thisWeek);
-  const lastWeekTotals = sumWeek(lastWeek);
-
-  const calcChange = (curr: number, prev: number) => {
-    if (prev === 0) return curr > 0 ? 100 : 0;
-    return ((curr - prev) / Math.abs(prev)) * 100;
-  };
-
-  const metrics = [
-    { label: 'Revenue', curr: thisWeekTotals.naplativo, prev: lastWeekTotals.naplativo, goodUp: true },
-    { label: 'Costs', curr: thisWeekTotals.mat + thisWeekTotals.labor, prev: lastWeekTotals.mat + lastWeekTotals.labor, goodUp: false },
-    { label: 'Profit', curr: thisWeekTotals.profit, prev: lastWeekTotals.profit, goodUp: true },
-    { label: 'Entries', curr: thisWeekTotals.rows, prev: lastWeekTotals.rows, goodUp: true },
-  ];
-
-  return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] mb-4 md:mb-6 overflow-hidden">
-      <div className="px-3 md:px-4 py-2 md:py-3 border-b border-[#21262d] flex items-center gap-2">
-        <TrendingUp size={16} className="text-[#8b949e]" />
-        <span className="font-semibold text-sm md:text-base text-[#e6edf3]">Week-over-Week</span>
-        <span className="text-xs text-[#6e7681] ml-auto">Last 7 days vs previous 7</span>
-      </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#21262d]">
-        {metrics.map((m) => {
-          const change = calcChange(m.curr, m.prev);
-          const isUp = change > 0;
-          const isGood = m.goodUp ? isUp : !isUp;
-          const colorClass = change === 0 ? 'text-[#8b949e]' : isGood ? 'text-[#3fb950]' : 'text-[#f85149]';
-          
-          return (
-            <div key={m.label} className="p-3 md:p-4">
-              <div className="text-xs uppercase tracking-wider text-[#6e7681]">{m.label}</div>
-              <div className="mt-1 text-lg md:text-xl font-semibold text-[#e6edf3]">
-                {m.label === 'Entries' ? m.curr : money(m.curr)}
-              </div>
-              <div className={`mt-1 text-xs flex items-center gap-1 ${colorClass}`}>
-                {isUp ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
-                {change >= 0 ? '+' : ''}{change.toFixed(1)}%
-                <span className="text-[#6e7681] ml-1">vs last week</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
   );
 }

@@ -1,0 +1,34 @@
+[
+  {
+    "file": "bd438bc4-ec36-48ee-8",
+    "broj": 3,
+    "datum": "12.12.2025.",
+    "ugovoreno": 177851.25,
+    "izvrseno": 4617.09,
+    "postotak": 2.6
+  },
+  {
+    "file": "5c702420-197b-4f13-b",
+    "broj": 3,
+    "datum": "12.12.2025.",
+    "ugovoreno": 177851.25,
+    "izvrseno": 4617.09,
+    "postotak": 2.6
+  },
+  {
+    "file": "fc87ae6c-acbb-4518-9",
+    "broj": 4,
+    "datum": "31.12.2025.",
+    "ugovoreno": 177851.25,
+    "izvrseno": 5904.59,
+    "postotak": 3.3
+  },
+  {
+    "file": "0cd7d0d3-5071-4103-9",
+    "broj": 4,
+    "datum": "31.12.2025.",
+    "ugovoreno": 177851.25,
+    "izvrseno": 5904.59,
+    "postotak": 3.3
+  }
+]
