@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory
 
-*Last updated: 2026-02-03*
+*Last updated: 2026-02-04*
 
 ## Petar (The Human)
 
@@ -257,3 +257,41 @@ Task doc = anchor that survives context loss
 
 **Key insight from Petar:** "Maybe you should start a new context window every time I give you a new task"
 → Task docs + `/new` for complex tasks = better than long-running sessions
+
+## 2026-02-04: Research & Tool Improvements
+
+### Lip Sync/Dubbing Research (Complete)
+**Best combo for quality:** ElevenLabs (voice cloning) + Sync Labs (lip sync) as separate tools
+- PERSO.ai - Official ElevenLabs partner with integrated lip sync (recommended for testing)
+- Sync Labs - Best API/SDK, good for long-form, supports expressions
+- HeyGen - Fast promos, avatars, 175+ languages (but standard lip-sync criticized)
+- Rask AI - Best for courses, 135+ languages, multi-speaker
+- Open source option: https://github.com/synchronicity-labs/translation-starter
+
+**Research doc:** `2nd-brain/docs/tasks/2026-02-04-lip-sync-dubbing-research.md`
+
+### IG Tracker Critical Fix
+**Bug:** Instagram unloads old content from DOM during scroll (virtualization)
+- Old approach: Scroll to bottom, then extract views → captured only ~21 reels
+- New approach: Capture views AS we scroll, before they disappear → captures ALL reels (72+)
+- 220K viral video (DTCtQYrDSRL) now properly tracked
+
+**Data location:** `~/.clawdbot/ig-tracker/data-v2.json`
+**Video ID = Link:** `DTCtQYrDSRL` → `https://www.instagram.com/reel/DTCtQYrDSRL/`
+
+### Video Repurpose Tool (Windows GUI)
+- Batch processing: select multiple videos, process all
+- Default 50 variants (max 100)
+- Speed range: 1.02-1.04x (conservative for OF content)
+- CRF encoding (17-20) matches original quality
+- Audio bypass: 1Hz sine wave overlay defeats fingerprinting
+- **Download:** Cloudflare tunnel at `/downloads/video-repurpose-ultimate.py`
+
+### AI News (Feb 4)
+- **Claude Sonnet 5 leaked** - Codename "Fennec" spotted in Vertex AI logs (`claude-sonnet-5@20260203`)
+- **Anthropic no ads** - Committed to keeping Claude ad-free (OpenAI testing ads)
+- **AI Legal Tool** - Anthropic launched contract review/compliance automation
+
+### Accounts Update
+- **nolakender BANNED** - Removed from tracker (was 3,727 followers, 3M views)
+- **Account order:** Newest first (ray.nola1, may.nola1, rex_nola, sun.nola1, mil_nola...)
