@@ -55,6 +55,11 @@ BREAK_EVERY_HOURS = 3
 BREAK_DURATION_MIN = 10 * 60  # 10 min
 BREAK_DURATION_MAX = 20 * 60  # 20 min
 
+# Scheduled check windows (4x per day)
+# Format: hours in 24h format (CET/local time)
+CHECK_WINDOWS = [8, 12, 16, 20]  # 08:00, 12:00, 16:00, 20:00
+WINDOW_MODE = True  # Set to False for continuous mode
+
 
 def ensure_dirs():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -807,6 +812,35 @@ def load_and_inject_cookies(context) -> bool:
         return False
 
 
+def get_next_window_time() -> tuple[datetime, int]:
+    """Get the next check window start time and which window index."""
+    now = datetime.now()
+    current_hour = now.hour
+    
+    # Find next window
+    for i, window_hour in enumerate(CHECK_WINDOWS):
+        if current_hour < window_hour:
+            next_window = now.replace(hour=window_hour, minute=0, second=0, microsecond=0)
+            return next_window, i
+    
+    # All windows passed today, next is tomorrow's first window
+    tomorrow = now + timedelta(days=1)
+    next_window = tomorrow.replace(hour=CHECK_WINDOWS[0], minute=0, second=0, microsecond=0)
+    return next_window, 0
+
+
+def is_in_check_window() -> bool:
+    """Check if we're currently in a check window (within 2 hours of window start)."""
+    now = datetime.now()
+    current_hour = now.hour
+    
+    for window_hour in CHECK_WINDOWS:
+        # Window lasts ~2 hours (enough time to check all accounts)
+        if window_hour <= current_hour < window_hour + 2:
+            return True
+    return False
+
+
 def cmd_run(headed: bool = False):
     """Main tracking loop with dual-profile load splitting."""
     ensure_dirs()
@@ -817,7 +851,10 @@ def cmd_run(headed: bool = False):
         return
     
     log(f"Starting IG Browser Tracker")
-    log(f"Tracking {len(accounts)} accounts, ~20 min intervals")
+    if WINDOW_MODE:
+        log(f"Tracking {len(accounts)} accounts in 4 daily windows: {CHECK_WINDOWS}")
+    else:
+        log(f"Tracking {len(accounts)} accounts, continuous mode")
     log(f"Mode: {'Headed' if headed else 'Headless'}")
     log(f"Using {len(BROWSER_PROFILES)} profiles for load splitting")
     
@@ -867,6 +904,22 @@ def cmd_run(headed: bool = False):
                     log(f"Daily limit reached ({MAX_DAILY_CHECKS}). Waiting until midnight.")
                     time.sleep(3600)  # Check again in an hour
                     continue
+                
+                # Window mode: wait for next check window if not in one
+                if WINDOW_MODE and not is_in_check_window():
+                    next_window, window_idx = get_next_window_time()
+                    wait_seconds = (next_window - datetime.now()).total_seconds()
+                    if wait_seconds > 60:
+                        log(f"⏰ Outside check window. Next window: {next_window.strftime('%H:%M')} (in {wait_seconds/3600:.1f}h)")
+                        # Sleep in chunks so we can respond to signals
+                        while wait_seconds > 0:
+                            sleep_chunk = min(wait_seconds, 1800)  # 30 min chunks
+                            time.sleep(sleep_chunk)
+                            wait_seconds -= sleep_chunk
+                            # Recheck if we're now in a window
+                            if is_in_check_window():
+                                break
+                        log(f"🟢 Check window started - beginning account checks")
                 
                 # Maybe take a break
                 last_break = state.get("last_break")

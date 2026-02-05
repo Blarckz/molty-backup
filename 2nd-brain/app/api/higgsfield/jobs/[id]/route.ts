@@ -102,10 +102,11 @@ export async function POST(
       
       const currentStatus = jobs[idx].status;
       
-      // Only allow selection from photos_ready status
-      if (currentStatus !== 'photos_ready') {
+      // Allow selection from photos_ready OR selected status (for re-selection)
+      // Block if motion control has already started
+      if (!['photos_ready', 'selected'].includes(currentStatus)) {
         return NextResponse.json({ 
-          error: `Cannot select photo from status '${currentStatus}'. Change status to 'Select Photo' first.` 
+          error: `Cannot select photo from status '${currentStatus}'. Photo selection only allowed before motion control starts.` 
         }, { status: 400 });
       }
       

@@ -36,9 +36,9 @@ const initialKategorije: Kategorija[] = [
     naziv: "GRAĐEVINSKI RADOVI",
     expanded: true,
     stavke: [
-      { rb: "1.01", opis: "", jm: "", kolicina: null, jed_cijena: null, ugovoreno: null },
-      { rb: "1.02", opis: "", jm: "", kolicina: null, jed_cijena: null, ugovoreno: null },
-      { rb: "1.03", opis: "", jm: "", kolicina: null, jed_cijena: null, ugovoreno: null },
+      { rb: "1.01", opis: "", jm: "", kolicina: null, jed_cijena: null, ugovoreno: null, trosak_materijal: null, trosak_kooperant: null, trosak_rad: null, trosak_ostalo: null, trosak_ukupno: null, trosak_napomena: "", kooperant_naziv: "", zarada: null, marza_pct: null },
+      { rb: "1.02", opis: "", jm: "", kolicina: null, jed_cijena: null, ugovoreno: null, trosak_materijal: null, trosak_kooperant: null, trosak_rad: null, trosak_ostalo: null, trosak_ukupno: null, trosak_napomena: "", kooperant_naziv: "", zarada: null, marza_pct: null },
+      { rb: "1.03", opis: "", jm: "", kolicina: null, jed_cijena: null, ugovoreno: null, trosak_materijal: null, trosak_kooperant: null, trosak_rad: null, trosak_ostalo: null, trosak_ukupno: null, trosak_napomena: "", kooperant_naziv: "", zarada: null, marza_pct: null },
     ]
   },
   {

@@ -179,7 +179,7 @@
       "name": "IG Tracker",
       "enabled": true,
       "createdAtMs": 1769963559739,
-      "updatedAtMs": 1770271200001,
+      "updatedAtMs": 1770292800002,
       "schedule": {
         "kind": "cron",
         "expr": "0 */6 * * *",
@@ -192,10 +192,10 @@
         "text": "Run IG tracker v2: cd ~/clawd && python3 scripts/ig-tracker-v2.py --run 2>&1 | tee /tmp/ig-tracker-last.log"
       },
       "state": {
-        "nextRunAtMs": 1770292800000,
-        "lastRunAtMs": 1770271223203,
+        "nextRunAtMs": 1770314400000,
+        "lastRunAtMs": 1770292800003,
         "lastStatus": "ok",
-        "lastDurationMs": 8
+        "lastDurationMs": 12
       }
     },
     {

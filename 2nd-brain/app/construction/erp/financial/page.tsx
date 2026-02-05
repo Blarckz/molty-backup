@@ -46,7 +46,7 @@ type FinancialData = {
   }[];
 };
 
-function money(n?: number) {
+function money(n?: number | null) {
   if (n === undefined || n === null) return '—';
   return new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' }).format(n);
 }

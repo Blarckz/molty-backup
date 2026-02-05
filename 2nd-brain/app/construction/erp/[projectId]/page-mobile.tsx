@@ -158,7 +158,7 @@ export default function ProjectDetailPage() {
               projectId === 'rud' ? 0 : 250000,
         notes: projectId === 'dnj' ? 'Krov slivnici + ravni krov - Jani' : 
               projectId === 'ljub' ? 'Cijena dispute - DUNJKOVEC lokacija' :
-              projectId === 'rud' ? 'Potpisan ugovor!' : null,
+              projectId === 'rud' ? 'Potpisan ugovor!' : undefined,
         startDate: '2025-10-15',
         plannedEndDate: '2026-12-01'
       };
