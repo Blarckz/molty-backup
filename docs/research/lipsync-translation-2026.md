@@ -1,225 +1,108 @@
-# Best Lip Sync + Audio Translation Tools (2026 Research)
+# Lipsync & Audio Translation Tools Research
 
-**Research Date:** 2026-02-05  
-**Purpose:** Find the best lipsync/audio translation for video content
+*Researched: 2026-02-05*
 
----
+## Summary
 
-## 🏆 TOP RECOMMENDATIONS
+For video dubbing with lip sync, the landscape is:
+- **Free/Open Source**: Self-host Wav2Lip, MuseTalk, or LatentSync
+- **Free Web Tool**: lipsync.video (10s-3min videos, 36+ languages)
+- **Paid Commercial**: Sync.so, HeyGen, Vozo AI (~$29/month+)
 
-### For Quality + Ease of Use (SaaS)
-1. **Sync Labs (sync.so)** - Best overall quality, API-first
-2. **HeyGen** - Best for volume + 175 languages
-3. **Vozo AI** - Best for multi-speaker + long videos (60 min)
+## FREE OPTIONS
 
-### For Self-Hosting (Open Source)
-1. **LatentSync 1.6** (ByteDance) - Best quality, 512x512, 8-18GB VRAM
-2. **MuseTalk 1.5** (Tencent) - Real-time 30fps, good quality
-3. **Wav2Lip** - Classic, battle-tested, robust
+### Web Tools (No Setup)
 
----
+| Tool | Limit | Languages | Quality | URL |
+|------|-------|-----------|---------|-----|
+| **lipsync.video** | 10s-3min | 36+ | Good | lipsync.video |
+| Fal.ai (MuseTalk) | Free tier | Varies | Good | fal.ai |
+| Replicate (LatentSync) | Free tier | Varies | Very Good | replicate.com |
 
-## 💰 COMMERCIAL/SAAS OPTIONS
+### Open Source (Self-Host)
 
-### 1. Sync Labs (sync.so) ⭐ BEST QUALITY
-- **What:** API-first lip sync, diffusion-based
-- **Quality:** Hollywood-grade, works on any video content
-- **Pricing:**
-  - Hobbyist: $5/mo + $0.08325/sec (lipsync-2-pro)
-  - Pay-as-go: ~$3/minute
-- **Pros:** Best realism, handles extreme angles, API/SDK
-- **Cons:** No translation built-in, need separate TTS
-- **Best for:** When quality is paramount
+| Model | Best For | GPU Needed | Quality | GitHub |
+|-------|----------|------------|---------|--------|
+| **Wav2Lip** | Dubbing existing video | Moderate | High sync accuracy | github.com/Rudrabha/Wav2Lip |
+| **MuseTalk** | Fast processing | Moderate | Good | github.com/TMElyralab/MuseTalk |
+| **LatentSync** | Highest visual quality | High | Very High | github.com/bytedance/LatentSync |
+| **SadTalker** | Photo → talking head | Moderate | Good | (one image avatars) |
+| **LivePortrait** | Premium avatars | Heavy | Very High | Tencent ARC |
+| **LipGAN** | Real-time/mobile | Low | Decent | Edge-deployable |
 
-### 2. HeyGen ⭐ BEST FOR SCALE
-- **What:** All-in-one translation + lip sync + avatars
-- **Quality:** High accuracy, smooth sync
-- **Languages:** 175+ languages, 300+ AI voices
-- **Pricing:**
-  - Free: 3 videos/mo (3 min each)
-  - Creator: $29/mo
-- **Pros:** Easy workflow, voice cloning, Zapier integration
-- **Cons:** Avatar-focused, no standalone lip sync
-- **Best for:** High-volume multilingual content
+### Full Pipeline (Open Source Stack)
 
-### 3. Vozo AI ⭐ BEST FOR LONG/COMPLEX VIDEOS
-- **What:** Video translation + dubbing + lip sync
-- **Quality:** Very high (LipREAL™ technology)
-- **Max Duration:** 60 minutes (longest available)
-- **Multi-Speaker:** Up to 6 faces simultaneously
-- **Pricing:** $29/mo (15 min lip sync)
-- **Pros:** Multi-face, long duration, precision mode
-- **Cons:** API waitlist
-- **Best for:** Podcasts, documentaries, group content
+**Sync Labs Translation Starter** - Complete workflow:
+- GitHub: github.com/synchronicity-labs/translation-starter
+- Stack: Gladia (STT) + ElevenLabs (TTS/voice clone) + Sync Labs (lip sync)
+- All have free tiers
 
-### 4. Rask AI
-- **What:** Video dubbing + translation + lip sync
-- **Languages:** 135 languages
-- **Max Duration:** 5 hours
-- **Pricing:** Higher price point, no free tier
-- **Pros:** Multi-speaker, voice cloning, auto-captions
-- **Cons:** Expensive, cloned voices limited to ~30 languages
-- **Best for:** Long-form content creators
+## PAID OPTIONS
 
-### 5. ElevenLabs (Dubbing Studio)
-- **What:** Best-in-class voice synthesis + dubbing
-- **Quality:** Most natural-sounding voices
-- **Languages:** 29 languages
-- **Pricing:** Various tiers
-- **Pros:** Unmatched voice quality, emotion control
-- **Cons:** No automated lip sync (audio only)
-- **Best for:** When voice quality > lip sync
+| Service | Price | Features | Best For |
+|---------|-------|----------|----------|
+| **Sync.so** | $0.95/min API | 4K output, API access | Developers |
+| **HeyGen** | $29/mo | 175+ languages, avatars | Marketing |
+| **Vozo AI** | $19/mo | Multi-character, 60min max | Content creators |
+| **Dubly.ai** | Varies | Voice cloning + lip sync | Video translation |
+| **Synthesia** | Enterprise | Corporate avatars | E-learning/LMS |
 
-### 6. LipDub AI
-- **What:** Hollywood-grade lip sync
-- **Quality:** Studio-level, handles side profiles
-- **Voices:** 5,000+ AI voices
-- **Pros:** Extreme angle handling, partial translation
-- **Cons:** Premium pricing
-- **Best for:** Professional/commercial content
+## RECOMMENDATIONS
 
-### 7. AKOOL
-- **What:** Free AI video translation + lip sync
-- **Languages:** 155+ languages
-- **Pricing:** Free tier available
-- **Pros:** Free option, avatar creation
-- **Cons:** Quality varies
+### For Quick Testing
+→ **lipsync.video** - Completely free, instant results, good quality
 
----
+### For Production (Free)
+→ **MuseTalk via Fal.ai** - Free tier, fast, good sync
+→ Or self-host **Wav2Lip** if you have GPU
 
-## 🔧 OPEN SOURCE OPTIONS
+### For High Quality (Free)
+→ **LatentSync via Replicate** - ByteDance model, highest visual quality but slower
 
-### 1. LatentSync 1.6 (ByteDance) ⭐ BEST OPEN SOURCE
-- **GitHub:** github.com/bytedance/LatentSync
-- **Quality:** Excellent, 512x512 resolution
-- **VRAM:** 8GB (v1.5) / 18GB (v1.6)
-- **Architecture:** Stable Diffusion-based
-- **Updates:** Active (June 2025 latest)
-- **Pros:**
-  - Best open-source quality
-  - Temporal consistency
-  - Works on any video content
-  - Chinese + English optimized
-- **Cons:** Higher VRAM for 1.6
-- **Best for:** Self-hosting with GPU
+### For Full Control
+→ Self-host **Wav2Lip** + **ElevenLabs free tier** for voice cloning
 
-### 2. MuseTalk 1.5 (Tencent)
-- **GitHub:** github.com/TMElyralab/MuseTalk
-- **Quality:** High (GAN + perceptual + sync loss)
-- **Speed:** Real-time 30fps on V100
-- **VRAM:** Moderate
-- **Pros:**
-  - Real-time capable
-  - Training code available
-  - Chinese/English/Japanese
-  - ComfyUI integration
-- **Cons:** OpenMMLab dependencies (complex setup)
-- **Best for:** Real-time applications, streaming
+## Technical Notes
 
-### 3. Wav2Lip (Original)
-- **GitHub:** github.com/Rudrabha/Wav2Lip
-- **Quality:** Good lip accuracy
-- **Maturity:** Battle-tested since 2020
-- **Pros:**
-  - Stable, well-documented
-  - Works on noisy inputs
-  - Large community
-- **Cons:** Limited expression control, older arch
-- **Best for:** Dubbing existing footage, simple use
+### Wav2Lip
+- Industry standard for dubbing
+- Works on existing footage
+- Inherits head motion from source
+- Moderate GPU (batch-friendly)
+- Best for: multilingual dubbing, e-learning
 
-### 4. SadTalker
-- **GitHub:** Available
-- **Input:** Single image + audio → talking head
-- **Quality:** Good
-- **Pros:** One-image avatar creation
-- **Cons:** Can over-animate
-- **Best for:** Creating avatars from photos
+### MuseTalk
+- By Tencent Music Entertainment
+- Faster than diffusion models
+- Good multi-modal input handling
+- Best for: quick turnaround projects
 
-### 5. Video-Retalking
-- **GitHub:** github.com/OpenTalker/video-retalking
-- **Quality:** Decent
-- **Approach:** Three-stage network
-- **Cons:** Not as refined as newer models
+### LatentSync
+- By ByteDance (TikTok parent)
+- Diffusion-based = slower but better visuals
+- Prioritizes visual quality over sync accuracy
+- Best for: high-resolution final outputs
 
-### 6. LipGAN
-- **Quality:** Decent (lightweight)
-- **Speed:** Real-time capable
-- **Footprint:** Small, edge-deployable
-- **Best for:** Mobile/interactive apps
+## Setup Guide (Wav2Lip)
 
----
+```bash
+# Clone
+git clone https://github.com/Rudrabha/Wav2Lip.git
+cd Wav2Lip
 
-## 📊 COMPARISON MATRIX
+# Install deps
+pip install -r requirements.txt
 
-| Tool | Quality | Languages | Multi-Face | Duration | Price/Min | Self-Host |
-|------|---------|-----------|------------|----------|-----------|-----------|
-| Sync Labs | ⭐⭐⭐⭐⭐ | Audio only | No | 30 min | ~$3 | No |
-| HeyGen | ⭐⭐⭐⭐ | 175 | 2 faces | 30 min | ~$1 | No |
-| Vozo AI | ⭐⭐⭐⭐⭐ | Many | 6 faces | 60 min | ~$2 | No |
-| Rask AI | ⭐⭐⭐⭐ | 135 | Yes | 5 hours | ~$3 | No |
-| LatentSync | ⭐⭐⭐⭐⭐ | Any | Yes | Any | Free | Yes |
-| MuseTalk | ⭐⭐⭐⭐ | Any | Yes | Any | Free | Yes |
-| Wav2Lip | ⭐⭐⭐ | Any | No | Any | Free | Yes |
+# Download pretrained model
+# See repo for model download links
 
----
+# Run inference
+python inference.py --checkpoint_path <model_path> \
+    --face <video.mp4> --audio <audio.wav>
+```
 
-## 🎯 RECOMMENDATIONS BY USE CASE
+## Resources
 
-### For Social Media (TikTok/Reels)
-→ **HeyGen** or **Vozo AI** (fast, multiple languages)
-
-### For Long-Form (YouTube, Courses)
-→ **Vozo AI** (60 min) or **Rask AI** (5 hours)
-
-### For Maximum Quality (Commercials, Films)
-→ **Sync Labs** or **LipDub AI**
-
-### For Self-Hosting (Control + Privacy)
-→ **LatentSync 1.6** (best) or **MuseTalk 1.5** (real-time)
-
-### For Budget/Free
-→ **LatentSync** (open source) or **AKOOL** (free tier)
-
-### For Real-Time/Streaming
-→ **MuseTalk 1.5** (30fps)
-
----
-
-## 🔗 QUICK LINKS
-
-**Commercial:**
-- sync.so - API lip sync
-- heygen.com - Full translation platform
-- vozo.ai - Multi-speaker dubbing
-- rask.ai - Long-form dubbing
-- elevenlabs.io - Voice cloning + dubbing
-- lipdub.ai - Studio-grade
-- akool.com - Free tier available
-
-**Open Source:**
-- github.com/bytedance/LatentSync
-- github.com/TMElyralab/MuseTalk
-- github.com/Rudrabha/Wav2Lip
-- github.com/OpenTalker/SadTalker
-
----
-
-## 💡 IMPLEMENTATION NOTES
-
-### For OF/Social Content:
-1. **Quick path:** HeyGen free tier (3 vids/mo, 3 min each)
-2. **Scale path:** Vozo AI at $29/mo for 15 min
-3. **DIY path:** LatentSync + ElevenLabs TTS
-
-### Pipeline Example (Self-Hosted):
-1. Extract audio from video
-2. Translate text (GPT/Claude)
-3. Generate voice (ElevenLabs/Coqui)
-4. Apply lip sync (LatentSync/MuseTalk)
-5. Composite back
-
-### VRAM Requirements:
-- LatentSync 1.5: 8GB
-- LatentSync 1.6: 18GB
-- MuseTalk: ~10GB
-- Wav2Lip: ~4GB
+- Sync Labs Open Source: github.com/synchronicity-labs/translation-starter
+- Pixazo Guide: pixazo.ai/blog/best-open-source-lip-sync-models
+- Sync.so Blog: sync.so/blog/the-best-free-open-source-lipsync-tools-2/

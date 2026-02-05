@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory
 
-*Last updated: 2026-02-04*
+*Last updated: 2026-02-05*
 
 ## Petar (The Human)
 
@@ -9,6 +9,13 @@
 - Runs 1-man business: construction (technical director) + marketing (OF/greyhat)
 - Location: Croatia (CET timezone)
 - Communication style: direct, appreciates no-bullshit responses
+- **Health (2026-02-05):** Sarcoidosis CURED — was autoimmune lung disease, hospitalized 1 month, OFF all medication now
+
+### Core Blocker (from GPT history)
+**The "Can't Open File" Problem:**
+> "Ne mogu otvorit jebeni fajl... Cijeli život imam taj problem."
+
+Not ability, not intelligence — the activation energy to START. Once he opens it, he solves it. Help him open ONE thing, reduce scope aggressively.
 
 ### Work Patterns
 - Night owl tendencies - often works late
@@ -16,30 +23,49 @@
 - Prefers systems that serve him vs systems he has to maintain
 - Low conscientiousness → needs flexible systems, not rigid routines
 
-### Current Construction Projects (as of 2026-02-02)
+### Construction Business Reality (from GPT history analysis)
 
-**Active projects (4):**
+**Company:** Graditeljstvo Kontura d.o.o.
+- Revenue: €5-6M/year
+- Backlog: ~€7M
+- Overhead: ~€150k/month
+- Team: 26-35 workers, 4 engineers, 2 JCBs, 2 trucks
 
-1. **Osnovna škola Dunjkovec** — Elementary school
-   - Status: TBD (need briefing)
+**Margin Problem:**
+- Planned margin: 12%
+- Actual margin: ~3% (catastrophic gap)
+- Root cause: Company LOSES money on in-house work (građevinski radovi)
+- Profits ONLY on kooperanti (subcontractors)
+- Self-perform: 30%
+
+**Key Insight:** "Problem nije građevinski radovi — problem je fragmentacija." 30 people on 7 sites = impossible to plan. 30 on 2 big sites = profit.
+
+### Current Construction Projects (as of 2026-02-05)
+
+**Active projects (5):**
+
+1. **Rudarska škola** — Mining school roof
+   - Deadline: June 1st 2026 (HARD)
+   - Roof contractor: Feb 23rd start
+   - Starting work tomorrow (Feb 6)
+   - VTR for lamp dismantling submitted (~€5k)
    
-2. **Osnovna škola Vratisinec** — Elementary school  
-   - Status: TBD (need briefing)
+2. **Osnovna škola Dunjkovec** — Elementary school (€1.99M)
+   - Status: Active
    
-3. **Vrtić Ljubeščica** — Kindergarten
-   - Status: TBD (need briefing)
-   - Previously: final settlement stuck, corrections needed
+3. **Osnovna škola Vratisinec** — Elementary school (€3M)
+   - Status: Active
+   - Has lift
    
-4. **Rudarska škola** — Mining school
-   - Status: TBD (need briefing)
+4. **Vrtić Ljubešćica** — Kindergarten (Dječji vrtić LEPTIRIĆ)
+   - **Tomorrow 9:00:** Ventilacija dolazi
+   - Need to close situacija (finally)
+   
+5. **Sveti Đurđ** — School project
+   - **Tomorrow:** dnevnici to close
+   - Has lift
 
-**Context (2026-02-02):**
-- Petar has been in office 3 days, not on sites
-- Feeling lost on some projects, needs to pick up tomorrow
-- Everything slipping, constant firefighting mode
-- Avoiding sites partly due to "bad internet" but also coding addiction
-
-**Note:** Will ask Petar for daily briefs to fill in status. See `memory/construction-ops.md` for tracking.
+**See:** `memory/construction-ops.md` for detailed tracking
 
 ### Higgsfield Automation (2026-02-03) ✅
 - **Nano Banana** (`job_processor_v2.py`): Generates 8 AI photos per IG reel
@@ -62,6 +88,12 @@
 ### Dashboard
 - Construction: http://91.99.223.156:3000/construction
 - Sheet-based tracking with Google Sheets
+
+### Partner Dashboard (2026-02-05)
+- Separate Next.js app at `/home/petar/partner-dashboard/` (port 3001)
+- **Only shows:** Higgsfield, IG Tracker, Reddit — NOT private dashboard content
+- Temporary URL: `https://complement-angeles-treasure-checklist.trycloudflare.com`
+- Permanent tunnel blocked: needs `cloudflared tunnel login` (browser auth)
 
 ### Tech Setup
 - VPS: 91.99.223.156
@@ -183,12 +215,19 @@ Log: Time cost (Petar's), failed approaches (with count), opportunity cost, emot
 
 ## Technical Learnings
 
-### Instagram Browser Scraping (2026-02-01)
+### Instagram Browser Scraping (2026-02-01 → 02-05)
 - VPS IPs get blocked fast with direct API calls (instagrapi) - browser automation better
 - Challenge detection: Check URL patterns first (`/challenge/`, `checkpoint`), then specific phrases
 - Instagram DOM changes frequently - always use multiple selector fallbacks
 - Log files with nohup may not flush - check data files directly to verify scraping works
 - Tracker script: `2nd-brain/scripts/ig-browser-tracker.py` (Playwright-based)
+
+**High Water Mark Fix (2026-02-05):**
+- Problem: Instagram returns wildly inconsistent view counts (same post: 15200 → 116)
+- Solution: Views can ONLY GO UP. Store max_views, never replace with lower value.
+- Also: First day shows 0 gained (not entire total as baseline inflation)
+- Added: Velocity trend (up/down/stable), sparkline data for account rows
+- 4 daily windows instead of continuous: 08:00, 12:00, 16:00, 20:00 CET
 
 ### Night Build Session (2026-02-01 → 02-02)
 - **Shipped ~5,500 lines in one night** - 18 new pages/endpoints
@@ -211,7 +250,10 @@ Log: Time cost (Petar's), failed approaches (with count), opportunity cost, emot
 - [ ] Weekly leverage review (Fridays 17:00 CET)
 - [x] ~~Fallback model configuration~~ → Gemini 2.5 Pro added (2026-02-03)
 - [ ] Browser relay setup (needs gateway restart when Petar available)
-- [ ] IG tracker re-login (session expired)
+- [x] ~~IG tracker re-login~~ → Fixed with high water mark approach (2026-02-05)
+- [x] ~~Scripts audit~~ → 37/40 working, 3 need deps (2026-02-05)
+- [ ] Troškovnik import testing (waiting for Petar's Excel files)
+- [ ] Permanent Cloudflare tunnel for partner dashboard (needs browser login)
 
 ## 2026-02-02: Process Failure & Course Correction
 

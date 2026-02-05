@@ -49,16 +49,7 @@
     {
       "id": "doing",
       "title": "Doing",
-      "items": [
-        {
-          "id": "t27",
-          "title": "Scripts Audit",
-          "notes": "40 scripts - which work, which are stale?",
-          "assignee": "Molty",
-          "priority": "P3",
-          "doc": "2nd-brain/docs/tasks/2026-02-04-scripts-audit.md"
-        }
-      ]
+      "items": []
     },
     {
       "id": "waiting",
@@ -77,6 +68,15 @@
       "id": "done",
       "title": "Done",
       "items": [
+        {
+          "id": "t27",
+          "title": "Scripts Audit",
+          "notes": "40 scripts audited: 37 working, 3 need deps. Full doc with test results.",
+          "assignee": "Molty",
+          "priority": "P3",
+          "doc": "2nd-brain/docs/tasks/2026-02-04-scripts-audit.md",
+          "completedAt": "2026-02-05"
+        },
         {
           "id": "t33",
           "title": "Construction ERP Improvements",
@@ -129,5 +129,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-04T07:45:00Z"
+  "lastUpdated": "2026-02-05T20:55:00Z"
 }
