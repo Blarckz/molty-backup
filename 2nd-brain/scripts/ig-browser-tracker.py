@@ -56,8 +56,9 @@ BREAK_DURATION_MIN = 10 * 60  # 10 min
 BREAK_DURATION_MAX = 20 * 60  # 20 min
 
 # Scheduled check windows (4x per day)
-# Format: hours in 24h format (CET/local time)
-CHECK_WINDOWS = [8, 12, 16, 20]  # 08:00, 12:00, 16:00, 20:00
+# Format: hours in 24h format UTC (server time)
+# CET = UTC+1, so: 08:00 CET = 07:00 UTC, etc.
+CHECK_WINDOWS = [7, 11, 15, 19]  # 08:00, 12:00, 16:00, 20:00 CET
 WINDOW_MODE = True  # Set to False for continuous mode
 
 

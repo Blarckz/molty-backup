@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   ArrowLeft, 
@@ -87,7 +87,7 @@ export default function SchedulePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   // Initialize with mock data
-  useState(() => {
+  useEffect(() => {
     const mockProjects: Project[] = [
       { id: 'dnj', name: 'Osnovna škola Dunjkovec', shortCode: 'DNJ' },
       { id: 'vrt', name: 'Osnovna škola Vratišinec', shortCode: 'VRT' },

@@ -205,4 +205,5 @@ if (require.main === module) {
   });
 }
 
-export { parseExcel, ParseResult, CostCategory, CostItem };
+export { parseExcel };
+export type { ParseResult, CostCategory, CostItem };

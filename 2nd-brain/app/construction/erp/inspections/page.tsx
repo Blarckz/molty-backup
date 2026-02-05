@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   ArrowLeft, 
@@ -209,7 +209,7 @@ export default function InspectionsPage() {
   const failedCount = inspections.filter(i => i.status === 'failed' || i.status === 'conditional').length;
 
   const getStatusBadge = (status: Inspection['status']) => {
-    const styles: Record<string, { class: string; icon: JSX.Element }> = {
+    const styles: Record<string, { class: string; icon: React.ReactNode }> = {
       scheduled: { class: 'bg-blue-500/20 text-blue-400', icon: <Calendar size={14} /> },
       in_progress: { class: 'bg-yellow-500/20 text-yellow-400', icon: <ClipboardCheck size={14} /> },
       passed: { class: 'bg-green-500/20 text-green-400', icon: <CheckCircle size={14} /> },

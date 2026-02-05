@@ -75,7 +75,7 @@ export default function HiggsfieldDashboard() {
       source: string | null;
     } | null;
   } | null>(null);
-  const [runningProcessor, setRunningProcessor] = useState<'nano' | 'motion' | null>(null);
+  const [runningProcessor, setRunningProcessor] = useState<'nano' | 'motion' | 'stop' | null>(null);
   
   // Derive active processor from status
   const activeProcessor = processorStatus?.activeProcessor || null;

@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.1.24-3",
-    "lastTouchedAt": "2026-02-05T10:30:46.136Z"
+    "lastTouchedAt": "2026-02-05T12:20:05.691Z"
   },
   "wizard": {
     "lastRunAt": "2026-02-04T09:16:30.787Z",
@@ -72,11 +72,11 @@
         }
       },
       "heartbeat": {
-        "every": "30m"
+        "every": "1h"
       },
-      "maxConcurrent": 4,
+      "maxConcurrent": 2,
       "subagents": {
-        "maxConcurrent": 8
+        "maxConcurrent": 4
       }
     }
   },
