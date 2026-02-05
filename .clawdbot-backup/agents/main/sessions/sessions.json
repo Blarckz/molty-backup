@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "83c5b5a4-afb1-471a-8159-a337ab9c6951",
-    "updatedAt": 1770276735637,
+    "updatedAt": 1770281508945,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28",
+      "label": "Petar (@Rope28) id:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -214,7 +214,7 @@
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770276734855,
+      "generatedAt": 1770281508318,
       "sessionId": "83c5b5a4-afb1-471a-8159-a337ab9c6951",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -226,9 +226,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 34985,
+        "chars": 35301,
         "projectContextChars": 22201,
-        "nonProjectContextChars": 12784
+        "nonProjectContextChars": 13100
       },
       "injectedWorkspaceFiles": [
         {
@@ -421,7 +421,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -508,7 +508,7 @@
     },
     "lastChannel": "telegram",
     "lastAccountId": "default",
-    "lastHeartbeatText": "Great! The analytics.py script is working well. Let's check account-health.py next:",
-    "lastHeartbeatSentAt": 1770274934806
+    "lastHeartbeatText": "LLM request rejected: input length and `max_tokens` exceed context limit: 173971 + 34048 > 200000, decrease input length or `max_tokens` and try again",
+    "lastHeartbeatSentAt": 1770280334810
   }
 }
