@@ -15,6 +15,7 @@ export async function POST(request: NextRequest) {
       try {
         await execAsync('pkill -f job_processor || true');
         await execAsync('pkill -f motion_control_processor.py || true');
+        await execAsync('pkill -f process_queued.py || true');
         return NextResponse.json({ 
           message: 'Processors stopped',
           success: true
@@ -36,6 +37,9 @@ export async function POST(request: NextRequest) {
     if (type === 'motion') {
       scriptPath = `${pipelineDir}/motion_control_processor.py`;
       logPath = '/tmp/motion.log';
+    } else if (type === 'queue') {
+      scriptPath = `${pipelineDir}/process_queued.py`;
+      logPath = '/tmp/queued.log';
     } else {
       scriptPath = `${pipelineDir}/job_processor_v2.py`;
       logPath = '/tmp/nano.log';
@@ -53,8 +57,14 @@ export async function POST(request: NextRequest) {
     
     child.unref();
     
+    const typeNames: Record<string, string> = {
+      motion: 'Motion Control',
+      queue: 'Queue Processor',
+      nano: 'Nano Banana'
+    };
+    
     return NextResponse.json({ 
-      message: `${type === 'motion' ? 'Motion Control' : 'Nano Banana'} processor started!`,
+      message: `${typeNames[type] || 'Nano Banana'} processor started!`,
       pid: child.pid,
       logPath,
       note: `Check ${logPath} or VNC to monitor progress.`

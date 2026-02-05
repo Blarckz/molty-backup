@@ -180,10 +180,10 @@ export async function GET() {
         });
         
         if (snapshot24hAgo && (snapshot24hAgo.total_views || 0) > 0) {
-          views24h = latestViews - (snapshot24hAgo.total_views || 0);
+          views24h = Math.max(0, latestViews - (snapshot24hAgo.total_views || 0));
         } else {
           // Fallback to views gained today
-          views24h = viewsToday;
+          views24h = Math.max(0, viewsToday);
         }
       }
       
@@ -193,7 +193,7 @@ export async function GET() {
         if (historyWithViews.length >= 2) {
           const first = historyWithViews[0];
           const last = historyWithViews[historyWithViews.length - 1];
-          views24h = (last.total_views || 0) - (first.total_views || 0);
+          views24h = Math.max(0, (last.total_views || 0) - (first.total_views || 0));
         }
       }
       
@@ -213,13 +213,17 @@ export async function GET() {
           growth24h = latestHistory.followers - history24hAgo.followers;
         }
         
-        // 7d growth
+        // 7d growth (or since tracking started if <7d of data)
         const history7dAgo = history.find(h => {
           const hTime = new Date(h.timestamp).getTime();
           return latestTime - hTime >= h7d * 0.8;
         });
         if (history7dAgo) {
           growth7d = latestHistory.followers - history7dAgo.followers;
+        } else {
+          // Less than 7 days of data - use oldest available
+          const oldestHistory = history[0];
+          growth7d = latestHistory.followers - oldestHistory.followers;
         }
       }
       
@@ -252,6 +256,40 @@ export async function GET() {
       // Views velocity (views per hour in last 24h)
       const viewsVelocity = views24h > 0 ? Math.round(views24h / 24) : 0;
       
+      // Velocity trend: compare last 6h vs previous 6h
+      let velocityTrend: 'up' | 'down' | 'stable' = 'stable';
+      if (viewSnapshots.length >= 3) {
+        const now = Date.now();
+        const h6 = 6 * 60 * 60 * 1000;
+        const h12 = 12 * 60 * 60 * 1000;
+        
+        // Find snapshots for recent 6h and previous 6h
+        const recent = viewSnapshots.filter(s => {
+          const t = new Date(s.timestamp).getTime();
+          return now - t <= h6;
+        });
+        const older = viewSnapshots.filter(s => {
+          const t = new Date(s.timestamp).getTime();
+          return now - t > h6 && now - t <= h12;
+        });
+        
+        if (recent.length >= 1 && older.length >= 1) {
+          const recentFirst = recent[0];
+          const recentLast = recent[recent.length - 1];
+          const olderFirst = older[0];
+          const olderLast = older[older.length - 1];
+          
+          const recentGain = (recentLast.total_views || 0) - (recentFirst.total_views || 0);
+          const olderGain = (olderLast.total_views || 0) - (olderFirst.total_views || 0);
+          
+          if (recentGain > olderGain * 1.2) velocityTrend = 'up';
+          else if (recentGain < olderGain * 0.8) velocityTrend = 'down';
+        }
+      }
+      
+      // Build sparkline data from history (last 6 entries)
+      const sparklineData = history.slice(-6).map(h => h.total_views || 0);
+      
       return {
         username,
         followers: latest.followers || 0,
@@ -262,6 +300,8 @@ export async function GET() {
         total_views: totalViews,
         views_24h: views24h,
         views_velocity: viewsVelocity,
+        velocity_trend: velocityTrend,
+        sparkline: sparklineData,
         
         // Averages
         avg_views_all_time: avgViewsAllTime,
@@ -330,56 +370,101 @@ export async function GET() {
     const mostViral = [...accounts].sort((a, b) => b.top_post_views - a.top_post_views)[0] || null;
 
     // Build DAILY views data (for day-by-day graph)
-    const dailyDataMap = new Map<string, { views: number; followers: number; viewsGained: number }>();
+    // Strategy: For each day, get the LAST known views for EACH account, then SUM across accounts
     
+    // Step 1: Get all unique days across all accounts
+    const allDays = new Set<string>();
     for (const acc of accounts) {
       for (const h of acc.history || []) {
-        const day = h.timestamp.slice(0, 10); // YYYY-MM-DD
-        const existing = dailyDataMap.get(day) || { views: 0, followers: 0, viewsGained: 0 };
-        // Use max views for that day (end of day total)
-        dailyDataMap.set(day, {
-          views: Math.max(existing.views, h.total_views || 0),
-          followers: Math.max(existing.followers, h.followers),
-          viewsGained: 0 // Will calculate below
-        });
+        allDays.add(h.timestamp.slice(0, 10));
       }
     }
+    const sortedDays = Array.from(allDays).sort();
     
-    // Convert to sorted array and calculate daily gains
+    // Step 2: For each day, calculate total views by summing each account's latest known views
     const dailyTimeline: Array<{ date: string; views: number; followers: number; viewsGained: number; followersGained: number }> = [];
-    const sortedDays = Array.from(dailyDataMap.keys()).sort();
     
-    for (let i = 0; i < sortedDays.length; i++) {
-      const day = sortedDays[i];
-      const data = dailyDataMap.get(day)!;
-      const prevData = i > 0 ? dailyDataMap.get(sortedDays[i - 1]) : null;
+    // Track last known values per account
+    const lastKnownViews: Record<string, number> = {};
+    const lastKnownFollowers: Record<string, number> = {};
+    
+    // Initialize with current totals (in case history is incomplete)
+    for (const acc of accounts) {
+      lastKnownViews[acc.username] = 0;
+      lastKnownFollowers[acc.username] = 0;
+    }
+    
+    for (const day of sortedDays) {
+      // Update last known values for accounts that have data on this day
+      for (const acc of accounts) {
+        const dayEntries = (acc.history || []).filter(h => h.timestamp.slice(0, 10) === day);
+        if (dayEntries.length > 0) {
+          // Get the latest entry for this day
+          const latestEntry = dayEntries.reduce((latest, h) => 
+            h.timestamp > latest.timestamp ? h : latest
+          );
+          lastKnownViews[acc.username] = latestEntry.total_views || lastKnownViews[acc.username];
+          lastKnownFollowers[acc.username] = latestEntry.followers || lastKnownFollowers[acc.username];
+        }
+      }
+      
+      // Sum all accounts' last known views for this day
+      const totalViewsForDay = Object.values(lastKnownViews).reduce((sum, v) => sum + v, 0);
+      const totalFollowersForDay = Object.values(lastKnownFollowers).reduce((sum, v) => sum + v, 0);
+      
+      const prevEntry = dailyTimeline.length > 0 ? dailyTimeline[dailyTimeline.length - 1] : null;
       
       dailyTimeline.push({
         date: day,
-        views: data.views,
-        followers: data.followers,
-        viewsGained: prevData ? data.views - prevData.views : data.views,
-        followersGained: prevData ? data.followers - prevData.followers : data.followers
+        views: totalViewsForDay,
+        followers: totalFollowersForDay,
+        // First day shows 0 gained (no baseline to compare), subsequent days show actual delta
+        viewsGained: prevEntry ? Math.max(0, totalViewsForDay - prevEntry.views) : 0,
+        followersGained: prevEntry ? totalFollowersForDay - prevEntry.followers : 0
       });
     }
     
     // Also build hourly timeline for today (more granular view)
+    // Same strategy: sum each account's latest known views per hour
     const todayKey = new Date().toISOString().slice(0, 10);
     const hourlyTimeline: Array<{ timestamp: string; views: number }> = [];
-    const hourlyMap = new Map<string, number>();
     
+    // Get all unique hours for today
+    const allHours = new Set<string>();
     for (const acc of accounts) {
       for (const h of acc.history || []) {
-        if (h.timestamp.startsWith(todayKey) && (h.total_views || 0) > 0) {
-          const hourKey = h.timestamp.slice(0, 13);
-          const existing = hourlyMap.get(hourKey) || 0;
-          hourlyMap.set(hourKey, Math.max(existing, h.total_views || 0));
+        if (h.timestamp.startsWith(todayKey)) {
+          allHours.add(h.timestamp.slice(0, 13));
         }
       }
     }
+    const sortedHours = Array.from(allHours).sort();
     
-    for (const [hour, views] of Array.from(hourlyMap.entries()).sort()) {
-      hourlyTimeline.push({ timestamp: hour + ':00:00Z', views });
+    // Track last known views per account for hourly
+    const hourlyLastKnown: Record<string, number> = {};
+    for (const acc of accounts) {
+      // Initialize with last known value before today
+      const beforeToday = (acc.history || [])
+        .filter(h => !h.timestamp.startsWith(todayKey))
+        .sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0];
+      hourlyLastKnown[acc.username] = beforeToday?.total_views || 0;
+    }
+    
+    for (const hourKey of sortedHours) {
+      for (const acc of accounts) {
+        const hourEntries = (acc.history || []).filter(h => h.timestamp.slice(0, 13) === hourKey);
+        if (hourEntries.length > 0) {
+          const latestEntry = hourEntries.reduce((latest, h) => 
+            h.timestamp > latest.timestamp ? h : latest
+          );
+          if ((latestEntry.total_views || 0) > 0) {
+            hourlyLastKnown[acc.username] = latestEntry.total_views || hourlyLastKnown[acc.username];
+          }
+        }
+      }
+      
+      const totalViewsForHour = Object.values(hourlyLastKnown).reduce((sum, v) => sum + v, 0);
+      hourlyTimeline.push({ timestamp: hourKey + ':00:00Z', views: totalViewsForHour });
     }
 
     return NextResponse.json({

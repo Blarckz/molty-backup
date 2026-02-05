@@ -59,7 +59,7 @@ export default function HiggsfieldDashboard() {
   const [submitting, setSubmitting] = useState(false);
   const [processorStatus, setProcessorStatus] = useState<{
     processorRunning: boolean;
-    activeProcessor?: 'nano' | 'motion' | 'downloader' | null;
+    activeProcessor?: 'nano' | 'motion' | 'downloader' | 'queue' | null;
     runningProcesses?: string[];
     downloaderRunning?: boolean;
     nanoRunning?: boolean;
@@ -75,7 +75,8 @@ export default function HiggsfieldDashboard() {
       source: string | null;
     } | null;
   } | null>(null);
-  const [runningProcessor, setRunningProcessor] = useState<'nano' | 'motion' | 'stop' | null>(null);
+  const [runningProcessor, setRunningProcessor] = useState<'nano' | 'motion' | 'queue' | 'stop' | null>(null);
+  const [jobFilter, setJobFilter] = useState<'active' | 'done' | 'failed' | 'all'>('active');
   
   // Derive active processor from status
   const activeProcessor = processorStatus?.activeProcessor || null;
@@ -193,18 +194,22 @@ export default function HiggsfieldDashboard() {
     await changeStatus(jobId, newStatus);
   };
 
-  const runProcessor = async (type: 'nano' | 'motion') => {
+  const runProcessor = async (type: 'nano' | 'motion' | 'queue') => {
     setRunningProcessor(type);
     try {
-      const endpoint = type === 'nano' 
-        ? '/api/higgsfield/run-processor?type=nano'
-        : '/api/higgsfield/run-processor?type=motion';
+      const endpoint = `/api/higgsfield/run-processor?type=${type}`;
       
       const res = await fetch(endpoint, { method: 'POST' });
       const data = await res.json();
       
+      const typeNames: Record<string, string> = {
+        nano: 'Nano Banana',
+        motion: 'Motion Control',
+        queue: 'Queue Processor'
+      };
+      
       if (res.ok) {
-        alert(`${type === 'nano' ? 'Nano Banana' : 'Motion Control'} processor started! PID: ${data.pid}`);
+        alert(`${typeNames[type]} processor started! PID: ${data.pid}`);
         loadProcessorStatus();
       } else {
         alert(data.error || 'Failed to start processor');
@@ -304,6 +309,17 @@ export default function HiggsfieldDashboard() {
 
         {/* Run Buttons */}
         <div className="mb-6 flex gap-3">
+          <button
+            onClick={() => runProcessor('queue')}
+            disabled={runningProcessor !== null || activeProcessor === 'queue'}
+            className={`flex-1 py-3 px-4 rounded-lg font-semibold text-sm transition-all ${
+              activeProcessor === 'queue'
+                ? 'bg-blue-600 text-white'
+                : 'bg-blue-600 hover:bg-blue-700 text-white'
+            } disabled:opacity-50`}
+          >
+            {activeProcessor === 'queue' ? '📥 Downloading...' : '▶ Process Queue'}
+          </button>
           <button
             onClick={() => runProcessor('nano')}
             disabled={runningProcessor !== null || activeProcessor === 'nano'}
@@ -419,6 +435,28 @@ export default function HiggsfieldDashboard() {
             </button>
           </div>
 
+          {/* Filter Tabs */}
+          <div className="flex gap-2 mb-4">
+            {[
+              { key: 'active', label: 'Active', count: jobs.filter(j => !['motion_queued', 'complete', 'failed', 'nano_failed', 'motion_failed'].includes(j.status)).length },
+              { key: 'done', label: 'Done', count: jobs.filter(j => ['motion_queued', 'complete'].includes(j.status)).length },
+              { key: 'failed', label: 'Failed', count: jobs.filter(j => ['failed', 'nano_failed', 'motion_failed'].includes(j.status)).length },
+              { key: 'all', label: 'All', count: jobs.length },
+            ].map(tab => (
+              <button
+                key={tab.key}
+                onClick={() => setJobFilter(tab.key as typeof jobFilter)}
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                  jobFilter === tab.key
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                }`}
+              >
+                {tab.label} ({tab.count})
+              </button>
+            ))}
+          </div>
+
           {loading ? (
             <div className="text-center py-8 text-gray-400">Loading...</div>
           ) : jobs.length === 0 ? (
@@ -427,7 +465,16 @@ export default function HiggsfieldDashboard() {
             </div>
           ) : (
             <div className="space-y-2">
-              {jobs.map((job) => {
+              {jobs
+                .filter(job => {
+                  const doneStatuses = ['motion_queued', 'complete'];
+                  const failedStatuses = ['failed', 'nano_failed', 'motion_failed'];
+                  if (jobFilter === 'active') return !doneStatuses.includes(job.status) && !failedStatuses.includes(job.status);
+                  if (jobFilter === 'done') return doneStatuses.includes(job.status);
+                  if (jobFilter === 'failed') return failedStatuses.includes(job.status);
+                  return true; // 'all'
+                })
+                .map((job) => {
                 const statusConfig = STATUS_CONFIG[job.status] || STATUS_CONFIG.queued;
                 const isExpanded = expandedJob === job.id;
                 

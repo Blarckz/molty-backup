@@ -392,6 +392,14 @@ class InstagramScraper:
                 total_views = sum(views_map.values()) if views_map else 0
                 stats['total_views'] = total_views
                 log(f"    Total views: {total_views:,}")
+                
+                # During deep scans, enrich top 5 posts with likes/comments
+                if deep_scan:
+                    video_posts = [p for p in stats['recent_posts'] if p.get('type') == 'video']
+                    top_posts = sorted(video_posts, key=lambda x: x.get('views', 0), reverse=True)[:5]
+                    if top_posts:
+                        log(f"    Deep scan: enriching top {len(top_posts)} posts for likes...")
+                        self.enrich_video_views(stats['recent_posts'], top_posts, username)
             else:
                 stats['recent_posts'] = []
             
@@ -1013,18 +1021,43 @@ def cmd_run(headed: bool = False):
                             
                             # Track total views and 24h growth
                             now = datetime.now(timezone.utc)
-                            total_views = sum(p.get("views", 0) for p in video_posts)
+                            
+                            # HIGH WATER MARK: Views can only go UP, never down
+                            # Get previous snapshot's post views to compare
+                            prev_post_views = {}
+                            if acc.get("view_snapshots"):
+                                prev_post_views = acc["view_snapshots"][-1].get("post_views", {})
+                            
+                            # For each post, use max of current and previous views
+                            current_post_views = {}
+                            for p in video_posts:
+                                post_id = p["id"]
+                                current_views = p.get("views", 0)
+                                prev_views = prev_post_views.get(post_id, 0)
+                                # Use the higher value (high water mark)
+                                current_post_views[post_id] = max(current_views, prev_views)
+                            
+                            # Also keep high water marks for posts no longer in recent_posts
+                            for post_id, views in prev_post_views.items():
+                                if post_id not in current_post_views:
+                                    current_post_views[post_id] = views
+                            
+                            total_views = sum(current_post_views.values())
+                            
+                            # Never let total_views decrease
+                            prev_total = acc.get("latest", {}).get("total_views", 0)
+                            total_views = max(total_views, prev_total)
                             acc["latest"]["total_views"] = total_views
                             
                             # Initialize view_snapshots if needed
                             if "view_snapshots" not in acc:
                                 acc["view_snapshots"] = []
                             
-                            # Add current snapshot
+                            # Add current snapshot with high water mark views
                             acc["view_snapshots"].append({
                                 "timestamp": now.isoformat(),
                                 "total_views": total_views,
-                                "post_views": {p["id"]: p.get("views", 0) for p in video_posts}
+                                "post_views": current_post_views
                             })
                             
                             # Keep only last 7 days of snapshots

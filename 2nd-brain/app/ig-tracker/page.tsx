@@ -22,6 +22,8 @@ interface Account {
   total_views: number;
   views_24h: number;
   views_velocity: number;
+  velocity_trend?: 'up' | 'down' | 'stable';
+  sparkline?: number[];
   avg_views_all_time: number;
   avg_views_7d: number;
   avg_likes: number;
@@ -186,7 +188,7 @@ const DailyBarChart = ({ data, height = 140 }: { data: DailyEntry[]; height?: nu
               {/* Bar */}
               <div 
                 className={`w-full rounded-t transition-all ${isToday ? 'bg-blue-500' : 'bg-green-500'} hover:opacity-80`}
-                style={{ height: `${Math.max(barHeight, 2)}%` }}
+                style={{ height: `${Math.max(barHeight, 5)}%`, minHeight: '4px' }}
               />
             </div>
           );
@@ -681,12 +683,21 @@ export default function IGTrackerPage() {
                         <span>{account.engagement_rate.toFixed(1)}%</span>
                       </div>
                       
-                      {/* Sparkline */}
-                      <div className="hidden lg:block">
+                      {/* Sparkline + Velocity */}
+                      <div className="hidden lg:flex items-center gap-2">
                         <Sparkline 
-                          data={viewHistory} 
-                          color={viewHistory[viewHistory.length-1] > viewHistory[0] ? '#22c55e' : '#ef4444'} 
+                          data={account.sparkline || viewHistory} 
+                          color={account.velocity_trend === 'up' ? '#22c55e' : account.velocity_trend === 'down' ? '#ef4444' : '#6b7280'} 
                         />
+                        {account.views_velocity > 0 && (
+                          <div className="flex items-center gap-0.5 text-xs" title="Views per hour">
+                            {account.velocity_trend === 'up' && <TrendingUp size={10} className="text-green-400" />}
+                            {account.velocity_trend === 'down' && <TrendingUp size={10} className="text-red-400 rotate-180" />}
+                            <span className={account.velocity_trend === 'up' ? 'text-green-400' : account.velocity_trend === 'down' ? 'text-red-400' : 'text-gray-400'}>
+                              {formatNumber(account.views_velocity)}/h
+                            </span>
+                          </div>
+                        )}
                       </div>
                       
                       {/* Top Post */}
