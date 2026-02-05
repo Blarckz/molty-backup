@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.1.24-3",
-    "lastTouchedAt": "2026-02-04T09:16:30.793Z"
+    "lastTouchedAt": "2026-02-05T10:30:46.136Z"
   },
   "wizard": {
     "lastRunAt": "2026-02-04T09:16:30.787Z",
@@ -36,7 +36,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "anthropic/claude-3-7-sonnet-latest",
+        "primary": "anthropic/claude-opus-4-5",
         "fallbacks": [
           "openai/gpt-5.2"
         ]
