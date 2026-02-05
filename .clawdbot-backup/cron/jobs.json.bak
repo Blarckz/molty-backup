@@ -297,6 +297,29 @@
         "lastStatus": "error",
         "lastDurationMs": 26960
       }
+    },
+    {
+      "id": "cc6ba5e1-050c-4c2e-bb93-a574e192d360",
+      "agentId": "main",
+      "name": "Ljubešćica 9AM Reminder",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1770324923016,
+      "updatedAtMs": 1770324923016,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 7 6 2 *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "⚠️ REMINDER: Ljubešćica ventilacija dolazi u 9:00! Check that Petar is aware. Also: remind him to check with Lucija on lift nomination for Rudarska. Use message tool target=575019323."
+      },
+      "state": {
+        "nextRunAtMs": 1770363000000
+      }
     }
   ]
 }
