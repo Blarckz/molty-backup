@@ -82,7 +82,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718165100,
-      "updatedAtMs": 1770242400001,
+      "updatedAtMs": 1770328800001,
       "schedule": {
         "kind": "cron",
         "expr": "0 22 * * *",
@@ -95,10 +95,10 @@
         "text": "Reminder: Night Shift (23:00 CET). Build mode: execute one high-leverage task (automation, UI, or research). Keep scope tight."
       },
       "state": {
-        "nextRunAtMs": 1770328800000,
-        "lastRunAtMs": 1770242400001,
+        "nextRunAtMs": 1770415200000,
+        "lastRunAtMs": 1770328800001,
         "lastStatus": "ok",
-        "lastDurationMs": 53806
+        "lastDurationMs": 4828
       }
     },
     {
@@ -132,7 +132,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1770310800001,
+      "updatedAtMs": 1770331749550,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -142,7 +142,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "X/Twitter Scout (18:00 CET). Use bird CLI to check watchlist accounts and search topics. Save to docs, then use message tool with target=575019323 to send top 3-5 finds to Petar."
+        "text": "X/Twitter Scout (18:00 CET). Use bird CLI to check watchlist accounts (@AnthropicAI, @steipete, @mattprd, @alexalbert__) AND search keywords: Clawdbot, OpenClaw, AI agents, Claude automation. Save to docs/twitter-scout/YYYY-MM-DD.md, then use message tool with target=575019323 to send top 3-5 finds to Petar. Be PROACTIVE - if you find useful configs, tips, or automations, implement them or suggest specific actions."
       },
       "state": {
         "nextRunAtMs": 1770397200000,
@@ -278,7 +278,7 @@
       "name": "Construction Daily Dump",
       "enabled": true,
       "createdAtMs": 1770304658607,
-      "updatedAtMs": 1770321600005,
+      "updatedAtMs": 1770331698080,
       "schedule": {
         "kind": "cron",
         "expr": "0 20 * * *",
@@ -296,29 +296,6 @@
         "lastRunAtMs": 1770321600005,
         "lastStatus": "error",
         "lastDurationMs": 26960
-      }
-    },
-    {
-      "id": "cc6ba5e1-050c-4c2e-bb93-a574e192d360",
-      "agentId": "main",
-      "name": "Ljubešćica 9AM Reminder",
-      "enabled": true,
-      "deleteAfterRun": true,
-      "createdAtMs": 1770324923016,
-      "updatedAtMs": 1770324923016,
-      "schedule": {
-        "kind": "cron",
-        "expr": "30 7 6 2 *",
-        "tz": "UTC"
-      },
-      "sessionTarget": "main",
-      "wakeMode": "now",
-      "payload": {
-        "kind": "systemEvent",
-        "text": "⚠️ REMINDER: Ljubešćica ventilacija dolazi u 9:00! Check that Petar is aware. Also: remind him to check with Lucija on lift nomination for Rudarska. Use message tool target=575019323."
-      },
-      "state": {
-        "nextRunAtMs": 1770363000000
       }
     }
   ]
