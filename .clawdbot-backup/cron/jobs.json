@@ -278,7 +278,7 @@
       "name": "Construction Daily Dump",
       "enabled": true,
       "createdAtMs": 1770304658607,
-      "updatedAtMs": 1770304658607,
+      "updatedAtMs": 1770321600005,
       "schedule": {
         "kind": "cron",
         "expr": "0 20 * * *",
@@ -291,7 +291,11 @@
         "text": "CONSTRUCTION DAILY DUMP (21:00 CET). Read memory/construction-ops.md for current site status. Send Petar a message via message tool (target=575019323) with: current status of each active site (Rudarska, Dunjkovec, Vratisinec, Ljubešćica, Sv.Đurđ), then ask: What happened today? What's the plan for tomorrow? Tell him to voice dump - you'll calculate quantities and organize for morning brief."
       },
       "state": {
-        "nextRunAtMs": 1770321600000
+        "nextRunAtMs": 1770408000000,
+        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\".",
+        "lastRunAtMs": 1770321600005,
+        "lastStatus": "error",
+        "lastDurationMs": 26960
       }
     }
   ]
