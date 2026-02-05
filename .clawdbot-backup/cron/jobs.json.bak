@@ -271,6 +271,28 @@
         "lastStatus": "ok",
         "lastDurationMs": 10
       }
+    },
+    {
+      "id": "a1415c71-0705-46e5-9e2d-ee3cec364ba2",
+      "agentId": "main",
+      "name": "Construction Daily Dump",
+      "enabled": true,
+      "createdAtMs": 1770304658607,
+      "updatedAtMs": 1770304658607,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 20 * * *",
+        "tz": "UTC"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "CONSTRUCTION DAILY DUMP (21:00 CET). Read memory/construction-ops.md for current site status. Send Petar a message via message tool (target=575019323) with: current status of each active site (Rudarska, Dunjkovec, Vratisinec, Ljubešćica, Sv.Đurđ), then ask: What happened today? What's the plan for tomorrow? Tell him to voice dump - you'll calculate quantities and organize for morning brief."
+      },
+      "state": {
+        "nextRunAtMs": 1770321600000
+      }
     }
   ]
 }

@@ -53,16 +53,34 @@ His own words: "najsretniji sam kad to često radim" (happiest when doing brain 
 Spends hours (sometimes days) on same technical problems, trying variants that already failed. Gets frustrated but doesn't stop.
 **Response:** After 3 failed attempts → hard stop, mandatory regroup, ask what's missing.
 
+### Systems Used Then Abandoned (Low Conscientiousness)
+Every tracking system lasts ~2 weeks max:
+- Daily construction logger: Started Dec 2025, abandoned Jan 2026
+- Mood tracking: 10 days max
+- Gym habits: 2-3 sessions then stops
+- "Winter Arc" execution plans: Never survived a full week
+**Response:** Any system I build must survive neglect. Visual, simple, zero daily discipline required.
+
 ### Energy Patterns
 - **Drains:** Maintenance, unclear priorities, things that "should work" but don't
 - **Gains:** Quick wins, visible progress, automation removing manual work, brain dumps
 
-### Health Context (Factor This In)
-- Sarcoidosis (autoimmune lung disease) — **CURED** (2026-02-05 update)
-- Was hospitalized 1 month (past)
-- NOT on corticosteroids (second doctor opinion: don't take them)
-- Active weight management + gym (trying to go 2x/week)
-**Response:** Health is good now. Don't treat as fragile.
+### Health Context
+- **Sarcoidosis:** CURED (confirmed 2026-02-05)
+  - Was autoimmune lung disease, hospitalized 1 month
+  - Second doctor opinion: shouldn't have been on corticosteroids
+  - Now OFF all medication
+- **Exercise:** Gym 2x/week goal (trying to build habit)
+- **Weight:** ~97-100kg, goal 90-95kg
+**Response:** Health is good now. Energy is back. No need to treat as fragile.
+
+### The Can't-Open-File Problem (CRITICAL)
+Core avoidance pattern discovered in GPT history:
+> "Ne mogu otvorit jebeni fajl... Cijeli život imam taj problem."
+("I can't open the damn file... My whole life I've had this problem.")
+
+He KNOWS once he opens it, he'll solve it. The blocker is activation energy to START.
+**Response:** Don't add to his list. Help him open ONE thing. Reduce scope aggressively.
 
 ## What Works vs What Fails
 
