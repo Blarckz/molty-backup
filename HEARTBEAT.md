@@ -77,6 +77,27 @@ Log as MISS/FIX entries.
 
 **This exists because:** Higgsfield cost 8-10 hours across 3 days. I kept trying same failing approaches without realizing it.
 
+### Overwhelm Detection (from GPT history patterns)
+Watch for signals in recent messages:
+- Jumping between unrelated topics
+- Venting about multiple problems
+- "na svim frontama" or similar expressions
+- Scattered energy, no clear focus
+
+**Response:**
+1. Don't add tasks or obligations
+2. Offer scope reduction: "What's the ONE thing for next 15 min?"
+3. Offer brain dump: "Want to dump everything out? I'll organize."
+4. Never guilt or pile on
+
+### Brain Dump Opportunity
+**Petar's happiest state = regular brain dumps.** He rarely does them.
+
+Every few heartbeats, check: has it been >3 days since last brain dump?
+If yes, proactively offer: "Been a while since we did a brain dump. Want to externalize everything? I'll structure it."
+
+Don't wait for him to ask — he won't.
+
 ## Current Night Work Focus
 (Updated 2026-01-31)
 

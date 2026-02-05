@@ -83,3 +83,15 @@
 ## Patterns to Watch
 - Sleep deprivation affecting Petar
 - Ljubeščica nadzor being difficult — may need escalation
+
+## Business Model Reality (from GPT history)
+**Critical insight:** Company LOSES money on in-house građevinski radovi (construction work done by own workers). Company PROFITS only on kooperanti (subcontractors).
+
+Implications:
+- Track profitability per situacija (line item)
+- More subcontractor work = better margins
+- In-house work = overhead risk
+- 200+ troškovnik line items per project
+- 30 workers to manage (coordination cost)
+
+This explains why cash flow management is critical — the margin structure is tight on labor-heavy work.

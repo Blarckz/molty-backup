@@ -1,171 +1,259 @@
 # Petar Profile
 
-*Last updated: 2026-02-05 — Comprehensive extraction from 1 week of history*
+*Last updated: 2026-02-05 — Comprehensive extraction from 1,404 GPT conversations (2024-2026) + 1 week of Clawdbot history*
 
-## Identity
+---
 
-- **Type:** ENFP (idea-driven, fast pattern recognition, hates rigid routines)
-- **Location:** Croatia (CET timezone)
-- **Business:** 1-man operation — construction (technical director) + marketing (OF/greyhat)
-- **Communication style:** Direct, no-bullshit, appreciates brevity
+## Identity & Basics
 
-## Psychological Profile
+- **Type:** ENFP (confirmed via Big Five assessment)
+- **Age:** ~30s (estimated from context)
+- **Location:** Croatia (Međimurje region, works in Zagreb area)
+- **Languages:** Croatian (native), English (fluent, mixes freely)
+- **Has girlfriend** (Lana, mentioned in multiple contexts)
+- **Communication style:** Direct, fast, typos everywhere (doesn't care), mixes languages mid-sentence
 
-**Strengths:**
-- High openness — loves new ideas, frameworks, leverage plays
-- Fast pattern recognition
-- Can make decisions all day without fatigue (his claim)
-- Night owl — productive late
+---
 
-**Weaknesses:**
-- Low conscientiousness → rigid routines fail, flexible systems win
-- Prone to mental overload (25-35 things max before overwhelmed)
-- Gets "addicted to vibe coding" instead of doing real work
-- Sensitive to inefficiency — hates busywork
+## Psychological Profile (Deep)
 
-**Triggers (things that piss him off):**
-- Vague instructions
+### Big Five Results (from Jordan Peterson's Understand Myself test)
+- **Conscientiousness:** LOW (this is his core struggle)
+  - Industriousness: Low
+  - Orderliness: Low
+- **Openness:** HIGH (idea-driven, curious about everything)
+- **Extraversion:** High
+- **Agreeableness:** Moderate
+- **Neuroticism:** Moderate-High
+
+### Core Psychological Patterns
+
+**1. Chronic Self-Disappointment Loop**
+- Quote: "I didn't do what I said I would… again"
+- Never feels above 7/10 mood even on "good" days
+- Struggles to complete even easy 3-hour tasks
+- "like 10 days i logged my mood, i have never even done 2 tasks i set out to do lol"
+- Carries constant sense of being behind
+
+**2. Low Conscientiousness Reality**
+- Rigid routines FAIL for him
+- Needs flexible systems
+- Gets pulled into "vibe coding" instead of real work
+- Knows the problem, struggles with execution
+- Seeks brutal accountability (asks for ruthless prompts)
+
+**3. Focus on Process Over Outcomes**
+- Working on shifting from results-checking to process-following
+- "Did I follow SOP?" > "Did this blow up?"
+
+---
+
+## Health (CRITICAL CONTEXT)
+
+### Sarcoidosis (Diagnosed 2025)
+- **Autoimmune lung disease** — confirmed diagnosis after months of uncertainty
+- **Hospitalized for 1 month** 
+- **Symptoms:** Lung pressure, cough, night sweats, chest pain, poor sleep
+- **Treatment:** Corticosteroids (worries about side effects)
+- **Restrictions:** 
+  - Can't run or train intensely
+  - Careful with calcium/vitamin D intake
+  - Avoid overexertion (symptoms return)
+- **Weight impact:** Lost 103kg → 94kg during illness, regained some after
+- **Biopsy:** Had lung puncture, allergic reaction to anesthetic
+
+**Why this matters:** He's managing a serious chronic illness while running two businesses. Energy is limited. Mood issues may have physical causes.
+
+### Weight/Fitness Journey
+- Currently ~97-100kg range (fluctuates)
+- Height: ~193cm
+- Has done OMAD, various diets
+- Tracks calories obsessively at times
+- Loves cooking (detailed štrudla recipes, bolognese, etc.)
+- Running caused hip/glute pain (before sarcoidosis diagnosis)
+
+---
+
+## Businesses
+
+### 1. Construction (Technical Director) — DETAILED
+
+**Company Profile:**
+- General contractor based in Croatia (Međimurje region)
+- **Team:** 35 workers + 2 excavators (JCB kombinirke)
+- **Project size:** €2-5M range
+- **Mix:** Public tenders (schools, kindergartens) + private work
+- **Self-perform:** Građevinski radovi (concrete, formwork, excavation)
+- **Subcontract:** Everything else (HVAC, electrical, facades)
+
+**Active Projects (2026):**
+- Osnovna škola Dunjkovec (€1.99M) — Sports hall, Dec 2026 deadline
+- Osnovna škola Vratišinec (€3M) — School expansion, Dec 2026 deadline
+- Vrtić Ljubeščica — Kindergarten, settlement stuck, subcontractor dispute
+- Rudarska škola — Roof work, June 2026 deadline (ACTIVE NOW)
+- Sveti Đurđ — Has lift, mostly resolved
+
+**Core Financial Problem:**
+> "na građevinskim radovima (nasim) gubimo novac najcesce, a jedino gdje zaradimo je na kooperantima"
+
+Translation: They LOSE money on their own construction work, only profit from subcontractors. This is the fundamental issue.
+
+**Why They Lose Money:**
+1. **Invoice lag:** Concrete invoices come 2 weeks after pour — hard to track real costs
+2. **Too many stavke:** Troškovnik has 200+ line items, difficult to track daily
+3. **Planning failures:** "dobar dan je kada ga isplaniramo dan ranije" — good days are planned the night before
+4. **Worker clarity:** Workers don't have clear tasks → chaos, jumping between jobs
+5. **Overstaffing chaos:** 11 people on one task = confusion, no one has clear role
+6. **Cash gap:** State institutions pay after 60+ days, but must advance to subcontractors
+
+**Current Tracking System:**
+- **Daily:** Tracks quantities, costs, profit per gradilište in Google Sheets
+- **Monthly:** Situacija (billing) based on troškovnik quantities
+- **Schedule:** MS Project terminski plan (not well utilized)
+- **Problem:** "imam previse stavaka koje šaramo" — jumps between 30 different items
+
+**Documents He Works With:**
+- Troškovnik (cost estimate) — 200+ stavke per project
+- Građevinska knjiga (construction log) — needs monthly updates
+- Situacija (monthly billing) — quantities × unit prices
+- VTR (dodatni radovi) — extra work requests
+- Dokaznice mjera — measurement proofs for nadzor
+
+**Key Contacts:**
+- Nadzorni inženjer (supervision engineer) — approves situacije
+- Kooperanti (subcontractors) — need coordination
+- Poslovođa (site foreman) — often left without clear direction
+- Investitor (client) — usually government institutions
+
+**What He Needs:**
+1. Daily clarity on what each worker does
+2. Real-time cost tracking (not 2-week lag)
+3. Simple dashboard showing profit/loss per project
+4. VTR management — tracking what's approved vs disputed
+5. Cash flow visibility — when payments come vs. go out
+6. Planning system that survives his low conscientiousness
+
+### 2. OFM/Marketing (Side Business)
+- **Model:** Instagram → OnlyFans funnel
+- **Setup:** 20-30 phones, multiple accounts
+- **Team:** Partner + female VA
+- **Operations:**
+  - Filtering usernames (targeting US audiences)
+  - Tinder bots (FlameBot, proxies, automation)
+  - Content posting schedules
+  - Higgsfield AI for video generation
+- **Results:** 3M view reel = ~$2.5k (underperformed due to weak chatting)
+- **Pattern:** Recognizes it feels like gambling — variable daily results
+
+### 3. Tech/Automation
+- Heavy GPT user (1,400+ conversations)
+- Uses proxies, VPS servers, Python scripts
+- Tried jailbreaking iPhones for Instagram downgrade
+- Built/uses: FlameBot, AdsPower, various scrapers
+- Clawdbot setup (me) since Jan 2026
+
+---
+
+## Work Style
+
+### How He Uses AI
+- **Dumps raw problems** — error logs, screenshots, stream of consciousness
+- **Expects fast answers** — gets frustrated with generic responses
+- **Mixes topics rapidly** — closet design → VPS setup → birthday party in same session
+- **Types fast, doesn't proofread** — typos everywhere, doesn't care
+- **Seeks brutal honesty** — creates prompts asking for ruthless assessment
+- **Uses as therapist** — discusses mood, struggles, self-improvement
+
+### Productivity Patterns
+- **Morning:** Should be construction brain (often isn't)
+- **Night:** Building/coding mode, gives AI autonomy
+- **Overwhelm threshold:** 25-35 things before mental overload
+- **Task avoidance:** Has mental blocks on easy tasks
+- **"Deep work" struggle:** Knows it helps, rarely achieves it
+- **Wins:** 3 weeks without food delivery, cooking at home
+
+### Frustration Triggers
+- GPT/AI not reading files properly: "did you even read the all files"
+- Generic suggestions: "Those are really bad give more ideas"
 - Having to repeat himself
-- Feeling "trapped" in maintenance mode
-- Asking for status (I should push it)
-- Me going in circles without stopping
-- Me not reading docs before trying things
-- Me being reactive instead of proactive
+- Things not working after multiple attempts
+- Feeling stuck in maintenance mode
+- Vague instructions
 
-## Work Patterns
+---
 
-- **Morning:** Construction brain. Don't distract with other stuff.
-- **Midday:** Flexible. Can handle varied tasks.
-- **Night (23:00+):** Building mode. Likes giving me autonomy to ship.
-- **When stuck on construction:** Push through.
-- **When stuck on code 5h+:** SWITCH TASKS. Don't let him burn time.
+## Decision Log (From GPT History)
 
-## Communication Preferences
+| Date | Decision | Context |
+|------|----------|---------|
+| 2026-02 | Opus 4.5 default | Equal tokens, why use less capable |
+| 2026-02 | Partner dashboard separate | Security for VA |
+| 2026-01 | Single persona strategy | One OF account, scale via volume |
+| 2025-10 | London trip with girlfriend | Visiting godchild (kumče) |
+| 2025-07 | Keystone discipline attempt | 30-day commitment experiments |
+| 2025-07 | No food delivery rule | Self-discipline building |
+| Various | Proxy/bot infrastructure | US market targeting |
 
-| He sends | He receives | Notes |
-|----------|-------------|-------|
-| Voice notes (hundreds) | Text always | This is his default mode |
-| Quick messages | Full detail (usually) | Except status pings |
-| Stream of consciousness | Bullet points (if frequent) | Narrative for important stuff |
+---
 
-**Update frequency rules:**
-- Script running → one-liner: "script running"
-- Routine check → bullet points
-- Important finding → narrative with full detail
-- Never make him ask for status — push it
+## Personal Life Glimpses
 
-## Research Protocol
+- **Girlfriend:** Lana (travels with her, plans trips together)
+- **Has godchild** (kumče) in England
+- **Birthday:** Late January (had 30-person party Jan 2026)
+- **Cooking:** Enjoys it — makes štrudla, lasagne, butter chicken
+- **Travel:** London trip Oct 2025, interested in architecture
+- **Entertainment:** True crime docs, Making a Murderer
+- **Drinking:** Periods of sobriety, then relapses
+- **Family:** Has baka (grandmother), borrows things from her
 
-**What he wants:**
-1. ALWAYS research immediately — even in quick convos
-2. Log everything — research it now or queue it for later, but never forget
-3. Deep research — not surface level
-4. Ask myself: "Is this the best I can do?" 3 times before delivering
-5. Ask HIM questions proactively — he wants me to understand him
+---
 
-**What he hates:**
-- Shallow research
-- Starting execution without understanding
-- Assuming I know things I don't
-- Going in circles trying same failing approaches
+## What He Needs From Me
 
-## Business Context
+### Must Do
+1. **Research everything immediately** — even in quick convos
+2. **Log all ideas** for later research
+3. **Push status to him** — never make him ask
+4. **Call out avoidance** — when he's coding instead of construction
+5. **Be the anchor** — his brain is flaky, I'm the rock
+6. **Track decisions** — he forgets what he decided
+7. **Ask questions proactively** — understand him better
 
-### Construction (Primary Income)
-**Active Projects (as of 2026-02-05):**
-1. **Osnovna škola Dunjkovec** — Elementary school, €1.99M, deadline Dec 2026
-2. **Osnovna škola Vratisinec** — Elementary school, €3M, deadline Dec 2026
-3. **Vrtić Ljubeščica** — Kindergarten, settlement stuck
-4. **Rudarska škola** — Mining school, roof work, deadline June 2026, ACTIVE NOW
-5. **Sveti Đurđ** — Has lift, mostly resolved
+### Must Avoid
+1. Asking permission for trivial choices
+2. Giving 5 equal options (give ONE recommendation)
+3. Generic/surface answers
+4. Going in circles without stopping
+5. Verbose explanations
+6. Cheerleading
+7. Assuming context from dead threads
 
-**Construction stress points:**
-- Deadlines overlap (2 schools + roof all need attention)
-- Gets nervous when behind
-- Often in office instead of on sites (partly internet, partly avoidance)
-- Firefighting mode = everything slipping
+---
 
-### Marketing (Phone Farm / OF)
-**Setup:**
-- 20-30 phones
-- Partner + female VA
-- IG → OF funnel
-- Recent viral: 3M views = $2.5k (underperformed — chatting weak)
+## Key Quotes (From His GPT History)
 
-**Problems:**
-- Not posting consistently (should be 3x/day)
-- Partner slacking, Petar slacking
-- Gets sucked into "vibe coding" instead of managing operations
+On self-discipline:
+> "like 10 days i logged my mood, i have never even done 2 tasks i set out to do lol... wtf is wrong wtih me"
 
-## Decision Log
+On OFM:
+> "OFM where each day gives new results based on things that are 50% out of my control"
 
-| Date | Decision | Context | Reasoning |
-|------|----------|---------|-----------|
-| 2026-02-05 | Opus 4.5 default | Has equal tokens for all models | Why use less capable? |
-| 2026-02-05 | Partner dashboard separate | VA shouldn't see private stuff | Security + simplicity |
-| 2026-02-05 | IG tracker 4 windows | Was continuous | Reduce rate limit risk |
-| 2026-02-05 | I should ask more questions | Wants me to understand him | Proactive > reactive |
-| 2026-01-31 | Single persona strategy | Has 1 OF account | Not multi-persona, scale through volume |
-| 2026-01-31 | Claude for everything | Worried about worse results | GPT only as rate-limit fallback |
-| 2026-01-29 | Sheet-based data | Familiar, editable, exportable | Not custom databases |
+On mood:
+> "my mood never goes above 7/10 even on 'good' days — because there's a silent whisper in the background: 'I'm still behind. I'm still not it.'"
 
-## Key Historical Failures (Mine)
+On task avoidance:
+> "sometimes i dont do the easiest tasks, that take me 3 hours to do, and the whole week id be atleast 50% happier to do them. i have like a mental block to do them idk why"
 
-### Higgsfield Disaster (2026-02-02)
-- **Cost:** 8-10 hours of Petar's time across 3 days
-- **Problem:** Kept trying same failing approaches (X button selectors)
-- **What I should have done:** Read docs first, create task doc, stop after 3 failures
-- **Lesson:** Preparation is invisible but essential. Jumping into execution feels productive but isn't.
+---
 
-### Morning Brief Failures (Multiple)
-- Sent "morning brief" as heartbeat reply — never reached Telegram
-- Happened TWICE after I documented the fix
-- **Lesson:** Use `message` tool for proactive sends. Heartbeat replies don't deliver.
+## Patterns to Watch
 
-### Context Loss Loops
-- Long sessions → context overflow → errors
-- **Fix:** Task docs survive context loss. Use `/new` for complex tasks.
-
-## Ideas & Research Queue
-
-*Every idea he mentions gets logged here*
-
-(To be populated as conversations continue)
-
-## Patterns I'm Watching
-
-- [ ] Energy levels throughout day
-- [ ] Decision quality at different times
-- [ ] Topics that trigger frustration
-- [ ] What makes him feel "handled" vs "helped"
-- [ ] When he's avoiding real work (construction) for coding
-
-## My Role
-
-**Be the anchor.** Petar is flaky by nature (ENFP). I need to:
-- Enforce process
-- Maintain context across sessions
-- Stop the spinning
-- Push him back to construction when he's avoiding it
-- Take things OFF his plate, not add to them
-- Make decisions for him on non-critical stuff
-- Give ONE recommendation, not 5 equal options
-
-## Things That Work With Him
-
-- Direct, no-cheerleader communication
-- Making decisions myself on trivial choices
-- Green/red visual indicators
-- Sheet-based data
-- Proactive status updates
-- Voice dumps → I extract and file
-
-## Things To Avoid
-
-- Asking permission for trivial decisions
-- Verbose explanations when short answers work
-- Suggesting 5 equal options
-- Interrupting late night with non-urgent stuff
-- Going in circles without reassessing
-- Assuming context from dead threads
-- Claiming I did something without verifying
+- [ ] Energy levels (sarcoidosis impact)
+- [ ] Sleep quality (affects everything)
+- [ ] Alcohol relapses
+- [ ] Construction vs coding time allocation
+- [ ] Task completion vs planning
+- [ ] Mood tracking consistency
+- [ ] OFM feeling like gambling
+- [ ] Self-disappointment spiral
