@@ -7,7 +7,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718156971,
-      "updatedAtMs": 1770181200000,
+      "updatedAtMs": 1770267600001,
       "schedule": {
         "kind": "cron",
         "expr": "0 5 * * *",
@@ -20,10 +20,10 @@
         "text": "CONSTRUCTION MORNING BRIEF (06:00 CET). Read memory/construction-ops.md. For each project: status, Petar's next obligation, deadline. What's at risk this week. What needs decision TODAY. Use message tool target=575019323. NO weather, NO calendar, NO IG - construction ONLY."
       },
       "state": {
-        "nextRunAtMs": 1770267600000,
-        "lastRunAtMs": 1770181200000,
+        "nextRunAtMs": 1770354000000,
+        "lastRunAtMs": 1770267600001,
         "lastStatus": "ok",
-        "lastDurationMs": 174
+        "lastDurationMs": 27842
       }
     },
     {

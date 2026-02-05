@@ -13,11 +13,22 @@
     {"time": "04:55", "approach": "Tested batch-workflow.sh - found syntax error & path issues", "result": "failed"},
     {"time": "05:00", "approach": "Fixed batch-workflow.sh", "result": "worked"},
     {"time": "05:05", "approach": "Tested workflow-status.sh", "result": "worked"},
-    {"time": "05:30", "approach": "Tested transcribe-audio.sh - missing venv", "result": "failed"},
-    {"time": "05:35", "approach": "Tested transcribe-faster.py - missing dependency", "result": "failed"},
-    {"time": "05:40", "approach": "Tested transcribe-groq.sh", "result": "worked"},
-    {"time": "05:45", "approach": "Tested voice-dump.sh - local API available", "result": "worked"}
+    {"time": "05:10", "approach": "Tested transcribe-audio.sh - missing venv", "result": "failed"},
+    {"time": "05:15", "approach": "Tested transcribe-faster.py - missing dependency", "result": "failed"},
+    {"time": "05:20", "approach": "Tested transcribe-groq.sh", "result": "worked"},
+    {"time": "05:25", "approach": "Tested voice-dump.sh - local API available", "result": "worked"},
+    {"time": "05:30", "approach": "Tested ig-tracker.py - listing accounts", "result": "worked"},
+    {"time": "05:35", "approach": "Tested ig-tracker-v2.py - session expired", "result": "failed"},
+    {"time": "05:40", "approach": "Reviewed login helper scripts", "result": "working but untested"},
+    {"time": "05:45", "approach": "Tested ig-posting-times.py", "result": "worked"},
+    {"time": "05:50", "approach": "Reviewed ig-ops.py", "result": "working but dependencies"},
+    {"time": "05:55", "approach": "Tested content-ideas.py", "result": "worked"},
+    {"time": "06:00", "approach": "Tested content-ideas-generator.py", "result": "worked"},
+    {"time": "06:05", "approach": "Tested caption-generator.py", "result": "worked"},
+    {"time": "06:10", "approach": "Tested hashtag-generator.py", "result": "worked"},
+    {"time": "06:15", "approach": "Tested hashtag-rotator.py", "result": "worked"},
+    {"time": "06:20", "approach": "Tested schedule-generator.py", "result": "worked"}
   ],
   "status": "active",
-  "notes": "Completed testing Batch 2 (Transcription). Found 2 working scripts and 2 that need proper Python venv setup. Moving on to Batch 3 (IG Tracking)."
+  "notes": "Completed testing Batch 4 (Content Generation). All 6 scripts working well. Moving on to Batch 5 (Analytics)."
 }

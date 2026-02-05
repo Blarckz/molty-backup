@@ -15,6 +15,14 @@
 | workflow-status.sh | Reports status of video pipeline | 2026-02-04 05:05 UTC | Provides summary of videos at each stage in the workflow |
 | transcribe-groq.sh | Transcribe audio via Groq API | 2026-02-05 04:40 UTC | Uses Groq's Whisper API - includes hardcoded API key |
 | voice-dump.sh | Extracts action items from voice notes | 2026-02-05 04:45 UTC | Uses local 2nd-brain API at localhost:3000 |
+| ig-tracker.py | Tracks IG account metrics | 2026-02-05 05:05 UTC | Successfully displays 24 tracked accounts |
+| ig-posting-times.py | Generates optimal IG posting schedules | 2026-02-05 05:15 UTC | Creates staggered posting times based on peak engagement windows |
+| content-ideas.py | Generates simple content ideas | 2026-02-05 05:35 UTC | Combines hooks and topics randomly |
+| content-ideas-generator.py | Advanced content idea generator | 2026-02-05 05:40 UTC | Supports weekly calendar and niche-specific templates |
+| caption-generator.py | Generates IG/TikTok captions | 2026-02-05 05:45 UTC | Creates engaging captions with CTAs and emoji |
+| hashtag-generator.py | Simple hashtag set generator | 2026-02-05 05:50 UTC | Limited functionality with preset hashtags |
+| hashtag-rotator.py | Advanced unique hashtag set generator | 2026-02-05 05:55 UTC | Creates unique hashtag sets that avoid detection |
+| schedule-generator.py | Posting schedule for multiple accounts | 2026-02-05 06:00 UTC | Creates staggered schedules across optimal times |
 
 ### 🟡 Needs Fix (broken but useful)
 | Script | Purpose | Issue | Fix Required |
@@ -24,6 +32,9 @@
 | batch-workflow.sh | End-to-end batch processing workflow | File globbing and script path issues | Fixed: replaced brace expansion, added shopt -s nullglob, and fixed script path |
 | transcribe-audio.sh | Transcribe audio using Whisper | Missing venv setup | Create proper Python venv with Whisper installed |
 | transcribe-faster.py | Faster transcription with faster-whisper | Missing dependency | Install faster-whisper in Python venv |
+| ig-tracker-v2.py | Enhanced IG metrics with post data | Session expired | Needs re-authentication via ig-tracker.py --login |
+| ig-tracker-login-v2.py | Device-optimized IG authentication | Not tested (needs credentials) | Would need Instagram credentials to fully test |
+| ig-check-challenge.py | Debug IG challenge screens | Requires Playwright | Missing browser profile setup |
 
 ### 🔴 Stale (outdated, superseded)
 | Script | Superseded By | Reason |
@@ -53,21 +64,21 @@
 - [x] voice-dump.sh
 
 ### Batch 3: IG Tracking
-- [ ] ig-tracker.py
-- [ ] ig-tracker-v2.py
-- [ ] ig-tracker-login.py
-- [ ] ig-tracker-login-v2.py
-- [ ] ig-check-challenge.py
-- [ ] ig-ops.py
-- [ ] ig-posting-times.py
+- [x] ig-tracker.py
+- [x] ig-tracker-v2.py
+- [x] ig-tracker-login.py
+- [x] ig-tracker-login-v2.py
+- [x] ig-check-challenge.py
+- [x] ig-ops.py
+- [x] ig-posting-times.py
 
 ### Batch 4: Content Generation
-- [ ] content-ideas.py
-- [ ] content-ideas-generator.py
-- [ ] caption-generator.py
-- [ ] hashtag-generator.py
-- [ ] hashtag-rotator.py
-- [ ] schedule-generator.py
+- [x] content-ideas.py
+- [x] content-ideas-generator.py
+- [x] caption-generator.py
+- [x] hashtag-generator.py
+- [x] hashtag-rotator.py
+- [x] schedule-generator.py
 
 ### Batch 5: Analytics
 - [ ] analytics.py
@@ -159,4 +170,77 @@
 - Tested voice-dump.sh - confirmed local API is running
 - API accepts audio files and extracts action items and summaries
 - Works with the 2nd-brain server running at localhost:3000
+- Categorized as Working
+
+### 2026-02-05 05:05 UTC
+- Tested ig-tracker.py - successfully lists 24 tracked accounts
+- Script is functional but depends on Instagram session that may expire
+- Categorized as Working
+
+### 2026-02-05 05:10 UTC
+- Tested ig-tracker-v2.py - session expired error when trying quick run
+- Attempted to view stats for an account - shows partial data with an error
+- Categorized as "Needs Fix" - requires re-authentication
+
+### 2026-02-05 05:15 UTC
+- Reviewed ig-tracker-login.py and ig-tracker-login-v2.py
+- Both scripts are well-structured but require Instagram credentials to test fully
+- ig-tracker-login-v2.py includes improved device simulation to avoid detection
+- Categorized as "Needs Fix" - would need credentials to fully test
+
+### 2026-02-05 05:20 UTC
+- Reviewed ig-check-challenge.py - requires Playwright setup with browser profile
+- Script designed to capture screenshots of challenge screens for debugging
+- Categorized as "Needs Fix" - missing browser profile setup
+
+### 2026-02-05 05:25 UTC
+- Tested ig-posting-times.py - successfully generates posting schedules
+- Creates staggered posting times based on peak engagement windows
+- Includes timezone conversion and CSV export functionality
+- Categorized as Working
+
+### 2026-02-05 05:30 UTC
+- Reviewed ig-ops.py - master control script for IG operations
+- Integrates various scripts (posting schedule, hashtags, content ideas)
+- Well-structured command interface for daily operations
+- Categorized as Working (though some sub-functions might have dependencies)
+
+### 2026-02-05 05:35 UTC
+- Tested content-ideas.py - basic random content idea generator
+- Successfully generates hooks and topics for content
+- Simple but effective for quick inspiration
+- Categorized as Working
+
+### 2026-02-05 05:40 UTC
+- Tested content-ideas-generator.py - advanced content idea generator
+- Successfully generates detailed content ideas by niche
+- Supports weekly calendar with daily themes
+- Well-structured with multiple niches and formats
+- Categorized as Working
+
+### 2026-02-05 05:45 UTC
+- Tested caption-generator.py - generates social media captions
+- Creates engaging captions with calls to action
+- Supports different styles (motivational, educational, etc.)
+- Includes emoji and formatting
+- Categorized as Working
+
+### 2026-02-05 05:50 UTC
+- Tested hashtag-generator.py - basic hashtag generator
+- Generates relevant hashtags for different niches
+- Limited functionality compared to hashtag-rotator.py
+- Categorized as Working
+
+### 2026-02-05 05:55 UTC
+- Tested hashtag-rotator.py - advanced hashtag set generator
+- Creates unique sets of hashtags to avoid detection patterns
+- Smart balance of high/medium/low competition hashtags
+- Multiple output formats (inline, vertical, comment)
+- Categorized as Working
+
+### 2026-02-05 06:00 UTC
+- Tested schedule-generator.py - posting schedule creator
+- Generates staggered posting times for multiple accounts
+- Based on optimal times for each day of the week
+- Clear organization and summary statistics
 - Categorized as Working

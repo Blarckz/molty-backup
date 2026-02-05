@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "83c5b5a4-afb1-471a-8159-a337ab9c6951",
-    "updatedAt": 1770267600028,
+    "updatedAt": 1770271200027,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -13,7 +13,9 @@
       "label": "rope28",
       "provider": "heartbeat",
       "from": "rope28",
-      "to": "rope28"
+      "to": "rope28",
+      "surface": "telegram",
+      "chatType": "direct"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/83c5b5a4-afb1-471a-8159-a337ab9c6951.jsonl",
     "compactionCount": 0,
@@ -202,14 +204,14 @@
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
     "inputTokens": 0,
-    "outputTokens": 87,
-    "totalTokens": 74158,
+    "outputTokens": 94,
+    "totalTokens": 127506,
     "modelProvider": "anthropic",
     "model": "claude-3-7-sonnet-latest",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770265865823,
+      "generatedAt": 1770269465826,
       "sessionId": "83c5b5a4-afb1-471a-8159-a337ab9c6951",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
