@@ -253,7 +253,7 @@
       "name": "Reddit Sync",
       "enabled": true,
       "createdAtMs": 1770200411388,
-      "updatedAtMs": 1770294600001,
+      "updatedAtMs": 1770316200000,
       "schedule": {
         "kind": "cron",
         "expr": "30 */6 * * *",
@@ -266,10 +266,10 @@
         "text": "Run Reddit sync: cd ~/clawd/2nd-brain && node scripts/reddit-upvote-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g --n 300 && node scripts/reddit-karma-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g && node scripts/reddit-removal-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g"
       },
       "state": {
-        "nextRunAtMs": 1770316200000,
-        "lastRunAtMs": 1770294600001,
+        "nextRunAtMs": 1770337800000,
+        "lastRunAtMs": 1770316200000,
         "lastStatus": "ok",
-        "lastDurationMs": 10
+        "lastDurationMs": 14
       }
     },
     {
