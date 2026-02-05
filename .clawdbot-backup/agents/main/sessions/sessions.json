@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "9ea01b55-a534-42d7-9843-2372e1f0fe86",
-    "updatedAt": 1770310712259,
+    "updatedAt": 1770314400272,
     "systemSent": true,
     "skillsSnapshot": {
       "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
@@ -186,11 +186,11 @@
     },
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
     "lastChannel": "telegram",
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "lastAccountId": "default",
     "modelOverride": "claude-opus-4-5",
     "providerOverride": "anthropic",
@@ -200,15 +200,15 @@
     "contextTokens": 200000,
     "abortedLastRun": false,
     "inputTokens": 10,
-    "outputTokens": 99,
-    "totalTokens": 123338,
+    "outputTokens": 182,
+    "totalTokens": 142630,
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
+      "label": "rope28",
+      "provider": "heartbeat",
       "surface": "telegram",
       "chatType": "direct",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "from": "rope28",
+      "to": "rope28",
       "accountId": "default"
     },
     "chatType": "direct",
@@ -218,7 +218,7 @@
     "authProfileOverrideCompactionCount": 0,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770310525387,
+      "generatedAt": 1770312725060,
       "sessionId": "9ea01b55-a534-42d7-9843-2372e1f0fe86",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -230,9 +230,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 40279,
+        "chars": 39963,
         "projectContextChars": 27197,
-        "nonProjectContextChars": 13082
+        "nonProjectContextChars": 12766
       },
       "injectedWorkspaceFiles": [
         {
@@ -425,7 +425,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -510,7 +510,7 @@
         ]
       }
     },
-    "lastHeartbeatText": "Active conversation — waiting for Petar's reply on ventilation guy timing.\n\n**Status:**\n- Just captured Rudarska updates (VTR approved, lift nomination check, waste hauler info needed)\n- Tomorrow locked: Ljubešćica + Đurđ + morning reminders\n- Construction daily dump system ready (21:00 CET first ping tonight)\n\nNo other action needed. Standing by.",
-    "lastHeartbeatSentAt": 1770309124996
+    "lastHeartbeatText": "Twitter scout done. Saved to docs, sent top finds to Petar.",
+    "lastHeartbeatSentAt": 1770310850708
   }
 }
