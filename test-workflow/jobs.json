@@ -1,0 +1,9 @@
+[
+  {
+    "name": "test_video",
+    "source": "/home/petar/clawd/test-workflow/source//test_video.mp4",
+    "frames": "/home/petar/clawd/test-workflow//frames/test_video",
+    "status": "frames-extracted",
+    "created": "2026-02-05T04:04:22+00:00"
+  }
+]

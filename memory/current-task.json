@@ -1,17 +1,23 @@
 {
-  "task": "Construction ERP Improvements",
-  "started": "2026-02-04T08:45:00Z",
+  "task": "Scripts Audit",
+  "started": "2026-02-05T04:10:00Z",
   "attempts": [
-    {"time": "08:45", "approach": "Create task doc, planning improvements", "result": "worked"},
-    {"time": "09:00", "approach": "Create financial dashboard with charts", "result": "worked"},
-    {"time": "09:45", "approach": "Create troškovnik parser with multi-row support", "result": "worked"},
-    {"time": "10:30", "approach": "Create document management system", "result": "worked"},
-    {"time": "11:45", "approach": "Create mobile-optimized project detail view", "result": "worked"},
-    {"time": "12:30", "approach": "Update main ERP page with links to new features", "result": "worked"},
-    {"time": "14:00", "approach": "Create contractor performance tracking system", "result": "worked"},
-    {"time": "15:30", "approach": "Build field reporting system with photo documentation", "result": "worked"},
-    {"time": "16:15", "approach": "Create MS Project XML parser for timeline visualization", "result": "worked"}
+    {"time": "04:15", "approach": "Created test video file using ffmpeg", "result": "worked"},
+    {"time": "04:20", "approach": "Tested video-sanitizer.py", "result": "worked"},
+    {"time": "04:25", "approach": "Tested video-screenshot.py", "result": "worked"},
+    {"time": "04:30", "approach": "Tested batch-extract.sh - found syntax error", "result": "failed"},
+    {"time": "04:35", "approach": "Fixed batch-extract.sh with shopt -s nullglob", "result": "worked"},
+    {"time": "04:40", "approach": "Tested batch-sanitize.sh - found syntax error", "result": "failed"},
+    {"time": "04:45", "approach": "Fixed batch-sanitize.sh with shopt -s nullglob", "result": "worked"},
+    {"time": "04:50", "approach": "Tested process-video.sh", "result": "worked"},
+    {"time": "04:55", "approach": "Tested batch-workflow.sh - found syntax error & path issues", "result": "failed"},
+    {"time": "05:00", "approach": "Fixed batch-workflow.sh", "result": "worked"},
+    {"time": "05:05", "approach": "Tested workflow-status.sh", "result": "worked"},
+    {"time": "05:30", "approach": "Tested transcribe-audio.sh - missing venv", "result": "failed"},
+    {"time": "05:35", "approach": "Tested transcribe-faster.py - missing dependency", "result": "failed"},
+    {"time": "05:40", "approach": "Tested transcribe-groq.sh", "result": "worked"},
+    {"time": "05:45", "approach": "Tested voice-dump.sh - local API available", "result": "worked"}
   ],
-  "status": "done",
-  "notes": "All planned improvements completed: financial dashboard, troškovnik parser, document management, mobile optimization, contractor performance tracking, field reporting, and MS Project integration."
+  "status": "active",
+  "notes": "Completed testing Batch 2 (Transcription). Found 2 working scripts and 2 that need proper Python venv setup. Moving on to Batch 3 (IG Tracking)."
 }

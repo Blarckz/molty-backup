@@ -12,7 +12,8 @@ echo "Variations per video: $VARIATIONS"
 echo ""
 
 COUNT=0
-for video in "$VIDEOS_DIR/kling"/*.mp4 2>/dev/null; do
+shopt -s nullglob
+for video in "$VIDEOS_DIR/kling"/*.mp4; do
     [ -f "$video" ] || continue
     
     BASENAME=$(basename "$video" .mp4 | sed 's/_kling$//')

@@ -10,7 +10,8 @@ echo "Source: $VIDEOS_DIR/source/"
 echo ""
 
 COUNT=0
-for video in "$VIDEOS_DIR/source"/*.{mp4,mov,MP4,MOV} 2>/dev/null; do
+shopt -s nullglob
+for video in "$VIDEOS_DIR"/source/*.mp4 "$VIDEOS_DIR"/source/*.mov "$VIDEOS_DIR"/source/*.MP4 "$VIDEOS_DIR"/source/*.MOV; do
     [ -f "$video" ] || continue
     
     BASENAME=$(basename "$video" | sed 's/\.[^.]*$//')

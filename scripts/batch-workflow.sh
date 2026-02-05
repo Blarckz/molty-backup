@@ -23,7 +23,8 @@ echo ""
 # Step 1: Extract screenshots from all videos
 echo "=== Step 1: Extracting screenshots ==="
 PROCESSED=0
-for video in "$SOURCE_DIR"/*.{mp4,mov,webm} 2>/dev/null; do
+shopt -s nullglob
+for video in "$SOURCE_DIR"/*.mp4 "$SOURCE_DIR"/*.mov "$SOURCE_DIR"/*.webm; do
     [ -f "$video" ] || continue
     
     name=$(basename "${video%.*}")
@@ -35,7 +36,8 @@ for video in "$SOURCE_DIR"/*.{mp4,mov,webm} 2>/dev/null; do
     fi
     
     echo "  Processing: $name"
-    python scripts/video-screenshot.py "$video" "$frame_dir" --count 8 2>/dev/null
+    SCRIPTS_DIR="$(dirname "$0")"
+    python3 "$SCRIPTS_DIR/video-screenshot.py" "$video" "$frame_dir/" --count 8
     PROCESSED=$((PROCESSED + 1))
 done
 echo "  Extracted frames from $PROCESSED videos"
@@ -58,7 +60,8 @@ echo "=== Creating job manifest ==="
 MANIFEST="$OUTPUT_DIR/jobs.json"
 echo "[" > "$MANIFEST"
 FIRST=true
-for video in "$SOURCE_DIR"/*.{mp4,mov,webm} 2>/dev/null; do
+shopt -s nullglob
+for video in "$SOURCE_DIR"/*.mp4 "$SOURCE_DIR"/*.mov "$SOURCE_DIR"/*.webm; do
     [ -f "$video" ] || continue
     
     name=$(basename "${video%.*}")

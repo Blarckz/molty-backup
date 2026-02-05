@@ -10,9 +10,11 @@ if [ -z "$AUDIO_FILE" ] || [ ! -f "$AUDIO_FILE" ]; then
     exit 1
 fi
 
-# Activate venv and run whisper
-cd ~/clawd
-source .venv/bin/activate
+# Check if pip has whisper, if not try to install it
+if ! pip list | grep -q "openai-whisper"; then
+  echo "Installing whisper..."
+  pip install --user openai-whisper
+fi
 
 # Run whisper, output to stdout
 python -c "
