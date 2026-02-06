@@ -81,11 +81,11 @@ export default function KarmaChart({
   // Prepare dataset for each username
   const datasets = usernames.map((username, index) => {
     const colors = [
-      '#3FB950', // green
-      '#F85149', // red
-      '#58A6FF', // blue
-      '#D2A8FF', // purple
-      '#F0883E', // orange
+      '#22c55e', // green
+      '#ef4444', // red
+      '#8b5cf6', // purple
+      '#a78bfa', // light purple
+      '#f59e0b', // orange
     ];
     
     // Data points for this username
@@ -110,14 +110,14 @@ export default function KarmaChart({
       legend: {
         position: 'top',
         labels: {
-          color: '#8b949e',
+          color: '#6b7280',
           usePointStyle: true,
         },
       },
       title: {
         display: true,
         text: title,
-        color: '#c9d1d9',
+        color: '#e5e7eb',
         font: {
           size: 16,
         },
@@ -125,11 +125,12 @@ export default function KarmaChart({
       tooltip: {
         mode: 'index',
         intersect: false,
-        backgroundColor: '#161b22',
-        borderColor: '#30363d',
+        backgroundColor: 'rgba(12,9,24,0.9)',
+        borderColor: 'rgba(42,42,78,0.6)',
         borderWidth: 1,
-        titleColor: '#c9d1d9',
-        bodyColor: '#8b949e',
+        titleColor: '#e5e7eb',
+        bodyColor: '#6b7280',
+        cornerRadius: 12,
         callbacks: {
           label: function(context) {
             const label = context.dataset.label || '';
@@ -143,24 +144,24 @@ export default function KarmaChart({
       y: {
         beginAtZero: true,
         grid: {
-          color: '#21262d',
+          color: 'rgba(42,42,78,0.25)',
         },
         border: {
-          color: '#30363d',
+          color: 'rgba(42,42,78,0.4)',
         },
         ticks: {
-          color: '#8b949e',
+          color: '#6b7280',
         },
       },
       x: {
         grid: {
-          color: '#21262d',
+          color: 'rgba(42,42,78,0.25)',
         },
         border: {
-          color: '#30363d',
+          color: 'rgba(42,42,78,0.4)',
         },
         ticks: {
-          color: '#8b949e',
+          color: '#6b7280',
           maxRotation: 45,
           minRotation: 45,
         },
@@ -179,7 +180,7 @@ export default function KarmaChart({
           options={options}
         />
       ) : (
-        <div className="flex items-center justify-center h-full text-[#8b949e]">
+        <div className="flex items-center justify-center h-full text-gray-500">
           No data available for selected timeframe
         </div>
       )}

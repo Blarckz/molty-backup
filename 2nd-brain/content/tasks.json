@@ -74,6 +74,20 @@
       "title": "Done",
       "items": [
         {
+          "id": "t45",
+          "title": "Dashboard Redesign (ProjectFlow)",
+          "notes": "Full redesign: Dashboard, Tasks, Calendar, IG Tracker, Reddit, Construction. Dark space theme, glassmorphism, 7 UI components.",
+          "assignee": "Molty",
+          "completedAt": "2026-02-06"
+        },
+        {
+          "id": "t46",
+          "title": "Opus 4.6 Upgrade",
+          "notes": "Added to model catalog, config patched, cold restart. Now default model.",
+          "assignee": "Molty",
+          "completedAt": "2026-02-06"
+        },
+        {
           "id": "t44",
           "title": "IG Tracker Stats Fix",
           "notes": "Fixed UI showing followers as views. API now returns views_24h + followers_growth separately. fastest_growing sorts by views.",

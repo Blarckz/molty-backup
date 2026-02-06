@@ -3,15 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Activity, FileText, Users, Brain, ListTodo, Zap, Building2, Menu, X, Video, BarChart3, Sparkles, MessageSquare } from 'lucide-react';
+import { Activity, FileText, Users, Brain, ListTodo, Zap, Building2, Menu, X, BarChart3, MessageSquare } from 'lucide-react';
 
 const items = [
   { href: '/dashboard', label: 'Mission Control', icon: Zap },
   { href: '/construction', label: 'Construction', icon: Building2 },
   { href: '/reddit', label: 'Reddit', icon: MessageSquare },
   { href: '/ig-tracker', label: 'IG Tracker', icon: BarChart3 },
-  { href: '/higgsfield', label: 'Higgsfield', icon: Sparkles },
-  { href: '/video-pipeline', label: 'Video', icon: Video },
   { href: '/tasks', label: 'Tasks', icon: ListTodo },
 ];
 

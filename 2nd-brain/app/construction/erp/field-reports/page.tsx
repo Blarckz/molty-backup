@@ -26,6 +26,7 @@ import {
   Trash2,
   Edit2
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -260,12 +261,12 @@ export default function FieldReportsPage() {
   const weatherIcon = (condition: FieldReport['weather']) => {
     switch (condition) {
       case 'sunny': return <Sun size={18} className="text-yellow-400" />;
-      case 'cloudy': return <Cloud size={18} className="text-[#8b949e]" />;
-      case 'rainy': return <CloudRain size={18} className="text-[#58a6ff]" />;
-      case 'drizzle': return <CloudDrizzle size={18} className="text-[#58a6ff]" />;
+      case 'cloudy': return <Cloud size={18} className="text-[var(--text-secondary)]" />;
+      case 'rainy': return <CloudRain size={18} className="text-blue-400" />;
+      case 'drizzle': return <CloudDrizzle size={18} className="text-blue-400" />;
       case 'storm': return <CloudLightning size={18} className="text-yellow-400" />;
-      case 'snow': return <CloudSnow size={18} className="text-[#c9d1d9]" />;
-      default: return <Cloud size={18} className="text-[#8b949e]" />;
+      case 'snow': return <CloudSnow size={18} className="text-[var(--text-secondary)]" />;
+      default: return <Cloud size={18} className="text-[var(--text-secondary)]" />;
     }
   };
   
@@ -283,29 +284,25 @@ export default function FieldReportsPage() {
   
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Field Reports" subtitle="Daily site progress and documentation">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
   
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Field Reports" subtitle="Daily site progress and documentation">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white">Field Reports</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Daily site progress and documentation</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Daily site progress and documentation</p>
           </div>
           
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm"
           >
             <Camera size={16} />
             New Report
@@ -313,12 +310,12 @@ export default function FieldReportsPage() {
         </div>
         
         {/* Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="relative">
-              <div className="flex items-center gap-1 px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-sm text-[#c9d1d9]">
+              <div className="flex items-center gap-1 px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-sm text-[var(--text-secondary)]">
                 <select 
-                  className="bg-transparent border-none text-[#c9d1d9] focus:outline-none appearance-none pr-8"
+                  className="bg-transparent border-none text-[var(--text-secondary)] focus:outline-none appearance-none pr-8"
                   value={selectedProject}
                   onChange={(e) => setSelectedProject(e.target.value)}
                 >
@@ -327,11 +324,11 @@ export default function FieldReportsPage() {
                     <option key={project.id} value={project.id}>{project.shortCode} - {project.name}</option>
                   ))}
                 </select>
-                <ChevronDown size={16} className="text-[#8b949e]" />
+                <ChevronDown size={16} className="text-[var(--text-secondary)]" />
               </div>
             </div>
             
-            <div className="text-sm text-[#8b949e]">
+            <div className="text-sm text-[var(--text-secondary)]">
               {filteredReports.length} report{filteredReports.length !== 1 ? 's' : ''}
             </div>
           </div>
@@ -346,16 +343,16 @@ export default function FieldReportsPage() {
               return (
                 <div 
                   key={report.id} 
-                  className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden cursor-pointer hover:border-[#30363d] transition-colors"
+                  className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden cursor-pointer hover:border-[#2a2a4e]/60 transition-colors"
                   onClick={() => setShowReportDetails(report.id)}
                 >
                   <div className="p-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <Calendar size={14} className="text-[#8b949e]" />
+                          <Calendar size={14} className="text-[var(--text-secondary)]" />
                           <span className="text-sm text-white">{formatDate(report.date)}</span>
-                          <span className="text-xs px-2 py-0.5 rounded bg-[#21262d] text-[#8b949e]">
+                          <span className="text-xs px-2 py-0.5 rounded bg-white/[0.05] text-[var(--text-secondary)]">
                             {project?.shortCode}
                           </span>
                         </div>
@@ -369,27 +366,27 @@ export default function FieldReportsPage() {
                           report.status === 'approved' ? 'bg-green-500/20 text-green-400' :
                           report.status === 'rejected' ? 'bg-red-500/20 text-red-400' :
                           report.status === 'submitted' ? 'bg-blue-500/20 text-blue-400' :
-                          'bg-[#21262d] text-[#8b949e]'
+                          'bg-white/[0.05] text-[var(--text-secondary)]'
                         }`}>
                           {report.status.charAt(0).toUpperCase() + report.status.slice(1)}
                         </div>
                       </div>
                     </div>
                     
-                    <div className="flex items-center gap-2 mb-3 text-sm text-[#8b949e]">
+                    <div className="flex items-center gap-2 mb-3 text-sm text-[var(--text-secondary)]">
                       {weatherIcon(report.weather)}
                       <span>{getWeatherText(report.weather)}{report.temperature && `, ${report.temperature}°C`}</span>
                       
                       {report.location && (
                         <>
                           <span className="mx-2">•</span>
-                          <MapPin size={14} className="text-[#8b949e]" />
+                          <MapPin size={14} className="text-[var(--text-secondary)]" />
                           <span>{report.location.address || 'Site location'}</span>
                         </>
                       )}
                     </div>
                     
-                    <p className="text-sm text-[#c9d1d9] mb-4 line-clamp-2">
+                    <p className="text-sm text-[var(--text-secondary)] mb-4 line-clamp-2">
                       {report.progress}
                     </p>
                     
@@ -399,7 +396,7 @@ export default function FieldReportsPage() {
                         {report.photos.map(photo => (
                           <div 
                             key={photo.id} 
-                            className="relative flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border border-[#30363d]"
+                            className="relative flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border border-[#2a2a4e]/60"
                             onClick={(e) => {
                               e.stopPropagation();
                               setPhotoModalUrl(photo.url);
@@ -417,7 +414,7 @@ export default function FieldReportsPage() {
                             }`}></div>
                           </div>
                         ))}
-                        <div className="text-xs text-[#8b949e]">
+                        <div className="text-xs text-[var(--text-secondary)]">
                           {report.photos.length} photo{report.photos.length !== 1 ? 's' : ''}
                         </div>
                       </div>
@@ -427,7 +424,7 @@ export default function FieldReportsPage() {
                     {report.issues && report.issues.length > 0 && (
                       <div className="flex items-start gap-2 mt-2">
                         <AlertTriangle size={16} className="text-yellow-400 mt-0.5" />
-                        <div className="text-xs text-[#8b949e]">
+                        <div className="text-xs text-[var(--text-secondary)]">
                           {report.issues.length} issue{report.issues.length !== 1 ? 's' : ''} reported
                         </div>
                       </div>
@@ -435,7 +432,7 @@ export default function FieldReportsPage() {
                     
                     {/* Personnel Info */}
                     {report.personnel && report.personnel.length > 0 && (
-                      <div className="flex items-center gap-2 mt-2 text-xs text-[#8b949e]">
+                      <div className="flex items-center gap-2 mt-2 text-xs text-[var(--text-secondary)]">
                         <span>Personnel:</span>
                         <span>
                           {report.personnel.reduce((sum, p) => sum + p.count, 0)} workers
@@ -448,13 +445,13 @@ export default function FieldReportsPage() {
             })}
           </div>
         ) : (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-            <Camera size={32} className="mx-auto mb-3 text-[#8b949e]" />
-            <p className="text-[#c9d1d9] mb-2">No field reports yet</p>
-            <p className="text-sm text-[#8b949e] mb-4">Create your first site report to document progress</p>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+            <Camera size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
+            <p className="text-[var(--text-secondary)] mb-2">No field reports yet</p>
+            <p className="text-sm text-[var(--text-secondary)] mb-4">Create your first site report to document progress</p>
             <button 
               onClick={() => setShowCreateModal(true)}
-              className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm inline-flex items-center gap-2"
+              className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm inline-flex items-center gap-2"
             >
               <Camera size={16} />
               New Report
@@ -487,11 +484,11 @@ export default function FieldReportsPage() {
         {/* Report Details Modal */}
         {selectedReport && (
           <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4">
-            <div className="bg-[#161b22] border border-[#30363d] rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-              <div className="sticky top-0 z-10 bg-[#161b22] border-b border-[#21262d] p-4 flex justify-between items-center">
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/60 rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="sticky top-0 z-10 bg-white/[0.03] border-b border-[#2a2a4e]/45 p-4 flex justify-between items-center">
                 <h2 className="text-lg font-medium text-white">Report Details</h2>
                 <button 
-                  className="text-[#8b949e] hover:text-white"
+                  className="text-[var(--text-secondary)] hover:text-white"
                   onClick={() => setShowReportDetails(null)}
                 >
                   <X size={20} />
@@ -503,13 +500,13 @@ export default function FieldReportsPage() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <Calendar size={16} className="text-[#8b949e]" />
+                      <Calendar size={16} className="text-[var(--text-secondary)]" />
                       <span className="text-sm text-white">{formatDate(selectedReport.date)}</span>
                       <span className={`px-2 py-0.5 rounded text-xs ${
                         selectedReport.status === 'approved' ? 'bg-green-500/20 text-green-400' :
                         selectedReport.status === 'rejected' ? 'bg-red-500/20 text-red-400' :
                         selectedReport.status === 'submitted' ? 'bg-blue-500/20 text-blue-400' :
-                        'bg-[#21262d] text-[#8b949e]'
+                        'bg-white/[0.05] text-[var(--text-secondary)]'
                       }`}>
                         {selectedReport.status.charAt(0).toUpperCase() + selectedReport.status.slice(1)}
                       </span>
@@ -519,18 +516,18 @@ export default function FieldReportsPage() {
                     </h3>
                   </div>
                   
-                  <div className="text-xs text-[#8b949e]">
+                  <div className="text-xs text-[var(--text-secondary)]">
                     Created by {selectedReport.createdBy} • {new Date(selectedReport.createdAt).toLocaleString('hr-HR')}
                   </div>
                 </div>
                 
                 {/* Weather & Location */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                  <div className="bg-[#0d1117] border border-[#21262d] rounded-lg p-3">
-                    <div className="text-xs text-[#8b949e] mb-2">Weather Conditions</div>
+                  <div className="bg-transparent border border-[#2a2a4e]/45 rounded-lg p-3">
+                    <div className="text-xs text-[var(--text-secondary)] mb-2">Weather Conditions</div>
                     <div className="flex items-center gap-3">
                       {weatherIcon(selectedReport.weather)}
-                      <span className="text-[#c9d1d9]">
+                      <span className="text-[var(--text-secondary)]">
                         {getWeatherText(selectedReport.weather)}
                         {selectedReport.temperature && `, ${selectedReport.temperature}°C`}
                       </span>
@@ -538,11 +535,11 @@ export default function FieldReportsPage() {
                   </div>
                   
                   {selectedReport.location && (
-                    <div className="bg-[#0d1117] border border-[#21262d] rounded-lg p-3">
-                      <div className="text-xs text-[#8b949e] mb-2">Location</div>
+                    <div className="bg-transparent border border-[#2a2a4e]/45 rounded-lg p-3">
+                      <div className="text-xs text-[var(--text-secondary)] mb-2">Location</div>
                       <div className="flex items-center gap-3">
-                        <MapPin size={18} className="text-[#8b949e]" />
-                        <span className="text-[#c9d1d9]">
+                        <MapPin size={18} className="text-[var(--text-secondary)]" />
+                        <span className="text-[var(--text-secondary)]">
                           {selectedReport.location.address || 'Construction site'}
                         </span>
                       </div>
@@ -553,7 +550,7 @@ export default function FieldReportsPage() {
                 {/* Progress Section */}
                 <div className="mb-6">
                   <h4 className="text-sm font-medium text-white mb-2">Progress Update</h4>
-                  <div className="bg-[#0d1117] border border-[#21262d] rounded-lg p-4 text-[#c9d1d9]">
+                  <div className="bg-transparent border border-[#2a2a4e]/45 rounded-lg p-4 text-[var(--text-secondary)]">
                     {selectedReport.progress}
                   </div>
                 </div>
@@ -564,10 +561,10 @@ export default function FieldReportsPage() {
                     <h4 className="text-sm font-medium text-white mb-2">Issues Reported</h4>
                     <div className="space-y-2">
                       {selectedReport.issues.map((issue, index) => (
-                        <div key={index} className="bg-[#0d1117] border border-[#21262d] rounded-lg p-3">
+                        <div key={index} className="bg-transparent border border-[#2a2a4e]/45 rounded-lg p-3">
                           <div className="flex items-start gap-2">
                             <AlertTriangle size={16} className="text-yellow-400 mt-1 flex-shrink-0" />
-                            <span className="text-[#c9d1d9]">{issue}</span>
+                            <span className="text-[var(--text-secondary)]">{issue}</span>
                           </div>
                         </div>
                       ))}
@@ -579,24 +576,24 @@ export default function FieldReportsPage() {
                 {selectedReport.personnel && selectedReport.personnel.length > 0 && (
                   <div className="mb-6">
                     <h4 className="text-sm font-medium text-white mb-2">Personnel on Site</h4>
-                    <div className="bg-[#0d1117] border border-[#21262d] rounded-lg">
+                    <div className="bg-transparent border border-[#2a2a4e]/45 rounded-lg">
                       <table className="w-full min-w-full">
-                        <thead className="border-b border-[#21262d]">
+                        <thead className="border-b border-[#2a2a4e]/45">
                           <tr>
-                            <th className="px-4 py-2 text-left text-xs text-[#8b949e]">Type</th>
-                            <th className="px-4 py-2 text-right text-xs text-[#8b949e]">Count</th>
+                            <th className="px-4 py-2 text-left text-xs text-[var(--text-secondary)]">Type</th>
+                            <th className="px-4 py-2 text-right text-xs text-[var(--text-secondary)]">Count</th>
                           </tr>
                         </thead>
                         <tbody>
                           {selectedReport.personnel.map((personnel, index) => (
-                            <tr key={index} className="border-b border-[#21262d] last:border-0">
-                              <td className="px-4 py-2 text-[#c9d1d9]">{personnel.type}</td>
-                              <td className="px-4 py-2 text-right text-[#c9d1d9]">{personnel.count}</td>
+                            <tr key={index} className="border-b border-[#2a2a4e]/45 last:border-0">
+                              <td className="px-4 py-2 text-[var(--text-secondary)]">{personnel.type}</td>
+                              <td className="px-4 py-2 text-right text-[var(--text-secondary)]">{personnel.count}</td>
                             </tr>
                           ))}
-                          <tr className="bg-[#21262d]/30">
-                            <td className="px-4 py-2 text-[#c9d1d9] font-medium">Total</td>
-                            <td className="px-4 py-2 text-right text-[#c9d1d9] font-medium">
+                          <tr className="bg-white/[0.05]/30">
+                            <td className="px-4 py-2 text-[var(--text-secondary)] font-medium">Total</td>
+                            <td className="px-4 py-2 text-right text-[var(--text-secondary)] font-medium">
                               {selectedReport.personnel.reduce((sum, p) => sum + p.count, 0)}
                             </td>
                           </tr>
@@ -614,7 +611,7 @@ export default function FieldReportsPage() {
                       {selectedReport.photos.map(photo => (
                         <div 
                           key={photo.id} 
-                          className="bg-[#0d1117] border border-[#21262d] rounded-lg overflow-hidden cursor-pointer"
+                          className="bg-transparent border border-[#2a2a4e]/45 rounded-lg overflow-hidden cursor-pointer"
                           onClick={() => setPhotoModalUrl(photo.url)}
                         >
                           <div className="relative h-48">
@@ -632,11 +629,11 @@ export default function FieldReportsPage() {
                             </div>
                           </div>
                           {photo.caption && (
-                            <div className="p-3 text-sm text-[#c9d1d9]">
+                            <div className="p-3 text-sm text-[var(--text-secondary)]">
                               {photo.caption}
                             </div>
                           )}
-                          <div className="px-3 pb-3 text-xs text-[#8b949e]">
+                          <div className="px-3 pb-3 text-xs text-[var(--text-secondary)]">
                             {new Date(photo.timestamp).toLocaleString('hr-HR', { 
                               hour: '2-digit', 
                               minute: '2-digit' 
@@ -649,10 +646,10 @@ export default function FieldReportsPage() {
                 )}
                 
                 {/* Actions */}
-                <div className="flex flex-wrap gap-3 pt-4 border-t border-[#21262d]">
+                <div className="flex flex-wrap gap-3 pt-4 border-t border-[#2a2a4e]/45">
                   {selectedReport.status === 'submitted' && (
                     <>
-                      <button className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm flex items-center gap-2">
+                      <button className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm flex items-center gap-2">
                         <CheckCircle size={16} />
                         Approve Report
                       </button>
@@ -663,18 +660,18 @@ export default function FieldReportsPage() {
                     </>
                   )}
                   
-                  <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                  <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                     <Download size={16} />
                     Download PDF
                   </button>
                   
-                  <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                  <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                     <Send size={16} />
                     Share
                   </button>
                   
                   <div className="relative ml-auto">
-                    <button className="px-3 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm">
+                    <button className="px-3 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm">
                       <MoreHorizontal size={16} />
                     </button>
                   </div>
@@ -687,11 +684,11 @@ export default function FieldReportsPage() {
         {/* Create Report Modal */}
         {showCreateModal && (
           <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4">
-            <div className="bg-[#161b22] border border-[#30363d] rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-              <div className="sticky top-0 z-10 bg-[#161b22] border-b border-[#21262d] p-4 flex justify-between items-center">
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/60 rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="sticky top-0 z-10 bg-white/[0.03] border-b border-[#2a2a4e]/45 p-4 flex justify-between items-center">
                 <h2 className="text-lg font-medium text-white">New Field Report</h2>
                 <button 
-                  className="text-[#8b949e] hover:text-white"
+                  className="text-[var(--text-secondary)] hover:text-white"
                   onClick={() => setShowCreateModal(false)}
                 >
                   <X size={20} />
@@ -703,9 +700,9 @@ export default function FieldReportsPage() {
                   {/* Project & Date */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-sm text-[#8b949e] mb-1">Project *</label>
+                      <label className="block text-sm text-[var(--text-secondary)] mb-1">Project *</label>
                       <select 
-                        className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9]"
+                        className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)]"
                         required
                       >
                         <option value="">Select a project</option>
@@ -716,10 +713,10 @@ export default function FieldReportsPage() {
                     </div>
                     
                     <div>
-                      <label className="block text-sm text-[#8b949e] mb-1">Date *</label>
+                      <label className="block text-sm text-[var(--text-secondary)] mb-1">Date *</label>
                       <input 
                         type="date" 
-                        className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9]"
+                        className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)]"
                         defaultValue={new Date().toISOString().split('T')[0]}
                         required
                       />
@@ -729,8 +726,8 @@ export default function FieldReportsPage() {
                   {/* Weather Conditions */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-sm text-[#8b949e] mb-1">Weather</label>
-                      <select className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9]">
+                      <label className="block text-sm text-[var(--text-secondary)] mb-1">Weather</label>
+                      <select className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)]">
                         <option value="sunny">Sunny</option>
                         <option value="cloudy">Cloudy</option>
                         <option value="rainy">Rainy</option>
@@ -741,10 +738,10 @@ export default function FieldReportsPage() {
                     </div>
                     
                     <div>
-                      <label className="block text-sm text-[#8b949e] mb-1">Temperature (°C)</label>
+                      <label className="block text-sm text-[var(--text-secondary)] mb-1">Temperature (°C)</label>
                       <input 
                         type="number" 
-                        className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9]"
+                        className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)]"
                         placeholder="e.g. 18"
                       />
                     </div>
@@ -752,9 +749,9 @@ export default function FieldReportsPage() {
                   
                   {/* Progress Update */}
                   <div className="mb-4">
-                    <label className="block text-sm text-[#8b949e] mb-1">Progress Update *</label>
+                    <label className="block text-sm text-[var(--text-secondary)] mb-1">Progress Update *</label>
                     <textarea 
-                      className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] h-24"
+                      className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] h-24"
                       placeholder="Describe today's progress..."
                       required
                     />
@@ -763,10 +760,10 @@ export default function FieldReportsPage() {
                   {/* Issues */}
                   <div className="mb-4">
                     <div className="flex justify-between items-center mb-1">
-                      <label className="block text-sm text-[#8b949e]">Issues Encountered</label>
+                      <label className="block text-sm text-[var(--text-secondary)]">Issues Encountered</label>
                       <button 
                         type="button"
-                        className="text-xs text-[#58a6ff] flex items-center gap-1"
+                        className="text-xs text-blue-400 flex items-center gap-1"
                       >
                         <PlusCircle size={12} />
                         Add Issue
@@ -774,7 +771,7 @@ export default function FieldReportsPage() {
                     </div>
                     <input 
                       type="text" 
-                      className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] mb-2"
+                      className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] mb-2"
                       placeholder="Describe an issue..."
                     />
                   </div>
@@ -782,10 +779,10 @@ export default function FieldReportsPage() {
                   {/* Personnel */}
                   <div className="mb-4">
                     <div className="flex justify-between items-center mb-1">
-                      <label className="block text-sm text-[#8b949e]">Personnel on Site</label>
+                      <label className="block text-sm text-[var(--text-secondary)]">Personnel on Site</label>
                       <button 
                         type="button"
-                        className="text-xs text-[#58a6ff] flex items-center gap-1"
+                        className="text-xs text-blue-400 flex items-center gap-1"
                       >
                         <PlusCircle size={12} />
                         Add Category
@@ -796,14 +793,14 @@ export default function FieldReportsPage() {
                       <div>
                         <input 
                           type="text" 
-                          className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9]"
+                          className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)]"
                           placeholder="Worker type..."
                         />
                       </div>
                       <div className="col-span-2">
                         <input 
                           type="number" 
-                          className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9]"
+                          className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)]"
                           placeholder="Number of workers"
                         />
                       </div>
@@ -812,14 +809,14 @@ export default function FieldReportsPage() {
                   
                   {/* Photos */}
                   <div className="mb-4">
-                    <label className="block text-sm text-[#8b949e] mb-1">Upload Photos</label>
-                    <div className="border-2 border-dashed border-[#30363d] rounded-lg p-6 text-center">
-                      <Camera size={32} className="mx-auto mb-3 text-[#8b949e]" />
-                      <p className="text-[#c9d1d9] mb-2">Drag and drop photos here</p>
-                      <p className="text-xs text-[#8b949e] mb-4">or</p>
+                    <label className="block text-sm text-[var(--text-secondary)] mb-1">Upload Photos</label>
+                    <div className="border-2 border-dashed border-[#2a2a4e]/60 rounded-lg p-6 text-center">
+                      <Camera size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
+                      <p className="text-[var(--text-secondary)] mb-2">Drag and drop photos here</p>
+                      <p className="text-xs text-[var(--text-secondary)] mb-4">or</p>
                       <button 
                         type="button"
-                        className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm"
+                        className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm"
                       >
                         Browse Files
                       </button>
@@ -827,10 +824,10 @@ export default function FieldReportsPage() {
                   </div>
                   
                   {/* Submit Buttons */}
-                  <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-[#21262d]">
+                  <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-[#2a2a4e]/45">
                     <button 
                       type="button"
-                      className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm"
+                      className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm"
                       onClick={() => setShowCreateModal(false)}
                     >
                       Cancel
@@ -838,14 +835,14 @@ export default function FieldReportsPage() {
                     
                     <button 
                       type="button"
-                      className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm"
+                      className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm"
                     >
                       Save as Draft
                     </button>
                     
                     <button 
                       type="button"
-                      className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm"
+                      className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm"
                     >
                       Submit Report
                     </button>
@@ -860,12 +857,11 @@ export default function FieldReportsPage() {
         <div className="fixed bottom-6 right-6 md:hidden">
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center justify-center h-14 w-14 bg-[#238636] hover:bg-[#2ea043] text-white rounded-full shadow-lg"
+            className="flex items-center justify-center h-14 w-14 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-full shadow-lg"
           >
             <Camera size={24} />
           </button>
         </div>
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

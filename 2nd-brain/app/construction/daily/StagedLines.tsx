@@ -64,16 +64,16 @@ export function StagedLines({ site, rows, lines, onRemove, onSave, saving, lastM
   }, [lines, site, rows]);
 
   return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4">
+    <div className="glass-card p-4">
       <div className="flex items-center justify-between mb-3">
-        <div className="text-sm font-semibold text-[#e6edf3]">Today's lines ({lines.length})</div>
+        <div className="text-sm font-semibold text-white">Today&apos;s lines ({lines.length})</div>
         <button
           disabled={saving || lines.length === 0}
           onClick={onSave}
-          className={`px-4 py-2 rounded-lg text-sm font-medium ${
+          className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
             saving || lines.length === 0
-              ? 'bg-[#30363d] text-[#8b949e]'
-              : 'bg-[#3fb950] text-white hover:bg-[#2ea043]'
+              ? 'bg-white/[0.05] text-gray-500 cursor-not-allowed'
+              : 'bg-green-500 text-white hover:bg-green-600'
           }`}
         >
           {saving ? 'Saving…' : 'Save all lines'}
@@ -85,10 +85,10 @@ export function StagedLines({ site, rows, lines, onRemove, onSave, saving, lastM
           const m = lineMoney(l);
           const profitGood = m.bruto >= 0;
           return (
-            <div key={l.id} className="rounded-lg bg-[#0d1117] border border-[#21262d] p-3 flex items-center justify-between gap-4">
+            <div key={l.id} className="rounded-xl bg-white/[0.03] border border-[#2a2a4e]/60 p-3 flex items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
-                <div className="text-sm text-[#e6edf3] truncate">{l.category} • {l.item}</div>
-                <div className="mt-1 text-xs text-[#6e7681] font-mono">
+                <div className="text-sm text-white truncate">{l.category} • {l.item}</div>
+                <div className="mt-1 text-xs text-gray-500 font-mono">
                   qty:{l.qty} • {l.hoursMode === 'totalHours' ? `totalHours:${l.totalHours}` : `people:${l.people} • hours:${l.hours}`}
                   {l.note ? ` • note:${l.note}` : ''}
                 </div>
@@ -101,14 +101,14 @@ export function StagedLines({ site, rows, lines, onRemove, onSave, saving, lastM
               </div>
               <button
                 onClick={() => onRemove(l.id)}
-                className="text-xs px-2 py-1 rounded-md border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3]"
+                className="text-xs px-2 py-1 rounded-lg border border-[#2a2a4e]/60 text-gray-400 hover:text-white hover:border-red-500/40 transition-all"
               >
                 Remove
               </button>
             </div>
           );
         })}
-        {lines.length === 0 && <div className="text-sm text-[#6e7681]">No lines yet. Add the first one above.</div>}
+        {lines.length === 0 && <div className="text-sm text-gray-500">No lines yet. Add the first one above.</div>}
       </div>
 
       <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -118,26 +118,26 @@ export function StagedLines({ site, rows, lines, onRemove, onSave, saving, lastM
         <Stat label="Total profit" value={totals.profit} accent={totals.profit >= 0 ? 'good' : 'bad'} />
       </div>
 
-      {lastMessage && <div className="mt-3 text-sm text-[#8b949e]">{lastMessage}</div>}
+      {lastMessage && <div className="mt-3 text-sm text-gray-400">{lastMessage}</div>}
     </div>
   );
 }
 
 function Stat({ label, value, accent }: { label: string; value: number; accent?: 'good' | 'bad' }) {
-  const color = accent === 'good' ? 'text-[#3fb950]' : accent === 'bad' ? 'text-[#f85149]' : 'text-[#e6edf3]';
+  const color = accent === 'good' ? 'text-green-400' : accent === 'bad' ? 'text-red-400' : 'text-white';
   return (
-    <div className="rounded-lg bg-[#0d1117] border border-[#21262d] p-3">
-      <div className="text-xs uppercase tracking-wider text-[#6e7681]">{label}</div>
+    <div className="rounded-xl bg-white/[0.03] border border-[#2a2a4e]/60 p-3">
+      <div className="text-xs uppercase tracking-wider text-gray-500">{label}</div>
       <div className={`mt-1 text-lg font-semibold ${color}`}>{money(value)}</div>
     </div>
   );
 }
 
 function Mini({ label, value, tone }: { label: string; value: number; tone: 'good' | 'bad' | 'neutral' }) {
-  const color = tone === 'good' ? 'text-[#3fb950]' : tone === 'bad' ? 'text-[#f85149]' : 'text-[#8b949e]';
+  const color = tone === 'good' ? 'text-green-400' : tone === 'bad' ? 'text-red-400' : 'text-gray-400';
   return (
-    <div className="rounded-md bg-[#0d1117] border border-[#21262d] p-2">
-      <div className="text-[10px] uppercase tracking-wider text-[#6e7681]">{label}</div>
+    <div className="rounded-lg bg-white/[0.03] border border-[#2a2a4e]/40 p-2">
+      <div className="text-[10px] uppercase tracking-wider text-gray-500">{label}</div>
       <div className={`text-xs font-mono ${color}`}>{money(value)}</div>
     </div>
   );

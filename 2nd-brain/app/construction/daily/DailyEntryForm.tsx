@@ -116,70 +116,70 @@ export function DailyEntryForm({ site, rows, onAddLine }: Props) {
   };
 
   return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4">
-      <div className="text-sm font-semibold text-[#e6edf3] mb-3">Add line</div>
+    <div className="glass-card p-4">
+      <div className="text-sm font-semibold text-white mb-3">Add line</div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs mb-1 text-[#6e7681]">Category</label>
+          <label className="block text-xs mb-1 text-gray-500">Category</label>
           <select
             value={category}
             onChange={(e) => { setCategory(e.target.value); setItem(''); }}
-            className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]"
+            className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
           >
             {categories.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs mb-1 text-[#6e7681]">Item</label>
+          <label className="block text-xs mb-1 text-gray-500">Item</label>
           <select
             value={item}
             onChange={(e) => setItem(e.target.value)}
-            className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]"
+            className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
           >
             {items.map((it) => <option key={it.item} value={it.item}>{it.item}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs mb-1 text-[#6e7681]">Quantity</label>
+          <label className="block text-xs mb-1 text-gray-500">Quantity</label>
           <input
             type="number"
             value={qty}
             onChange={(e) => setQty(Number(e.target.value))}
-            className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]"
+            className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
           />
-          <div className="text-xs text-[#6e7681] mt-1">Unit: <span className="text-[#8b949e]">{selected?.unit || '—'}</span></div>
+          <div className="text-xs text-gray-500 mt-1">Unit: <span className="text-gray-400">{selected?.unit || '—'}</span></div>
         </div>
         <div>
-          <label className="block text-xs mb-1 text-[#6e7681]">Hours input</label>
+          <label className="block text-xs mb-1 text-gray-500">Hours input</label>
           <div className="flex items-center gap-2 mb-2">
             <button
               onClick={() => setHoursMode('peopleHours')}
-              className={`text-xs px-2 py-1 rounded-md border ${hoursMode === 'peopleHours' ? 'border-[#58a6ff] text-[#e6edf3]' : 'border-[#30363d] text-[#8b949e]'}`}
+              className={`text-xs px-2 py-1 rounded-lg border transition-all ${hoursMode === 'peopleHours' ? 'border-purple-500/60 text-white bg-purple-500/10' : 'border-[#2a2a4e]/60 text-gray-400'}`}
             >
               People × Hours
             </button>
             <button
               onClick={() => setHoursMode('totalHours')}
-              className={`text-xs px-2 py-1 rounded-md border ${hoursMode === 'totalHours' ? 'border-[#58a6ff] text-[#e6edf3]' : 'border-[#30363d] text-[#8b949e]'}`}
+              className={`text-xs px-2 py-1 rounded-lg border transition-all ${hoursMode === 'totalHours' ? 'border-purple-500/60 text-white bg-purple-500/10' : 'border-[#2a2a4e]/60 text-gray-400'}`}
             >
               Total hours
             </button>
           </div>
           {hoursMode === 'peopleHours' ? (
             <div className="grid grid-cols-2 gap-2">
-              <input type="number" value={people} onChange={(e) => setPeople(Number(e.target.value))} className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]" placeholder="people" />
-              <input type="number" value={hours} onChange={(e) => setHours(Number(e.target.value))} className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]" placeholder="hours" />
+              <input type="number" value={people} onChange={(e) => setPeople(Number(e.target.value))} className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all" placeholder="people" />
+              <input type="number" value={hours} onChange={(e) => setHours(Number(e.target.value))} className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all" placeholder="hours" />
             </div>
           ) : (
-            <input type="number" value={totalHours} onChange={(e) => setTotalHours(Number(e.target.value))} className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]" placeholder="total hours" />
+            <input type="number" value={totalHours} onChange={(e) => setTotalHours(Number(e.target.value))} className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all" placeholder="total hours" />
           )}
-          <div className="text-xs text-[#6e7681] mt-1">Hourly rate: <span className="text-[#8b949e]">{computed.hourly}</span> • Total hours: <span className="text-[#8b949e]">{computed.ukupnoSati}</span></div>
+          <div className="text-xs text-gray-500 mt-1">Hourly rate: <span className="text-gray-400">{computed.hourly}</span> • Total hours: <span className="text-gray-400">{computed.ukupnoSati}</span></div>
         </div>
       </div>
 
       <div className="mt-4">
-        <label className="block text-xs mb-1 text-[#6e7681]">Line note (optional)</label>
-        <input value={lineNote} onChange={(e) => setLineNote(e.target.value)} className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]" />
+        <label className="block text-xs mb-1 text-gray-500">Line note (optional)</label>
+        <input value={lineNote} onChange={(e) => setLineNote(e.target.value)} className="w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all" />
       </div>
 
       <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -190,7 +190,7 @@ export function DailyEntryForm({ site, rows, onAddLine }: Props) {
       </div>
 
       <div className="mt-4">
-        <button onClick={addLine} className="px-4 py-2 rounded-lg bg-[#58a6ff] text-white hover:bg-[#1f6feb] text-sm font-medium">
+        <button onClick={addLine} className="px-4 py-2 rounded-xl bg-purple-500 text-white hover:bg-purple-600 text-sm font-medium transition-colors">
           Add line
         </button>
       </div>
@@ -199,10 +199,10 @@ export function DailyEntryForm({ site, rows, onAddLine }: Props) {
 }
 
 function Stat({ label, value, accent }: { label: string; value: number; accent?: 'good' | 'bad' }) {
-  const color = accent === 'good' ? 'text-[#3fb950]' : accent === 'bad' ? 'text-[#f85149]' : 'text-[#e6edf3]';
+  const color = accent === 'good' ? 'text-green-400' : accent === 'bad' ? 'text-red-400' : 'text-white';
   return (
-    <div className="rounded-lg bg-[#0d1117] border border-[#21262d] p-3">
-      <div className="text-xs uppercase tracking-wider text-[#6e7681]">{label}</div>
+    <div className="rounded-xl bg-white/[0.03] border border-[#2a2a4e]/60 p-3">
+      <div className="text-xs uppercase tracking-wider text-gray-500">{label}</div>
       <div className={`mt-1 text-lg font-semibold ${color}`}>{money(value)}</div>
     </div>
   );

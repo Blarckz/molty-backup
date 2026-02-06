@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { ChevronRight, ClipboardList } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 import { DailyEntryForm, type Line } from './DailyEntryForm';
 import { StagedLines } from './StagedLines';
 
@@ -69,71 +71,58 @@ export default function ConstructionDailyEntry() {
     }
   };
 
+  const inputClass = 'w-full rounded-xl px-3 py-2 text-sm bg-white/[0.03] border border-[#2a2a4e]/60 text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]/50 transition';
+
   return (
-    <main className="min-h-[calc(100vh-48px)] bg-[#0d1117]">
-      <div className="p-6 max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-xl font-semibold text-[#e6edf3]">Construction • Daily Entry</h1>
-            <div className="text-sm text-[#8b949e] mt-1">
-              One day → multiple lines. Sheets are storage; dashboard is the product.
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <Link className="px-3 py-2 rounded-lg border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3]" href="/construction">Back</Link>
-            <Link className="px-3 py-2 rounded-lg border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3]" href="/construction/config">Config</Link>
-          </div>
+    <DashboardLayout title="Daily Entry" subtitle="One day → multiple lines. Sheets are storage; dashboard is the product.">
+      {/* Breadcrumb */}
+      <div className="flex items-center gap-2 text-[var(--text-muted)] text-xs mb-6 animate-fade-in">
+        <Link href="/dashboard" className="hover:text-green-400 transition-colors">Dashboard</Link>
+        <ChevronRight size={12} />
+        <Link href="/construction/erp" className="hover:text-green-400 transition-colors">Construction</Link>
+        <ChevronRight size={12} />
+        <span className="text-[var(--text-secondary)]">Daily Entry</span>
+      </div>
+
+      {/* Actions */}
+      <div className="flex items-center justify-between mb-6 animate-fade-in">
+        <div className="flex items-center gap-2">
+          <ClipboardList size={16} className="text-green-400" />
+          <h2 className="text-sm font-bold text-white">Daily Entry</h2>
         </div>
-
-        {/* Day context */}
-        <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4 mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs mb-1 text-[#6e7681]">Site</label>
-              <select
-                value={site}
-                onChange={(e) => setSite(e.target.value)}
-                className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]"
-              >
-                {sites.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs mb-1 text-[#6e7681]">Date (dd.MM.yyyy.)</label>
-              <input
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]"
-              />
-            </div>
-          </div>
-          <div className="mt-4">
-            <label className="block text-xs mb-1 text-[#6e7681]">Day note (applies to all lines)</label>
-            <input
-              value={dayNote}
-              onChange={(e) => setDayNote(e.target.value)}
-              className="w-full rounded-md px-3 py-2 text-sm bg-[#0d1117] border border-[#30363d] text-[#e6edf3]"
-            />
-          </div>
-        </div>
-
-        {/* Entry Form */}
-        <DailyEntryForm site={site} rows={rows} onAddLine={addLine} />
-
-        {/* Staged Lines */}
-        <div className="mt-6">
-          <StagedLines
-            site={site}
-            rows={rows}
-            lines={lines}
-            onRemove={removeLine}
-            onSave={saveAll}
-            saving={saving}
-            lastMessage={lastMessage}
-          />
+        <div className="flex gap-2">
+          <Link href="/construction" className="px-3 py-2 rounded-xl bg-white/[0.04] border border-[#2a2a4e]/50 text-[var(--text-secondary)] hover:text-white hover:border-[var(--accent)]/30 text-xs font-medium transition-all">Back</Link>
+          <Link href="/construction/config" className="px-3 py-2 rounded-xl bg-white/[0.04] border border-[#2a2a4e]/50 text-[var(--text-secondary)] hover:text-white hover:border-[var(--accent)]/30 text-xs font-medium transition-all">Config</Link>
         </div>
       </div>
-    </main>
+
+      {/* Day context */}
+      <div className="glass-static p-5 mb-6 animate-fade-in-up">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1">Site</label>
+            <select value={site} onChange={(e) => setSite(e.target.value)} className={inputClass}>
+              {sites.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1">Date (dd.MM.yyyy.)</label>
+            <input value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
+          </div>
+        </div>
+        <div className="mt-4">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1">Day note (applies to all lines)</label>
+          <input value={dayNote} onChange={(e) => setDayNote(e.target.value)} className={inputClass} />
+        </div>
+      </div>
+
+      {/* Entry Form */}
+      <DailyEntryForm site={site} rows={rows} onAddLine={addLine} />
+
+      {/* Staged Lines */}
+      <div className="mt-6">
+        <StagedLines site={site} rows={rows} lines={lines} onRemove={removeLine} onSave={saveAll} saving={saving} lastMessage={lastMessage} />
+      </div>
+    </DashboardLayout>
   );
 }

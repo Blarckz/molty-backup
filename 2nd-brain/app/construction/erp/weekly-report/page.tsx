@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Save, Calendar, Cloud, Users, Camera, AlertCircle } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -82,34 +83,33 @@ export default function WeeklyReportPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Weekly Progress Report" subtitle="Document this week's progress">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-2xl mx-auto">
+    <DashboardLayout title="Weekly Progress Report" subtitle="Document this week's progress">
         {/* Header */}
         <div className="mb-6">
-          <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-4">
+          <Link href="/construction/erp" className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-white text-sm mb-4">
             <ArrowLeft size={16} />
             Back to ERP
           </Link>
           <h1 className="text-xl font-semibold text-white">Weekly Progress Report</h1>
-          <p className="text-sm text-[#8b949e] mt-1">Document this week's progress</p>
+          <p className="text-sm text-[var(--text-secondary)] mt-1">Document this week's progress</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Project & Week */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#8b949e] mb-2">Project</label>
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Project</label>
               <select
                 value={formData.projectId}
                 onChange={e => setFormData(f => ({ ...f, projectId: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none"
                 required
               >
                 {projects.map(p => (
@@ -118,13 +118,13 @@ export default function WeeklyReportPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#8b949e] mb-2">Week</label>
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Week</label>
               <div className="flex gap-2">
                 <input
                   type="number"
                   value={formData.weekNumber}
                   onChange={e => setFormData(f => ({ ...f, weekNumber: parseInt(e.target.value) }))}
-                  className="flex-1 px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none"
+                  className="flex-1 px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none"
                   min={1}
                   max={53}
                   required
@@ -133,7 +133,7 @@ export default function WeeklyReportPage() {
                   type="number"
                   value={formData.year}
                   onChange={e => setFormData(f => ({ ...f, year: parseInt(e.target.value) }))}
-                  className="w-24 px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none"
+                  className="w-24 px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none"
                   required
                 />
               </div>
@@ -142,13 +142,13 @@ export default function WeeklyReportPage() {
 
           {/* Work Completed */}
           <div>
-            <label className="block text-sm font-medium text-[#8b949e] mb-2">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
               Work Completed This Week
             </label>
             <textarea
               value={formData.workCompleted}
               onChange={e => setFormData(f => ({ ...f, workCompleted: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none resize-none"
+              className="w-full px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none resize-none"
               rows={4}
               placeholder="Describe work completed..."
               required
@@ -157,14 +157,14 @@ export default function WeeklyReportPage() {
 
           {/* Issues */}
           <div>
-            <label className="flex items-center gap-2 text-sm font-medium text-[#8b949e] mb-2">
+            <label className="flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] mb-2">
               <AlertCircle size={14} className="text-yellow-500" />
               Issues / Blockers
             </label>
             <textarea
               value={formData.issues}
               onChange={e => setFormData(f => ({ ...f, issues: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none resize-none"
+              className="w-full px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none resize-none"
               rows={3}
               placeholder="Any problems or delays..."
             />
@@ -172,13 +172,13 @@ export default function WeeklyReportPage() {
 
           {/* Next Week Plan */}
           <div>
-            <label className="block text-sm font-medium text-[#8b949e] mb-2">
+            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
               Next Week Plan
             </label>
             <textarea
               value={formData.nextWeekPlan}
               onChange={e => setFormData(f => ({ ...f, nextWeekPlan: e.target.value }))}
-              className="w-full px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none resize-none"
+              className="w-full px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none resize-none"
               rows={3}
               placeholder="Planned work for next week..."
             />
@@ -187,7 +187,7 @@ export default function WeeklyReportPage() {
           {/* Weather & Workers */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-[#8b949e] mb-2">
+              <label className="flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] mb-2">
                 <Cloud size={14} />
                 Weather Conditions
               </label>
@@ -195,12 +195,12 @@ export default function WeeklyReportPage() {
                 type="text"
                 value={formData.weather}
                 onChange={e => setFormData(f => ({ ...f, weather: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none"
                 placeholder="e.g., Sunny, Rain 2 days"
               />
             </div>
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-[#8b949e] mb-2">
+              <label className="flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] mb-2">
                 <Users size={14} />
                 Workers on Site
               </label>
@@ -208,7 +208,7 @@ export default function WeeklyReportPage() {
                 type="number"
                 value={formData.workersOnSite}
                 onChange={e => setFormData(f => ({ ...f, workersOnSite: e.target.value }))}
-                className="w-full px-3 py-2 rounded-lg bg-[#161b22] border border-[#30363d] text-white focus:border-[#58a6ff] focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/60 text-white focus:border-[var(--accent)]/50 focus:outline-none"
                 placeholder="Average daily"
                 min={0}
               />
@@ -220,15 +220,14 @@ export default function WeeklyReportPage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#238636] hover:bg-[#2ea043] disabled:bg-[#238636]/50 text-white rounded-lg font-medium"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 disabled:bg-green-600/20 border border-green-500/30/50 text-white rounded-lg font-medium"
             >
               <Save size={18} />
               {saving ? 'Saving...' : 'Save Report'}
             </button>
           </div>
         </form>
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }
 

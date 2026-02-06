@@ -19,6 +19,7 @@ import {
   Award,
   XCircle
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Contractor = {
   id: string;
@@ -303,52 +304,51 @@ export default function ContractorPerformancePage() {
   
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Contractor Performance" subtitle="Track and analyze contractor metrics">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
   
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Contractor Performance" subtitle="Track and analyze contractor metrics">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp/contractors" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
+            <Link href="/construction/erp/contractors" className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-white text-sm mb-2">
               <ArrowLeft size={16} />
               Back to Contractors
             </Link>
             <h1 className="text-xl font-semibold text-white">Contractor Performance</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Track and analyze contractor metrics</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Track and analyze contractor metrics</p>
           </div>
           
-          <button className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm">
+          <button className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm">
             <Plus size={16} />
             Add Rating
           </button>
         </div>
         
         {/* Filters and Search */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative flex-1 min-w-[200px]">
-                <Search size={16} className="absolute left-3 top-[11px] text-[#8b949e]" />
+                <Search size={16} className="absolute left-3 top-[11px] text-[var(--text-secondary)]" />
                 <input
                   type="text"
                   placeholder="Search contractors..."
-                  className="w-full pl-9 pr-4 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-[#c9d1d9] text-sm placeholder-[#8b949e] focus:outline-none focus:border-[#58a6ff] transition"
+                  className="w-full pl-9 pr-4 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-[var(--text-secondary)] text-sm placeholder-[#8b949e] focus:outline-none focus:border-[var(--accent)]/50 transition"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
               
               <div className="relative">
-                <div className="flex items-center gap-1 px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-sm text-[#c9d1d9]">
+                <div className="flex items-center gap-1 px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-sm text-[var(--text-secondary)]">
                   <Filter size={16} />
                   <select 
-                    className="bg-transparent border-none text-[#c9d1d9] focus:outline-none appearance-none pr-6"
+                    className="bg-transparent border-none text-[var(--text-secondary)] focus:outline-none appearance-none pr-6"
                     value={filterType}
                     onChange={(e) => setFilterType(e.target.value)}
                   >
@@ -362,27 +362,27 @@ export default function ContractorPerformancePage() {
             </div>
             
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-[#8b949e]">Sort by:</span>
+              <span className="text-sm text-[var(--text-secondary)]">Sort by:</span>
               <button 
-                className={`px-2 py-1 text-xs rounded ${sortBy === 'rating' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+                className={`px-2 py-1 text-xs rounded ${sortBy === 'rating' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
                 onClick={() => toggleSort('rating')}
               >
                 Rating {sortBy === 'rating' && (sortDirection === 'asc' ? '↑' : '↓')}
               </button>
               <button 
-                className={`px-2 py-1 text-xs rounded ${sortBy === 'onTime' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+                className={`px-2 py-1 text-xs rounded ${sortBy === 'onTime' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
                 onClick={() => toggleSort('onTime')}
               >
                 On-Time {sortBy === 'onTime' && (sortDirection === 'asc' ? '↑' : '↓')}
               </button>
               <button 
-                className={`px-2 py-1 text-xs rounded ${sortBy === 'quality' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+                className={`px-2 py-1 text-xs rounded ${sortBy === 'quality' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
                 onClick={() => toggleSort('quality')}
               >
                 Quality {sortBy === 'quality' && (sortDirection === 'asc' ? '↑' : '↓')}
               </button>
               <button 
-                className={`px-2 py-1 text-xs rounded ${sortBy === 'cost' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+                className={`px-2 py-1 text-xs rounded ${sortBy === 'cost' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
                 onClick={() => toggleSort('cost')}
               >
                 Cost {sortBy === 'cost' && (sortDirection === 'asc' ? '↑' : '↓')}
@@ -393,27 +393,27 @@ export default function ContractorPerformancePage() {
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Contractor List */}
-          <div className={`md:col-span-${selectedContractorId ? '5' : '12'} bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden`}>
-            <div className="p-3 border-b border-[#21262d]">
+          <div className={`md:col-span-${selectedContractorId ? '5' : '12'} bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden`}>
+            <div className="p-3 border-b border-[#2a2a4e]/45">
               <h2 className="text-sm font-medium text-white">Contractors</h2>
             </div>
             
             <div className="overflow-x-auto">
               <table className="w-full min-w-full">
-                <thead className="bg-[#0d1117]">
+                <thead className="bg-transparent">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase">Name</th>
-                    <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Rating</th>
-                    <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">On-Time</th>
-                    <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase hidden md:table-cell">Quality</th>
-                    <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase hidden md:table-cell">Cost</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase">Name</th>
+                    <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Rating</th>
+                    <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">On-Time</th>
+                    <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase hidden md:table-cell">Quality</th>
+                    <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase hidden md:table-cell">Cost</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#21262d]">
                   {filteredContractors.map(contractor => (
                     <tr 
                       key={contractor.id} 
-                      className={`hover:bg-[#21262d]/50 transition-colors cursor-pointer ${selectedContractorId === contractor.id ? 'bg-[#21262d]/50' : ''}`}
+                      className={`hover:bg-white/[0.05]/50 transition-colors cursor-pointer ${selectedContractorId === contractor.id ? 'bg-white/[0.05]/50' : ''}`}
                       onClick={() => setSelectedContractorId(contractor.id)}
                     >
                       <td className="px-4 py-3">
@@ -421,10 +421,10 @@ export default function ContractorPerformancePage() {
                           <div className="text-sm text-white font-medium">
                             {contractor.name}
                             {!contractor.active && (
-                              <span className="ml-2 px-1 py-0.5 text-xs rounded-sm bg-[#21262d] text-[#8b949e]">Inactive</span>
+                              <span className="ml-2 px-1 py-0.5 text-xs rounded-sm bg-white/[0.05] text-[var(--text-secondary)]">Inactive</span>
                             )}
                           </div>
-                          <div className="text-xs text-[#8b949e] capitalize">{contractor.type}</div>
+                          <div className="text-xs text-[var(--text-secondary)] capitalize">{contractor.type}</div>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-center">
@@ -459,9 +459,9 @@ export default function ContractorPerformancePage() {
               
               {filteredContractors.length === 0 && (
                 <div className="p-6 text-center">
-                  <Users size={24} className="mx-auto mb-2 text-[#6e7681]" />
-                  <p className="text-sm text-[#8b949e]">No contractors found</p>
-                  <p className="text-xs text-[#6e7681] mt-1">Try adjusting your filters</p>
+                  <Users size={24} className="mx-auto mb-2 text-[var(--text-muted)]" />
+                  <p className="text-sm text-[var(--text-secondary)]">No contractors found</p>
+                  <p className="text-xs text-[var(--text-muted)] mt-1">Try adjusting your filters</p>
                 </div>
               )}
             </div>
@@ -471,11 +471,11 @@ export default function ContractorPerformancePage() {
           {selectedContractorId && selectedContractor && (
             <div className="md:col-span-7 space-y-6">
               {/* Overview Card */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                <div className="p-3 border-b border-[#21262d] flex justify-between items-center">
+              <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
+                <div className="p-3 border-b border-[#2a2a4e]/45 flex justify-between items-center">
                   <h2 className="text-sm font-medium text-white">{selectedContractor.name}</h2>
                   <button 
-                    className="text-[#8b949e] hover:text-white"
+                    className="text-[var(--text-secondary)] hover:text-white"
                     onClick={() => setSelectedContractorId(null)}
                   >
                     <XCircle size={16} />
@@ -485,7 +485,7 @@ export default function ContractorPerformancePage() {
                 <div className="p-4">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
-                      <div className="flex items-center gap-2 text-[#8b949e] text-sm mb-1">
+                      <div className="flex items-center gap-2 text-[var(--text-secondary)] text-sm mb-1">
                         <span className="capitalize">{selectedContractor.type}</span>
                         <span>•</span>
                         <span>{selectedContractor.projectCount} projects</span>
@@ -501,7 +501,7 @@ export default function ContractorPerformancePage() {
                     
                     <div className="flex items-center gap-2 text-sm text-white">
                       <span>Status:</span>
-                      <span className={`px-2 py-1 rounded ${selectedContractor.active ? 'bg-green-500/20 text-green-400' : 'bg-[#21262d] text-[#8b949e]'}`}>
+                      <span className={`px-2 py-1 rounded ${selectedContractor.active ? 'bg-green-500/20 text-green-400' : 'bg-white/[0.05] text-[var(--text-secondary)]'}`}>
                         {selectedContractor.active ? 'Active' : 'Inactive'}
                       </span>
                     </div>
@@ -509,18 +509,18 @@ export default function ContractorPerformancePage() {
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {/* Overall Rating */}
-                    <div className="bg-[#0d1117] rounded-lg p-3">
-                      <div className="text-xs text-[#8b949e] mb-1">Overall Rating</div>
+                    <div className="bg-transparent rounded-lg p-3">
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">Overall Rating</div>
                       <div className="flex items-center gap-2">
-                        <Star size={18} className={`${selectedContractor.rating >= 4.5 ? 'text-yellow-400 fill-yellow-400' : selectedContractor.rating >= 3.5 ? 'text-yellow-400' : 'text-[#8b949e]'}`} />
+                        <Star size={18} className={`${selectedContractor.rating >= 4.5 ? 'text-yellow-400 fill-yellow-400' : selectedContractor.rating >= 3.5 ? 'text-yellow-400' : 'text-[var(--text-secondary)]'}`} />
                         <span className="text-lg font-medium text-white">{selectedContractor.rating.toFixed(1)}</span>
-                        <span className="text-xs text-[#8b949e]">/ 5.0</span>
+                        <span className="text-xs text-[var(--text-secondary)]">/ 5.0</span>
                       </div>
                     </div>
                     
                     {/* On-Time Performance */}
-                    <div className="bg-[#0d1117] rounded-lg p-3">
-                      <div className="text-xs text-[#8b949e] mb-1">On-Time Performance</div>
+                    <div className="bg-transparent rounded-lg p-3">
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">On-Time Performance</div>
                       <div className="flex items-center gap-2">
                         <Clock size={18} className={`${selectedContractor.onTimePercentage >= 90 ? 'text-green-400' : selectedContractor.onTimePercentage >= 75 ? 'text-yellow-400' : 'text-red-400'}`} />
                         <span className="text-lg font-medium text-white">{selectedContractor.onTimePercentage}%</span>
@@ -528,28 +528,28 @@ export default function ContractorPerformancePage() {
                     </div>
                     
                     {/* Quality Score */}
-                    <div className="bg-[#0d1117] rounded-lg p-3">
-                      <div className="text-xs text-[#8b949e] mb-1">Quality Score</div>
+                    <div className="bg-transparent rounded-lg p-3">
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">Quality Score</div>
                       <div className="flex items-center gap-2">
                         <ThumbsUp size={18} className={`${selectedContractor.qualityScore >= 4.5 ? 'text-green-400' : selectedContractor.qualityScore >= 3.5 ? 'text-yellow-400' : 'text-red-400'}`} />
                         <span className="text-lg font-medium text-white">{selectedContractor.qualityScore.toFixed(1)}</span>
-                        <span className="text-xs text-[#8b949e]">/ 5.0</span>
+                        <span className="text-xs text-[var(--text-secondary)]">/ 5.0</span>
                       </div>
                     </div>
                     
                     {/* Cost Adherence */}
-                    <div className="bg-[#0d1117] rounded-lg p-3">
-                      <div className="text-xs text-[#8b949e] mb-1">Budget Adherence</div>
+                    <div className="bg-transparent rounded-lg p-3">
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">Budget Adherence</div>
                       <div className="flex items-center gap-2">
                         <BarChart2 size={18} className={`${selectedContractor.costAdherence >= 4.5 ? 'text-green-400' : selectedContractor.costAdherence >= 3.5 ? 'text-yellow-400' : 'text-red-400'}`} />
                         <span className="text-lg font-medium text-white">{selectedContractor.costAdherence.toFixed(1)}</span>
-                        <span className="text-xs text-[#8b949e]">/ 5.0</span>
+                        <span className="text-xs text-[var(--text-secondary)]">/ 5.0</span>
                       </div>
                     </div>
                   </div>
                   
                   {selectedContractor.notes && (
-                    <div className="mt-4 text-sm text-[#8b949e] p-3 border border-[#21262d] rounded-lg">
+                    <div className="mt-4 text-sm text-[var(--text-secondary)] p-3 border border-[#2a2a4e]/45 rounded-lg">
                       {selectedContractor.notes}
                     </div>
                   )}
@@ -557,20 +557,20 @@ export default function ContractorPerformancePage() {
               </div>
               
               {/* Project Performance History */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                <div className="p-3 border-b border-[#21262d]">
+              <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
+                <div className="p-3 border-b border-[#2a2a4e]/45">
                   <h2 className="text-sm font-medium text-white">Performance by Project</h2>
                 </div>
                 
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-full">
-                    <thead className="bg-[#0d1117]">
+                    <thead className="bg-transparent">
                       <tr>
-                        <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase">Project</th>
-                        <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Quality</th>
-                        <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Timeliness</th>
-                        <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Cost</th>
-                        <th className="px-4 py-3 text-right text-xs font-medium text-[#8b949e] uppercase">Date</th>
+                        <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase">Project</th>
+                        <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Quality</th>
+                        <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Timeliness</th>
+                        <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Cost</th>
+                        <th className="px-4 py-3 text-right text-xs font-medium text-[var(--text-secondary)] uppercase">Date</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#21262d]">
@@ -579,9 +579,9 @@ export default function ContractorPerformancePage() {
                         const metrics = metricsByProject[projectId];
                         
                         return project ? (
-                          <tr key={projectId} className="hover:bg-[#21262d]/50 transition-colors">
+                          <tr key={projectId} className="hover:bg-white/[0.05]/50 transition-colors">
                             <td className="px-4 py-3">
-                              <Link href={`/construction/erp/${projectId}`} className="text-[#58a6ff] hover:underline">
+                              <Link href={`/construction/erp/${projectId}`} className="text-blue-400 hover:underline">
                                 {project.shortCode} - {project.name}
                               </Link>
                             </td>
@@ -600,7 +600,7 @@ export default function ContractorPerformancePage() {
                                 <span>{metrics.cost.toFixed(1)}</span>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-right text-sm text-[#8b949e]">
+                            <td className="px-4 py-3 text-right text-sm text-[var(--text-secondary)]">
                               {formatDate(metrics.date)}
                             </td>
                           </tr>
@@ -611,9 +611,9 @@ export default function ContractorPerformancePage() {
                   
                   {Object.keys(metricsByProject).length === 0 && (
                     <div className="p-6 text-center">
-                      <Calendar size={24} className="mx-auto mb-2 text-[#6e7681]" />
-                      <p className="text-sm text-[#8b949e]">No performance data available</p>
-                      <button className="mt-4 px-3 py-1.5 bg-[#238636] text-white rounded-md text-sm">
+                      <Calendar size={24} className="mx-auto mb-2 text-[var(--text-muted)]" />
+                      <p className="text-sm text-[var(--text-secondary)]">No performance data available</p>
+                      <button className="mt-4 px-3 py-1.5 bg-green-600/20 border border-green-500/30 text-white rounded-md text-sm">
                         Add First Rating
                       </button>
                     </div>
@@ -622,25 +622,25 @@ export default function ContractorPerformancePage() {
               </div>
               
               {/* Performance Trends */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                <div className="p-3 border-b border-[#21262d]">
+              <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
+                <div className="p-3 border-b border-[#2a2a4e]/45">
                   <h2 className="text-sm font-medium text-white">Rating Trends</h2>
                 </div>
                 
                 <div className="p-4">
                   {/* We would ideally render charts here showing performance over time */}
                   {/* For simplicity, we'll just show a placeholder */}
-                  <div className="h-48 flex items-center justify-center bg-[#0d1117] rounded-lg">
+                  <div className="h-48 flex items-center justify-center bg-transparent rounded-lg">
                     <div className="text-center">
-                      <Award size={32} className="mx-auto mb-2 text-[#6e7681]" />
-                      <p className="text-sm text-[#8b949e]">Performance trends visualization will appear here</p>
-                      <p className="text-xs text-[#6e7681] mt-1">Track metrics over time to see trends</p>
+                      <Award size={32} className="mx-auto mb-2 text-[var(--text-muted)]" />
+                      <p className="text-sm text-[var(--text-secondary)]">Performance trends visualization will appear here</p>
+                      <p className="text-xs text-[var(--text-muted)] mt-1">Track metrics over time to see trends</p>
                     </div>
                   </div>
                   
                   <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                     <div>
-                      <div className="text-xs text-[#8b949e] mb-1">Overall Trend</div>
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">Overall Trend</div>
                       <div className="flex items-center justify-center gap-1 text-green-400">
                         <ArrowUp size={14} />
                         <span className="text-sm">Improving</span>
@@ -648,7 +648,7 @@ export default function ContractorPerformancePage() {
                     </div>
                     
                     <div>
-                      <div className="text-xs text-[#8b949e] mb-1">Quality Trend</div>
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">Quality Trend</div>
                       <div className="flex items-center justify-center gap-1 text-green-400">
                         <ArrowUp size={14} />
                         <span className="text-sm">Improving</span>
@@ -656,7 +656,7 @@ export default function ContractorPerformancePage() {
                     </div>
                     
                     <div>
-                      <div className="text-xs text-[#8b949e] mb-1">Timeliness Trend</div>
+                      <div className="text-xs text-[var(--text-secondary)] mb-1">Timeliness Trend</div>
                       <div className="flex items-center justify-center gap-1 text-yellow-400">
                         <ArrowDown size={14} />
                         <span className="text-sm">Declining</span>
@@ -668,17 +668,17 @@ export default function ContractorPerformancePage() {
               
               {/* Actions */}
               <div className="flex flex-wrap gap-3">
-                <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                   <Plus size={16} />
                   Add Rating
                 </button>
                 
-                <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                   <Calendar size={16} />
                   Schedule Check-in
                 </button>
                 
-                <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                   <AlertTriangle size={16} />
                   Flag Issue
                 </button>
@@ -686,7 +686,6 @@ export default function ContractorPerformancePage() {
             </div>
           )}
         </div>
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

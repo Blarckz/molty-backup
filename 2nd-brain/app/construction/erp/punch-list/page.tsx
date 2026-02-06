@@ -19,6 +19,7 @@ import {
   MoreHorizontal,
   XCircle
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -252,7 +253,7 @@ export default function PunchListPage() {
 
   const getStatusIcon = (status: PunchItem['status']) => {
     switch (status) {
-      case 'open': return <Circle size={16} className="text-[#8b949e]" />;
+      case 'open': return <Circle size={16} className="text-[var(--text-secondary)]" />;
       case 'in_progress': return <Clock size={16} className="text-yellow-400" />;
       case 'completed': return <CheckCircle size={16} className="text-blue-400" />;
       case 'verified': return <CheckCircle size={16} className="text-green-400" />;
@@ -261,7 +262,7 @@ export default function PunchListPage() {
 
   const getPriorityBadge = (priority: PunchItem['priority']) => {
     const styles: Record<string, string> = {
-      low: 'bg-[#21262d] text-[#8b949e]',
+      low: 'bg-white/[0.05] text-[var(--text-secondary)]',
       normal: 'bg-blue-500/20 text-blue-400',
       high: 'bg-orange-500/20 text-orange-400',
       critical: 'bg-red-500/20 text-red-400'
@@ -300,27 +301,23 @@ export default function PunchListPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Punch List" subtitle="Track items for completion before close-out">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-5xl mx-auto">
+    <DashboardLayout title="Punch List" subtitle="Track items for completion before close-out">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white">Punch List</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Track items for completion before close-out</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Track items for completion before close-out</p>
           </div>
           
-          <button className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm">
+          <button className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm">
             <Plus size={16} />
             Add Item
           </button>
@@ -328,40 +325,40 @@ export default function PunchListPage() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-            <div className="text-xs text-[#8b949e] uppercase mb-1">Open</div>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
+            <div className="text-xs text-[var(--text-secondary)] uppercase mb-1">Open</div>
             <div className="text-2xl font-semibold text-white">{openCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="text-xs text-yellow-400 uppercase mb-1">In Progress</div>
             <div className="text-2xl font-semibold text-yellow-400">{inProgressCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="text-xs text-green-400 uppercase mb-1">Completed</div>
             <div className="text-2xl font-semibold text-green-400">{completedCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-red-500/30 rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-red-500/30 rounded-lg p-4">
             <div className="text-xs text-red-400 uppercase mb-1">Critical</div>
             <div className="text-2xl font-semibold text-red-400">{criticalCount}</div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-[11px] text-[#8b949e]" />
+              <Search size={16} className="absolute left-3 top-[11px] text-[var(--text-secondary)]" />
               <input
                 type="text"
                 placeholder="Search..."
-                className="pl-9 pr-4 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm w-48"
+                className="pl-9 pr-4 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm w-48"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={selectedProject}
               onChange={(e) => setSelectedProject(e.target.value)}
             >
@@ -372,7 +369,7 @@ export default function PunchListPage() {
             </select>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
             >
@@ -384,7 +381,7 @@ export default function PunchListPage() {
             </select>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
             >
@@ -398,10 +395,10 @@ export default function PunchListPage() {
               <option value="other">Other</option>
             </select>
             
-            <div className="ml-auto flex items-center gap-2 text-sm text-[#8b949e]">
+            <div className="ml-auto flex items-center gap-2 text-sm text-[var(--text-secondary)]">
               <span>Group by:</span>
               <select 
-                className="px-2 py-1 bg-[#0d1117] border border-[#30363d] rounded text-[#c9d1d9] text-sm"
+                className="px-2 py-1 bg-transparent border border-[#2a2a4e]/60 rounded text-[var(--text-secondary)] text-sm"
                 value={groupBy}
                 onChange={(e) => setGroupBy(e.target.value as any)}
               >
@@ -416,19 +413,19 @@ export default function PunchListPage() {
         {/* Grouped Items */}
         <div className="space-y-6">
           {Object.entries(groupedItems).map(([group, groupItems]) => (
-            <div key={group} className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-              <div className="px-4 py-3 bg-[#21262d] flex items-center justify-between">
+            <div key={group} className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
+              <div className="px-4 py-3 bg-white/[0.05] flex items-center justify-between">
                 <h3 className="text-sm font-medium text-white flex items-center gap-2">
                   {groupBy === 'location' && <MapPin size={14} />}
                   {groupBy === 'category' && getCategoryLabel(group)}
                   {groupBy !== 'category' && group}
                 </h3>
-                <span className="text-xs text-[#8b949e]">{groupItems.length} items</span>
+                <span className="text-xs text-[var(--text-secondary)]">{groupItems.length} items</span>
               </div>
               
               <div className="divide-y divide-[#21262d]">
                 {groupItems.map(item => (
-                  <div key={item.id} className="p-4 hover:bg-[#21262d]/30">
+                  <div key={item.id} className="p-4 hover:bg-white/[0.05]/30">
                     <div className="flex items-start gap-3">
                       <button 
                         onClick={() => toggleItemStatus(item.id)}
@@ -439,22 +436,22 @@ export default function PunchListPage() {
                       
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-mono text-[#8b949e]">
+                          <span className="text-xs font-mono text-[var(--text-secondary)]">
                             #{item.number}
                           </span>
                           <span className={`px-1.5 py-0.5 rounded text-xs ${getPriorityBadge(item.priority)}`}>
                             {item.priority}
                           </span>
-                          <span className="text-xs text-[#6e7681] px-1.5 py-0.5 rounded bg-[#21262d]">
+                          <span className="text-xs text-[var(--text-muted)] px-1.5 py-0.5 rounded bg-white/[0.05]">
                             {getCategoryLabel(item.category)}
                           </span>
                         </div>
                         
-                        <p className={`text-sm ${item.status === 'verified' ? 'text-[#8b949e] line-through' : 'text-[#c9d1d9]'}`}>
+                        <p className={`text-sm ${item.status === 'verified' ? 'text-[var(--text-secondary)] line-through' : 'text-[var(--text-secondary)]'}`}>
                           {item.description}
                         </p>
                         
-                        <div className="flex items-center gap-4 mt-2 text-xs text-[#6e7681]">
+                        <div className="flex items-center gap-4 mt-2 text-xs text-[var(--text-muted)]">
                           {groupBy !== 'location' && (
                             <span className="flex items-center gap-1">
                               <MapPin size={12} />
@@ -481,13 +478,13 @@ export default function PunchListPage() {
                         </div>
                         
                         {item.notes && (
-                          <div className="mt-2 text-xs text-[#8b949e] italic">
+                          <div className="mt-2 text-xs text-[var(--text-secondary)] italic">
                             Note: {item.notes}
                           </div>
                         )}
                       </div>
                       
-                      <button className="text-[#8b949e] hover:text-white p-1">
+                      <button className="text-[var(--text-secondary)] hover:text-white p-1">
                         <MoreHorizontal size={16} />
                       </button>
                     </div>
@@ -499,13 +496,12 @@ export default function PunchListPage() {
         </div>
         
         {filteredItems.length === 0 && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
             <CheckCircle size={32} className="mx-auto mb-3 text-green-400" />
-            <p className="text-[#c9d1d9]">No punch list items found</p>
-            <p className="text-sm text-[#8b949e] mt-1">All clear or adjust your filters</p>
+            <p className="text-[var(--text-secondary)]">No punch list items found</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">All clear or adjust your filters</p>
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

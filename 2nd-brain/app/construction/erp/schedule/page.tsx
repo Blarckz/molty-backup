@@ -19,6 +19,7 @@ import {
   Filter,
   RefreshCw
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -438,17 +439,13 @@ export default function SchedulePage() {
   };
   
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Project Schedule" subtitle="MS Project integration for timeline management">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white">Project Schedule</h1>
-            <p className="text-sm text-[#8b949e] mt-1">MS Project integration for timeline management</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">MS Project integration for timeline management</p>
           </div>
           
           <div className="flex flex-wrap gap-2">
@@ -456,8 +453,8 @@ export default function SchedulePage() {
               onClick={() => fileInputRef.current?.click()}
               className={`flex items-center gap-2 px-4 py-2 ${
                 uploadStatus === 'uploading' 
-                  ? 'bg-[#30363d] text-[#8b949e] cursor-not-allowed' 
-                  : 'bg-[#238636] hover:bg-[#2ea043] text-white'
+                  ? 'bg-[#30363d] text-[var(--text-secondary)] cursor-not-allowed' 
+                  : 'bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white'
               } rounded-lg text-sm`}
               disabled={uploadStatus === 'uploading'}
             >
@@ -479,12 +476,12 @@ export default function SchedulePage() {
           <div className={`mb-4 p-3 rounded-lg flex items-center gap-3 ${
             uploadStatus === 'success' ? 'bg-green-500/10 text-green-400 border border-green-500/30' :
             uploadStatus === 'error' ? 'bg-red-500/10 text-red-400 border border-red-500/30' :
-            'bg-[#161b22] text-[#8b949e] border border-[#30363d]'
+            'bg-white/[0.03] text-[var(--text-secondary)] border border-[#2a2a4e]/60'
           }`}>
             {uploadStatus === 'success' && <CheckCircle size={18} />}
             {uploadStatus === 'error' && <AlertTriangle size={18} />}
             {uploadStatus === 'uploading' && (
-              <svg className="animate-spin h-4 w-4 text-[#8b949e]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <svg className="animate-spin h-4 w-4 text-[var(--text-secondary)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -496,7 +493,7 @@ export default function SchedulePage() {
                   setUploadStatus('idle');
                   setStatusMessage('');
                 }}
-                className="ml-auto text-[#8b949e] hover:text-[#c9d1d9]"
+                className="ml-auto text-[var(--text-secondary)] hover:text-[var(--text-secondary)]"
               >
                 <X size={16} />
               </button>
@@ -505,13 +502,13 @@ export default function SchedulePage() {
         )}
         
         {/* Project Selection & Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex-1 min-w-[200px]">
-              <label className="block text-xs text-[#8b949e] mb-1">Project</label>
+              <label className="block text-xs text-[var(--text-secondary)] mb-1">Project</label>
               <div className="relative">
                 <select 
-                  className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] appearance-none"
+                  className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] appearance-none"
                   value={selectedProject || ''}
                   onChange={(e) => setSelectedProject(e.target.value || null)}
                 >
@@ -520,19 +517,19 @@ export default function SchedulePage() {
                     <option key={project.id} value={project.id}>{project.name}</option>
                   ))}
                 </select>
-                <ChevronDown size={16} className="absolute right-3 top-3 text-[#8b949e] pointer-events-none" />
+                <ChevronDown size={16} className="absolute right-3 top-3 text-[var(--text-secondary)] pointer-events-none" />
               </div>
             </div>
             
             {selectedProject && (
               <>
                 <div>
-                  <label className="block text-xs text-[#8b949e] mb-1">Filter by Status</label>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1">Filter by Status</label>
                   <div className="relative">
-                    <div className="flex items-center gap-1 px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-sm text-[#c9d1d9]">
-                      <Filter size={16} className="text-[#8b949e]" />
+                    <div className="flex items-center gap-1 px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-sm text-[var(--text-secondary)]">
+                      <Filter size={16} className="text-[var(--text-secondary)]" />
                       <select 
-                        className="bg-transparent border-none text-[#c9d1d9] focus:outline-none appearance-none pr-8"
+                        className="bg-transparent border-none text-[var(--text-secondary)] focus:outline-none appearance-none pr-8"
                         value={filterStatus}
                         onChange={(e) => setFilterStatus(e.target.value)}
                       >
@@ -542,19 +539,19 @@ export default function SchedulePage() {
                         <option value="completed">Completed</option>
                         <option value="on_hold">On Hold</option>
                       </select>
-                      <ChevronDown size={16} className="absolute right-3 top-3 text-[#8b949e] pointer-events-none" />
+                      <ChevronDown size={16} className="absolute right-3 top-3 text-[var(--text-secondary)] pointer-events-none" />
                     </div>
                   </div>
                 </div>
                 
                 <div className="flex-1 min-w-[200px]">
-                  <label className="block text-xs text-[#8b949e] mb-1">Search Tasks</label>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1">Search Tasks</label>
                   <div className="relative">
-                    <Search size={16} className="absolute left-3 top-[11px] text-[#8b949e]" />
+                    <Search size={16} className="absolute left-3 top-[11px] text-[var(--text-secondary)]" />
                     <input
                       type="text"
                       placeholder="Search tasks..."
-                      className="w-full pl-9 pr-4 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm placeholder-[#8b949e] focus:outline-none focus:border-[#58a6ff] transition"
+                      className="w-full pl-9 pr-4 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm placeholder-[#8b949e] focus:outline-none focus:border-[var(--accent)]/50 transition"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                     />
@@ -567,27 +564,27 @@ export default function SchedulePage() {
         
         {/* Project Progress */}
         {selectedProject && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
               <div>
                 <h2 className="text-lg font-medium text-white">
                   {projects.find(p => p.id === selectedProject)?.name}
                 </h2>
-                <div className="text-sm text-[#8b949e] mt-1">
+                <div className="text-sm text-[var(--text-secondary)] mt-1">
                   {filteredTasks.filter(t => !t.milestone).length} tasks • 
                   {filteredTasks.filter(t => t.status === 'completed').length} completed
                 </div>
               </div>
               
               <div className="text-right">
-                <div className="text-sm text-[#8b949e] mb-1">Overall Progress</div>
+                <div className="text-sm text-[var(--text-secondary)] mb-1">Overall Progress</div>
                 <div className="text-2xl font-semibold text-white">
                   {calculateProjectProgress()}%
                 </div>
               </div>
             </div>
             
-            <div className="w-full h-2.5 bg-[#21262d] rounded-full overflow-hidden">
+            <div className="w-full h-2.5 bg-white/[0.05] rounded-full overflow-hidden">
               <div 
                 className="h-full bg-[#3fb950]" 
                 style={{ width: `${calculateProjectProgress()}%` }}
@@ -598,9 +595,9 @@ export default function SchedulePage() {
         
         {selectedProject ? (
           parentTasks.length > 0 ? (
-            <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
               <table className="w-full min-w-full">
-                <thead className="bg-[#21262d] text-[#8b949e] text-xs uppercase">
+                <thead className="bg-white/[0.05] text-[var(--text-secondary)] text-xs uppercase">
                   <tr>
                     <th className="px-4 py-3 text-left">Task Name</th>
                     <th className="px-4 py-3 text-center hidden md:table-cell">Start</th>
@@ -620,13 +617,13 @@ export default function SchedulePage() {
                       <>
                         <tr 
                           key={task.id} 
-                          className={`hover:bg-[#21262d]/50 transition-colors ${task.milestone ? 'bg-[#21262d]/30' : ''}`}
+                          className={`hover:bg-white/[0.05]/50 transition-colors ${task.milestone ? 'bg-white/[0.05]/30' : ''}`}
                         >
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2">
                               {hasChildren ? (
                                 <button
-                                  className="text-[#8b949e] hover:text-[#c9d1d9] transition-colors"
+                                  className="text-[var(--text-secondary)] hover:text-[var(--text-secondary)] transition-colors"
                                   onClick={() => toggleTaskExpand(task.id)}
                                 >
                                   {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
@@ -637,7 +634,7 @@ export default function SchedulePage() {
                               
                               {task.milestone ? (
                                 <div className="flex items-center gap-2 font-medium">
-                                  <span className="text-[#f0883e]">◆</span>
+                                  <span className="text-orange-400">◆</span>
                                   <span className="text-white">{task.name}</span>
                                 </div>
                               ) : (
@@ -645,24 +642,24 @@ export default function SchedulePage() {
                               )}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-center text-sm text-[#8b949e] hidden md:table-cell">
+                          <td className="px-4 py-3 text-center text-sm text-[var(--text-secondary)] hidden md:table-cell">
                             {formatDate(task.start)}
                           </td>
-                          <td className="px-4 py-3 text-center text-sm text-[#8b949e] hidden md:table-cell">
+                          <td className="px-4 py-3 text-center text-sm text-[var(--text-secondary)] hidden md:table-cell">
                             {formatDate(task.finish)}
                           </td>
-                          <td className="px-4 py-3 text-center text-sm text-[#8b949e]">
+                          <td className="px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
                             {task.duration > 0 ? `${task.duration} days` : '—'}
                           </td>
                           <td className="px-4 py-3">
                             <div className="flex items-center justify-center gap-2">
-                              <div className="w-16 h-2 bg-[#21262d] rounded-full overflow-hidden">
+                              <div className="w-16 h-2 bg-white/[0.05] rounded-full overflow-hidden">
                                 <div 
                                   className="h-full bg-[#3fb950]" 
                                   style={{ width: `${task.progress}%` }}
                                 ></div>
                               </div>
-                              <span className="text-sm text-[#8b949e]">{task.progress}%</span>
+                              <span className="text-sm text-[var(--text-secondary)]">{task.progress}%</span>
                             </div>
                           </td>
                           <td className="px-4 py-3 text-center">
@@ -678,38 +675,38 @@ export default function SchedulePage() {
                         {isExpanded && childTasks.map(childTask => (
                           <tr 
                             key={childTask.id} 
-                            className={`hover:bg-[#21262d]/50 transition-colors ${childTask.milestone ? 'bg-[#21262d]/30' : ''}`}
+                            className={`hover:bg-white/[0.05]/50 transition-colors ${childTask.milestone ? 'bg-white/[0.05]/30' : ''}`}
                           >
                             <td className="px-4 py-2">
                               <div className="flex items-center gap-2 pl-8">
                                 {childTask.milestone ? (
                                   <div className="flex items-center gap-2">
-                                    <span className="text-[#f0883e]">◆</span>
-                                    <span className="text-[#c9d1d9]">{childTask.name}</span>
+                                    <span className="text-orange-400">◆</span>
+                                    <span className="text-[var(--text-secondary)]">{childTask.name}</span>
                                   </div>
                                 ) : (
-                                  <span className="text-[#c9d1d9]">{childTask.name}</span>
+                                  <span className="text-[var(--text-secondary)]">{childTask.name}</span>
                                 )}
                               </div>
                             </td>
-                            <td className="px-4 py-2 text-center text-xs text-[#8b949e] hidden md:table-cell">
+                            <td className="px-4 py-2 text-center text-xs text-[var(--text-secondary)] hidden md:table-cell">
                               {formatDate(childTask.start)}
                             </td>
-                            <td className="px-4 py-2 text-center text-xs text-[#8b949e] hidden md:table-cell">
+                            <td className="px-4 py-2 text-center text-xs text-[var(--text-secondary)] hidden md:table-cell">
                               {formatDate(childTask.finish)}
                             </td>
-                            <td className="px-4 py-2 text-center text-xs text-[#8b949e]">
+                            <td className="px-4 py-2 text-center text-xs text-[var(--text-secondary)]">
                               {childTask.duration > 0 ? `${childTask.duration} days` : '—'}
                             </td>
                             <td className="px-4 py-2">
                               <div className="flex items-center justify-center gap-2">
-                                <div className="w-16 h-2 bg-[#21262d] rounded-full overflow-hidden">
+                                <div className="w-16 h-2 bg-white/[0.05] rounded-full overflow-hidden">
                                   <div 
                                     className="h-full bg-[#3fb950]" 
                                     style={{ width: `${childTask.progress}%` }}
                                   ></div>
                                 </div>
-                                <span className="text-xs text-[#8b949e]">{childTask.progress}%</span>
+                                <span className="text-xs text-[var(--text-secondary)]">{childTask.progress}%</span>
                               </div>
                             </td>
                             <td className="px-4 py-2 text-center">
@@ -727,17 +724,17 @@ export default function SchedulePage() {
                 </tbody>
               </table>
               
-              <div className="p-4 border-t border-[#21262d] flex justify-between items-center">
-                <div className="text-sm text-[#8b949e]">
+              <div className="p-4 border-t border-[#2a2a4e]/45 flex justify-between items-center">
+                <div className="text-sm text-[var(--text-secondary)]">
                   {parentTasks.length} main tasks • {filteredTasks.length} total tasks
                 </div>
                 
                 <div className="flex gap-2">
-                  <button className="flex items-center gap-1 text-sm text-[#58a6ff] hover:underline">
+                  <button className="flex items-center gap-1 text-sm text-blue-400 hover:underline">
                     <Download size={14} />
                     <span>Export</span>
                   </button>
-                  <button className="flex items-center gap-1 text-sm text-[#58a6ff] hover:underline">
+                  <button className="flex items-center gap-1 text-sm text-blue-400 hover:underline">
                     <RefreshCw size={14} />
                     <span>Refresh</span>
                   </button>
@@ -745,13 +742,13 @@ export default function SchedulePage() {
               </div>
             </div>
           ) : (
-            <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-              <Calendar size={32} className="mx-auto mb-3 text-[#8b949e]" />
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+              <Calendar size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
               <p className="text-white mb-2">No schedule data found</p>
-              <p className="text-sm text-[#8b949e] mb-4">Import an MS Project XML file to get started</p>
+              <p className="text-sm text-[var(--text-secondary)] mb-4">Import an MS Project XML file to get started</p>
               <button 
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm inline-flex items-center gap-2"
+                className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm inline-flex items-center gap-2"
               >
                 <Upload size={16} />
                 Import XML
@@ -759,27 +756,26 @@ export default function SchedulePage() {
             </div>
           )
         ) : (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-            <Calendar size={32} className="mx-auto mb-3 text-[#8b949e]" />
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+            <Calendar size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
             <p className="text-white mb-2">Select a project to view schedule</p>
-            <p className="text-sm text-[#8b949e] mb-4">
+            <p className="text-sm text-[var(--text-secondary)] mb-4">
               Choose a project from the dropdown above or import a new schedule
             </p>
           </div>
         )}
         
         {/* Instructions for MS Project Export */}
-        <div className="mt-6 bg-[#0d1117] border border-[#30363d] rounded-lg p-4">
+        <div className="mt-6 bg-transparent border border-[#2a2a4e]/60 rounded-lg p-4">
           <h3 className="text-sm font-medium text-white mb-2">How to Export from MS Project</h3>
-          <ol className="text-sm text-[#8b949e] space-y-2 list-decimal pl-5">
+          <ol className="text-sm text-[var(--text-secondary)] space-y-2 list-decimal pl-5">
             <li>Open your project in Microsoft Project</li>
-            <li>Go to <span className="text-[#c9d1d9] italic">File &gt; Save As</span></li>
-            <li>Choose <span className="text-[#c9d1d9] italic">XML format (*.xml)</span> from the dropdown</li>
+            <li>Go to <span className="text-[var(--text-secondary)] italic">File &gt; Save As</span></li>
+            <li>Choose <span className="text-[var(--text-secondary)] italic">XML format (*.xml)</span> from the dropdown</li>
             <li>Save the file to your computer</li>
-            <li>Click <span className="text-[#c9d1d9] italic">Import XML</span> above and select your saved file</li>
+            <li>Click <span className="text-[var(--text-secondary)] italic">Import XML</span> above and select your saved file</li>
           </ol>
         </div>
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

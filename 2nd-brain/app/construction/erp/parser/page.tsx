@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { Upload, CheckCircle, AlertCircle, Eye, Database, X, Check, RotateCcw, Download, ChevronRight, ChevronDown, Edit2 } from 'lucide-react';
 import Link from 'next/link';
+import { DashboardLayout } from '@/app/components/ui';
 
 type ParsedItem = {
   id: string;
@@ -290,19 +291,18 @@ export default function TroskovnikParser() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Troškovnik Parser" subtitle="Import and parse cost estimates from Excel">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-xl font-semibold text-white">Troškovnik Parser</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Import and parse cost estimates from Excel</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Import and parse cost estimates from Excel</p>
           </div>
           
           <div className="flex items-center gap-3">
             <Link 
               href="/construction/erp"
-              className="text-sm px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-md transition-colors"
+              className="text-sm px-3 py-1.5 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-md transition-colors"
             >
               Cancel
             </Link>
@@ -310,7 +310,7 @@ export default function TroskovnikParser() {
             {state === 'preview' && (
               <button 
                 onClick={saveToProject}
-                className="text-sm px-3 py-1.5 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md transition-colors flex items-center gap-1"
+                className="text-sm px-3 py-1.5 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-md transition-colors flex items-center gap-1"
               >
                 <Database size={16} />
                 <span>Save to Project</span>
@@ -321,7 +321,7 @@ export default function TroskovnikParser() {
         
         {/* Uploader */}
         {state === 'idle' && (
-          <div className="bg-[#161b22] border border-dashed border-[#30363d] rounded-lg p-8 text-center">
+          <div className="bg-white/[0.03] border border-dashed border-[#2a2a4e]/60 rounded-lg p-8 text-center">
             <input
               type="file"
               className="hidden"
@@ -330,20 +330,20 @@ export default function TroskovnikParser() {
               ref={fileInputRef}
             />
             
-            <Upload size={48} className="mx-auto mb-4 text-[#8b949e]" />
+            <Upload size={48} className="mx-auto mb-4 text-[var(--text-secondary)]" />
             <h2 className="text-lg font-medium text-white mb-2">Upload Troškovnik</h2>
-            <p className="text-[#8b949e] mb-6 max-w-md mx-auto">
+            <p className="text-[var(--text-secondary)] mb-6 max-w-md mx-auto">
               Drag and drop an Excel file, or click to browse. We'll parse the cost items and handle multi-row entries.
             </p>
             
             <button 
               onClick={() => fileInputRef.current?.click()}
-              className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md transition-colors"
+              className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-md transition-colors"
             >
               Browse Files
             </button>
             
-            <div className="mt-6 text-xs text-[#8b949e]">
+            <div className="mt-6 text-xs text-[var(--text-secondary)]">
               Supports .xls, .xlsx, and .csv formats
             </div>
           </div>
@@ -351,9 +351,9 @@ export default function TroskovnikParser() {
         
         {/* Loading States */}
         {(state === 'uploading' || state === 'parsing') && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
             <div className="flex items-center justify-center mb-4">
-              <svg className="animate-spin h-8 w-8 text-[#58a6ff]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <svg className="animate-spin h-8 w-8 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -361,7 +361,7 @@ export default function TroskovnikParser() {
             <h2 className="text-lg font-medium text-white mb-2">
               {state === 'uploading' ? 'Uploading File...' : 'Parsing Troškovnik...'}
             </h2>
-            <p className="text-[#8b949e] max-w-md mx-auto">
+            <p className="text-[var(--text-secondary)] max-w-md mx-auto">
               {message}
             </p>
           </div>
@@ -369,23 +369,23 @@ export default function TroskovnikParser() {
         
         {/* Success State */}
         {state === 'success' && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-            <CheckCircle size={48} className="mx-auto mb-4 text-[#3fb950]" />
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+            <CheckCircle size={48} className="mx-auto mb-4 text-green-400" />
             <h2 className="text-lg font-medium text-white mb-2">Import Successful</h2>
-            <p className="text-[#8b949e] mb-6 max-w-md mx-auto">
+            <p className="text-[var(--text-secondary)] mb-6 max-w-md mx-auto">
               {message}
             </p>
             
             <div className="flex items-center justify-center gap-3">
               <button 
                 onClick={resetUpload}
-                className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-md transition-colors"
+                className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-md transition-colors"
               >
                 Import Another
               </button>
               <Link 
                 href="/construction/erp"
-                className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md transition-colors"
+                className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-md transition-colors"
               >
                 Go to Dashboard
               </Link>
@@ -395,16 +395,16 @@ export default function TroskovnikParser() {
         
         {/* Error State */}
         {state === 'error' && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-            <AlertCircle size={48} className="mx-auto mb-4 text-[#f85149]" />
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+            <AlertCircle size={48} className="mx-auto mb-4 text-red-400" />
             <h2 className="text-lg font-medium text-white mb-2">Import Failed</h2>
-            <p className="text-[#8b949e] mb-6 max-w-md mx-auto">
+            <p className="text-[var(--text-secondary)] mb-6 max-w-md mx-auto">
               {message}
             </p>
             
             <button 
               onClick={resetUpload}
-              className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-md transition-colors"
+              className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-md transition-colors"
             >
               Try Again
             </button>
@@ -416,20 +416,20 @@ export default function TroskovnikParser() {
           <div className="space-y-6">
             {/* Tabs for sheets */}
             {sheets.length > 1 && (
-              <div className="flex border-b border-[#21262d]">
+              <div className="flex border-b border-[#2a2a4e]/45">
                 {sheets.map((sheet, index) => (
                   <button
                     key={index}
                     className={`px-4 py-2 text-sm font-medium ${
                       selectedSheet === index 
                         ? 'text-white border-b-2 border-[#f78166] -mb-px' 
-                        : 'text-[#8b949e] hover:text-[#c9d1d9]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-secondary)]'
                     }`}
                     onClick={() => setSelectedSheet(index)}
                   >
                     {sheet.name}
                     {!sheet.valid && (
-                      <span className="ml-2 inline-block px-1.5 py-0.5 text-xs rounded-full bg-[#f85149]/20 text-[#f85149]">
+                      <span className="ml-2 inline-block px-1.5 py-0.5 text-xs rounded-full bg-red-500/20 text-red-400">
                         {sheet.totalItems - sheet.validItems}
                       </span>
                     )}
@@ -439,11 +439,11 @@ export default function TroskovnikParser() {
             )}
             
             {/* Current Sheet Info */}
-            <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                 <div>
                   <h2 className="text-md font-medium text-white">{sheets[selectedSheet].name}</h2>
-                  <div className="text-sm text-[#8b949e] mt-1">
+                  <div className="text-sm text-[var(--text-secondary)] mt-1">
                     {sheets[selectedSheet].totalItems} items found, {sheets[selectedSheet].validItems} valid
                   </div>
                 </div>
@@ -452,7 +452,7 @@ export default function TroskovnikParser() {
                   {selectedItems.length > 1 && (
                     <button 
                       onClick={mergeSelectedItems}
-                      className="text-xs px-2 py-1 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-md"
+                      className="text-xs px-2 py-1 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-md"
                     >
                       Merge Selected
                     </button>
@@ -461,7 +461,7 @@ export default function TroskovnikParser() {
                   {sheets[selectedSheet].validItems < sheets[selectedSheet].totalItems && (
                     <button 
                       onClick={fixInvalidItems}
-                      className="text-xs px-2 py-1 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md flex items-center gap-1"
+                      className="text-xs px-2 py-1 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-md flex items-center gap-1"
                     >
                       <CheckCircle size={12} />
                       Fix Invalid Items
@@ -470,14 +470,14 @@ export default function TroskovnikParser() {
                   
                   <button 
                     onClick={resetUpload}
-                    className="text-xs px-2 py-1 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-md flex items-center gap-1"
+                    className="text-xs px-2 py-1 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-md flex items-center gap-1"
                   >
                     <RotateCcw size={12} />
                     Reset
                   </button>
                   
                   <button 
-                    className="text-xs px-2 py-1 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-md flex items-center gap-1"
+                    className="text-xs px-2 py-1 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-md flex items-center gap-1"
                   >
                     <Download size={12} />
                     Export
@@ -486,9 +486,9 @@ export default function TroskovnikParser() {
               </div>
               
               {/* Total */}
-              <div className="mb-4 p-3 bg-[#0d1117] rounded-lg">
+              <div className="mb-4 p-3 bg-transparent rounded-lg">
                 <div className="flex items-center justify-between">
-                  <div className="text-sm text-[#8b949e]">Total Value</div>
+                  <div className="text-sm text-[var(--text-secondary)]">Total Value</div>
                   <div className="text-lg font-semibold text-white">
                     {new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' }).format(sheets[selectedSheet].totalPrice)}
                   </div>
@@ -496,35 +496,35 @@ export default function TroskovnikParser() {
               </div>
               
               {/* Items Table */}
-              <div className="overflow-x-auto border border-[#21262d] rounded-lg">
+              <div className="overflow-x-auto border border-[#2a2a4e]/45 rounded-lg">
                 <table className="w-full min-w-full divide-y divide-[#21262d]">
-                  <thead className="bg-[#0d1117]">
+                  <thead className="bg-transparent">
                     <tr>
                       <th className="w-8 px-2 py-3">
                         <input 
                           type="checkbox" 
-                          className="h-4 w-4 rounded bg-[#21262d] border-[#30363d] text-[#58a6ff]"
+                          className="h-4 w-4 rounded bg-white/[0.05] border-[#2a2a4e]/60 text-blue-400"
                         />
                       </th>
-                      <th className="w-12 px-2 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="w-12 px-2 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         #
                       </th>
-                      <th className="px-3 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="px-3 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         Description
                       </th>
-                      <th className="w-16 px-3 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="w-16 px-3 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         Unit
                       </th>
-                      <th className="w-20 px-3 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="w-20 px-3 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         Quantity
                       </th>
-                      <th className="w-28 px-3 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="w-28 px-3 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         Unit Price
                       </th>
-                      <th className="w-28 px-3 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="w-28 px-3 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         Total
                       </th>
-                      <th className="w-16 px-3 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">
+                      <th className="w-16 px-3 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         Actions
                       </th>
                     </tr>
@@ -533,16 +533,16 @@ export default function TroskovnikParser() {
                   <tbody className="divide-y divide-[#21262d]">
                     {sheets[selectedSheet].items.filter(item => !item.parentId).map((item) => (
                       <>
-                        <tr key={item.id} className={`${item.valid ? '' : 'bg-[#f85149]/5'} hover:bg-[#1c2129]`}>
+                        <tr key={item.id} className={`${item.valid ? '' : 'bg-red-500/5'} hover:bg-white/[0.04]`}>
                           <td className="px-2 py-3">
                             <input 
                               type="checkbox" 
-                              className="h-4 w-4 rounded bg-[#21262d] border-[#30363d] text-[#58a6ff]"
+                              className="h-4 w-4 rounded bg-white/[0.05] border-[#2a2a4e]/60 text-blue-400"
                               checked={selectedItems.includes(item.id)}
                               onChange={() => toggleSelectItem(item.id)}
                             />
                           </td>
-                          <td className="px-2 py-3 text-sm text-[#8b949e] font-mono">
+                          <td className="px-2 py-3 text-sm text-[var(--text-secondary)] font-mono">
                             {item.code}
                           </td>
                           <td className="px-3 py-3 text-sm text-white">
@@ -550,34 +550,34 @@ export default function TroskovnikParser() {
                               {(item.childIds && item.childIds.length > 0) && (
                                 <button 
                                   onClick={() => toggleExpand(item.id)}
-                                  className="mr-2 text-[#8b949e] hover:text-white"
+                                  className="mr-2 text-[var(--text-secondary)] hover:text-white"
                                 >
                                   {expandedItems[item.id] ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                                 </button>
                               )}
-                              <div className={!item.valid ? 'text-[#f85149]' : ''}>
+                              <div className={!item.valid ? 'text-red-400' : ''}>
                                 {item.description}
                               </div>
                             </div>
                           </td>
-                          <td className="px-3 py-3 text-sm text-[#8b949e]">
+                          <td className="px-3 py-3 text-sm text-[var(--text-secondary)]">
                             {item.unit || '—'}
                           </td>
-                          <td className="px-3 py-3 text-sm text-[#8b949e]">
+                          <td className="px-3 py-3 text-sm text-[var(--text-secondary)]">
                             {item.quantity?.toLocaleString('hr-HR') || '—'}
                           </td>
-                          <td className="px-3 py-3 text-sm text-[#8b949e]">
+                          <td className="px-3 py-3 text-sm text-[var(--text-secondary)]">
                             {item.unitPrice ? new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' }).format(item.unitPrice) : '—'}
                           </td>
                           <td className="px-3 py-3 text-sm font-medium text-white">
                             {item.totalPrice ? new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' }).format(item.totalPrice) : '—'}
                           </td>
-                          <td className="px-3 py-3 text-sm text-[#8b949e]">
+                          <td className="px-3 py-3 text-sm text-[var(--text-secondary)]">
                             <div className="flex items-center space-x-1">
-                              <button className="text-[#8b949e] hover:text-white p-1">
+                              <button className="text-[var(--text-secondary)] hover:text-white p-1">
                                 <Edit2 size={14} />
                               </button>
-                              <button className="text-[#8b949e] hover:text-white p-1">
+                              <button className="text-[var(--text-secondary)] hover:text-white p-1">
                                 <Eye size={14} />
                               </button>
                             </div>
@@ -590,40 +590,40 @@ export default function TroskovnikParser() {
                           if (!childItem) return null;
                           
                           return (
-                            <tr key={childItem.id} className={`bg-[#161b22] ${childItem.valid ? '' : 'bg-[#f85149]/5'}`}>
+                            <tr key={childItem.id} className={`bg-white/[0.03] ${childItem.valid ? '' : 'bg-red-500/5'}`}>
                               <td className="px-2 py-2">
                                 <input 
                                   type="checkbox" 
-                                  className="h-4 w-4 rounded bg-[#21262d] border-[#30363d] text-[#58a6ff]"
+                                  className="h-4 w-4 rounded bg-white/[0.05] border-[#2a2a4e]/60 text-blue-400"
                                   checked={selectedItems.includes(childItem.id)}
                                   onChange={() => toggleSelectItem(childItem.id)}
                                 />
                               </td>
-                              <td className="px-2 py-2 text-sm text-[#8b949e] font-mono">
+                              <td className="px-2 py-2 text-sm text-[var(--text-secondary)] font-mono">
                                 {childItem.code}
                               </td>
-                              <td className="px-3 py-2 text-sm text-[#c9d1d9]">
+                              <td className="px-3 py-2 text-sm text-[var(--text-secondary)]">
                                 <div className="flex items-center ml-6">
-                                  <div className={!childItem.valid ? 'text-[#f85149]' : ''}>
+                                  <div className={!childItem.valid ? 'text-red-400' : ''}>
                                     {childItem.description}
                                   </div>
                                 </div>
                               </td>
-                              <td className="px-3 py-2 text-sm text-[#8b949e]">
+                              <td className="px-3 py-2 text-sm text-[var(--text-secondary)]">
                                 {childItem.unit || '—'}
                               </td>
-                              <td className="px-3 py-2 text-sm text-[#8b949e]">
+                              <td className="px-3 py-2 text-sm text-[var(--text-secondary)]">
                                 {childItem.quantity?.toLocaleString('hr-HR') || '—'}
                               </td>
-                              <td className="px-3 py-2 text-sm text-[#8b949e]">
+                              <td className="px-3 py-2 text-sm text-[var(--text-secondary)]">
                                 {childItem.unitPrice ? new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' }).format(childItem.unitPrice) : '—'}
                               </td>
-                              <td className="px-3 py-2 text-sm font-medium text-[#c9d1d9]">
+                              <td className="px-3 py-2 text-sm font-medium text-[var(--text-secondary)]">
                                 {childItem.totalPrice ? new Intl.NumberFormat('hr-HR', { style: 'currency', currency: 'EUR' }).format(childItem.totalPrice) : '—'}
                               </td>
-                              <td className="px-3 py-2 text-sm text-[#8b949e]">
+                              <td className="px-3 py-2 text-sm text-[var(--text-secondary)]">
                                 <div className="flex items-center space-x-1">
-                                  <button className="text-[#8b949e] hover:text-white p-1">
+                                  <button className="text-[var(--text-secondary)] hover:text-white p-1">
                                     <Edit2 size={14} />
                                   </button>
                                 </div>
@@ -642,7 +642,7 @@ export default function TroskovnikParser() {
             <div className="flex justify-end">
               <button 
                 onClick={saveToProject}
-                className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md transition-colors flex items-center gap-2"
+                className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-md transition-colors flex items-center gap-2"
               >
                 <Database size={16} />
                 <span>Save to Project</span>
@@ -650,7 +650,6 @@ export default function TroskovnikParser() {
             </div>
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

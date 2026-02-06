@@ -94,44 +94,44 @@ export default function KarmaHistorySheet() {
     <>
       <button
         onClick={() => setShowSheet(true)}
-        className="fixed bottom-6 right-6 bg-[#238636] hover:bg-[#2ea043] text-white p-3 rounded-full shadow-lg transition-colors"
+        className="fixed bottom-6 right-6 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white p-3 rounded-2xl shadow-lg shadow-purple-500/20 transition-all duration-200 hover:shadow-purple-500/30"
         title="Karma History Tools"
       >
         <Upload size={20} />
       </button>
       
       {showSheet && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg w-full max-w-md overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#21262d] flex items-center justify-between">
-              <h3 className="font-semibold text-[#e6edf3]">Karma History Tools</h3>
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="glass-card w-full max-w-md overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#2a2a4e]/30 flex items-center justify-between">
+              <h3 className="font-semibold text-white">Karma History Tools</h3>
               <button 
                 onClick={() => {
                   setShowSheet(false);
                   setStatus('idle');
                   setMessage('');
                 }}
-                className="text-[#8b949e] hover:text-[#c9d1d9]"
+                className="text-gray-500 hover:text-gray-300 transition-colors"
               >
                 <X size={18} />
               </button>
             </div>
             
-            <div className="p-4">
-              <div className="bg-[#0d1117] border border-[#30363d] rounded-lg p-3 mb-4">
+            <div className="p-5">
+              <div className="bg-white/[0.03] border border-[#2a2a4e]/40 rounded-xl p-4 mb-4">
                 <div className="flex items-start gap-3">
-                  <Info size={18} className="text-[#58a6ff] mt-0.5 flex-shrink-0" />
-                  <div className="text-sm text-[#c9d1d9]">
+                  <Info size={18} className="text-purple-400 mt-0.5 flex-shrink-0" />
+                  <div className="text-[13px] text-gray-300">
                     <p className="mb-2">
-                      The Karma History chart requires a "KarmaHistory" sheet in your Google Spreadsheet with these columns:
+                      The Karma History chart requires a &quot;KarmaHistory&quot; sheet in your Google Spreadsheet with these columns:
                     </p>
-                    <ul className="list-disc list-inside mb-2 space-y-1">
+                    <ul className="list-disc list-inside mb-2 space-y-1 text-gray-400">
                       <li>Date (YYYY-MM-DD format)</li>
                       <li>Username</li>
                       <li>Karma (numeric)</li>
                       <li>Notes (optional)</li>
                     </ul>
-                    <p>
+                    <p className="text-gray-400">
                       Track karma over time to visualize growth and detect problems.
                     </p>
                   </div>
@@ -141,13 +141,13 @@ export default function KarmaHistorySheet() {
               <div className="space-y-3">
                 <button
                   onClick={handleExportTemplate}
-                  className="w-full flex items-center justify-center gap-2 bg-[#0d1117] border border-[#30363d] rounded-lg py-3 px-4 text-[#c9d1d9] hover:border-[#58a6ff] transition-colors"
+                  className="w-full flex items-center justify-center gap-2 bg-white/[0.03] border border-[#2a2a4e]/60 rounded-xl py-3 px-4 text-gray-300 hover:border-purple-500/40 hover:bg-white/[0.05] transition-all duration-200"
                 >
                   <Download size={18} />
                   <span>Download Template CSV</span>
                 </button>
                 
-                <label className="w-full flex items-center justify-center gap-2 bg-[#0d1117] border border-[#30363d] rounded-lg py-3 px-4 text-[#c9d1d9] hover:border-[#58a6ff] transition-colors cursor-pointer">
+                <label className="w-full flex items-center justify-center gap-2 bg-white/[0.03] border border-[#2a2a4e]/60 rounded-xl py-3 px-4 text-gray-300 hover:border-purple-500/40 hover:bg-white/[0.05] transition-all duration-200 cursor-pointer">
                   <Upload size={18} />
                   <span>Validate CSV File</span>
                   <input 
@@ -160,18 +160,18 @@ export default function KarmaHistorySheet() {
               </div>
               
               {message && (
-                <div className={`mt-4 p-3 rounded text-sm ${
-                  status === 'success' ? 'bg-[#132e21] text-[#3fb950] border border-[#238636]' :
-                  status === 'error' ? 'bg-[#3b1619] text-[#f85149] border border-[#da3633]' :
-                  'bg-[#0d1117] text-[#c9d1d9] border border-[#30363d]'
+                <div className={`mt-4 p-3 rounded-xl text-[13px] ${
+                  status === 'success' ? 'bg-green-500/10 text-green-400 border border-green-500/30' :
+                  status === 'error' ? 'bg-red-500/10 text-red-400 border border-red-500/30' :
+                  'bg-white/[0.03] text-gray-300 border border-[#2a2a4e]/40'
                 }`}>
                   {message}
                 </div>
               )}
               
-              <div className="mt-4 text-xs text-[#8b949e]">
+              <div className="mt-4 text-[11px] text-gray-500">
                 <p>
-                  Tip: Create a "KarmaHistory" sheet in your Google Spreadsheet and manually enter data, 
+                  Tip: Create a &quot;KarmaHistory&quot; sheet in your Google Spreadsheet and manually enter data, 
                   or use the template to prepare data in bulk.
                 </p>
               </div>

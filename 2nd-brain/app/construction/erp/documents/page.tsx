@@ -21,6 +21,7 @@ import {
   Share2,
   Eye
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Document = {
   id: string;
@@ -66,14 +67,14 @@ function formatDate(dateString: string): string {
 function getDocumentIcon(type: string, name: string) {
   const extension = name.split('.').pop()?.toLowerCase();
   
-  if (extension === 'pdf') return <FileText size={20} className="text-[#f85149]" />;
-  if (['doc', 'docx'].includes(extension || '')) return <FileText size={20} className="text-[#58a6ff]" />;
-  if (['xls', 'xlsx', 'csv'].includes(extension || '')) return <FileSpreadsheet size={20} className="text-[#3fb950]" />;
-  if (['jpg', 'jpeg', 'png', 'gif'].includes(extension || '')) return <FileImage size={20} className="text-[#f0883e]" />;
-  if (['zip', 'rar', 'tar', 'gz'].includes(extension || '')) return <FileArchive size={20} className="text-[#d2a8ff]" />;
-  if (['js', 'ts', 'html', 'css', 'json', 'xml'].includes(extension || '')) return <FileCode size={20} className="text-[#f78166]" />;
+  if (extension === 'pdf') return <FileText size={20} className="text-red-400" />;
+  if (['doc', 'docx'].includes(extension || '')) return <FileText size={20} className="text-blue-400" />;
+  if (['xls', 'xlsx', 'csv'].includes(extension || '')) return <FileSpreadsheet size={20} className="text-green-400" />;
+  if (['jpg', 'jpeg', 'png', 'gif'].includes(extension || '')) return <FileImage size={20} className="text-orange-400" />;
+  if (['zip', 'rar', 'tar', 'gz'].includes(extension || '')) return <FileArchive size={20} className="text-purple-400" />;
+  if (['js', 'ts', 'html', 'css', 'json', 'xml'].includes(extension || '')) return <FileCode size={20} className="text-orange-300" />;
   
-  return <File size={20} className="text-[#8b949e]" />;
+  return <File size={20} className="text-[var(--text-secondary)]" />;
 }
 
 export default function DocumentsPage() {
@@ -295,29 +296,24 @@ export default function DocumentsPage() {
   
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Document Management" subtitle="Store and organize project files">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
   
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Document Management" subtitle="Store and organize project files">
+      <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
             <h1 className="text-xl font-semibold text-white">Document Management</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Store and organize project files</p>
+            <p className="text-sm text-gray-500 mt-1">Store and organize project files</p>
           </div>
-          
           <button 
             onClick={() => setShowUploadModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm"
           >
             <Upload size={16} />
             Upload
@@ -325,25 +321,25 @@ export default function DocumentsPage() {
         </div>
         
         {/* Filters and Search */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
               <div className="relative flex-1 min-w-[200px]">
-                <Search size={16} className="absolute left-3 top-[11px] text-[#8b949e]" />
+                <Search size={16} className="absolute left-3 top-[11px] text-[var(--text-secondary)]" />
                 <input
                   type="text"
                   placeholder="Search documents..."
-                  className="w-full pl-9 pr-4 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-[#c9d1d9] text-sm placeholder-[#8b949e] focus:outline-none focus:border-[#58a6ff] transition"
+                  className="w-full pl-9 pr-4 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-[var(--text-secondary)] text-sm placeholder-[#8b949e] focus:outline-none focus:border-[var(--accent)]/50 transition"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
               
               <div className="relative">
-                <div className="flex items-center gap-1 px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-sm text-[#c9d1d9]">
+                <div className="flex items-center gap-1 px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-sm text-[var(--text-secondary)]">
                   <Filter size={16} />
                   <select 
-                    className="bg-transparent border-none text-[#c9d1d9] focus:outline-none appearance-none pr-6"
+                    className="bg-transparent border-none text-[var(--text-secondary)] focus:outline-none appearance-none pr-6"
                     value={filterCategory}
                     onChange={(e) => setFilterCategory(e.target.value)}
                   >
@@ -356,10 +352,10 @@ export default function DocumentsPage() {
               </div>
               
               <div className="relative">
-                <div className="flex items-center gap-1 px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-sm text-[#c9d1d9]">
+                <div className="flex items-center gap-1 px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-sm text-[var(--text-secondary)]">
                   <FileText size={16} />
                   <select 
-                    className="bg-transparent border-none text-[#c9d1d9] focus:outline-none appearance-none pr-6"
+                    className="bg-transparent border-none text-[var(--text-secondary)] focus:outline-none appearance-none pr-6"
                     value={filterProject}
                     onChange={(e) => setFilterProject(e.target.value)}
                   >
@@ -372,22 +368,22 @@ export default function DocumentsPage() {
               </div>
             </div>
             
-            <div className="text-sm text-[#8b949e]">
+            <div className="text-sm text-[var(--text-secondary)]">
               {filteredDocuments.length} document{filteredDocuments.length !== 1 ? 's' : ''} ({formatBytes(totalSize)})
             </div>
           </div>
         </div>
         
         {/* Document List */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
           {/* Table Header */}
           <table className="w-full min-w-full">
-            <thead className="bg-[#21262d] text-[#8b949e] text-xs uppercase">
+            <thead className="bg-white/[0.05] text-[var(--text-secondary)] text-xs uppercase">
               <tr>
                 <th className="px-4 py-3 text-left w-12">
                   <input 
                     type="checkbox" 
-                    className="w-4 h-4 rounded bg-[#0d1117] border-[#6e7681] focus:ring-[#58a6ff]"
+                    className="w-4 h-4 rounded bg-transparent border-[#6e7681] focus:ring-[var(--accent)]/50"
                   />
                 </th>
                 <th 
@@ -432,78 +428,78 @@ export default function DocumentsPage() {
               {filteredDocuments.map((document) => (
                 <tr 
                   key={document.id} 
-                  className="hover:bg-[#21262d]/50 transition-colors"
+                  className="hover:bg-white/[0.05]/50 transition-colors"
                 >
                   <td className="px-4 py-3">
                     <input 
                       type="checkbox" 
-                      className="w-4 h-4 rounded bg-[#0d1117] border-[#6e7681] focus:ring-[#58a6ff]"
+                      className="w-4 h-4 rounded bg-transparent border-[#6e7681] focus:ring-[var(--accent)]/50"
                     />
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       {getDocumentIcon(document.type, document.name)}
                       <div>
-                        <div className="text-sm text-[#c9d1d9] font-medium">
+                        <div className="text-sm text-[var(--text-secondary)] font-medium">
                           {document.name}
                           {document.starred && (
                             <span className="ml-2 text-yellow-400">★</span>
                           )}
                         </div>
                         {document.notes && (
-                          <div className="text-xs text-[#8b949e] mt-0.5">{document.notes}</div>
+                          <div className="text-xs text-[var(--text-secondary)] mt-0.5">{document.notes}</div>
                         )}
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-[#8b949e] hidden md:table-cell">
+                  <td className="px-4 py-3 text-sm text-[var(--text-secondary)] hidden md:table-cell">
                     {document.category}
                   </td>
                   <td className="px-4 py-3 hidden lg:table-cell">
                     {document.projectId ? (
                       <Link 
                         href={`/construction/erp/${document.projectId}`}
-                        className="text-sm text-[#58a6ff] hover:underline"
+                        className="text-sm text-blue-400 hover:underline"
                       >
                         {projects.find(p => p.id === document.projectId)?.shortCode || document.projectId}
                       </Link>
                     ) : (
-                      <span className="text-sm text-[#8b949e]">—</span>
+                      <span className="text-sm text-[var(--text-secondary)]">—</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-sm text-[#8b949e] hidden md:table-cell">
+                  <td className="px-4 py-3 text-sm text-[var(--text-secondary)] hidden md:table-cell">
                     {formatDate(document.uploadedAt)}
                   </td>
-                  <td className="px-4 py-3 text-sm text-[#8b949e] hidden lg:table-cell">
+                  <td className="px-4 py-3 text-sm text-[var(--text-secondary)] hidden lg:table-cell">
                     {formatBytes(document.size)}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-2">
-                      <button className="p-1 text-[#8b949e] hover:text-white transition-colors" title="Download">
+                      <button className="p-1 text-[var(--text-secondary)] hover:text-white transition-colors" title="Download">
                         <Download size={16} />
                       </button>
-                      <button className="p-1 text-[#8b949e] hover:text-white transition-colors" title="View">
+                      <button className="p-1 text-[var(--text-secondary)] hover:text-white transition-colors" title="View">
                         <Eye size={16} />
                       </button>
-                      <button className="p-1 text-[#8b949e] hover:text-white transition-colors" title="Share">
+                      <button className="p-1 text-[var(--text-secondary)] hover:text-white transition-colors" title="Share">
                         <Share2 size={16} />
                       </button>
                       <div className="relative group">
-                        <button className="p-1 text-[#8b949e] hover:text-white transition-colors" title="More">
+                        <button className="p-1 text-[var(--text-secondary)] hover:text-white transition-colors" title="More">
                           <MoreHorizontal size={16} />
                         </button>
-                        <div className="absolute right-0 mt-1 w-48 bg-[#161b22] border border-[#30363d] rounded-md shadow-lg z-10 hidden group-hover:block">
+                        <div className="absolute right-0 mt-1 w-48 bg-white/[0.03] border border-[#2a2a4e]/60 rounded-md shadow-lg z-10 hidden group-hover:block">
                           <div className="py-1">
-                            <button className="w-full text-left px-4 py-2 text-sm text-[#c9d1d9] hover:bg-[#21262d]">
+                            <button className="w-full text-left px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-white/[0.05]">
                               Rename
                             </button>
-                            <button className="w-full text-left px-4 py-2 text-sm text-[#c9d1d9] hover:bg-[#21262d]">
+                            <button className="w-full text-left px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-white/[0.05]">
                               Move to project
                             </button>
-                            <button className="w-full text-left px-4 py-2 text-sm text-[#c9d1d9] hover:bg-[#21262d]">
+                            <button className="w-full text-left px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-white/[0.05]">
                               Change category
                             </button>
-                            <button className="w-full text-left px-4 py-2 text-sm text-[#f85149] hover:bg-[#21262d]">
+                            <button className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-white/[0.05]">
                               Delete
                             </button>
                           </div>
@@ -518,33 +514,33 @@ export default function DocumentsPage() {
           
           {filteredDocuments.length === 0 && (
             <div className="p-8 text-center">
-              <FileText size={32} className="mx-auto mb-3 text-[#8b949e]" />
-              <p className="text-[#8b949e]">No documents found</p>
-              <p className="text-sm text-[#6e7681] mt-1">Try adjusting your search or filters</p>
+              <FileText size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
+              <p className="text-[var(--text-secondary)]">No documents found</p>
+              <p className="text-sm text-[var(--text-muted)] mt-1">Try adjusting your search or filters</p>
             </div>
           )}
         </div>
-      </div>
       
+      {/* Upload Modal */}
+      </div>
+
       {/* Upload Modal */}
       {showUploadModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg shadow-xl w-full max-w-md p-4">
+          <div className="glass-card-static w-full max-w-md p-6">
             <h2 className="text-lg font-semibold text-white mb-4">Upload Document</h2>
-            
             <div className="mb-4">
-              <label className="block text-sm text-[#8b949e] mb-1">Project</label>
-              <select className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-[#c9d1d9]">
+              <label className="block text-sm text-gray-400 mb-1">Project</label>
+              <select className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-gray-300">
                 <option value="">Select project (optional)</option>
                 {projects.map(project => (
                   <option key={project.id} value={project.id}>{project.name}</option>
                 ))}
               </select>
             </div>
-            
             <div className="mb-4">
-              <label className="block text-sm text-[#8b949e] mb-1">Category</label>
-              <select className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-[#c9d1d9]">
+              <label className="block text-sm text-gray-400 mb-1">Category</label>
+              <select className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-gray-300">
                 <option value="">Select category</option>
                 {categories.map(category => (
                   <option key={category} value={category}>{category}</option>
@@ -552,53 +548,28 @@ export default function DocumentsPage() {
                 <option value="new">+ Create new category</option>
               </select>
             </div>
-            
-            <div className="border-2 border-dashed border-[#30363d] rounded-lg p-6 mb-4">
-              <input
-                type="file"
-                className="hidden"
-                ref={fileInputRef}
-                onChange={handleFileUpload}
-              />
+            <div className="border-2 border-dashed border-[#2a2a4e]/60 rounded-lg p-6 mb-4">
+              <input type="file" className="hidden" ref={fileInputRef} onChange={handleFileUpload} />
               <div className="text-center">
-                <FilePlus size={36} className="mx-auto mb-3 text-[#8b949e]" />
-                <p className="text-[#c9d1d9] mb-2">Drag files here or click to browse</p>
-                <p className="text-xs text-[#8b949e]">Max file size: 100MB</p>
-                
-                <button 
-                  className="mt-4 px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-lg text-sm"
-                  onClick={() => fileInputRef.current?.click()}
-                >
+                <FilePlus size={36} className="mx-auto mb-3 text-gray-500" />
+                <p className="text-gray-400 mb-2">Drag files here or click to browse</p>
+                <p className="text-xs text-gray-600">Max file size: 100MB</p>
+                <button className="mt-4 px-4 py-2 bg-white/[0.05] hover:bg-white/[0.08] text-gray-300 rounded-lg text-sm" onClick={() => fileInputRef.current?.click()}>
                   Browse Files
                 </button>
               </div>
             </div>
-            
             <div className="mb-4">
-              <label className="block text-sm text-[#8b949e] mb-1">Notes (optional)</label>
-              <textarea 
-                className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-[#c9d1d9] h-20 resize-none"
-                placeholder="Add additional information about this document"
-              />
+              <label className="block text-sm text-gray-400 mb-1">Notes (optional)</label>
+              <textarea className="w-full px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-lg text-gray-300 h-20 resize-none" placeholder="Add additional information about this document" />
             </div>
-            
             <div className="flex justify-end gap-3">
-              <button 
-                className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-[#c9d1d9] rounded-lg text-sm"
-                onClick={() => setShowUploadModal(false)}
-              >
-                Cancel
-              </button>
-              <button 
-                className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm"
-                onClick={() => fileInputRef.current?.click()}
-              >
-                Upload
-              </button>
+              <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.08] text-gray-300 rounded-lg text-sm" onClick={() => setShowUploadModal(false)}>Cancel</button>
+              <button className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm" onClick={() => fileInputRef.current?.click()}>Upload</button>
             </div>
           </div>
         </div>
       )}
-    </main>
+    </DashboardLayout>
   );
 }

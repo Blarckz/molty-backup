@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { TrendingUp, TrendingDown, DollarSign, BarChart3, ArrowUp, ArrowDown, Building2, AlertCircle } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, PointElement, LineElement, Filler, ArcElement } from 'chart.js';
 import { Bar, Line, Doughnut } from 'react-chartjs-2';
+import { DashboardLayout } from '@/app/components/ui';
 
 // Register ChartJS components
 ChartJS.register(
@@ -106,17 +107,17 @@ export default function FinancialDashboard() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading financial data...</div>
-      </main>
+      <DashboardLayout title="Financial Dashboard" subtitle="Budget, costs, and profitability tracking">
+        <div className="text-[var(--text-secondary)]">Loading financial data...</div>
+      </DashboardLayout>
     );
   }
 
   if (!data) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Failed to load financial data</div>
-      </main>
+      <DashboardLayout title="Financial Dashboard" subtitle="Budget, costs, and profitability tracking">
+        <div className="text-[var(--text-secondary)]">Failed to load financial data</div>
+      </DashboardLayout>
     );
   }
 
@@ -196,31 +197,30 @@ export default function FinancialDashboard() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Financial Dashboard" subtitle="Budget, costs, and profitability tracking">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-xl font-semibold text-white">Financial Dashboard</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Budget, costs, and profitability tracking</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Budget, costs, and profitability tracking</p>
           </div>
           
-          <div className="flex items-center text-sm bg-[#161b22] border border-[#30363d] rounded-md overflow-hidden">
+          <div className="flex items-center text-sm bg-white/[0.03] border border-[#2a2a4e]/60 rounded-md overflow-hidden">
             <button 
               onClick={() => setTimeframe('month')}
-              className={`px-3 py-1.5 ${timeframe === 'month' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+              className={`px-3 py-1.5 ${timeframe === 'month' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
             >
               Month
             </button>
             <button 
               onClick={() => setTimeframe('quarter')}
-              className={`px-3 py-1.5 ${timeframe === 'quarter' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+              className={`px-3 py-1.5 ${timeframe === 'quarter' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
             >
               Quarter
             </button>
             <button 
               onClick={() => setTimeframe('year')}
-              className={`px-3 py-1.5 ${timeframe === 'year' ? 'bg-[#0d1117] text-white' : 'text-[#8b949e]'}`}
+              className={`px-3 py-1.5 ${timeframe === 'year' ? 'bg-transparent text-white' : 'text-[var(--text-secondary)]'}`}
             >
               Year
             </button>
@@ -230,25 +230,25 @@ export default function FinancialDashboard() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           <StatCard 
-            icon={<DollarSign size={18} className="text-[#3fb950]" />} 
+            icon={<DollarSign size={18} className="text-green-400" />} 
             label="Total Budget" 
             value={money(data.totalBudget)}
             subtitle={`${totalProgress}% utilized`}
           />
           <StatCard 
-            icon={<TrendingDown size={18} className="text-[#f0883e]" />} 
+            icon={<TrendingDown size={18} className="text-orange-400" />} 
             label="Total Spent" 
             value={money(data.totalSpent)}
             subtitle={`${currentMonthData.expenses > lastMonthData.expenses ? '+' : ''}${expenseChange?.toFixed(1)}% vs last month`}
           />
           <StatCard 
-            icon={<TrendingUp size={18} className="text-[#3fb950]" />} 
+            icon={<TrendingUp size={18} className="text-green-400" />} 
             label="Income" 
             value={money(currentMonthData.income)}
             subtitle={`${incomeChange && incomeChange > 0 ? '+' : ''}${incomeChange?.toFixed(1)}% vs last month`}
           />
           <StatCard 
-            icon={<BarChart3 size={18} className="text-[#3fb950]" />} 
+            icon={<BarChart3 size={18} className="text-green-400" />} 
             label="Profit" 
             value={money(data.totalProfit)}
             subtitle={`${Math.round((data.totalProfit / data.totalBudget) * 100)}% profit margin`}
@@ -258,7 +258,7 @@ export default function FinancialDashboard() {
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* Cash Flow */}
-          <div className="lg:col-span-2 bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="lg:col-span-2 bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <h2 className="text-sm font-semibold text-white mb-4">Cash Flow</h2>
             <div className="h-64">
               <Line 
@@ -270,7 +270,7 @@ export default function FinancialDashboard() {
                     legend: {
                       position: 'top',
                       labels: {
-                        color: '#8b949e',
+                        color: 'rgba(139,148,158,0.8)',
                         usePointStyle: true,
                       },
                     },
@@ -279,24 +279,24 @@ export default function FinancialDashboard() {
                     y: {
                       beginAtZero: true,
                       grid: {
-                        color: '#21262d',
+                        color: 'rgba(42,42,78,0.3)',
                       },
                       border: {
-                        color: '#30363d',
+                        color: 'rgba(42,42,78,0.5)',
                       },
                       ticks: {
-                        color: '#8b949e',
+                        color: 'rgba(139,148,158,0.8)',
                       },
                     },
                     x: {
                       grid: {
-                        color: '#21262d',
+                        color: 'rgba(42,42,78,0.3)',
                       },
                       border: {
-                        color: '#30363d',
+                        color: 'rgba(42,42,78,0.5)',
                       },
                       ticks: {
-                        color: '#8b949e',
+                        color: 'rgba(139,148,158,0.8)',
                       },
                     },
                   },
@@ -306,7 +306,7 @@ export default function FinancialDashboard() {
           </div>
 
           {/* Cost Breakdown */}
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <h2 className="text-sm font-semibold text-white mb-4">Cost Breakdown</h2>
             <div className="h-64 flex items-center justify-center">
               <Doughnut 
@@ -318,7 +318,7 @@ export default function FinancialDashboard() {
                     legend: {
                       position: 'bottom',
                       labels: {
-                        color: '#8b949e',
+                        color: 'rgba(139,148,158,0.8)',
                         usePointStyle: true,
                         boxWidth: 8,
                         padding: 10,
@@ -332,7 +332,7 @@ export default function FinancialDashboard() {
         </div>
 
         {/* Project Budget Comparison */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <h2 className="text-sm font-semibold text-white mb-4">Project Budget Comparison</h2>
           <div className="h-64">
             <Bar 
@@ -344,7 +344,7 @@ export default function FinancialDashboard() {
                   legend: {
                     position: 'top',
                     labels: {
-                      color: '#8b949e',
+                      color: 'rgba(139,148,158,0.8)',
                       usePointStyle: true,
                     },
                   },
@@ -353,13 +353,13 @@ export default function FinancialDashboard() {
                   y: {
                     beginAtZero: true,
                     grid: {
-                      color: '#21262d',
+                      color: 'rgba(42,42,78,0.3)',
                     },
                     border: {
-                      color: '#30363d',
+                      color: 'rgba(42,42,78,0.5)',
                     },
                     ticks: {
-                      color: '#8b949e',
+                      color: 'rgba(139,148,158,0.8)',
                     },
                   },
                   x: {
@@ -367,10 +367,10 @@ export default function FinancialDashboard() {
                       display: false,
                     },
                     border: {
-                      color: '#30363d',
+                      color: 'rgba(42,42,78,0.5)',
                     },
                     ticks: {
-                      color: '#8b949e',
+                      color: 'rgba(139,148,158,0.8)',
                     },
                   },
                 },
@@ -380,18 +380,18 @@ export default function FinancialDashboard() {
         </div>
 
         {/* Projects Financial Status */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 overflow-hidden">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 overflow-hidden">
           <h2 className="text-sm font-semibold text-white mb-4">Projects Financial Status</h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-full divide-y divide-[#21262d]">
-              <thead className="bg-[#0d1117]">
+              <thead className="bg-transparent">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">Project</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">Budget</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">Spent</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">Remaining</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">Profit</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase tracking-wider">Status</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Project</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Budget</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Spent</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Remaining</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Profit</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#21262d]">
@@ -407,9 +407,9 @@ export default function FinancialDashboard() {
                     : 0;
                   
                   return (
-                    <tr key={project.id} className="hover:bg-[#1c2129] transition-colors">
+                    <tr key={project.id} className="hover:bg-white/[0.04] transition-colors">
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <Link href={`/construction/erp/${project.id}`} className="flex items-center gap-2 text-white hover:text-[#58a6ff] transition-colors">
+                        <Link href={`/construction/erp/${project.id}`} className="flex items-center gap-2 text-white hover:text-blue-400 transition-colors">
                           <Building2 size={14} />
                           <span>{project.name}</span>
                         </Link>
@@ -421,12 +421,12 @@ export default function FinancialDashboard() {
                         <div className="flex items-center gap-2">
                           <div className="text-sm text-white">{money(project.spent)}</div>
                           {progress > 0 && (
-                            <div className="text-xs text-[#8b949e]">({progress}%)</div>
+                            <div className="text-xs text-[var(--text-secondary)]">({progress}%)</div>
                           )}
                         </div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm">
-                        <div className={remaining && remaining < 0 ? 'text-[#f85149]' : 'text-[#3fb950]'}>
+                        <div className={remaining && remaining < 0 ? 'text-red-400' : 'text-green-400'}>
                           {money(remaining)}
                         </div>
                       </td>
@@ -434,7 +434,7 @@ export default function FinancialDashboard() {
                         <div className="flex items-center gap-2">
                           <div className="text-sm text-white">{money(project.profit)}</div>
                           {margin > 0 && (
-                            <div className="text-xs text-[#3fb950]">({margin}%)</div>
+                            <div className="text-xs text-green-400">({margin}%)</div>
                           )}
                         </div>
                       </td>
@@ -460,8 +460,7 @@ export default function FinancialDashboard() {
             </table>
           </div>
         </div>
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }
 
@@ -472,13 +471,13 @@ function StatCard({ icon, label, value, subtitle }: {
   subtitle?: string;
 }) {
   return (
-    <div className="rounded-lg bg-[#161b22] border border-[#21262d] p-4">
-      <div className="flex items-center gap-2 text-[#8b949e] mb-2">
+    <div className="rounded-lg bg-white/[0.03] border border-[#2a2a4e]/45 p-4">
+      <div className="flex items-center gap-2 text-[var(--text-secondary)] mb-2">
         {icon}
         <span className="text-xs uppercase tracking-wider">{label}</span>
       </div>
       <div className="text-xl font-semibold text-white">{value}</div>
-      {subtitle && <div className="text-xs text-[#8b949e] mt-1">{subtitle}</div>}
+      {subtitle && <div className="text-xs text-[var(--text-secondary)] mt-1">{subtitle}</div>}
     </div>
   );
 }

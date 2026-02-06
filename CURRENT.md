@@ -1,13 +1,13 @@
 # CURRENT.md — Session Handoff
 
-**Last updated:** 2026-02-06 08:00 CET
+**Last updated:** 2026-02-06 16:05 CET
 
 ---
 
 ## 🔴 RIGHT NOW
 
-**Active task:** Fixing my planning/memory system
-**Status:** Created task docs, updated AGENTS.md, now building CURRENT.md
+**Active task:** None — idle
+**Status:** Dashboard redesign FULLY COMPLETE — all ~50 pages converted to ProjectFlow dark space theme
 **Blocked by:** Nothing
 
 ---
@@ -37,6 +37,12 @@
 2. ✅ Set construction dump to 15:00 CET
 3. ✅ Fix planning/memory system (CURRENT.md, rules, Kanban)
 4. ✅ Memory context rebuild — INTERVIEW COMPLETE
+5. ✅ Upgrade to Claude Opus 4.6
+6. ✅ Fix IG Tracker stats (views vs followers bug)
+7. ✅ Dashboard Redesign — ALL ~50 pages converted to ProjectFlow dark space theme
+8. ✅ Calendar Google API integration
+9. ✅ Sidebar nav on ALL pages (LayoutShell updated, TopNav/BottomNav removed)
+10. ✅ Removed Higgsfield + Video Pipeline tabs
 
 ---
 

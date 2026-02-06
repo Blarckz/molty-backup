@@ -90,11 +90,11 @@ function money(n?: number) {
 function statusBadge(status: string) {
   const colors: Record<string, string> = {
     not_started: 'bg-gray-500/20 text-gray-400',
-    in_progress: 'bg-blue-500/20 text-blue-400',
+    in_progress: 'bg-purple-500/20 text-purple-400',
     completed: 'bg-green-500/20 text-green-400',
     on_hold: 'bg-yellow-500/20 text-yellow-400',
     active: 'bg-green-500/20 text-green-400',
-    planning: 'bg-blue-500/20 text-blue-400',
+    planning: 'bg-purple-500/20 text-purple-400',
     complete: 'bg-green-500/20 text-green-400',
     paused: 'bg-yellow-500/20 text-yellow-400',
   };
@@ -308,16 +308,26 @@ export default function ProjectDetailPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-4">
-        <div className="text-[#8b949e]">Loading...</div>
+      <main className="min-h-screen bg-[#0a0818] p-4">
+        <div className="flex items-center justify-center h-[60vh]">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-sm text-gray-500">Loading...</span>
+          </div>
+        </div>
       </main>
     );
   }
 
   if (!project) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-4">
-        <div className="text-[#8b949e]">Project not found</div>
+      <main className="min-h-screen bg-[#0a0818] p-4">
+        <div className="glass-card p-6">
+          <div className="flex items-center gap-3 text-red-400">
+            <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse-glow" />
+            <span className="text-sm font-medium">Project not found</span>
+          </div>
+        </div>
       </main>
     );
   }
@@ -344,11 +354,11 @@ export default function ProjectDetailPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
+    <main className="min-h-screen bg-[#0a0818]">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-[#0d1117] border-b border-[#21262d] p-4">
-          <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-3">
+        <div className="sticky top-0 z-10 bg-[#0a0818]/90 backdrop-blur-xl border-b border-[#2a2a4e]/60 p-4">
+          <Link href="/construction/erp" className="flex items-center gap-2 text-gray-400 hover:text-purple-400 text-sm mb-3 transition-colors">
             <ArrowLeft size={16} />
             Back to Projects
           </Link>
@@ -356,51 +366,51 @@ export default function ProjectDetailPage() {
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-mono bg-[#21262d] px-2 py-1 rounded text-[#8b949e]">
+                <span className="text-xs font-mono bg-white/[0.05] border border-[#2a2a4e]/40 px-2 py-1 rounded-lg text-gray-400">
                   {project.shortCode}
                 </span>
-                <span className={`text-xs px-2 py-1 rounded ${statusBadge(project.status)}`}>
+                <span className={`text-xs px-2 py-1 rounded-lg ${statusBadge(project.status)}`}>
                   {project.status}
                 </span>
               </div>
               <h1 className="text-lg font-semibold text-white">{project.name}</h1>
-              {project.location && <p className="text-xs text-[#8b949e] mt-0.5">{project.location}</p>}
+              {project.location && <p className="text-xs text-gray-500 mt-0.5">{project.location}</p>}
             </div>
             
-            <button className="flex items-center justify-center h-10 w-10 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm">
+            <button className="flex items-center justify-center h-10 w-10 bg-white/[0.05] hover:bg-white/[0.08] border border-[#2a2a4e]/40 text-white rounded-xl text-sm transition-colors">
               <Edit size={16} />
             </button>
           </div>
         </div>
 
         {/* Navigation Tabs - Scrollable on mobile */}
-        <div className="sticky top-[97px] z-10 bg-[#0d1117] border-b border-[#21262d] overflow-x-auto whitespace-nowrap px-2">
+        <div className="sticky top-[97px] z-10 bg-[#0a0818]/90 backdrop-blur-xl border-b border-[#2a2a4e]/60 overflow-x-auto whitespace-nowrap px-2">
           <button 
-            className={`px-4 py-2 text-sm ${activeTab === 'overview' ? 'text-white border-b-2 border-[#f78166]' : 'text-[#8b949e]'}`}
+            className={`px-4 py-2 text-sm transition-colors ${activeTab === 'overview' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
             onClick={() => setActiveTab('overview')}
           >
             Overview
           </button>
           <button 
-            className={`px-4 py-2 text-sm ${activeTab === 'costs' ? 'text-white border-b-2 border-[#f78166]' : 'text-[#8b949e]'}`}
+            className={`px-4 py-2 text-sm transition-colors ${activeTab === 'costs' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
             onClick={() => setActiveTab('costs')}
           >
             Cost Items
           </button>
           <button 
-            className={`px-4 py-2 text-sm ${activeTab === 'reports' ? 'text-white border-b-2 border-[#f78166]' : 'text-[#8b949e]'}`}
+            className={`px-4 py-2 text-sm transition-colors ${activeTab === 'reports' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
             onClick={() => setActiveTab('reports')}
           >
             Reports
           </button>
           <button 
-            className={`px-4 py-2 text-sm ${activeTab === 'documents' ? 'text-white border-b-2 border-[#f78166]' : 'text-[#8b949e]'}`}
+            className={`px-4 py-2 text-sm transition-colors ${activeTab === 'documents' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
             onClick={() => setActiveTab('documents')}
           >
             Documents
           </button>
           <button 
-            className={`px-4 py-2 text-sm ${activeTab === 'timeline' ? 'text-white border-b-2 border-[#f78166]' : 'text-[#8b949e]'}`}
+            className={`px-4 py-2 text-sm transition-colors ${activeTab === 'timeline' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
             onClick={() => setActiveTab('timeline')}
           >
             Timeline
@@ -410,37 +420,37 @@ export default function ProjectDetailPage() {
         <div className="p-4">
           {/* Overview Tab */}
           {activeTab === 'overview' && (
-            <div className="space-y-6">
+            <div className="space-y-6 stagger">
               {/* Financial Summary */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                <div className="p-3 border-b border-[#21262d]">
+              <div className="glass-card overflow-hidden animate-fade-in-up">
+                <div className="p-3 border-b border-[#2a2a4e]/40">
                   <h2 className="text-sm font-medium text-white">Financial Summary</h2>
                 </div>
                 
                 <div className="p-4">
                   <div className="flex justify-between mb-1">
-                    <span className="text-sm text-[#8b949e]">Budget</span>
+                    <span className="text-sm text-gray-400">Budget</span>
                     <span className="text-sm text-white font-medium">{money(project.budget)}</span>
                   </div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-sm text-[#8b949e]">Spent</span>
+                    <span className="text-sm text-gray-400">Spent</span>
                     <span className="text-sm text-white">{money(project.spent)}</span>
                   </div>
                   <div className="flex justify-between mb-3">
-                    <span className="text-sm text-[#8b949e]">Remaining</span>
+                    <span className="text-sm text-gray-400">Remaining</span>
                     <span className="text-sm text-green-400">{money((project.budget || 0) - (project.spent || 0))}</span>
                   </div>
                   
                   <div className="mt-3">
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-[#8b949e]">Completion</span>
+                      <span className="text-gray-500">Completion</span>
                       <span className={`${completionPercentage > 90 ? 'text-red-400' : completionPercentage > 70 ? 'text-yellow-400' : 'text-green-400'}`}>
                         {completionPercentage}%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-[#21262d] rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-white/[0.05] rounded-full overflow-hidden">
                       <div 
-                        className={`h-full rounded-full ${
+                        className={`h-full rounded-full transition-all ${
                           completionPercentage > 90 ? 'bg-red-500' : 
                           completionPercentage > 70 ? 'bg-yellow-500' : 
                           'bg-green-500'
@@ -453,14 +463,14 @@ export default function ProjectDetailPage() {
               </div>
 
               {/* Project Info */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                <div className="p-3 border-b border-[#21262d]">
+              <div className="glass-card overflow-hidden animate-fade-in-up">
+                <div className="p-3 border-b border-[#2a2a4e]/40">
                   <h2 className="text-sm font-medium text-white">Project Details</h2>
                 </div>
                 
-                <div className="divide-y divide-[#21262d]">
+                <div className="divide-y divide-[#2a2a4e]/30">
                   <div className="flex justify-between p-3">
-                    <div className="flex items-center gap-2 text-sm text-[#8b949e]">
+                    <div className="flex items-center gap-2 text-sm text-gray-400">
                       <Briefcase size={16} />
                       <span>Client</span>
                     </div>
@@ -468,7 +478,7 @@ export default function ProjectDetailPage() {
                   </div>
                   
                   <div className="flex justify-between p-3">
-                    <div className="flex items-center gap-2 text-sm text-[#8b949e]">
+                    <div className="flex items-center gap-2 text-sm text-gray-400">
                       <Calendar size={16} />
                       <span>Start Date</span>
                     </div>
@@ -476,7 +486,7 @@ export default function ProjectDetailPage() {
                   </div>
                   
                   <div className="flex justify-between p-3">
-                    <div className="flex items-center gap-2 text-sm text-[#8b949e]">
+                    <div className="flex items-center gap-2 text-sm text-gray-400">
                       <Calendar size={16} />
                       <span>End Date</span>
                     </div>
@@ -484,7 +494,7 @@ export default function ProjectDetailPage() {
                   </div>
                   
                   <div className="flex justify-between p-3">
-                    <div className="flex items-center gap-2 text-sm text-[#8b949e]">
+                    <div className="flex items-center gap-2 text-sm text-gray-400">
                       <FileText size={16} />
                       <span>Cost Items</span>
                     </div>
@@ -495,41 +505,41 @@ export default function ProjectDetailPage() {
               
               {/* Notes if any */}
               {project.notes && (
-                <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                  <div className="p-3 border-b border-[#21262d]">
+                <div className="glass-card overflow-hidden animate-fade-in-up">
+                  <div className="p-3 border-b border-[#2a2a4e]/40">
                     <h2 className="text-sm font-medium text-white">Notes</h2>
                   </div>
                   
                   <div className="p-4">
                     <div className="flex items-start gap-3">
                       <AlertCircle size={16} className="text-yellow-500 mt-0.5 flex-shrink-0" />
-                      <div className="text-sm text-[#8b949e]">{project.notes}</div>
+                      <div className="text-sm text-gray-400">{project.notes}</div>
                     </div>
                   </div>
                 </div>
               )}
               
               {/* Recent Reports */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                <div className="p-3 border-b border-[#21262d] flex justify-between items-center">
+              <div className="glass-card overflow-hidden animate-fade-in-up">
+                <div className="p-3 border-b border-[#2a2a4e]/40 flex justify-between items-center">
                   <h2 className="text-sm font-medium text-white">Recent Reports</h2>
                   <button 
                     onClick={() => setActiveTab('reports')}
-                    className="text-xs text-[#58a6ff]"
+                    className="text-xs text-purple-400 hover:text-purple-300 transition-colors"
                   >
                     View All
                   </button>
                 </div>
                 
                 {reports.length > 0 ? (
-                  <div className="divide-y divide-[#21262d]">
+                  <div className="divide-y divide-[#2a2a4e]/30">
                     {reports.slice(0, 2).map(report => (
                       <div key={report.id} className="p-3">
                         <div className="flex justify-between items-center mb-2">
-                          <div className="text-xs text-[#8b949e]">
+                          <div className="text-xs text-gray-400">
                             {formatDate(report.weekStart)} - {formatDate(report.weekEnd)}
                           </div>
-                          <div className="text-xs text-[#6e7681]">
+                          <div className="text-xs text-gray-600">
                             {new Date(report.createdAt).toLocaleString('hr-HR', {
                               month: 'short',
                               day: 'numeric',
@@ -542,7 +552,7 @@ export default function ProjectDetailPage() {
                           {report.progress}
                         </div>
                         {report.issues && (
-                          <div className="text-xs text-[#f85149] mt-1">
+                          <div className="text-xs text-red-400 mt-1">
                             Issue: {report.issues}
                           </div>
                         )}
@@ -551,8 +561,8 @@ export default function ProjectDetailPage() {
                   </div>
                 ) : (
                   <div className="p-6 text-center">
-                    <Clock size={24} className="text-[#6e7681] mx-auto mb-2" />
-                    <p className="text-sm text-[#8b949e]">No reports yet</p>
+                    <Clock size={24} className="text-gray-600 mx-auto mb-2" />
+                    <p className="text-sm text-gray-400">No reports yet</p>
                   </div>
                 )}
               </div>
@@ -561,35 +571,35 @@ export default function ProjectDetailPage() {
               <div className="grid grid-cols-2 gap-3">
                 <button 
                   onClick={() => setActiveTab('costs')}
-                  className="p-3 bg-[#161b22] border border-[#21262d] rounded-lg text-left"
+                  className="glass-card p-3 text-left"
                 >
-                  <BarChart2 size={18} className="text-[#58a6ff] mb-1" />
+                  <BarChart2 size={18} className="text-purple-400 mb-1" />
                   <div className="text-sm font-medium text-white">Cost Items</div>
-                  <div className="text-xs text-[#8b949e] mt-0.5">View details</div>
+                  <div className="text-xs text-gray-500 mt-0.5">View details</div>
                 </button>
                 
-                <button className="p-3 bg-[#161b22] border border-[#21262d] rounded-lg text-left">
-                  <Camera size={18} className="text-[#3fb950] mb-1" />
+                <button className="glass-card p-3 text-left">
+                  <Camera size={18} className="text-green-400 mb-1" />
                   <div className="text-sm font-medium text-white">Take Photo</div>
-                  <div className="text-xs text-[#8b949e] mt-0.5">Document progress</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Document progress</div>
                 </button>
                 
                 <button 
                   onClick={() => setActiveTab('reports')}
-                  className="p-3 bg-[#161b22] border border-[#21262d] rounded-lg text-left"
+                  className="glass-card p-3 text-left"
                 >
-                  <Clock3 size={18} className="text-[#f0883e] mb-1" />
+                  <Clock3 size={18} className="text-orange-400 mb-1" />
                   <div className="text-sm font-medium text-white">Weekly Report</div>
-                  <div className="text-xs text-[#8b949e] mt-0.5">Add new report</div>
+                  <div className="text-xs text-gray-500 mt-0.5">Add new report</div>
                 </button>
                 
                 <button 
                   onClick={() => setActiveTab('documents')}
-                  className="p-3 bg-[#161b22] border border-[#21262d] rounded-lg text-left"
+                  className="glass-card p-3 text-left"
                 >
-                  <FileText size={18} className="text-[#f78166] mb-1" />
+                  <FileText size={18} className="text-purple-400 mb-1" />
                   <div className="text-sm font-medium text-white">Documents</div>
-                  <div className="text-xs text-[#8b949e] mt-0.5">View all files</div>
+                  <div className="text-xs text-gray-500 mt-0.5">View all files</div>
                 </button>
               </div>
             </div>
@@ -600,7 +610,7 @@ export default function ProjectDetailPage() {
             <div className="space-y-6">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-md font-medium text-white">Cost Items</h2>
-                <button className="flex items-center gap-1 px-3 py-1.5 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md text-sm">
+                <button className="flex items-center gap-1 px-3 py-1.5 bg-purple-500 hover:bg-purple-600 text-white rounded-xl text-sm transition-colors">
                   <Plus size={14} />
                   <span>Add Item</span>
                 </button>
@@ -608,30 +618,30 @@ export default function ProjectDetailPage() {
               
               {/* Cost Summary */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-3">
-                  <div className="text-xs text-[#8b949e] uppercase mb-1">Planned</div>
+                <div className="glass-card-static p-3">
+                  <div className="text-xs text-gray-500 uppercase mb-1">Planned</div>
                   <div className="text-md font-medium text-white">{money(totalPlanned)}</div>
                 </div>
                 
-                <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-3">
-                  <div className="text-xs text-[#8b949e] uppercase mb-1">Actual</div>
+                <div className="glass-card-static p-3">
+                  <div className="text-xs text-gray-500 uppercase mb-1">Actual</div>
                   <div className="text-md font-medium text-white">{money(totalActual)}</div>
                 </div>
               </div>
               
               {/* Categories and Items */}
-              <div className="space-y-4">
+              <div className="space-y-4 stagger">
                 {categories.map(category => (
-                  <div key={category.id} className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
+                  <div key={category.id} className="glass-card overflow-hidden animate-fade-in-up">
                     <button 
-                      className="w-full px-4 py-3 flex items-center justify-between text-left border-b border-[#21262d]"
+                      className="w-full px-4 py-3 flex items-center justify-between text-left border-b border-[#2a2a4e]/40 hover:bg-white/[0.02] transition-colors"
                       onClick={() => toggleCategory(category.id)}
                     >
                       <div>
                         <div className="text-sm font-medium text-white">
                           {category.code} {category.name}
                         </div>
-                        <div className="text-xs text-[#8b949e] mt-0.5">
+                        <div className="text-xs text-gray-500 mt-0.5">
                           {itemsByCategory[category.id]?.length || 0} items
                         </div>
                       </div>
@@ -642,30 +652,30 @@ export default function ProjectDetailPage() {
                             {money(category.plannedTotal)}
                           </div>
                           {category.actualTotal !== undefined && (
-                            <div className="text-xs text-[#8b949e] mt-0.5">
+                            <div className="text-xs text-gray-500 mt-0.5">
                               {money(category.actualTotal)} actual
                             </div>
                           )}
                         </div>
                         {expandedCategory === category.id ? 
-                          <ChevronDown size={16} className="text-[#8b949e]" /> : 
-                          <ChevronRight size={16} className="text-[#8b949e]" />
+                          <ChevronDown size={16} className="text-purple-400" /> : 
+                          <ChevronRight size={16} className="text-gray-500" />
                         }
                       </div>
                     </button>
                     
                     {expandedCategory === category.id && itemsByCategory[category.id] && (
-                      <div className="divide-y divide-[#21262d] max-h-80 overflow-y-auto">
+                      <div className="divide-y divide-[#2a2a4e]/30 max-h-80 overflow-y-auto">
                         {itemsByCategory[category.id].map(item => (
-                          <div key={item.id} className="px-4 py-3">
+                          <div key={item.id} className="px-4 py-3 hover:bg-white/[0.02] transition-colors">
                             <div className="flex justify-between mb-2">
-                              <span className="text-xs font-mono text-[#8b949e]">{item.code}</span>
-                              <span className={`text-xs px-2 py-0.5 rounded ${statusBadge(item.status)}`}>
+                              <span className="text-xs font-mono text-gray-500">{item.code}</span>
+                              <span className={`text-xs px-2 py-0.5 rounded-lg ${statusBadge(item.status)}`}>
                                 {item.status.replace('_', ' ')}
                               </span>
                             </div>
                             <div className="text-sm text-white mb-2">{item.description}</div>
-                            <div className="flex justify-between text-xs text-[#8b949e]">
+                            <div className="flex justify-between text-xs text-gray-500">
                               <div>
                                 {item.quantityPlanned} {item.unit} × {money(item.unitPricePlanned)}
                               </div>
@@ -674,7 +684,7 @@ export default function ProjectDetailPage() {
                               </div>
                             </div>
                             {item.quantityCompleted > 0 && (
-                              <div className="flex justify-between text-xs text-[#8b949e] mt-1">
+                              <div className="flex justify-between text-xs text-gray-500 mt-1">
                                 <div>Completed: {item.quantityCompleted} {item.unit}</div>
                                 <div className={item.unitPriceActual && item.unitPriceActual > item.unitPricePlanned ? 'text-red-400' : 'text-green-400'}>
                                   {money(item.quantityCompleted * (item.unitPriceActual || item.unitPricePlanned))}
@@ -690,7 +700,7 @@ export default function ProjectDetailPage() {
               </div>
               
               {/* Import Button */}
-              <button className="w-full p-3 flex items-center justify-center gap-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm">
+              <button className="w-full p-3 flex items-center justify-center gap-2 bg-white/[0.05] hover:bg-white/[0.08] border border-[#2a2a4e]/60 text-white rounded-xl text-sm transition-colors">
                 <FileSpreadsheet size={16} />
                 <span>Import from Troškovnik</span>
               </button>
@@ -702,21 +712,21 @@ export default function ProjectDetailPage() {
             <div className="space-y-6">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-md font-medium text-white">Weekly Reports</h2>
-                <button className="flex items-center gap-1 px-3 py-1.5 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md text-sm">
+                <button className="flex items-center gap-1 px-3 py-1.5 bg-purple-500 hover:bg-purple-600 text-white rounded-xl text-sm transition-colors">
                   <Plus size={14} />
                   <span>New Report</span>
                 </button>
               </div>
               
               {reports.length > 0 ? (
-                <div className="space-y-4">
+                <div className="space-y-4 stagger">
                   {reports.map(report => (
-                    <div key={report.id} className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                      <div className="p-3 border-b border-[#21262d] flex justify-between items-center">
+                    <div key={report.id} className="glass-card overflow-hidden animate-fade-in-up">
+                      <div className="p-3 border-b border-[#2a2a4e]/40 flex justify-between items-center">
                         <div className="text-sm font-medium text-white">
                           Week {new Date(report.weekStart).toISOString().slice(5, 10)} - {new Date(report.weekEnd).toISOString().slice(5, 10)}
                         </div>
-                        <div className="text-xs text-[#6e7681]">
+                        <div className="text-xs text-gray-600">
                           {new Date(report.createdAt).toLocaleString('hr-HR', {
                             month: 'short',
                             day: 'numeric',
@@ -728,25 +738,25 @@ export default function ProjectDetailPage() {
                       
                       <div className="p-4">
                         <div className="mb-3">
-                          <div className="text-xs text-[#8b949e] mb-1">Weather</div>
+                          <div className="text-xs text-gray-500 mb-1">Weather</div>
                           <div className="text-sm text-white">{report.weather}</div>
                         </div>
                         
                         <div className="mb-3">
-                          <div className="text-xs text-[#8b949e] mb-1">Progress</div>
+                          <div className="text-xs text-gray-500 mb-1">Progress</div>
                           <div className="text-sm text-white">{report.progress}</div>
                         </div>
                         
                         {report.issues && (
                           <div className="mb-3">
-                            <div className="text-xs text-[#f85149] mb-1">Issues</div>
+                            <div className="text-xs text-red-400 mb-1">Issues</div>
                             <div className="text-sm text-white">{report.issues}</div>
                           </div>
                         )}
                         
                         {report.nextSteps && (
                           <div>
-                            <div className="text-xs text-[#8b949e] mb-1">Next Steps</div>
+                            <div className="text-xs text-gray-500 mb-1">Next Steps</div>
                             <div className="text-sm text-white">{report.nextSteps}</div>
                           </div>
                         )}
@@ -755,11 +765,11 @@ export default function ProjectDetailPage() {
                   ))}
                 </div>
               ) : (
-                <div className="p-6 text-center bg-[#161b22] border border-[#21262d] rounded-lg">
-                  <Clock size={32} className="text-[#6e7681] mx-auto mb-2" />
-                  <p className="text-sm text-[#8b949e]">No reports yet</p>
-                  <p className="text-xs text-[#6e7681] mt-1">Add weekly reports to track progress</p>
-                  <button className="mt-4 px-3 py-1.5 bg-[#238636] text-white rounded-md text-sm">
+                <div className="glass-card p-6 text-center">
+                  <Clock size={32} className="text-gray-600 mx-auto mb-2" />
+                  <p className="text-sm text-gray-400">No reports yet</p>
+                  <p className="text-xs text-gray-600 mt-1">Add weekly reports to track progress</p>
+                  <button className="mt-4 px-3 py-1.5 bg-purple-500 hover:bg-purple-600 text-white rounded-xl text-sm transition-colors">
                     Create First Report
                   </button>
                 </div>
@@ -772,45 +782,45 @@ export default function ProjectDetailPage() {
             <div className="space-y-6">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-md font-medium text-white">Documents</h2>
-                <button className="flex items-center gap-1 px-3 py-1.5 bg-[#238636] hover:bg-[#2ea043] text-white rounded-md text-sm">
+                <button className="flex items-center gap-1 px-3 py-1.5 bg-purple-500 hover:bg-purple-600 text-white rounded-xl text-sm transition-colors">
                   <Plus size={14} />
                   <span>Upload</span>
                 </button>
               </div>
               
               {documents.length > 0 ? (
-                <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-                  <div className="p-3 border-b border-[#21262d]">
+                <div className="glass-card overflow-hidden">
+                  <div className="p-3 border-b border-[#2a2a4e]/40">
                     <div className="flex justify-between items-center">
-                      <div className="text-sm text-[#8b949e]">{documents.length} documents</div>
-                      <div className="text-xs text-[#6e7681]">
+                      <div className="text-sm text-gray-400">{documents.length} documents</div>
+                      <div className="text-xs text-gray-600">
                         {(documents.reduce((sum, doc) => sum + doc.size, 0) / (1024 * 1024)).toFixed(2)} MB
                       </div>
                     </div>
                   </div>
                   
-                  <div className="divide-y divide-[#21262d]">
+                  <div className="divide-y divide-[#2a2a4e]/30">
                     {documents.map(doc => (
-                      <div key={doc.id} className="p-3 hover:bg-[#21262d]/50">
+                      <div key={doc.id} className="p-3 hover:bg-white/[0.02] transition-colors">
                         <div className="flex items-start gap-3">
-                          <div className="p-2 bg-[#0d1117] rounded-lg">
-                            <FileText size={24} className="text-[#6e7681]" />
+                          <div className="p-2 bg-white/[0.03] border border-[#2a2a4e]/40 rounded-xl">
+                            <FileText size={24} className="text-gray-500" />
                           </div>
                           
                           <div className="flex-1 min-w-0">
                             <div className="text-sm text-white truncate">{doc.name}</div>
                             <div className="flex items-center gap-3 mt-1">
-                              <div className="text-xs text-[#8b949e]">
+                              <div className="text-xs text-gray-500">
                                 {(doc.size / 1024).toFixed(0)} KB
                               </div>
-                              <div className="text-xs text-[#8b949e]">
+                              <div className="text-xs text-gray-500">
                                 {new Date(doc.uploadedAt).toLocaleDateString('hr-HR', {
                                   year: 'numeric',
                                   month: 'short',
                                   day: 'numeric'
                                 })}
                               </div>
-                              <div className="text-xs px-1.5 py-0.5 bg-[#21262d] rounded text-[#8b949e]">
+                              <div className="text-xs px-1.5 py-0.5 bg-white/[0.05] border border-[#2a2a4e]/40 rounded-lg text-gray-400">
                                 {doc.type}
                               </div>
                             </div>
@@ -821,11 +831,11 @@ export default function ProjectDetailPage() {
                   </div>
                 </div>
               ) : (
-                <div className="p-6 text-center bg-[#161b22] border border-[#21262d] rounded-lg">
-                  <FileText size={32} className="text-[#6e7681] mx-auto mb-2" />
-                  <p className="text-sm text-[#8b949e]">No documents yet</p>
-                  <p className="text-xs text-[#6e7681] mt-1">Upload documents to keep track of important files</p>
-                  <button className="mt-4 px-3 py-1.5 bg-[#238636] text-white rounded-md text-sm">
+                <div className="glass-card p-6 text-center">
+                  <FileText size={32} className="text-gray-600 mx-auto mb-2" />
+                  <p className="text-sm text-gray-400">No documents yet</p>
+                  <p className="text-xs text-gray-600 mt-1">Upload documents to keep track of important files</p>
+                  <button className="mt-4 px-3 py-1.5 bg-purple-500 hover:bg-purple-600 text-white rounded-xl text-sm transition-colors">
                     Upload Document
                   </button>
                 </div>
@@ -840,31 +850,31 @@ export default function ProjectDetailPage() {
                 <h2 className="text-md font-medium text-white">Project Timeline</h2>
               </div>
               
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+              <div className="glass-card p-4">
                 <div className="flex justify-between mb-3">
                   <div>
                     <div className="text-sm text-white">Project Duration</div>
-                    <div className="text-xs text-[#8b949e] mt-0.5">
+                    <div className="text-xs text-gray-500 mt-0.5">
                       {formatDate(project.startDate)} - {formatDate(project.plannedEndDate)}
                     </div>
                   </div>
                   
                   <div className="text-right">
                     <div className="text-sm text-white">Progress</div>
-                    <div className="text-xs text-[#8b949e] mt-0.5">
+                    <div className="text-xs text-gray-500 mt-0.5">
                       {completionPercentage}% complete
                     </div>
                   </div>
                 </div>
                 
-                <div className="w-full h-2 bg-[#21262d] rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-white/[0.05] rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-[#3fb950] rounded-full"
+                    className="h-full bg-green-500 rounded-full transition-all"
                     style={{ width: `${Math.min(completionPercentage, 100)}%` }}
                   />
                 </div>
                 
-                <div className="flex justify-between text-xs text-[#8b949e] mt-2">
+                <div className="flex justify-between text-xs text-gray-500 mt-2">
                   <div>{formatDate(project.startDate)}</div>
                   <div>Today</div>
                   <div>{formatDate(project.plannedEndDate)}</div>
@@ -872,38 +882,38 @@ export default function ProjectDetailPage() {
               </div>
               
               {/* Timeline visualization - simplified version for mobile */}
-              <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+              <div className="glass-card p-4">
                 <h3 className="text-sm font-medium text-white mb-4">Key Milestones</h3>
                 
-                <div className="relative pl-6 border-l border-[#21262d]">
+                <div className="relative pl-6 border-l border-[#2a2a4e]/60">
                   <div className="mb-5 relative">
-                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-[#3fb950] border-2 border-[#0d1117]" />
+                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-green-500 border-2 border-[#0a0818]" />
                     <div className="text-sm text-white mb-1">Project Start</div>
-                    <div className="text-xs text-[#8b949e]">{formatDate(project.startDate)}</div>
+                    <div className="text-xs text-gray-500">{formatDate(project.startDate)}</div>
                   </div>
                   
                   <div className="mb-5 relative">
-                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-[#3fb950] border-2 border-[#0d1117]" />
+                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-green-500 border-2 border-[#0a0818]" />
                     <div className="text-sm text-white mb-1">Foundation Complete</div>
-                    <div className="text-xs text-[#8b949e]">2026-01-25</div>
+                    <div className="text-xs text-gray-500">2026-01-25</div>
                   </div>
                   
                   <div className="mb-5 relative">
-                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-[#f0883e] border-2 border-[#0d1117]" />
+                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-orange-400 border-2 border-[#0a0818]" />
                     <div className="text-sm text-white mb-1">Structure Complete</div>
-                    <div className="text-xs text-[#8b949e]">In progress (estimated 2026-04-15)</div>
+                    <div className="text-xs text-gray-500">In progress (estimated 2026-04-15)</div>
                   </div>
                   
                   <div className="mb-5 relative">
-                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-[#21262d] border-2 border-[#0d1117]" />
+                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-white/[0.08] border-2 border-[#0a0818]" />
                     <div className="text-sm text-white mb-1">Interior Works</div>
-                    <div className="text-xs text-[#8b949e]">Not started (estimated 2026-07-01)</div>
+                    <div className="text-xs text-gray-500">Not started (estimated 2026-07-01)</div>
                   </div>
                   
                   <div className="relative">
-                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-[#21262d] border-2 border-[#0d1117]" />
+                    <div className="absolute left-[-13px] top-0 w-5 h-5 rounded-full bg-white/[0.08] border-2 border-[#0a0818]" />
                     <div className="text-sm text-white mb-1">Project Completion</div>
-                    <div className="text-xs text-[#8b949e]">{formatDate(project.plannedEndDate)}</div>
+                    <div className="text-xs text-gray-500">{formatDate(project.plannedEndDate)}</div>
                   </div>
                 </div>
               </div>
@@ -913,7 +923,7 @@ export default function ProjectDetailPage() {
         
         {/* Floating Action Button */}
         <div className="fixed bottom-6 right-6">
-          <button className="flex items-center justify-center h-14 w-14 bg-[#238636] hover:bg-[#2ea043] text-white rounded-full shadow-lg">
+          <button className="flex items-center justify-center h-14 w-14 bg-purple-500 hover:bg-purple-600 text-white rounded-full shadow-lg shadow-purple-500/25 transition-colors">
             <Plus size={24} />
           </button>
         </div>

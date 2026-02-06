@@ -18,6 +18,7 @@ import {
   ChevronDown,
   ChevronRight
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -223,36 +224,32 @@ export default function InspectionsPage() {
     switch (status) {
       case 'pass': return <CheckCircle size={16} className="text-green-400" />;
       case 'fail': return <XCircle size={16} className="text-red-400" />;
-      case 'na': return <span className="text-[#8b949e] text-xs">N/A</span>;
-      default: return <div className="w-4 h-4 border-2 border-[#30363d] rounded" />;
+      case 'na': return <span className="text-[var(--text-secondary)] text-xs">N/A</span>;
+      default: return <div className="w-4 h-4 border-2 border-[#2a2a4e]/60 rounded" />;
     }
   };
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Inspections & QC" subtitle="Quality control checklists and inspections">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Inspections & QC" subtitle="Quality control checklists and inspections">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white">Inspections & QC</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Quality control checklists and inspections</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Quality control checklists and inspections</p>
           </div>
           
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm"
           >
             <Plus size={16} />
             Schedule Inspection
@@ -261,21 +258,21 @@ export default function InspectionsPage() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="flex items-center gap-2 text-blue-400 mb-2">
               <Calendar size={18} />
               <span className="text-xs uppercase">Upcoming</span>
             </div>
             <div className="text-2xl font-semibold text-white">{upcomingCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="flex items-center gap-2 text-green-400 mb-2">
               <CheckCircle size={18} />
               <span className="text-xs uppercase">Passed</span>
             </div>
             <div className="text-2xl font-semibold text-white">{passedCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="flex items-center gap-2 text-orange-400 mb-2">
               <AlertCircle size={18} />
               <span className="text-xs uppercase">Need Attention</span>
@@ -285,10 +282,10 @@ export default function InspectionsPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={selectedProject}
               onChange={(e) => setSelectedProject(e.target.value)}
             >
@@ -299,7 +296,7 @@ export default function InspectionsPage() {
             </select>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
             >
@@ -322,14 +319,14 @@ export default function InspectionsPage() {
             const failCount = inspection.checklist.filter(c => c.status === 'fail').length;
             
             return (
-              <div key={inspection.id} className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
+              <div key={inspection.id} className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
                 <div 
-                  className="p-4 cursor-pointer hover:bg-[#21262d]/50"
+                  className="p-4 cursor-pointer hover:bg-white/[0.05]/50"
                   onClick={() => setExpandedInspection(isExpanded ? null : inspection.id)}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <button className="text-[#8b949e]">
+                      <button className="text-[var(--text-secondary)]">
                         {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
                       </button>
                       <div>
@@ -340,7 +337,7 @@ export default function InspectionsPage() {
                             {inspection.status.replace('_', ' ')}
                           </span>
                         </div>
-                        <div className="flex items-center gap-4 mt-1 text-xs text-[#8b949e]">
+                        <div className="flex items-center gap-4 mt-1 text-xs text-[var(--text-secondary)]">
                           <span>{projects.find(p => p.id === inspection.projectId)?.shortCode}</span>
                           <span className="flex items-center gap-1">
                             <Calendar size={12} />
@@ -358,10 +355,10 @@ export default function InspectionsPage() {
                       {inspection.status !== 'scheduled' && (
                         <div className="text-sm">
                           <span className="text-green-400">{passCount}</span>
-                          <span className="text-[#8b949e]"> / </span>
+                          <span className="text-[var(--text-secondary)]"> / </span>
                           {failCount > 0 && <span className="text-red-400">{failCount}</span>}
-                          {failCount > 0 && <span className="text-[#8b949e]"> / </span>}
-                          <span className="text-[#8b949e]">{inspection.checklist.length}</span>
+                          {failCount > 0 && <span className="text-[var(--text-secondary)]"> / </span>}
+                          <span className="text-[var(--text-secondary)]">{inspection.checklist.length}</span>
                         </div>
                       )}
                       
@@ -377,20 +374,20 @@ export default function InspectionsPage() {
                 
                 {/* Expanded Checklist */}
                 {isExpanded && (
-                  <div className="border-t border-[#21262d] p-4 bg-[#0d1117]">
+                  <div className="border-t border-[#2a2a4e]/45 p-4 bg-transparent">
                     <h4 className="text-sm font-medium text-white mb-3">Checklist Items</h4>
                     <div className="space-y-2">
                       {inspection.checklist.map(item => (
-                        <div key={item.id} className="flex items-start gap-3 p-2 rounded bg-[#161b22]">
+                        <div key={item.id} className="flex items-start gap-3 p-2 rounded bg-white/[0.03]">
                           {getItemStatusIcon(item.status)}
                           <div className="flex-1">
-                            <div className="text-sm text-[#c9d1d9]">{item.description}</div>
+                            <div className="text-sm text-[var(--text-secondary)]">{item.description}</div>
                             {item.notes && (
-                              <div className="text-xs text-[#8b949e] mt-1">{item.notes}</div>
+                              <div className="text-xs text-[var(--text-secondary)] mt-1">{item.notes}</div>
                             )}
                           </div>
                           {item.photos && item.photos.length > 0 && (
-                            <button className="text-[#58a6ff] text-xs flex items-center gap-1">
+                            <button className="text-blue-400 text-xs flex items-center gap-1">
                               <Camera size={12} />
                               {item.photos.length}
                             </button>
@@ -400,9 +397,9 @@ export default function InspectionsPage() {
                     </div>
                     
                     {inspection.overallNotes && (
-                      <div className="mt-4 p-3 bg-[#161b22] rounded">
-                        <div className="text-xs text-[#8b949e] mb-1">Inspector Notes</div>
-                        <p className="text-sm text-[#c9d1d9]">{inspection.overallNotes}</p>
+                      <div className="mt-4 p-3 bg-white/[0.03] rounded">
+                        <div className="text-xs text-[var(--text-secondary)] mb-1">Inspector Notes</div>
+                        <p className="text-sm text-[var(--text-secondary)]">{inspection.overallNotes}</p>
                       </div>
                     )}
                     
@@ -417,15 +414,15 @@ export default function InspectionsPage() {
                     
                     <div className="mt-4 flex gap-2">
                       {inspection.status === 'scheduled' && (
-                        <button className="px-3 py-1.5 bg-[#238636] hover:bg-[#2ea043] text-white rounded text-sm">
+                        <button className="px-3 py-1.5 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded text-sm">
                           Start Inspection
                         </button>
                       )}
-                      <button className="px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] text-white rounded text-sm flex items-center gap-1">
+                      <button className="px-3 py-1.5 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded text-sm flex items-center gap-1">
                         <FileText size={14} />
                         Export Report
                       </button>
-                      <button className="px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] text-white rounded text-sm flex items-center gap-1">
+                      <button className="px-3 py-1.5 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded text-sm flex items-center gap-1">
                         <Camera size={14} />
                         Add Photos
                       </button>
@@ -438,13 +435,12 @@ export default function InspectionsPage() {
         </div>
         
         {filteredInspections.length === 0 && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-            <ClipboardCheck size={32} className="mx-auto mb-3 text-[#8b949e]" />
-            <p className="text-[#c9d1d9]">No inspections found</p>
-            <p className="text-sm text-[#8b949e] mt-1">Schedule an inspection to get started</p>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+            <ClipboardCheck size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
+            <p className="text-[var(--text-secondary)]">No inspections found</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Schedule an inspection to get started</p>
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

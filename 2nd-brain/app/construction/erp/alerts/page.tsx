@@ -18,6 +18,7 @@ import {
   Filter,
   Settings
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Alert = {
   id: string;
@@ -239,8 +240,8 @@ export default function AlertsPage() {
       case 'critical': return 'bg-red-500/20 text-red-400';
       case 'high': return 'bg-orange-500/20 text-orange-400';
       case 'normal': return 'bg-blue-500/20 text-blue-400';
-      case 'low': return 'bg-[#21262d] text-[#8b949e]';
-      default: return 'bg-[#21262d] text-[#8b949e]';
+      case 'low': return 'bg-white/[0.05] text-[var(--text-secondary)]';
+      default: return 'bg-white/[0.05] text-[var(--text-secondary)]';
     }
   };
 
@@ -258,55 +259,51 @@ export default function AlertsPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Alerts & Notifications" subtitle="Stay on top of important updates">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-4xl mx-auto">
+    <DashboardLayout title="Alerts & Notifications" subtitle="Stay on top of important updates">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white flex items-center gap-2">
               <Bell size={20} />
               Alerts & Notifications
             </h1>
-            <p className="text-sm text-[#8b949e] mt-1">Stay on top of important updates</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Stay on top of important updates</p>
           </div>
           
-          <button className="p-2 bg-[#21262d] hover:bg-[#30363d] text-[#8b949e] rounded-lg">
+          <button className="p-2 bg-white/[0.05] hover:bg-white/[0.06] text-[var(--text-secondary)] rounded-lg">
             <Settings size={18} />
           </button>
         </div>
 
         {/* Summary */}
         <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-            <div className="text-xs text-[#8b949e] uppercase mb-1">Unread</div>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
+            <div className="text-xs text-[var(--text-secondary)] uppercase mb-1">Unread</div>
             <div className="text-2xl font-semibold text-white">{unreadCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-red-500/30 rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-red-500/30 rounded-lg p-4">
             <div className="text-xs text-red-400 uppercase mb-1">Critical</div>
             <div className="text-2xl font-semibold text-red-400">{criticalCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-orange-500/30 rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-orange-500/30 rounded-lg p-4">
             <div className="text-xs text-orange-400 uppercase mb-1">High Priority</div>
             <div className="text-2xl font-semibold text-orange-400">{highCount}</div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
             >
@@ -321,7 +318,7 @@ export default function AlertsPage() {
             </select>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterPriority}
               onChange={(e) => setFilterPriority(e.target.value)}
             >
@@ -332,12 +329,12 @@ export default function AlertsPage() {
               <option value="low">Low</option>
             </select>
             
-            <label className="flex items-center gap-2 text-sm text-[#8b949e] cursor-pointer">
+            <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)] cursor-pointer">
               <input 
                 type="checkbox"
                 checked={showDismissed}
                 onChange={(e) => setShowDismissed(e.target.checked)}
-                className="rounded bg-[#0d1117] border-[#30363d]"
+                className="rounded bg-transparent border-[#2a2a4e]/60"
               />
               Show dismissed
             </label>
@@ -349,19 +346,19 @@ export default function AlertsPage() {
           {filteredAlerts.map(alert => (
             <div 
               key={alert.id}
-              className={`bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden border-l-4 ${getPriorityStyle(alert.priority)} ${alert.dismissed ? 'opacity-50' : ''}`}
+              className={`bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden border-l-4 ${getPriorityStyle(alert.priority)} ${alert.dismissed ? 'opacity-50' : ''}`}
               onClick={() => markAsRead(alert.id)}
             >
               <div className="p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3 flex-1">
-                    <div className={`p-2 rounded-lg ${alert.read ? 'bg-[#21262d] text-[#8b949e]' : 'bg-blue-500/20 text-blue-400'}`}>
+                    <div className={`p-2 rounded-lg ${alert.read ? 'bg-white/[0.05] text-[var(--text-secondary)]' : 'bg-blue-500/20 text-blue-400'}`}>
                       {getTypeIcon(alert.type)}
                     </div>
                     
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className={`text-sm font-medium ${alert.read ? 'text-[#c9d1d9]' : 'text-white'}`}>
+                        <span className={`text-sm font-medium ${alert.read ? 'text-[var(--text-secondary)]' : 'text-white'}`}>
                           {alert.title}
                         </span>
                         <span className={`px-1.5 py-0.5 rounded text-xs ${getPriorityBadge(alert.priority)}`}>
@@ -372,9 +369,9 @@ export default function AlertsPage() {
                         )}
                       </div>
                       
-                      <p className="text-sm text-[#8b949e] mb-2">{alert.description}</p>
+                      <p className="text-sm text-[var(--text-secondary)] mb-2">{alert.description}</p>
                       
-                      <div className="flex items-center gap-4 text-xs text-[#6e7681]">
+                      <div className="flex items-center gap-4 text-xs text-[var(--text-muted)]">
                         {alert.projectName && (
                           <span>{alert.projectName}</span>
                         )}
@@ -394,7 +391,7 @@ export default function AlertsPage() {
                     {alert.actionUrl && !alert.dismissed && (
                       <Link 
                         href={alert.actionUrl}
-                        className="px-3 py-1.5 bg-[#21262d] hover:bg-[#30363d] text-white rounded text-xs flex items-center gap-1"
+                        className="px-3 py-1.5 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded text-xs flex items-center gap-1"
                       >
                         {alert.actionLabel || 'View'}
                         <ChevronRight size={14} />
@@ -407,7 +404,7 @@ export default function AlertsPage() {
                           e.stopPropagation();
                           dismissAlert(alert.id);
                         }}
-                        className="p-1.5 text-[#8b949e] hover:text-white hover:bg-[#21262d] rounded"
+                        className="p-1.5 text-[var(--text-secondary)] hover:text-white hover:bg-white/[0.05] rounded"
                         title="Dismiss"
                       >
                         <X size={14} />
@@ -421,13 +418,12 @@ export default function AlertsPage() {
         </div>
         
         {filteredAlerts.length === 0 && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
             <CheckCircle size={32} className="mx-auto mb-3 text-green-400" />
-            <p className="text-[#c9d1d9]">All caught up!</p>
-            <p className="text-sm text-[#8b949e] mt-1">No alerts matching your filters</p>
+            <p className="text-[var(--text-secondary)]">All caught up!</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">No alerts matching your filters</p>
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

@@ -43,15 +43,15 @@ function formatDate(dateStr: string): string {
 
 function StatusBadge({ status }: { status: string }) {
   const config: Record<string, { bg: string; text: string; label: string }> = {
-    'live': { bg: 'bg-[#3fb950]/20', text: 'text-[#3fb950]', label: '✓ Live' },
-    'removed_mod': { bg: 'bg-[#f85149]/20', text: 'text-[#f85149]', label: '🚫 Mod' },
-    'removed_reddit': { bg: 'bg-[#da3633]/20', text: 'text-[#da3633]', label: '⛔ Reddit' },
-    'deleted': { bg: 'bg-[#8957e5]/20', text: 'text-[#8957e5]', label: '🗑️ Del' },
+    'live': { bg: 'bg-green-500/15', text: 'text-green-400', label: '✓ Live' },
+    'removed_mod': { bg: 'bg-red-500/15', text: 'text-red-400', label: '🚫 Mod' },
+    'removed_reddit': { bg: 'bg-red-600/15', text: 'text-red-500', label: '⛔ Reddit' },
+    'deleted': { bg: 'bg-purple-500/15', text: 'text-purple-400', label: '🗑️ Del' },
   };
-  const c = config[status] || { bg: 'bg-[#8b949e]/20', text: 'text-[#8b949e]', label: status || '—' };
+  const c = config[status] || { bg: 'bg-gray-500/15', text: 'text-gray-400', label: status || '—' };
   
   return (
-    <span className={`inline-block px-2 py-0.5 rounded text-xs ${c.bg} ${c.text}`}>
+    <span className={`inline-block px-2 py-0.5 rounded-md text-[11px] ${c.bg} ${c.text}`}>
       {c.label}
     </span>
   );
@@ -124,19 +124,19 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
   const totalScore = filtered.reduce((sum, p) => sum + p.score, 0);
 
   return (
-    <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
+    <div className="glass-card overflow-hidden">
       {/* Header with filters - stacks on mobile */}
-      <div className="px-3 md:px-4 py-3 border-b border-[#21262d]">
+      <div className="px-4 md:px-5 py-4 border-b border-[#2a2a4e]/30">
         <div className="flex flex-col gap-3">
           {/* Title and stats */}
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-[#e6edf3]">All Posts</h3>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#3fb950]">{liveCount} live</span>
-              <span className="text-[#8b949e]">•</span>
-              <span className="text-[#f85149]">{removedCount} removed</span>
-              <span className="text-[#8b949e]">•</span>
-              <span className="text-[#8b949e]">{totalScore} total karma</span>
+            <h3 className="font-semibold text-white">All Posts</h3>
+            <div className="flex items-center gap-2 text-[11px]">
+              <span className="text-green-400">{liveCount} live</span>
+              <span className="text-gray-600">•</span>
+              <span className="text-red-400">{removedCount} removed</span>
+              <span className="text-gray-600">•</span>
+              <span className="text-gray-500">{totalScore} total karma</span>
             </div>
           </div>
           
@@ -144,13 +144,13 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
           <div className="flex flex-wrap gap-2">
             {/* Search */}
             <div className="relative flex-1 min-w-[120px]">
-              <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#6e7681]" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
               <input
                 type="text"
                 placeholder="Search..."
                 value={search}
                 onChange={e => { setSearch(e.target.value); setPage(0); }}
-                className="w-full pl-7 pr-3 py-1.5 text-sm bg-[#0d1117] border border-[#30363d] rounded-md text-[#e6edf3] placeholder-[#6e7681] focus:outline-none focus:border-[#58a6ff]"
+                className="w-full pl-8 pr-3 py-2 text-[13px] bg-white/[0.03] border border-[#2a2a4e]/60 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/50 transition-colors"
               />
             </div>
             
@@ -158,7 +158,7 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
             <select
               value={accountFilter}
               onChange={e => { setAccountFilter(e.target.value); setPage(0); }}
-              className="px-2 py-1.5 text-sm bg-[#0d1117] border border-[#30363d] rounded-md text-[#e6edf3] focus:outline-none focus:border-[#58a6ff]"
+              className="px-3 py-2 text-[13px] bg-white/[0.03] border border-[#2a2a4e]/60 rounded-xl text-gray-300 focus:outline-none focus:border-purple-500/50 transition-colors"
             >
               <option value="all">All accounts</option>
               {accounts.map(a => (
@@ -170,7 +170,7 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
             <select
               value={statusFilter}
               onChange={e => { setStatusFilter(e.target.value); setPage(0); }}
-              className="px-2 py-1.5 text-sm bg-[#0d1117] border border-[#30363d] rounded-md text-[#e6edf3] focus:outline-none focus:border-[#58a6ff]"
+              className="px-3 py-2 text-[13px] bg-white/[0.03] border border-[#2a2a4e]/60 rounded-xl text-gray-300 focus:outline-none focus:border-purple-500/50 transition-colors"
             >
               <option value="all">All status</option>
               <option value="live">✓ Live</option>
@@ -183,21 +183,21 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
       </div>
 
       {/* Mobile: Compact list */}
-      <div className="md:hidden divide-y divide-[#21262d] text-xs">
+      <div className="md:hidden divide-y divide-[#2a2a4e]/20 text-[12px]">
         {paginated.map((post, i) => (
           <a 
             key={`${post.date}-${post.account}-${i}`} 
             href={post.redditUrl || '#'}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-2 hover:bg-[#1c2128]"
+            className="flex items-center gap-2 px-4 py-2.5 hover:bg-white/[0.02] transition-colors"
           >
             {/* Status icon */}
             <span className={`w-5 text-center ${
-              post.status === 'live' ? 'text-[#3fb950]' :
-              post.status === 'removed_mod' ? 'text-[#f85149]' :
-              post.status === 'removed_reddit' ? 'text-[#da3633]' :
-              post.status === 'deleted' ? 'text-[#8957e5]' : 'text-[#6e7681]'
+              post.status === 'live' ? 'text-green-400' :
+              post.status === 'removed_mod' ? 'text-red-400' :
+              post.status === 'removed_reddit' ? 'text-red-500' :
+              post.status === 'deleted' ? 'text-purple-400' : 'text-gray-600'
             }`}>
               {post.status === 'live' ? '✓' :
                post.status === 'removed_mod' ? '🚫' :
@@ -207,17 +207,17 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
             
             {/* Score */}
             <span className={`w-8 text-right font-mono ${
-              post.score > 10 ? 'text-[#3fb950]' : post.score > 0 ? 'text-[#e6edf3]' : 'text-[#6e7681]'
+              post.score > 10 ? 'text-green-400' : post.score > 0 ? 'text-white' : 'text-gray-600'
             }`}>
               {post.score}
             </span>
             
             {/* Date */}
-            <span className="w-12 text-[#6e7681]">{formatDate(post.date)}</span>
+            <span className="w-12 text-gray-600">{formatDate(post.date)}</span>
             
             {/* Account + Subreddit */}
-            <span className="flex-1 truncate text-[#8b949e]">
-              <span className="text-[#e6edf3]">{post.account}</span>
+            <span className="flex-1 truncate text-gray-500">
+              <span className="text-white">{post.account}</span>
               <span className="mx-1">→</span>
               <span>{post.subreddit}</span>
             </span>
@@ -227,58 +227,58 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
 
       {/* Desktop: Table layout */}
       <div className="hidden md:block overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-[13px]">
           <thead>
-            <tr className="border-b border-[#21262d] text-[#8b949e]">
+            <tr className="border-b border-[#2a2a4e]/30 text-gray-500">
               <th 
-                className="px-4 py-2 text-left font-medium cursor-pointer hover:text-[#e6edf3]"
+                className="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer hover:text-gray-300 transition-colors"
                 onClick={() => toggleSort('date')}
               >
                 <span className="flex items-center gap-1">Date <SortIcon field="date" /></span>
               </th>
               <th 
-                className="px-4 py-2 text-left font-medium cursor-pointer hover:text-[#e6edf3]"
+                className="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer hover:text-gray-300 transition-colors"
                 onClick={() => toggleSort('account')}
               >
                 <span className="flex items-center gap-1">Account <SortIcon field="account" /></span>
               </th>
               <th 
-                className="px-4 py-2 text-left font-medium cursor-pointer hover:text-[#e6edf3]"
+                className="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer hover:text-gray-300 transition-colors"
                 onClick={() => toggleSort('subreddit')}
               >
                 <span className="flex items-center gap-1">Subreddit <SortIcon field="subreddit" /></span>
               </th>
               <th 
-                className="px-4 py-2 text-right font-medium cursor-pointer hover:text-[#e6edf3]"
+                className="px-5 py-3 text-right text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer hover:text-gray-300 transition-colors"
                 onClick={() => toggleSort('score')}
               >
                 <span className="flex items-center justify-end gap-1">Score <SortIcon field="score" /></span>
               </th>
-              <th className="px-4 py-2 text-center font-medium">Status</th>
-              <th className="px-4 py-2 text-center font-medium">Link</th>
+              <th className="px-5 py-3 text-center text-[11px] font-bold uppercase tracking-[0.12em]">Status</th>
+              <th className="px-5 py-3 text-center text-[11px] font-bold uppercase tracking-[0.12em]">Link</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#21262d]">
+          <tbody className="divide-y divide-[#2a2a4e]/20">
             {paginated.map((post, i) => (
-              <tr key={`${post.date}-${post.account}-${i}`} className="hover:bg-[#1c2128]">
-                <td className="px-4 py-2 text-[#8b949e] whitespace-nowrap">{formatDate(post.date)}</td>
-                <td className="px-4 py-2 text-[#e6edf3]">{post.account}</td>
-                <td className="px-4 py-2 text-[#e6edf3]">r/{post.subreddit}</td>
-                <td className="px-4 py-2 text-right">
-                  <span className={`font-mono ${post.score > 10 ? 'text-[#3fb950]' : post.score > 0 ? 'text-[#e6edf3]' : 'text-[#6e7681]'}`}>
+              <tr key={`${post.date}-${post.account}-${i}`} className="hover:bg-white/[0.02] transition-colors">
+                <td className="px-5 py-2.5 text-gray-500 whitespace-nowrap">{formatDate(post.date)}</td>
+                <td className="px-5 py-2.5 text-white">{post.account}</td>
+                <td className="px-5 py-2.5 text-white">r/{post.subreddit}</td>
+                <td className="px-5 py-2.5 text-right">
+                  <span className={`font-mono ${post.score > 10 ? 'text-green-400' : post.score > 0 ? 'text-white' : 'text-gray-600'}`}>
                     {post.score > 0 ? '+' : ''}{post.score}
                   </span>
                 </td>
-                <td className="px-4 py-2 text-center">
+                <td className="px-5 py-2.5 text-center">
                   <StatusBadge status={post.status} />
                 </td>
-                <td className="px-4 py-2 text-center">
+                <td className="px-5 py-2.5 text-center">
                   {post.redditUrl && (
                     <a 
                       href={post.redditUrl} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-[#58a6ff] hover:text-[#79c0ff]"
+                      className="text-purple-400 hover:text-purple-300 transition-colors"
                     >
                       <ExternalLink size={14} />
                     </a>
@@ -292,15 +292,15 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
 
       {/* Pagination - touch-friendly on mobile */}
       {totalPages > 1 && (
-        <div className="px-3 md:px-4 py-3 border-t border-[#21262d] flex items-center justify-between">
-          <div className="text-sm text-[#8b949e]">
+        <div className="px-4 md:px-5 py-3 border-t border-[#2a2a4e]/30 flex items-center justify-between">
+          <div className="text-[12px] text-gray-500">
             {page * perPage + 1}–{Math.min((page + 1) * perPage, sorted.length)} of {sorted.length}
           </div>
-          <div className="flex gap-1">
+          <div className="flex gap-1.5">
             <button
               onClick={() => setPage(p => Math.max(0, p - 1))}
               disabled={page === 0}
-              className="p-2 md:px-3 md:py-1 text-sm bg-[#21262d] text-[#c9d1d9] rounded hover:bg-[#30363d] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2 md:px-3 md:py-1.5 text-[12px] bg-white/[0.05] text-gray-300 rounded-lg hover:bg-white/[0.08] border border-[#2a2a4e]/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft size={18} className="md:hidden" />
               <span className="hidden md:inline">Prev</span>
@@ -308,7 +308,7 @@ export default function PostsTable({ posts }: { posts: Post[] }) {
             <button
               onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
               disabled={page >= totalPages - 1}
-              className="p-2 md:px-3 md:py-1 text-sm bg-[#21262d] text-[#c9d1d9] rounded hover:bg-[#30363d] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2 md:px-3 md:py-1.5 text-[12px] bg-white/[0.05] text-gray-300 rounded-lg hover:bg-white/[0.08] border border-[#2a2a4e]/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronRight size={18} className="md:hidden" />
               <span className="hidden md:inline">Next</span>

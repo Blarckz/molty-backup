@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Plus, FileText, Clock, CheckCircle, AlertCircle, DollarSign } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -79,18 +80,17 @@ export default function SituationsPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Situations (Invoices)" subtitle="Track monthly progress billing">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-6xl mx-auto">
+    <DashboardLayout title="Situations (Invoices)" subtitle="Track monthly progress billing">
         {/* Header */}
         <div className="mb-6">
-          <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-4">
+          <Link href="/construction/erp" className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-white text-sm mb-4">
             <ArrowLeft size={16} />
             Back to ERP
           </Link>
@@ -98,9 +98,9 @@ export default function SituationsPage() {
           <div className="flex items-start justify-between">
             <div>
               <h1 className="text-xl font-semibold text-white">Situations (Invoices)</h1>
-              <p className="text-sm text-[#8b949e] mt-1">Track monthly progress billing</p>
+              <p className="text-sm text-[var(--text-secondary)] mt-1">Track monthly progress billing</p>
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm font-medium">
+            <button className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm font-medium">
               <Plus size={16} />
               New Situation
             </button>
@@ -123,13 +123,13 @@ export default function SituationsPage() {
               onClick={() => setFilter(status)}
               className={`px-3 py-1.5 rounded-lg text-sm whitespace-nowrap ${
                 filter === status
-                  ? 'bg-[#21262d] text-white'
-                  : 'text-[#8b949e] hover:text-white'
+                  ? 'bg-white/[0.05] text-white'
+                  : 'text-[var(--text-secondary)] hover:text-white'
               }`}
             >
               {status.charAt(0).toUpperCase() + status.slice(1)}
               {status !== 'all' && (
-                <span className="ml-1 text-xs text-[#6e7681]">
+                <span className="ml-1 text-xs text-[var(--text-muted)]">
                   ({situations.filter(s => s.status === status).length})
                 </span>
               )}
@@ -139,19 +139,19 @@ export default function SituationsPage() {
 
         {/* Situations List */}
         {filtered.length === 0 ? (
-          <div className="text-center py-12 rounded-lg bg-[#161b22] border border-[#21262d]">
-            <FileText size={48} className="mx-auto mb-4 text-[#6e7681]" />
-            <p className="text-[#8b949e]">No situations found</p>
-            <p className="text-sm text-[#6e7681] mt-1">Create a new situation to track invoices</p>
+          <div className="text-center py-12 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/45">
+            <FileText size={48} className="mx-auto mb-4 text-[var(--text-muted)]" />
+            <p className="text-[var(--text-secondary)]">No situations found</p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">Create a new situation to track invoices</p>
           </div>
         ) : (
           <div className="space-y-3">
             {filtered.map(sit => (
-              <div key={sit.id} className="p-4 rounded-lg bg-[#161b22] border border-[#21262d] hover:border-[#30363d] transition">
+              <div key={sit.id} className="p-4 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/45 hover:border-[#2a2a4e]/60 transition">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div>
-                      <span className="text-xs font-mono bg-[#21262d] px-2 py-0.5 rounded text-[#8b949e]">
+                      <span className="text-xs font-mono bg-white/[0.05] px-2 py-0.5 rounded text-[var(--text-secondary)]">
                         {getProjectName(sit.projectId)}
                       </span>
                     </div>
@@ -159,7 +159,7 @@ export default function SituationsPage() {
                       <div className="text-sm font-medium text-white">
                         Situation #{sit.number}
                       </div>
-                      <div className="text-xs text-[#6e7681] mt-0.5">
+                      <div className="text-xs text-[var(--text-muted)] mt-0.5">
                         {sit.month}
                       </div>
                     </div>
@@ -169,7 +169,7 @@ export default function SituationsPage() {
                     <div className="text-right">
                       <div className="text-sm font-semibold text-white">{money(sit.amount)}</div>
                       {sit.paidDate && (
-                        <div className="text-xs text-[#6e7681]">Paid {sit.paidDate}</div>
+                        <div className="text-xs text-[var(--text-muted)]">Paid {sit.paidDate}</div>
                       )}
                     </div>
                     {statusBadge(sit.status)}
@@ -179,8 +179,7 @@ export default function SituationsPage() {
             ))}
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }
 
@@ -193,8 +192,8 @@ function SummaryCard({ label, value, highlight }: { label: string; value: number
   const textColor = highlight ? colors[highlight] : 'text-white';
   
   return (
-    <div className="p-4 rounded-lg bg-[#161b22] border border-[#21262d]">
-      <div className="text-xs text-[#8b949e] uppercase tracking-wider mb-1">{label}</div>
+    <div className="p-4 rounded-lg bg-white/[0.03] border border-[#2a2a4e]/45">
+      <div className="text-xs text-[var(--text-secondary)] uppercase tracking-wider mb-1">{label}</div>
       <div className={`text-lg font-semibold ${textColor}`}>{money(value)}</div>
     </div>
   );

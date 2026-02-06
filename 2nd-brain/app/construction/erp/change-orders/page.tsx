@@ -21,6 +21,7 @@ import {
   Download,
   Send
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -215,29 +216,25 @@ export default function ChangeOrdersPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Change Orders" subtitle="Track scope changes and their impact">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+    <DashboardLayout title="Change Orders" subtitle="Track scope changes and their impact">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white">Change Orders</h1>
-            <p className="text-sm text-[#8b949e] mt-1">Track scope changes and their impact</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Track scope changes and their impact</p>
           </div>
           
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm"
           >
             <Plus size={16} />
             New Change Order
@@ -246,40 +243,40 @@ export default function ChangeOrdersPage() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-            <div className="text-xs text-[#8b949e] uppercase mb-1">Total Orders</div>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
+            <div className="text-xs text-[var(--text-secondary)] uppercase mb-1">Total Orders</div>
             <div className="text-2xl font-semibold text-white">{filteredOrders.length}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-            <div className="text-xs text-[#8b949e] uppercase mb-1">Total Impact</div>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
+            <div className="text-xs text-[var(--text-secondary)] uppercase mb-1">Total Impact</div>
             <div className="text-xl font-semibold text-white">{money(totalCostImpact)}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-            <div className="text-xs text-[#8b949e] uppercase mb-1">Approved</div>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
+            <div className="text-xs text-[var(--text-secondary)] uppercase mb-1">Approved</div>
             <div className="text-xl font-semibold text-green-400">{money(approvedCost)}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-            <div className="text-xs text-[#8b949e] uppercase mb-1">Pending</div>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
+            <div className="text-xs text-[var(--text-secondary)] uppercase mb-1">Pending</div>
             <div className="text-xl font-semibold text-yellow-400">{money(pendingCost)}</div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-[11px] text-[#8b949e]" />
+              <Search size={16} className="absolute left-3 top-[11px] text-[var(--text-secondary)]" />
               <input
                 type="text"
                 placeholder="Search..."
-                className="pl-9 pr-4 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm w-48"
+                className="pl-9 pr-4 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm w-48"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={selectedProject}
               onChange={(e) => setSelectedProject(e.target.value)}
             >
@@ -290,7 +287,7 @@ export default function ChangeOrdersPage() {
             </select>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
             >
@@ -306,30 +303,30 @@ export default function ChangeOrdersPage() {
         </div>
 
         {/* Change Orders List */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-full">
-              <thead className="bg-[#21262d]">
+              <thead className="bg-white/[0.05]">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase">Number</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-[#8b949e] uppercase">Title</th>
-                  <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Project</th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-[#8b949e] uppercase">Cost</th>
-                  <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Days</th>
-                  <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Status</th>
-                  <th className="px-4 py-3 text-center text-xs font-medium text-[#8b949e] uppercase">Priority</th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-[#8b949e] uppercase">Actions</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase">Number</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase">Title</th>
+                  <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Project</th>
+                  <th className="px-4 py-3 text-right text-xs font-medium text-[var(--text-secondary)] uppercase">Cost</th>
+                  <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Days</th>
+                  <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Status</th>
+                  <th className="px-4 py-3 text-center text-xs font-medium text-[var(--text-secondary)] uppercase">Priority</th>
+                  <th className="px-4 py-3 text-right text-xs font-medium text-[var(--text-secondary)] uppercase">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#21262d]">
                 {filteredOrders.map(order => (
-                  <tr key={order.id} className="hover:bg-[#21262d]/50 cursor-pointer" onClick={() => setSelectedOrder(order)}>
-                    <td className="px-4 py-3 text-sm font-mono text-[#58a6ff]">{order.number}</td>
+                  <tr key={order.id} className="hover:bg-white/[0.05]/50 cursor-pointer" onClick={() => setSelectedOrder(order)}>
+                    <td className="px-4 py-3 text-sm font-mono text-blue-400">{order.number}</td>
                     <td className="px-4 py-3">
                       <div className="text-sm text-white">{order.title}</div>
-                      <div className="text-xs text-[#8b949e] mt-0.5">{order.reason.replace('_', ' ')}</div>
+                      <div className="text-xs text-[var(--text-secondary)] mt-0.5">{order.reason.replace('_', ' ')}</div>
                     </td>
-                    <td className="px-4 py-3 text-center text-sm text-[#8b949e]">
+                    <td className="px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
                       {projects.find(p => p.id === order.projectId)?.shortCode}
                     </td>
                     <td className="px-4 py-3 text-right text-sm">
@@ -337,7 +334,7 @@ export default function ChangeOrdersPage() {
                         {order.costImpact > 0 ? '+' : ''}{money(order.costImpact)}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-center text-sm text-[#8b949e]">
+                    <td className="px-4 py-3 text-center text-sm text-[var(--text-secondary)]">
                       {order.scheduleImpact > 0 ? `+${order.scheduleImpact}` : order.scheduleImpact}
                     </td>
                     <td className="px-4 py-3 text-center">
@@ -351,7 +348,7 @@ export default function ChangeOrdersPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <button className="text-[#8b949e] hover:text-white p-1">
+                      <button className="text-[var(--text-secondary)] hover:text-white p-1">
                         <MoreHorizontal size={16} />
                       </button>
                     </td>
@@ -363,8 +360,8 @@ export default function ChangeOrdersPage() {
           
           {filteredOrders.length === 0 && (
             <div className="p-8 text-center">
-              <FileText size={32} className="mx-auto mb-3 text-[#8b949e]" />
-              <p className="text-[#c9d1d9]">No change orders found</p>
+              <FileText size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
+              <p className="text-[var(--text-secondary)]">No change orders found</p>
             </div>
           )}
         </div>
@@ -372,13 +369,13 @@ export default function ChangeOrdersPage() {
         {/* Detail Modal */}
         {selectedOrder && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setSelectedOrder(null)}>
-            <div className="bg-[#161b22] border border-[#30363d] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-              <div className="p-4 border-b border-[#21262d] flex justify-between items-start">
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/60 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+              <div className="p-4 border-b border-[#2a2a4e]/45 flex justify-between items-start">
                 <div>
-                  <div className="text-sm font-mono text-[#58a6ff]">{selectedOrder.number}</div>
+                  <div className="text-sm font-mono text-blue-400">{selectedOrder.number}</div>
                   <h2 className="text-lg font-medium text-white mt-1">{selectedOrder.title}</h2>
                 </div>
-                <button onClick={() => setSelectedOrder(null)} className="text-[#8b949e] hover:text-white">
+                <button onClick={() => setSelectedOrder(null)} className="text-[var(--text-secondary)] hover:text-white">
                   <XCircle size={20} />
                 </button>
               </div>
@@ -386,13 +383,13 @@ export default function ChangeOrdersPage() {
               <div className="p-4 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <div className="text-xs text-[#8b949e] mb-1">Status</div>
+                    <div className="text-xs text-[var(--text-secondary)] mb-1">Status</div>
                     <span className={`px-2 py-1 rounded text-sm ${getStatusBadge(selectedOrder.status)}`}>
                       {selectedOrder.status.replace('_', ' ')}
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs text-[#8b949e] mb-1">Priority</div>
+                    <div className="text-xs text-[var(--text-secondary)] mb-1">Priority</div>
                     <span className={`text-sm font-medium ${getPriorityBadge(selectedOrder.priority)}`}>
                       {selectedOrder.priority}
                     </span>
@@ -400,19 +397,19 @@ export default function ChangeOrdersPage() {
                 </div>
                 
                 <div>
-                  <div className="text-xs text-[#8b949e] mb-1">Description</div>
-                  <p className="text-sm text-[#c9d1d9]">{selectedOrder.description}</p>
+                  <div className="text-xs text-[var(--text-secondary)] mb-1">Description</div>
+                  <p className="text-sm text-[var(--text-secondary)]">{selectedOrder.description}</p>
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-[#0d1117] rounded-lg p-3">
-                    <div className="text-xs text-[#8b949e] mb-1">Cost Impact</div>
+                  <div className="bg-transparent rounded-lg p-3">
+                    <div className="text-xs text-[var(--text-secondary)] mb-1">Cost Impact</div>
                     <div className={`text-lg font-semibold ${selectedOrder.costImpact > 0 ? 'text-red-400' : 'text-green-400'}`}>
                       {selectedOrder.costImpact > 0 ? '+' : ''}{money(selectedOrder.costImpact)}
                     </div>
                   </div>
-                  <div className="bg-[#0d1117] rounded-lg p-3">
-                    <div className="text-xs text-[#8b949e] mb-1">Schedule Impact</div>
+                  <div className="bg-transparent rounded-lg p-3">
+                    <div className="text-xs text-[var(--text-secondary)] mb-1">Schedule Impact</div>
                     <div className="text-lg font-semibold text-white">
                       {selectedOrder.scheduleImpact > 0 ? '+' : ''}{selectedOrder.scheduleImpact} days
                     </div>
@@ -421,21 +418,21 @@ export default function ChangeOrdersPage() {
                 
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-[#8b949e]">Requested by:</span>
+                    <span className="text-[var(--text-secondary)]">Requested by:</span>
                     <span className="text-white ml-2">{selectedOrder.requestedBy}</span>
                   </div>
                   <div>
-                    <span className="text-[#8b949e]">Created:</span>
+                    <span className="text-[var(--text-secondary)]">Created:</span>
                     <span className="text-white ml-2">{formatDate(selectedOrder.createdAt)}</span>
                   </div>
                   {selectedOrder.approvedAt && (
                     <>
                       <div>
-                        <span className="text-[#8b949e]">Approved by:</span>
+                        <span className="text-[var(--text-secondary)]">Approved by:</span>
                         <span className="text-white ml-2">{selectedOrder.approvedBy}</span>
                       </div>
                       <div>
-                        <span className="text-[#8b949e]">Approved:</span>
+                        <span className="text-[var(--text-secondary)]">Approved:</span>
                         <span className="text-white ml-2">{formatDate(selectedOrder.approvedAt)}</span>
                       </div>
                     </>
@@ -443,30 +440,30 @@ export default function ChangeOrdersPage() {
                 </div>
                 
                 {selectedOrder.notes && (
-                  <div className="bg-[#0d1117] rounded-lg p-3">
-                    <div className="text-xs text-[#8b949e] mb-1">Notes</div>
-                    <p className="text-sm text-[#c9d1d9]">{selectedOrder.notes}</p>
+                  <div className="bg-transparent rounded-lg p-3">
+                    <div className="text-xs text-[var(--text-secondary)] mb-1">Notes</div>
+                    <p className="text-sm text-[var(--text-secondary)]">{selectedOrder.notes}</p>
                   </div>
                 )}
                 
-                <div className="flex gap-2 pt-4 border-t border-[#21262d]">
+                <div className="flex gap-2 pt-4 border-t border-[#2a2a4e]/45">
                   {selectedOrder.status === 'draft' && (
-                    <button className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm flex items-center gap-2">
+                    <button className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm flex items-center gap-2">
                       <Send size={16} />
                       Submit
                     </button>
                   )}
                   {selectedOrder.status === 'submitted' && (
-                    <button className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm flex items-center gap-2">
+                    <button className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm flex items-center gap-2">
                       <CheckCircle size={16} />
                       Approve
                     </button>
                   )}
-                  <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                  <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                     <Edit2 size={16} />
                     Edit
                   </button>
-                  <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                  <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                     <Download size={16} />
                     Export
                   </button>
@@ -475,7 +472,6 @@ export default function ChangeOrdersPage() {
             </div>
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }

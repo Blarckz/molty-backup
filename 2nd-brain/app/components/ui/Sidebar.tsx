@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, CheckSquare, FolderKanban, Calendar,
-  Users, Settings, ChevronLeft, ChevronRight, Zap,
+  BarChart3, MessageSquare, ChevronLeft, ChevronRight, Zap,
 } from 'lucide-react';
 
 export interface NavItem { href: string; label: string; icon: React.ElementType; }
@@ -20,12 +20,12 @@ export interface SidebarProps {
 }
 
 const defaultNav: NavItem[] = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/tasks',     label: 'My Tasks',  icon: CheckSquare },
-  { href: '/construction', label: 'Projects', icon: FolderKanban },
-  { href: '/calendar',  label: 'Calendar',  icon: Calendar },
-  { href: '/team',      label: 'Team',      icon: Users },
-  { href: '/settings',  label: 'Settings',  icon: Settings },
+  { href: '/dashboard',    label: 'Dashboard',    icon: LayoutDashboard },
+  { href: '/tasks',        label: 'Tasks',        icon: CheckSquare },
+  { href: '/construction', label: 'Construction', icon: FolderKanban },
+  { href: '/ig-tracker',   label: 'IG Tracker',   icon: BarChart3 },
+  { href: '/reddit',       label: 'Reddit',       icon: MessageSquare },
+  { href: '/calendar',     label: 'Calendar',     icon: Calendar },
 ];
 
 const defaultProjects: Project[] = [

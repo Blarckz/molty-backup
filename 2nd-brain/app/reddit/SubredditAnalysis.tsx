@@ -53,25 +53,26 @@ export default function SubredditAnalysis({
       legend: {
         position: 'top' as const,
         labels: {
-          color: '#8b949e',
+          color: '#6b7280',
           usePointStyle: true,
         },
       },
       title: {
         display: true,
         text: title,
-        color: '#c9d1d9',
+        color: '#e5e7eb',
         font: {
           size: 16,
         },
       },
       tooltip: {
         mode: 'index' as const,
-        backgroundColor: '#161b22',
-        borderColor: '#30363d',
+        backgroundColor: 'rgba(12,9,24,0.9)',
+        borderColor: 'rgba(42,42,78,0.6)',
         borderWidth: 1,
-        titleColor: '#c9d1d9',
-        bodyColor: '#8b949e',
+        titleColor: '#e5e7eb',
+        bodyColor: '#6b7280',
+        cornerRadius: 12,
         callbacks: {
           label: function(context: any) {
             const value = context.parsed.x;
@@ -84,25 +85,25 @@ export default function SubredditAnalysis({
     scales: {
       y: {
         grid: {
-          color: '#21262d',
+          color: 'rgba(42,42,78,0.25)',
         },
         border: {
-          color: '#30363d',
+          color: 'rgba(42,42,78,0.4)',
         },
         ticks: {
-          color: '#8b949e',
+          color: '#6b7280',
         },
       },
       x: {
         beginAtZero: true,
         grid: {
-          color: '#21262d',
+          color: 'rgba(42,42,78,0.25)',
         },
         border: {
-          color: '#30363d',
+          color: 'rgba(42,42,78,0.4)',
         },
         ticks: {
-          color: '#8b949e',
+          color: '#6b7280',
         },
       },
     },
@@ -116,7 +117,7 @@ export default function SubredditAnalysis({
           {
             label: 'Avg Score',
             data: sortedData.map(s => s.avg),
-            backgroundColor: '#3FB950',
+            backgroundColor: '#22c55e',
           }
         ]
       };
@@ -127,7 +128,7 @@ export default function SubredditAnalysis({
           {
             label: 'Success Rate',
             data: sortedData.map(s => s.successRate),
-            backgroundColor: '#58A6FF',
+            backgroundColor: '#8b5cf6',
           }
         ]
       };
@@ -138,7 +139,7 @@ export default function SubredditAnalysis({
           {
             label: sortBy === 'posts' ? 'Post Count' : 'Total Score',
             data: sortedData.map(s => s[sortBy]),
-            backgroundColor: sortBy === 'posts' ? '#D2A8FF' : '#F0883E',
+            backgroundColor: sortBy === 'posts' ? '#a78bfa' : '#f59e0b',
           }
         ]
       };
@@ -146,14 +147,14 @@ export default function SubredditAnalysis({
   };
 
   return (
-    <div className="bg-[#161b22] border border-[#21262d] rounded-lg overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#21262d] flex items-center justify-between">
-        <h3 className="font-semibold text-[#e6edf3]">{title}</h3>
-        <div className="flex items-center gap-2 text-sm">
+    <div className="glass-card overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#2a2a4e]/30 flex items-center justify-between">
+        <h3 className="font-semibold text-white">{title}</h3>
+        <div className="flex items-center gap-2">
           <select 
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-[#0d1117] text-[#c9d1d9] border border-[#30363d] rounded px-2 py-1 text-xs"
+            className="bg-white/[0.03] text-gray-300 border border-[#2a2a4e]/60 rounded-lg px-3 py-1.5 text-[12px] focus:outline-none focus:border-purple-500/50 transition-colors"
           >
             <option value="avg">Avg Score</option>
             <option value="posts">Post Count</option>
@@ -163,7 +164,7 @@ export default function SubredditAnalysis({
           <select 
             value={showCount}
             onChange={(e) => setShowCount(Number(e.target.value))}
-            className="bg-[#0d1117] text-[#c9d1d9] border border-[#30363d] rounded px-2 py-1 text-xs"
+            className="bg-white/[0.03] text-gray-300 border border-[#2a2a4e]/60 rounded-lg px-3 py-1.5 text-[12px] focus:outline-none focus:border-purple-500/50 transition-colors"
           >
             <option value="5">Top 5</option>
             <option value="10">Top 10</option>
@@ -172,11 +173,11 @@ export default function SubredditAnalysis({
           </select>
         </div>
       </div>
-      <div className="p-4 h-80">
+      <div className="p-5 h-80">
         {sortedData.length > 0 ? (
           <Bar data={getChartData()} options={options} />
         ) : (
-          <div className="flex items-center justify-center h-full text-[#8b949e]">
+          <div className="flex items-center justify-center h-full text-gray-500">
             No subreddit data available
           </div>
         )}

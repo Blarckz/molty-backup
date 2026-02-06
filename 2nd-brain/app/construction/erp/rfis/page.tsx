@@ -20,6 +20,7 @@ import {
   Paperclip,
   XCircle
 } from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 type Project = {
   id: string;
@@ -245,30 +246,26 @@ export default function RFIsPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Loading...</div>
-      </main>
+      <DashboardLayout title="Requests for Information" subtitle="Track questions and clarifications">
+        <div className="text-[var(--text-secondary)]">Loading...</div>
+      </DashboardLayout>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="p-4 md:p-6 max-w-6xl mx-auto">
+    <DashboardLayout title="Requests for Information" subtitle="Track questions and clarifications">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <Link href="/construction/erp" className="flex items-center gap-2 text-[#8b949e] hover:text-white text-sm mb-2">
-              <ArrowLeft size={16} />
-              Back to ERP
-            </Link>
+            
             <h1 className="text-xl font-semibold text-white flex items-center gap-2">
               <HelpCircle size={20} />
               Requests for Information
             </h1>
-            <p className="text-sm text-[#8b949e] mt-1">Track questions and clarifications</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Track questions and clarifications</p>
           </div>
           
-          <button className="flex items-center gap-2 px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm">
+          <button className="flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm">
             <Plus size={16} />
             New RFI
           </button>
@@ -276,21 +273,21 @@ export default function RFIsPage() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="flex items-center gap-2 text-yellow-400 mb-1">
               <Clock size={16} />
               <span className="text-xs uppercase">Open</span>
             </div>
             <div className="text-2xl font-semibold text-white">{openCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4">
             <div className="flex items-center gap-2 text-green-400 mb-1">
               <CheckCircle size={16} />
               <span className="text-xs uppercase">Answered</span>
             </div>
             <div className="text-2xl font-semibold text-white">{answeredCount}</div>
           </div>
-          <div className="bg-[#161b22] border border-red-500/30 rounded-lg p-4">
+          <div className="bg-white/[0.03] border border-red-500/30 rounded-lg p-4">
             <div className="flex items-center gap-2 text-red-400 mb-1">
               <AlertCircle size={16} />
               <span className="text-xs uppercase">Overdue</span>
@@ -300,21 +297,21 @@ export default function RFIsPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4 mb-6">
+        <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-[11px] text-[#8b949e]" />
+              <Search size={16} className="absolute left-3 top-[11px] text-[var(--text-secondary)]" />
               <input
                 type="text"
                 placeholder="Search RFIs..."
-                className="pl-9 pr-4 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm w-48"
+                className="pl-9 pr-4 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm w-48"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={selectedProject}
               onChange={(e) => setSelectedProject(e.target.value)}
             >
@@ -325,7 +322,7 @@ export default function RFIsPage() {
             </select>
             
             <select 
-              className="px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-md text-[#c9d1d9] text-sm"
+              className="px-3 py-2 bg-transparent border border-[#2a2a4e]/60 rounded-md text-[var(--text-secondary)] text-sm"
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
             >
@@ -348,8 +345,8 @@ export default function RFIsPage() {
             return (
               <div 
                 key={rfi.id}
-                className={`bg-[#161b22] border rounded-lg overflow-hidden cursor-pointer hover:border-[#30363d] transition ${
-                  isOverdue ? 'border-red-500/50' : 'border-[#21262d]'
+                className={`bg-white/[0.03] border rounded-lg overflow-hidden cursor-pointer hover:border-[#2a2a4e]/60 transition ${
+                  isOverdue ? 'border-red-500/50' : 'border-[#2a2a4e]/45'
                 }`}
                 onClick={() => setSelectedRFI(rfi)}
               >
@@ -357,23 +354,23 @@ export default function RFIsPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-sm font-mono text-[#58a6ff]">{rfi.number}</span>
+                        <span className="text-sm font-mono text-blue-400">{rfi.number}</span>
                         <span className={`px-2 py-0.5 rounded text-xs ${getStatusBadge(rfi.status)}`}>
                           {rfi.status}
                         </span>
                         <span className={`text-xs font-medium ${getPriorityBadge(rfi.priority)}`}>
                           {rfi.priority}
                         </span>
-                        <span className="text-xs text-[#6e7681] px-1.5 py-0.5 rounded bg-[#21262d]">
+                        <span className="text-xs text-[var(--text-muted)] px-1.5 py-0.5 rounded bg-white/[0.05]">
                           {getCategoryLabel(rfi.category)}
                         </span>
                       </div>
                       
                       <h3 className="text-sm font-medium text-white mb-1">{rfi.subject}</h3>
                       
-                      <p className="text-sm text-[#8b949e] line-clamp-2">{rfi.question}</p>
+                      <p className="text-sm text-[var(--text-secondary)] line-clamp-2">{rfi.question}</p>
                       
-                      <div className="flex items-center gap-4 mt-2 text-xs text-[#6e7681]">
+                      <div className="flex items-center gap-4 mt-2 text-xs text-[var(--text-muted)]">
                         <span>{projects.find(p => p.id === rfi.projectId)?.shortCode}</span>
                         <span className="flex items-center gap-1">
                           <User size={12} />
@@ -395,7 +392,7 @@ export default function RFIsPage() {
                       </div>
                     </div>
                     
-                    <ChevronRight size={16} className="text-[#6e7681] mt-2" />
+                    <ChevronRight size={16} className="text-[var(--text-muted)] mt-2" />
                   </div>
                 </div>
                 
@@ -405,7 +402,7 @@ export default function RFIsPage() {
                       <MessageSquare size={12} />
                       Response from {rfi.answeredBy}
                     </div>
-                    <p className="text-sm text-[#c9d1d9] line-clamp-2">{rfi.answer}</p>
+                    <p className="text-sm text-[var(--text-secondary)] line-clamp-2">{rfi.answer}</p>
                   </div>
                 )}
               </div>
@@ -414,28 +411,28 @@ export default function RFIsPage() {
         </div>
         
         {filteredRFIs.length === 0 && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-8 text-center">
-            <HelpCircle size={32} className="mx-auto mb-3 text-[#8b949e]" />
-            <p className="text-[#c9d1d9]">No RFIs found</p>
-            <p className="text-sm text-[#8b949e] mt-1">Create a new RFI to get clarification</p>
+          <div className="bg-white/[0.03] border border-[#2a2a4e]/45 rounded-lg p-8 text-center">
+            <HelpCircle size={32} className="mx-auto mb-3 text-[var(--text-secondary)]" />
+            <p className="text-[var(--text-secondary)]">No RFIs found</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">Create a new RFI to get clarification</p>
           </div>
         )}
 
         {/* Detail Modal */}
         {selectedRFI && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setSelectedRFI(null)}>
-            <div className="bg-[#161b22] border border-[#30363d] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-              <div className="p-4 border-b border-[#21262d] flex justify-between items-start">
+            <div className="bg-white/[0.03] border border-[#2a2a4e]/60 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+              <div className="p-4 border-b border-[#2a2a4e]/45 flex justify-between items-start">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-mono text-[#58a6ff]">{selectedRFI.number}</span>
+                    <span className="text-sm font-mono text-blue-400">{selectedRFI.number}</span>
                     <span className={`px-2 py-0.5 rounded text-xs ${getStatusBadge(selectedRFI.status)}`}>
                       {selectedRFI.status}
                     </span>
                   </div>
                   <h2 className="text-lg font-medium text-white">{selectedRFI.subject}</h2>
                 </div>
-                <button onClick={() => setSelectedRFI(null)} className="text-[#8b949e] hover:text-white">
+                <button onClick={() => setSelectedRFI(null)} className="text-[var(--text-secondary)] hover:text-white">
                   <XCircle size={20} />
                 </button>
               </div>
@@ -443,20 +440,20 @@ export default function RFIsPage() {
               <div className="p-4 space-y-4">
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-[#8b949e]">Sent To:</span>
+                    <span className="text-[var(--text-secondary)]">Sent To:</span>
                     <span className="text-white ml-2">{selectedRFI.sentTo}</span>
                   </div>
                   <div>
-                    <span className="text-[#8b949e]">Sent By:</span>
+                    <span className="text-[var(--text-secondary)]">Sent By:</span>
                     <span className="text-white ml-2">{selectedRFI.sentBy}</span>
                   </div>
                   <div>
-                    <span className="text-[#8b949e]">Created:</span>
+                    <span className="text-[var(--text-secondary)]">Created:</span>
                     <span className="text-white ml-2">{formatDate(selectedRFI.createdAt)}</span>
                   </div>
                   {selectedRFI.dueDate && (
                     <div>
-                      <span className="text-[#8b949e]">Due:</span>
+                      <span className="text-[var(--text-secondary)]">Due:</span>
                       <span className={`ml-2 ${daysUntil(selectedRFI.dueDate) < 0 ? 'text-red-400' : 'text-white'}`}>
                         {formatDate(selectedRFI.dueDate)}
                       </span>
@@ -466,18 +463,18 @@ export default function RFIsPage() {
                 
                 {selectedRFI.relatedDrawings && selectedRFI.relatedDrawings.length > 0 && (
                   <div>
-                    <div className="text-xs text-[#8b949e] mb-1">Related Drawings</div>
+                    <div className="text-xs text-[var(--text-secondary)] mb-1">Related Drawings</div>
                     <div className="flex gap-2 flex-wrap">
                       {selectedRFI.relatedDrawings.map(d => (
-                        <span key={d} className="px-2 py-1 bg-[#21262d] rounded text-xs text-[#c9d1d9]">{d}</span>
+                        <span key={d} className="px-2 py-1 bg-white/[0.05] rounded text-xs text-[var(--text-secondary)]">{d}</span>
                       ))}
                     </div>
                   </div>
                 )}
                 
-                <div className="bg-[#0d1117] rounded-lg p-4">
-                  <div className="text-xs text-[#8b949e] mb-2">Question</div>
-                  <p className="text-sm text-[#c9d1d9] whitespace-pre-wrap">{selectedRFI.question}</p>
+                <div className="bg-transparent rounded-lg p-4">
+                  <div className="text-xs text-[var(--text-secondary)] mb-2">Question</div>
+                  <p className="text-sm text-[var(--text-secondary)] whitespace-pre-wrap">{selectedRFI.question}</p>
                 </div>
                 
                 {selectedRFI.answer && (
@@ -486,23 +483,23 @@ export default function RFIsPage() {
                       <CheckCircle size={14} />
                       Answer from {selectedRFI.answeredBy} ({selectedRFI.answeredAt && formatDate(selectedRFI.answeredAt)})
                     </div>
-                    <p className="text-sm text-[#c9d1d9] whitespace-pre-wrap">{selectedRFI.answer}</p>
+                    <p className="text-sm text-[var(--text-secondary)] whitespace-pre-wrap">{selectedRFI.answer}</p>
                   </div>
                 )}
                 
                 {(selectedRFI.costImpact || selectedRFI.scheduleImpact) && (
                   <div className="grid grid-cols-2 gap-4">
                     {selectedRFI.costImpact && (
-                      <div className="bg-[#0d1117] rounded-lg p-3">
-                        <div className="text-xs text-[#8b949e] mb-1">Cost Impact</div>
+                      <div className="bg-transparent rounded-lg p-3">
+                        <div className="text-xs text-[var(--text-secondary)] mb-1">Cost Impact</div>
                         <div className="text-lg font-semibold text-red-400">
                           +€{selectedRFI.costImpact.toLocaleString()}
                         </div>
                       </div>
                     )}
                     {selectedRFI.scheduleImpact && (
-                      <div className="bg-[#0d1117] rounded-lg p-3">
-                        <div className="text-xs text-[#8b949e] mb-1">Schedule Impact</div>
+                      <div className="bg-transparent rounded-lg p-3">
+                        <div className="text-xs text-[var(--text-secondary)] mb-1">Schedule Impact</div>
                         <div className="text-lg font-semibold text-yellow-400">
                           +{selectedRFI.scheduleImpact} days
                         </div>
@@ -511,20 +508,20 @@ export default function RFIsPage() {
                   </div>
                 )}
                 
-                <div className="flex gap-2 pt-4 border-t border-[#21262d]">
+                <div className="flex gap-2 pt-4 border-t border-[#2a2a4e]/45">
                   {selectedRFI.status === 'draft' && (
-                    <button className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm flex items-center gap-2">
+                    <button className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm flex items-center gap-2">
                       <Send size={16} />
                       Submit
                     </button>
                   )}
                   {selectedRFI.status === 'answered' && (
-                    <button className="px-4 py-2 bg-[#238636] hover:bg-[#2ea043] text-white rounded-lg text-sm flex items-center gap-2">
+                    <button className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 text-white rounded-lg text-sm flex items-center gap-2">
                       <CheckCircle size={16} />
                       Close RFI
                     </button>
                   )}
-                  <button className="px-4 py-2 bg-[#21262d] hover:bg-[#30363d] text-white rounded-lg text-sm flex items-center gap-2">
+                  <button className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.06] text-white rounded-lg text-sm flex items-center gap-2">
                     <Paperclip size={16} />
                     Attachments ({selectedRFI.attachments || 0})
                   </button>
@@ -533,7 +530,6 @@ export default function RFIsPage() {
             </div>
           </div>
         )}
-      </div>
-    </main>
+    </DashboardLayout>
   );
 }
