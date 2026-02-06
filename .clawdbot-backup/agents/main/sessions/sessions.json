@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
-    "updatedAt": 1770364775076,
+    "updatedAt": 1770367314553,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "telegram:575019323",
+      "to": "rope28",
       "accountId": "default"
     },
-    "lastTo": "telegram:575019323",
+    "lastTo": "rope28",
     "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
+      "label": "rope28",
+      "provider": "heartbeat",
+      "from": "rope28",
+      "to": "rope28",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -204,14 +204,14 @@
       "version": 0
     },
     "inputTokens": 8,
-    "outputTokens": 259,
-    "totalTokens": 106494,
+    "outputTokens": 230,
+    "totalTokens": 108193,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770364722573,
+      "generatedAt": 1770367298457,
       "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -223,17 +223,17 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 41792,
-        "projectContextChars": 28676,
-        "nonProjectContextChars": 13116
+        "chars": 41695,
+        "projectContextChars": 28895,
+        "nonProjectContextChars": 12800
       },
       "injectedWorkspaceFiles": [
         {
           "name": "AGENTS.md",
           "path": "/home/petar/clawd/AGENTS.md",
           "missing": false,
-          "rawChars": 13411,
-          "injectedChars": 13411,
+          "rawChars": 13470,
+          "injectedChars": 13470,
           "truncated": false
         },
         {
@@ -272,8 +272,8 @@
           "name": "HEARTBEAT.md",
           "path": "/home/petar/clawd/HEARTBEAT.md",
           "missing": false,
-          "rawChars": 5640,
-          "injectedChars": 5640,
+          "rawChars": 5800,
+          "injectedChars": 5800,
           "truncated": false
         },
         {
@@ -418,7 +418,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 112,
+            "summaryChars": 104,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
