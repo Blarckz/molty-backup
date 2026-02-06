@@ -1,27 +1,8 @@
 {
   "agent:main:main": {
     "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
-    "updatedAt": 1770386338624,
+    "updatedAt": 1770390001036,
     "systemSent": true,
-    "abortedLastRun": false,
-    "chatType": "direct",
-    "deliveryContext": {
-      "channel": "telegram",
-      "to": "telegram:575019323",
-      "accountId": "default"
-    },
-    "lastTo": "telegram:575019323",
-    "origin": {
-      "label": "Petar (@Rope28) id:575019323",
-      "provider": "telegram",
-      "from": "telegram:575019323",
-      "to": "telegram:575019323",
-      "surface": "telegram",
-      "chatType": "direct",
-      "accountId": "default"
-    },
-    "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/4fd42686-6ec0-42d0-a3db-20548d4a4a67.jsonl",
-    "compactionCount": 1,
     "skillsSnapshot": {
       "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
       "skills": [
@@ -203,316 +184,1585 @@
       ],
       "version": 0
     },
-    "inputTokens": 8,
-    "outputTokens": 315,
-    "totalTokens": 100958,
-    "modelProvider": "anthropic",
-    "model": "claude-opus-4-5",
-    "contextTokens": 200000,
-    "systemPromptReport": {
-      "source": "run",
-      "generatedAt": 1770386175815,
-      "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
-      "sessionKey": "agent:main:main",
-      "provider": "anthropic",
-      "model": "claude-opus-4-5",
-      "workspaceDir": "/home/petar/clawd",
-      "bootstrapMaxChars": 20000,
-      "sandbox": {
-        "mode": "off",
-        "sandboxed": false
-      },
-      "systemPrompt": {
-        "chars": 42011,
-        "projectContextChars": 28895,
-        "nonProjectContextChars": 13116
-      },
-      "injectedWorkspaceFiles": [
-        {
-          "name": "AGENTS.md",
-          "path": "/home/petar/clawd/AGENTS.md",
-          "missing": false,
-          "rawChars": 13470,
-          "injectedChars": 13470,
-          "truncated": false
-        },
-        {
-          "name": "SOUL.md",
-          "path": "/home/petar/clawd/SOUL.md",
-          "missing": false,
-          "rawChars": 3197,
-          "injectedChars": 3197,
-          "truncated": false
-        },
-        {
-          "name": "TOOLS.md",
-          "path": "/home/petar/clawd/TOOLS.md",
-          "missing": false,
-          "rawChars": 1510,
-          "injectedChars": 1510,
-          "truncated": false
-        },
-        {
-          "name": "IDENTITY.md",
-          "path": "/home/petar/clawd/IDENTITY.md",
-          "missing": false,
-          "rawChars": 155,
-          "injectedChars": 155,
-          "truncated": false
-        },
-        {
-          "name": "USER.md",
-          "path": "/home/petar/clawd/USER.md",
-          "missing": false,
-          "rawChars": 4386,
-          "injectedChars": 4386,
-          "truncated": false
-        },
-        {
-          "name": "HEARTBEAT.md",
-          "path": "/home/petar/clawd/HEARTBEAT.md",
-          "missing": false,
-          "rawChars": 5800,
-          "injectedChars": 5800,
-          "truncated": false
-        },
-        {
-          "name": "BOOTSTRAP.md",
-          "path": "/home/petar/clawd/BOOTSTRAP.md",
-          "missing": true,
-          "rawChars": 0,
-          "injectedChars": 53,
-          "truncated": false
-        }
-      ],
-      "skills": {
-        "promptChars": 5099,
-        "entries": [
-          {
-            "name": "bird",
-            "blockChars": 242
-          },
-          {
-            "name": "bluebubbles",
-            "blockChars": 305
-          },
-          {
-            "name": "clawdhub",
-            "blockChars": 447
-          },
-          {
-            "name": "coding-agent",
-            "blockChars": 289
-          },
-          {
-            "name": "github",
-            "blockChars": 308
-          },
-          {
-            "name": "gog",
-            "blockChars": 242
-          },
-          {
-            "name": "mcporter",
-            "blockChars": 340
-          },
-          {
-            "name": "nano-banana-pro",
-            "blockChars": 255
-          },
-          {
-            "name": "notion",
-            "blockChars": 238
-          },
-          {
-            "name": "openai-image-gen",
-            "blockChars": 282
-          },
-          {
-            "name": "openai-whisper-api",
-            "blockChars": 259
-          },
-          {
-            "name": "oracle",
-            "blockChars": 286
-          },
-          {
-            "name": "skill-creator",
-            "blockChars": 306
-          },
-          {
-            "name": "slack",
-            "blockChars": 322
-          },
-          {
-            "name": "tmux",
-            "blockChars": 265
-          },
-          {
-            "name": "video-frames",
-            "blockChars": 239
-          },
-          {
-            "name": "weather",
-            "blockChars": 230
-          }
-        ]
-      },
-      "tools": {
-        "listChars": 1984,
-        "schemaChars": 13981,
-        "entries": [
-          {
-            "name": "read",
-            "summaryChars": 232,
-            "schemaChars": 398,
-            "propertiesCount": 4
-          },
-          {
-            "name": "edit",
-            "summaryChars": 129,
-            "schemaChars": 617,
-            "propertiesCount": 6
-          },
-          {
-            "name": "write",
-            "summaryChars": 127,
-            "schemaChars": 313,
-            "propertiesCount": 3
-          },
-          {
-            "name": "exec",
-            "summaryChars": 181,
-            "schemaChars": 1037,
-            "propertiesCount": 12
-          },
-          {
-            "name": "process",
-            "summaryChars": 85,
-            "schemaChars": 844,
-            "propertiesCount": 11
-          },
-          {
-            "name": "browser",
-            "summaryChars": 1343,
-            "schemaChars": 1909,
-            "propertiesCount": 29
-          },
-          {
-            "name": "canvas",
-            "summaryChars": 106,
-            "schemaChars": 661,
-            "propertiesCount": 18
-          },
-          {
-            "name": "nodes",
-            "summaryChars": 94,
-            "schemaChars": 1399,
-            "propertiesCount": 31
-          },
-          {
-            "name": "cron",
-            "summaryChars": 246,
-            "schemaChars": 530,
-            "propertiesCount": 12
-          },
-          {
-            "name": "message",
-            "summaryChars": 112,
-            "schemaChars": 3100,
-            "propertiesCount": 77
-          },
-          {
-            "name": "tts",
-            "summaryChars": 129,
-            "schemaChars": 223,
-            "propertiesCount": 2
-          },
-          {
-            "name": "gateway",
-            "summaryChars": 225,
-            "schemaChars": 465,
-            "propertiesCount": 11
-          },
-          {
-            "name": "agents_list",
-            "summaryChars": 72,
-            "schemaChars": 33,
-            "propertiesCount": 0
-          },
-          {
-            "name": "sessions_list",
-            "summaryChars": 54,
-            "schemaChars": 176,
-            "propertiesCount": 4
-          },
-          {
-            "name": "sessions_history",
-            "summaryChars": 36,
-            "schemaChars": 149,
-            "propertiesCount": 3
-          },
-          {
-            "name": "sessions_send",
-            "summaryChars": 84,
-            "schemaChars": 203,
-            "propertiesCount": 5
-          },
-          {
-            "name": "sessions_spawn",
-            "summaryChars": 107,
-            "schemaChars": 312,
-            "propertiesCount": 8
-          },
-          {
-            "name": "session_status",
-            "summaryChars": 207,
-            "schemaChars": 89,
-            "propertiesCount": 2
-          },
-          {
-            "name": "web_search",
-            "summaryChars": 175,
-            "schemaChars": 733,
-            "propertiesCount": 6
-          },
-          {
-            "name": "web_fetch",
-            "summaryChars": 129,
-            "schemaChars": 360,
-            "propertiesCount": 3
-          },
-          {
-            "name": "image",
-            "summaryChars": 184,
-            "schemaChars": 163,
-            "propertiesCount": 4
-          },
-          {
-            "name": "memory_search",
-            "summaryChars": 235,
-            "schemaChars": 139,
-            "propertiesCount": 3
-          },
-          {
-            "name": "memory_get",
-            "summaryChars": 151,
-            "schemaChars": 128,
-            "propertiesCount": 3
-          }
-        ]
-      }
+    "deliveryContext": {
+      "channel": "telegram",
+      "to": "rope28",
+      "accountId": "default"
     },
     "lastChannel": "telegram",
+    "lastTo": "rope28",
     "lastAccountId": "default",
-    "memoryFlushAt": 1770356387321,
-    "memoryFlushCompactionCount": 0,
-    "modelOverride": "claude-opus-4-5",
-    "providerOverride": "anthropic",
-    "authProfileOverride": "anthropic:claude-cli",
-    "authProfileOverrideSource": "auto",
-    "authProfileOverrideCompactionCount": 1,
-    "lastHeartbeatText": "Video dub GUI not running. Want me to start it and send you the link?",
-    "lastHeartbeatSentAt": 1770363158034
+    "channel": "telegram"
+  },
+  "agent:main:subagent:bbb259d5-9163-43b6-ad14-cc0b10d9fc90": {
+    "sessionId": "3014ed48-e42b-4478-9e45-8970ee58b961",
+    "updatedAt": 1770388133812,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "dashboard-redesign",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    }
+  },
+  "agent:main:subagent:4bc8dccc-f757-4669-a7fd-a579623bc2af": {
+    "sessionId": "f6845d54-cc72-495d-b885-c08487eb7875",
+    "updatedAt": 1770388632144,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "dashboard-ui-components",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    },
+    "modelProvider": "anthropic",
+    "model": "claude-opus-4-6",
+    "contextTokens": 200000,
+    "abortedLastRun": false,
+    "inputTokens": 1,
+    "outputTokens": 565,
+    "totalTokens": 31426
+  },
+  "agent:main:subagent:efec271f-70f7-4d81-8c10-213432ec30c4": {
+    "sessionId": "ffe4911a-12fd-48f9-91ae-0ba1c1fdab99",
+    "updatedAt": 1770389810011,
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    },
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "dashboard-pages",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "modelProvider": "anthropic",
+    "model": "claude-opus-4-6",
+    "contextTokens": 200000,
+    "abortedLastRun": false,
+    "inputTokens": 1,
+    "outputTokens": 942,
+    "totalTokens": 138533
+  },
+  "agent:main:subagent:170d674a-0dff-42f1-843e-f8204210547b": {
+    "sessionId": "f8e43ae4-b7da-4946-823d-5a371231363c",
+    "updatedAt": 1770389379811,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "calendar-page",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    },
+    "modelProvider": "anthropic",
+    "model": "claude-opus-4-6",
+    "contextTokens": 200000,
+    "abortedLastRun": false,
+    "inputTokens": 1,
+    "outputTokens": 401,
+    "totalTokens": 47336
+  },
+  "agent:main:subagent:2acc087c-ba48-4430-8b07-73306b0ce510": {
+    "sessionId": "4b91c5ac-13bb-44d7-acef-4fa0796f5b74",
+    "updatedAt": 1770389637730,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "dashboard-polish",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    },
+    "modelProvider": "anthropic",
+    "model": "claude-opus-4-6",
+    "contextTokens": 200000,
+    "abortedLastRun": false,
+    "inputTokens": 1,
+    "outputTokens": 943,
+    "totalTokens": 75854
+  },
+  "agent:main:subagent:662ce26d-38a1-499c-bf44-09759ec29791": {
+    "sessionId": "ebce02ee-51ea-4f66-9d0e-5c545ab260e0",
+    "updatedAt": 1770389706143,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "ig-tracker-redesign",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    }
+  },
+  "agent:main:subagent:3945e73a-2c52-4f53-be64-1e1c7f2620b8": {
+    "sessionId": "07135396-21ca-41a0-a939-9a5d7ae715df",
+    "updatedAt": 1770390000868,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "reddit-redesign",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    },
+    "modelProvider": "anthropic",
+    "model": "claude-opus-4-6",
+    "contextTokens": 200000,
+    "abortedLastRun": false,
+    "inputTokens": 1,
+    "outputTokens": 503,
+    "totalTokens": 44720
+  },
+  "agent:main:subagent:eebcb237-db72-4767-a221-ecd5a4e7825d": {
+    "sessionId": "9a993e95-1c85-46ea-84c0-fa414f6a2263",
+    "updatedAt": 1770389706705,
+    "deliveryContext": {
+      "channel": "telegram"
+    },
+    "lastChannel": "telegram",
+    "label": "construction-redesign",
+    "spawnedBy": "agent:main:main",
+    "channel": "telegram",
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\n\n<available_skills>\n  <skill>\n    <name>bird</name>\n    <description>X/Twitter CLI for reading, searching, posting, and engagement via cookies.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bluebubbles</name>\n    <description>Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>clawdhub</name>\n    <description>Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gog</name>\n    <description>Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>mcporter</name>\n    <description>Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>nano-banana-pro</name>\n    <description>Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>notion</name>\n    <description>Notion API for creating and managing pages, databases, and blocks.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-image-gen</name>\n    <description>Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openai-whisper-api</name>\n    <description>Transcribe audio via OpenAI Audio Transcriptions API (Whisper).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>oracle</name>\n    <description>Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>slack</name>\n    <description>Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tmux</name>\n    <description>Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-frames</name>\n    <description>Extract frames or short clips from videos using ffmpeg.</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts (no API key required).</description>\n    <location>/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "bird"
+        },
+        {
+          "name": "bluebubbles"
+        },
+        {
+          "name": "clawdhub"
+        },
+        {
+          "name": "coding-agent"
+        },
+        {
+          "name": "github"
+        },
+        {
+          "name": "gog"
+        },
+        {
+          "name": "mcporter"
+        },
+        {
+          "name": "nano-banana-pro",
+          "primaryEnv": "GEMINI_API_KEY"
+        },
+        {
+          "name": "notion"
+        },
+        {
+          "name": "openai-image-gen",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "openai-whisper-api",
+          "primaryEnv": "OPENAI_API_KEY"
+        },
+        {
+          "name": "oracle"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "slack"
+        },
+        {
+          "name": "tmux"
+        },
+        {
+          "name": "video-frames"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "bird",
+          "description": "X/Twitter CLI for reading, searching, posting, and engagement via cookies.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bird",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "bluebubbles",
+          "description": "Build or update the BlueBubbles external channel plugin for Clawdbot (extension package, REST send/probe, webhook inbound).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/bluebubbles",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/clawdhub",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "coding-agent",
+          "description": "Run Codex CLI, Claude Code, OpenCode, or Pi Coding Agent via background process for programmatic control.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/coding-agent",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "github",
+          "description": "Interact with GitHub using the `gh` CLI. Use `gh issue`, `gh pr`, `gh run`, and `gh api` for issues, PRs, CI runs, and advanced queries.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/github",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "gog",
+          "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/gog",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "mcporter",
+          "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/mcporter",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "nano-banana-pro",
+          "description": "Generate or edit images via Gemini 3 Pro Image (Nano Banana Pro).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/nano-banana-pro",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "notion",
+          "description": "Notion API for creating and managing pages, databases, and blocks.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/notion",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-image-gen",
+          "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-image-gen",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "openai-whisper-api",
+          "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/openai-whisper-api",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "oracle",
+          "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/oracle",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/skill-creator",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "slack",
+          "description": "Use when you need to control Slack from Clawdbot via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/slack",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "tmux",
+          "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/tmux",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "video-frames",
+          "description": "Extract frames or short clips from videos using ffmpeg.",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/video-frames",
+          "source": "clawdbot-bundled"
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts (no API key required).",
+          "filePath": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather/SKILL.md",
+          "baseDir": "/home/petar/.npm-global/lib/node_modules/clawdbot/skills/weather",
+          "source": "clawdbot-bundled"
+        }
+      ],
+      "version": 0
+    }
   }
 }

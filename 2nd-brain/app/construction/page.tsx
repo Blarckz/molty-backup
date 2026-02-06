@@ -2,8 +2,22 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, ChevronRight, Search, FileText, Calendar, Euro } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  Search,
+  FileText,
+  Euro,
+  Layers,
+  BarChart3,
+  Package,
+  Activity,
+} from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
+/* ═══════════════════════════════════════════════════
+   TYPES
+   ═══════════════════════════════════════════════════ */
 type Stavka = {
   rb: string;
   opis: string;
@@ -28,6 +42,9 @@ type Project = {
   kategorije: Kategorija[];
 };
 
+/* ═══════════════════════════════════════════════════
+   HELPERS
+   ═══════════════════════════════════════════════════ */
 function formatMoney(n: number | null): string {
   if (n === null || n === undefined) return '—';
   return `€${n.toLocaleString('hr-HR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -38,66 +55,86 @@ function formatNum(n: number | null): string {
   return n.toLocaleString('hr-HR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+/* ═══════════════════════════════════════════════════
+   CATEGORY SECTION — glass morphism edition
+   ═══════════════════════════════════════════════════ */
 function CategorySection({ kategorija, search }: { kategorija: Kategorija; search: string }) {
   const [expanded, setExpanded] = useState(true);
-  
-  const filtered = search 
-    ? kategorija.stavke.filter(s => 
-        s.rb.toLowerCase().includes(search.toLowerCase()) ||
-        s.opis.toLowerCase().includes(search.toLowerCase())
+
+  const filtered = search
+    ? kategorija.stavke.filter(
+        (s) =>
+          s.rb.toLowerCase().includes(search.toLowerCase()) ||
+          s.opis.toLowerCase().includes(search.toLowerCase()),
       )
     : kategorija.stavke;
-  
+
   const total = kategorija.stavke.reduce((sum, s) => sum + (s.ugovoreno || 0), 0);
-  
+
   if (search && filtered.length === 0) return null;
-  
+
   return (
-    <div className="bg-[#161b22] border border-[#30363d] rounded-lg overflow-hidden mb-4">
-      <button 
+    <div className="glass-card overflow-hidden mb-4 animate-fade-in-up">
+      <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full px-3 py-3 flex items-center justify-between hover:bg-[#1c2128]"
+        className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors duration-200"
       >
-        <div className="flex items-center gap-2 min-w-0">
-          {expanded ? <ChevronDown size={18} className="shrink-0" /> : <ChevronRight size={18} className="shrink-0" />}
-          <span className="font-semibold text-[#e6edf3] text-sm truncate">{kategorija.naziv}</span>
-          <span className="text-xs text-[#8b949e] shrink-0">({filtered.length})</span>
+        <div className="flex items-center gap-2.5 min-w-0">
+          {expanded ? (
+            <ChevronDown size={16} className="shrink-0 text-green-400" />
+          ) : (
+            <ChevronRight size={16} className="shrink-0 text-gray-500" />
+          )}
+          <span className="font-semibold text-white text-sm truncate">{kategorija.naziv}</span>
+          <span className="text-[10px] text-gray-500 bg-white/[0.04] px-2 py-0.5 rounded-md font-medium">
+            {filtered.length}
+          </span>
         </div>
-        <span className="text-[#3fb950] font-mono text-sm shrink-0 ml-2">{formatMoney(total)}</span>
+        <span className="text-green-400 font-mono text-sm font-semibold shrink-0 ml-2">
+          {formatMoney(total)}
+        </span>
       </button>
-      
+
       {expanded && (
-        <div className="border-t border-[#30363d]">
+        <div className="border-t border-[#2a2a4e]/40">
           {/* Mobile: Card layout */}
-          <div className="md:hidden divide-y divide-[#21262d] max-h-[60vh] overflow-y-auto">
+          <div className="md:hidden divide-y divide-[#2a2a4e]/20 max-h-[60vh] overflow-y-auto">
             {filtered.map((stavka, i) => {
-              const pct = stavka.kolicina && stavka.ukupno_kol 
-                ? (stavka.ukupno_kol / stavka.kolicina * 100) 
-                : 0;
+              const pct =
+                stavka.kolicina && stavka.ukupno_kol
+                  ? (stavka.ukupno_kol / stavka.kolicina) * 100
+                  : 0;
               const isHeader = !stavka.ugovoreno && stavka.opis && !stavka.jm;
-              
+
               return (
-                <div 
+                <div
                   key={`${stavka.rb}-${i}`}
-                  className={`px-3 py-2 ${isHeader ? 'bg-[#0d1117]' : ''}`}
+                  className={`px-4 py-2.5 ${isHeader ? 'bg-white/[0.02]' : ''}`}
                 >
-                  {/* Row 1: RB + Opis */}
                   <div className="flex gap-2 mb-1">
-                    <span className="text-[#8b949e] font-mono text-xs shrink-0">{stavka.rb}</span>
-                    <span className={`text-xs ${isHeader ? 'font-semibold text-[#e6edf3]' : 'text-[#c9d1d9]'}`}>
-                      {stavka.opis.substring(0, 80)}{stavka.opis.length > 80 ? '...' : ''}
+                    <span className="text-gray-500 font-mono text-xs shrink-0">{stavka.rb}</span>
+                    <span
+                      className={`text-xs ${isHeader ? 'font-semibold text-white' : 'text-gray-300'}`}
+                    >
+                      {stavka.opis.substring(0, 80)}
+                      {stavka.opis.length > 80 ? '...' : ''}
                     </span>
                   </div>
-                  {/* Row 2: Values (only if not header) */}
                   {!isHeader && stavka.ugovoreno && (
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#8b949e]">
-                        {stavka.jm && stavka.kolicina ? `${formatNum(stavka.kolicina)} ${stavka.jm}` : ''}
+                      <span className="text-gray-500">
+                        {stavka.jm && stavka.kolicina
+                          ? `${formatNum(stavka.kolicina)} ${stavka.jm}`
+                          : ''}
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-[#e6edf3]">{formatMoney(stavka.ugovoreno)}</span>
+                        <span className="font-mono text-white">{formatMoney(stavka.ugovoreno)}</span>
                         {pct > 0 && (
-                          <span className={`font-mono ${pct >= 100 ? 'text-[#3fb950]' : 'text-[#d29922]'}`}>
+                          <span
+                            className={`font-mono font-medium ${
+                              pct >= 100 ? 'text-green-400' : 'text-orange-400'
+                            }`}
+                          >
                             {pct.toFixed(0)}%
                           </span>
                         )}
@@ -111,7 +148,7 @@ function CategorySection({ kategorija, search }: { kategorija: Kategorija; searc
 
           {/* Desktop: Table layout */}
           <div className="hidden md:block">
-            <div className="grid grid-cols-12 gap-2 px-4 py-2 bg-[#0d1117] text-xs text-[#8b949e] font-medium">
+            <div className="grid grid-cols-12 gap-2 px-4 py-2.5 bg-white/[0.02] text-[10px] text-gray-500 font-bold uppercase tracking-wider">
               <div className="col-span-1">R.B.</div>
               <div className="col-span-4">Opis</div>
               <div className="col-span-1 text-center">J.M.</div>
@@ -121,41 +158,49 @@ function CategorySection({ kategorija, search }: { kategorija: Kategorija; searc
               <div className="col-span-1 text-right">Izvršeno</div>
               <div className="col-span-1 text-right">%</div>
             </div>
-            
+
             <div className="max-h-96 overflow-y-auto">
               {filtered.map((stavka, i) => {
-                const pct = stavka.kolicina && stavka.ukupno_kol 
-                  ? (stavka.ukupno_kol / stavka.kolicina * 100) 
-                  : 0;
+                const pct =
+                  stavka.kolicina && stavka.ukupno_kol
+                    ? (stavka.ukupno_kol / stavka.kolicina) * 100
+                    : 0;
                 const isHeader = !stavka.ugovoreno && stavka.opis && !stavka.jm;
-                
+
                 return (
-                  <div 
+                  <div
                     key={`${stavka.rb}-${i}`}
-                    className={`grid grid-cols-12 gap-2 px-4 py-2 border-t border-[#21262d] text-sm hover:bg-[#1c2128] ${
-                      isHeader ? 'bg-[#0d1117] font-medium' : ''
+                    className={`grid grid-cols-12 gap-2 px-4 py-2 border-t border-[#2a2a4e]/20 text-sm hover:bg-white/[0.02] transition-colors ${
+                      isHeader ? 'bg-white/[0.02] font-medium' : ''
                     }`}
                   >
-                    <div className="col-span-1 text-[#8b949e] font-mono text-xs">{stavka.rb}</div>
-                    <div className="col-span-4 text-[#e6edf3] truncate" title={stavka.opis}>
-                      {stavka.opis.substring(0, 60)}{stavka.opis.length > 60 ? '...' : ''}
+                    <div className="col-span-1 text-gray-500 font-mono text-xs">{stavka.rb}</div>
+                    <div className="col-span-4 text-white truncate" title={stavka.opis}>
+                      {stavka.opis.substring(0, 60)}
+                      {stavka.opis.length > 60 ? '...' : ''}
                     </div>
-                    <div className="col-span-1 text-center text-[#8b949e]">{stavka.jm || ''}</div>
-                    <div className="col-span-1 text-right font-mono text-[#8b949e]">
+                    <div className="col-span-1 text-center text-gray-500">{stavka.jm || ''}</div>
+                    <div className="col-span-1 text-right font-mono text-gray-500">
                       {stavka.kolicina ? formatNum(stavka.kolicina) : ''}
                     </div>
-                    <div className="col-span-1 text-right font-mono text-[#8b949e]">
+                    <div className="col-span-1 text-right font-mono text-gray-500">
                       {stavka.jed_cijena ? formatMoney(stavka.jed_cijena) : ''}
                     </div>
-                    <div className="col-span-2 text-right font-mono text-[#e6edf3]">
+                    <div className="col-span-2 text-right font-mono text-white">
                       {stavka.ugovoreno ? formatMoney(stavka.ugovoreno) : ''}
                     </div>
-                    <div className="col-span-1 text-right font-mono text-[#8b949e]">
+                    <div className="col-span-1 text-right font-mono text-gray-500">
                       {stavka.ukupno_kol ? formatNum(stavka.ukupno_kol) : ''}
                     </div>
-                    <div className={`col-span-1 text-right font-mono ${
-                      pct >= 100 ? 'text-[#3fb950]' : pct > 0 ? 'text-[#d29922]' : 'text-[#8b949e]'
-                    }`}>
+                    <div
+                      className={`col-span-1 text-right font-mono font-medium ${
+                        pct >= 100
+                          ? 'text-green-400'
+                          : pct > 0
+                            ? 'text-orange-400'
+                            : 'text-gray-600'
+                      }`}
+                    >
                       {pct > 0 ? `${pct.toFixed(0)}%` : ''}
                     </div>
                   </div>
@@ -169,6 +214,9 @@ function CategorySection({ kategorija, search }: { kategorija: Kategorija; searc
   );
 }
 
+/* ═══════════════════════════════════════════════════
+   PAGE
+   ═══════════════════════════════════════════════════ */
 export default function ConstructionPage() {
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
@@ -177,8 +225,8 @@ export default function ConstructionPage() {
 
   useEffect(() => {
     fetch('/api/construction/troskovnik')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.error) {
           setError(data.error);
         } else {
@@ -186,7 +234,7 @@ export default function ConstructionPage() {
         }
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         setError(err.message);
         setLoading(false);
       });
@@ -194,79 +242,140 @@ export default function ConstructionPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#8b949e]">Učitavam troškovnik...</div>
-      </main>
+      <DashboardLayout title="Construction" subtitle="Troškovnik">
+        <div className="flex items-center justify-center h-[60vh]">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-8 h-8 border-2 border-green-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-sm text-gray-500">Učitavam troškovnik…</span>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
   if (error || !project) {
     return (
-      <main className="min-h-screen bg-[#0d1117] p-6">
-        <div className="text-[#f85149]">Greška: {error || 'Nema podataka'}</div>
-      </main>
+      <DashboardLayout title="Construction" subtitle="Troškovnik">
+        <div className="glass-card p-6">
+          <div className="flex items-center gap-3 text-red-400">
+            <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse-glow" />
+            <span className="text-sm font-medium">Greška: {error || 'Nema podataka'}</span>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
   const totalUgovoreno = project.kategorije.reduce(
-    (sum, k) => sum + k.stavke.reduce((s, st) => s + (st.ugovoreno || 0), 0), 
-    0
+    (sum, k) => sum + k.stavke.reduce((s, st) => s + (st.ugovoreno || 0), 0),
+    0,
   );
   const totalStavki = project.kategorije.reduce((sum, k) => sum + k.stavke.length, 0);
 
   return (
-    <main className="min-h-screen bg-[#0d1117]">
-      <div className="max-w-7xl mx-auto p-4 md:p-6">
-        {/* Header */}
-        <div className="mb-6">
-          <div className="flex items-center gap-2 text-[#8b949e] text-sm mb-2">
-            <Link href="/" className="hover:text-[#58a6ff]">Dashboard</Link>
-            <span>/</span>
-            <span>Construction</span>
-          </div>
-          <h1 className="text-2xl font-bold text-[#e6edf3]">{project.naziv}</h1>
-          <p className="text-[#8b949e]">Situacija {project.situacija} • {project.datum}</p>
+    <DashboardLayout title="Construction" subtitle={project.naziv}>
+      {/* ── Project Header ── */}
+      <div className="mb-6 animate-fade-in-up">
+        <div className="flex items-center gap-2 text-gray-500 text-xs mb-3">
+          <Link href="/dashboard" className="hover:text-green-400 transition-colors">
+            Dashboard
+          </Link>
+          <ChevronRight size={12} />
+          <span className="text-gray-400">Construction</span>
         </div>
-
-        {/* Stats - compact on mobile */}
-        <div className="grid grid-cols-2 gap-2 md:gap-4 mb-4 md:mb-6">
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
-            <div className="text-[#8b949e] text-xs mb-1">Ugovoreno</div>
-            <div className="text-base md:text-xl font-bold text-[#e6edf3]">{formatMoney(totalUgovoreno)}</div>
+        <div className="flex items-center gap-3 mb-1">
+          <div className="w-10 h-10 rounded-xl bg-green-500/15 flex items-center justify-center">
+            <FileText size={18} className="text-green-400" />
           </div>
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
-            <div className="text-[#8b949e] text-xs mb-1">Stavki</div>
-            <div className="text-base md:text-xl font-bold text-[#e6edf3]">{totalStavki}</div>
-          </div>
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
-            <div className="text-[#8b949e] text-xs mb-1">Kategorija</div>
-            <div className="text-base md:text-xl font-bold text-[#e6edf3]">{project.kategorije.length}</div>
-          </div>
-          <div className="bg-[#161b22] border border-[#30363d] rounded-lg p-3">
-            <div className="text-[#8b949e] text-xs mb-1">Izvršenost</div>
-            <div className="text-base md:text-xl font-bold text-[#d29922]">~15%</div>
+          <div>
+            <h2 className="text-lg font-bold text-white tracking-tight">{project.naziv}</h2>
+            <p className="text-xs text-gray-500">
+              Situacija {project.situacija} • {project.datum}
+            </p>
           </div>
         </div>
+      </div>
 
-        {/* Search */}
-        <div className="mb-4">
-          <div className="relative">
-            <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8b949e]" />
-            <input
-              type="text"
-              placeholder="Pretraži stavke..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-[#161b22] border border-[#30363d] rounded-lg text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#58a6ff]"
-            />
+      {/* ── Stats Cards ── */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 stagger-children">
+        <div className="glass-card p-4 animate-fade-in-up">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 rounded-lg bg-green-500/15 flex items-center justify-center">
+              <Euro size={14} className="text-green-400" />
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              Ugovoreno
+            </span>
           </div>
+          <div className="text-lg font-bold text-white">{formatMoney(totalUgovoreno)}</div>
         </div>
 
-        {/* Categories */}
+        <div className="glass-card p-4 animate-fade-in-up">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center">
+              <Package size={14} className="text-blue-400" />
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              Stavki
+            </span>
+          </div>
+          <div className="text-lg font-bold text-white">{totalStavki}</div>
+        </div>
+
+        <div className="glass-card p-4 animate-fade-in-up">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 rounded-lg bg-orange-500/15 flex items-center justify-center">
+              <Layers size={14} className="text-orange-400" />
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              Kategorija
+            </span>
+          </div>
+          <div className="text-lg font-bold text-white">{project.kategorije.length}</div>
+        </div>
+
+        <div className="glass-card p-4 animate-fade-in-up">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-8 h-8 rounded-lg bg-orange-500/15 flex items-center justify-center">
+              <BarChart3 size={14} className="text-orange-400" />
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+              Izvršenost
+            </span>
+          </div>
+          <div className="text-lg font-bold text-orange-400">~15%</div>
+        </div>
+      </div>
+
+      {/* ── Search ── */}
+      <div className="mb-5 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+        <div className="relative">
+          <Search
+            size={16}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-600"
+          />
+          <input
+            type="text"
+            placeholder="Pretraži stavke..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="
+              w-full pl-10 pr-4 py-2.5
+              bg-[#12102a]/70 border border-[#2a2a4e]/50
+              rounded-xl text-sm text-white placeholder-gray-600
+              focus:outline-none focus:border-green-500/40 focus:ring-1 focus:ring-green-500/20 focus:bg-[#12102a]
+              transition-all duration-200
+            "
+          />
+        </div>
+      </div>
+
+      {/* ── Categories ── */}
+      <div className="stagger-children">
         {project.kategorije.map((kat, i) => (
           <CategorySection key={i} kategorija={kat} search={search} />
         ))}
       </div>
-    </main>
+    </DashboardLayout>
   );
 }

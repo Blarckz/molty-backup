@@ -45,7 +45,7 @@
         "text": "Construction Profit Check (15:00 CET). Review /construction dashboard, summarize margins. Use message tool with target=575019323 to send to Petar."
       },
       "state": {
-        "nextRunAtMs": 1770386400000,
+        "nextRunAtMs": 1770472800000,
         "lastRunAtMs": 1770300000001,
         "lastStatus": "ok",
         "lastDurationMs": 25680
@@ -170,7 +170,7 @@
         "text": "WEEKLY LEVERAGE REVIEW (Friday 16:00 CET).\n\n1. MEMORY CONSOLIDATION: Review all memory/YYYY-MM-DD.md from this week. Move important learnings to MEMORY.md. Clean up stale action items.\n\n2. LEVERAGE OPPORTUNITIES: Present 3-5 asymmetric opportunities gathered this week: projects, automations, business ideas that could 10x with minimal effort.\n\n3. WEEK REFLECTION: What worked, what didn't, what to change.\n\nBe opinionated. No fluff. Only things Petar could realistically execute."
       },
       "state": {
-        "nextRunAtMs": 1770386400000
+        "nextRunAtMs": 1770991200000
       }
     },
     {

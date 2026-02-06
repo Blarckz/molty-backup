@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
-import { RefreshCw, Users, Eye, TrendingUp, ChevronDown, ChevronRight, Settings, X, Heart, MessageCircle, Zap, Award, Flame, Activity, Radio } from 'lucide-react';
+import {
+  RefreshCw, Users, Eye, TrendingUp, ChevronDown, ChevronRight,
+  Settings, X, Heart, MessageCircle, Zap, Award, Flame, Activity,
+  Radio, BarChart3, Target, Sparkles,
+} from 'lucide-react';
+import { DashboardLayout } from '@/app/components/ui';
 
 // ==================== TYPES ====================
 interface Post {
@@ -146,7 +151,7 @@ const Sparkline = ({ data, color = '#22c55e', width = 60, height = 20 }: { data:
     const y = height - ((v - min) / range) * (height - 4) - 2;
     return `${x},${y}`;
   }).join(' ');
-  
+
   return (
     <svg width={width} height={height} className="inline-block">
       <polyline fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" points={points} />
@@ -157,78 +162,69 @@ const Sparkline = ({ data, color = '#22c55e', width = 60, height = 20 }: { data:
 // Cumulative Views Line Chart with Y-axis and tooltips
 const CumulativeChart = ({ data }: { data: DailyEntry[] }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  
+
   if (!data || data.length < 1) return null;
-  
+
   const views = data.map(d => d.views);
   const min = Math.min(...views);
   const max = Math.max(...views);
   const range = max - min || 1;
-  
-  // Chart dimensions
+
   const width = 100;
   const height = 60;
-  const leftPadding = 0; // Y-axis is outside SVG
-  
+  const leftPadding = 0;
+
   const points = data.map((d, i) => {
     const x = leftPadding + (i / Math.max(data.length - 1, 1)) * (width - leftPadding);
     const y = height - ((d.views - min) / range) * (height - 10) - 5;
     return { x, y, data: d, idx: i };
   });
   const pathStr = `M ${points.map(p => `${p.x},${p.y}`).join(' L ')}`;
-  
-  // Y-axis tick values (min, mid, max)
   const midVal = min + range / 2;
-  
+
   return (
     <div className="relative">
-      {/* Y-axis labels */}
       <div className="absolute left-0 top-0 h-[60px] flex flex-col justify-between text-[10px] text-gray-500 pr-1" style={{ width: '40px' }}>
         <span>{formatNumber(max)}</span>
         <span>{formatNumber(midVal)}</span>
         <span>{formatNumber(min)}</span>
       </div>
-      
-      {/* Chart area */}
       <div className="ml-[45px]">
         <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-[60px]" preserveAspectRatio="none">
-          {/* Grid lines */}
-          <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke="#374151" strokeWidth="0.5" strokeDasharray="2" />
-          
-          {/* Path */}
-          <path d={pathStr} fill="none" stroke="#3b82f6" strokeWidth="2" />
-          
-          {/* Interactive dots */}
-          {points.map((p, i) => (
-            <circle 
-              key={p.data.date} 
-              cx={p.x} 
-              cy={p.y} 
-              r={hoveredIdx === i ? 4 : 2} 
-              fill="#3b82f6"
-              className="cursor-pointer"
-              onMouseEnter={() => setHoveredIdx(i)}
+          <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke="rgba(42,42,78,0.4)" strokeWidth="0.5" strokeDasharray="2" />
+          <defs>
+            <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <path d={pathStr} fill="none" stroke="url(#chartLine)" strokeWidth="2" />
+          {points.map((p) => (
+            <circle
+              key={p.data.date}
+              cx={p.x}
+              cy={p.y}
+              r={hoveredIdx === p.idx ? 4 : 2}
+              fill={hoveredIdx === p.idx ? '#a78bfa' : '#8b5cf6'}
+              className="cursor-pointer transition-all"
+              onMouseEnter={() => setHoveredIdx(p.idx)}
               onMouseLeave={() => setHoveredIdx(null)}
             />
           ))}
         </svg>
-        
-        {/* Tooltip */}
         {hoveredIdx !== null && points[hoveredIdx] && (
-          <div 
-            className="absolute bg-gray-800 border border-gray-600 rounded px-2 py-1 text-xs z-20 pointer-events-none"
-            style={{ 
+          <div
+            className="absolute bg-[#1a1a2e] border border-[#2a2a4e] rounded-lg px-2.5 py-1.5 text-xs z-20 pointer-events-none shadow-xl"
+            style={{
               left: `calc(45px + ${(hoveredIdx / Math.max(data.length - 1, 1)) * 100}% - 40px)`,
-              top: '-35px'
+              top: '-40px'
             }}
           >
-            <div className="font-bold text-blue-400">{formatNumber(points[hoveredIdx].data.views)}</div>
-            <div className="text-gray-400">{points[hoveredIdx].data.date}</div>
+            <div className="font-bold text-purple-400">{formatNumber(points[hoveredIdx].data.views)}</div>
+            <div className="text-gray-500">{points[hoveredIdx].data.date}</div>
           </div>
         )}
-        
-        {/* X-axis labels */}
-        <div className="flex justify-between text-[10px] text-gray-500 mt-1">
+        <div className="flex justify-between text-[10px] text-gray-600 mt-1">
           <span>{data[0]?.date?.slice(5)}</span>
           <span>{data[data.length - 1]?.date?.slice(5)}</span>
         </div>
@@ -237,83 +233,74 @@ const CumulativeChart = ({ data }: { data: DailyEntry[] }) => {
   );
 };
 
-// Daily Bar Chart Component with Y-axis and improved tooltips
+// Daily Bar Chart Component
 const DailyBarChart = ({ data, height = 100 }: { data: DailyEntry[]; height?: number }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  
+
   if (!data || data.length < 1) {
     return (
       <div className="h-[100px] flex flex-col items-center justify-center text-gray-500 text-sm">
-        <div>📊 Building history...</div>
-        <div className="text-xs mt-1">Day-by-day data will appear as tracking continues</div>
+        <BarChart3 size={24} className="text-gray-600 mb-2" />
+        <div>Building history...</div>
+        <div className="text-xs mt-1 text-gray-600">Day-by-day data will appear as tracking continues</div>
       </div>
     );
   }
-  
+
   const viewsGained = data.map(d => d.viewsGained);
   const max = Math.max(...viewsGained, 1);
   const totalGained = viewsGained.reduce((a, b) => a + b, 0);
-  
-  // Y-axis values
   const midVal = max / 2;
-  
+
   return (
     <div className="relative" style={{ height }}>
-      {/* Y-axis labels */}
-      <div className="absolute left-0 top-0 h-[70px] flex flex-col justify-between text-[10px] text-gray-500" style={{ width: '40px' }}>
+      <div className="absolute left-0 top-0 h-[70px] flex flex-col justify-between text-[10px] text-gray-600" style={{ width: '40px' }}>
         <span>+{formatNumber(max)}</span>
         <span>+{formatNumber(midVal)}</span>
         <span>0</span>
       </div>
-      
-      {/* Chart area */}
       <div className="ml-[45px] h-[70px] flex items-end gap-1 relative">
-        {/* Grid lines */}
         <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
-          <div className="border-b border-gray-700 border-dashed" />
-          <div className="border-b border-gray-700 border-dashed" />
+          <div className="border-b border-[#2a2a4e]/30 border-dashed" />
+          <div className="border-b border-[#2a2a4e]/30 border-dashed" />
           <div />
         </div>
-        
         {data.map((d, i) => {
           const barHeight = (d.viewsGained / max) * 100;
           const isToday = d.date === new Date().toISOString().slice(0, 10);
           const isHovered = hoveredIdx === i;
-          
           return (
-            <div 
-              key={d.date} 
+            <div
+              key={d.date}
               className="flex-1 flex flex-col items-center relative z-10"
               onMouseEnter={() => setHoveredIdx(i)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
-              {/* Tooltip - always visible when hovered */}
               {isHovered && (
-                <div className="absolute bottom-full mb-2 bg-gray-800 border border-gray-600 rounded px-2 py-1 text-xs whitespace-nowrap z-20 shadow-lg">
+                <div className="absolute bottom-full mb-2 bg-[#1a1a2e] border border-[#2a2a4e] rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap z-20 shadow-xl">
                   <div className="font-bold text-green-400">+{formatNumber(d.viewsGained)}</div>
-                  <div className="text-gray-400">{d.date}</div>
-                  <div className="text-gray-500">Total: {formatNumber(d.views)}</div>
+                  <div className="text-gray-500">{d.date}</div>
+                  <div className="text-gray-600">Total: {formatNumber(d.views)}</div>
                 </div>
               )}
-              
-              {/* Bar */}
-              <div 
-                className={`w-full rounded-t cursor-pointer transition-all ${isToday ? 'bg-blue-500' : 'bg-green-500'} ${isHovered ? 'opacity-100 scale-105' : 'opacity-80 hover:opacity-100'}`}
+              <div
+                className={`w-full rounded-t cursor-pointer transition-all duration-300 ${
+                  isToday
+                    ? 'bg-gradient-to-t from-purple-600 to-purple-400'
+                    : 'bg-gradient-to-t from-green-600 to-green-400'
+                } ${isHovered ? 'opacity-100 scale-105' : 'opacity-70 hover:opacity-100'}`}
                 style={{ height: `${Math.max(barHeight, 5)}%`, minHeight: '4px' }}
               />
-              {/* Day label under bar */}
-              <div className={`text-[10px] mt-1 ${isHovered ? 'text-white' : 'text-gray-600'}`}>
+              <div className={`text-[10px] mt-1 ${isHovered ? 'text-white' : 'text-gray-700'}`}>
                 {new Date(d.date).toLocaleDateString('en-US', { day: 'numeric' })}
               </div>
             </div>
           );
         })}
       </div>
-      
-      {/* Stats overlay */}
       <div className="absolute top-0 right-0 text-right">
         <div className="text-xl font-bold text-green-400">+{formatNumber(totalGained)}</div>
-        <div className="text-xs text-gray-500">{data.length} day{data.length !== 1 ? 's' : ''}</div>
+        <div className="text-xs text-gray-600">{data.length} day{data.length !== 1 ? 's' : ''}</div>
       </div>
     </div>
   );
@@ -330,7 +317,7 @@ export default function IGTrackerPage() {
   const [refreshing, setRefreshing] = useState(false);
   const [showActivity, setShowActivity] = useState(false);
   const [activity, setActivity] = useState<ActivityData | null>(null);
-  
+
   // Settings state
   const [newAccount, setNewAccount] = useState('');
   const [cookiesInput, setCookiesInput] = useState('');
@@ -341,7 +328,7 @@ export default function IGTrackerPage() {
     fetchData();
     fetchActivity();
     const interval = setInterval(fetchData, 30000);
-    const activityInterval = setInterval(fetchActivity, 10000); // More frequent for activity
+    const activityInterval = setInterval(fetchActivity, 10000);
     return () => {
       clearInterval(interval);
       clearInterval(activityInterval);
@@ -355,7 +342,7 @@ export default function IGTrackerPage() {
       if (json.status === 'ok') {
         setActivity(json);
       }
-    } catch {}
+    } catch { /* ignore */ }
   };
 
   const fetchData = async () => {
@@ -376,7 +363,7 @@ export default function IGTrackerPage() {
         body: JSON.stringify({ action: 'run' })
       });
       await fetchData();
-    } catch {}
+    } catch { /* ignore */ }
     setRefreshing(false);
   };
 
@@ -405,7 +392,7 @@ export default function IGTrackerPage() {
         body: JSON.stringify({ action: 'remove', username })
       });
       fetchData();
-    } catch {}
+    } catch { /* ignore */ }
   };
 
   const handleSetCookies = async () => {
@@ -425,7 +412,6 @@ export default function IGTrackerPage() {
     setActionLoading(null);
   };
 
-  // Sorted accounts
   const sortedAccounts = useMemo(() => {
     if (!data?.accounts) return [];
     return [...data.accounts].sort((a, b) => {
@@ -438,532 +424,592 @@ export default function IGTrackerPage() {
     });
   }, [data?.accounts, sortBy]);
 
-  // Posts modal account
   const postsModalAccount = useMemo(() => {
     if (!showPostsModal || !data?.accounts) return null;
     return data.accounts.find(a => a.username === showPostsModal);
   }, [showPostsModal, data?.accounts]);
 
   if (loading) {
-    return <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-blue-500" />
-    </div>;
+    return (
+      <DashboardLayout title="IG Tracker" subtitle="Loading...">
+        <div className="flex items-center justify-center h-[60vh]">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
+            <span className="text-sm text-gray-500">Loading tracker data…</span>
+          </div>
+        </div>
+      </DashboardLayout>
+    );
   }
 
   const s = data?.summary;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h1 className="text-xl font-bold">📊 IG Tracker</h1>
-            {data?.last_updated && (
-              <span className="text-xs text-gray-500">Updated {timeAgo(data.last_updated)}</span>
-            )}
+    <DashboardLayout title="IG Tracker" subtitle={data?.last_updated ? `Updated ${timeAgo(data.last_updated)}` : undefined}>
+      {/* ── Message Toast ── */}
+      {message && (
+        <div className={`mb-4 p-3 rounded-xl flex justify-between items-center text-sm animate-fade-in-up ${
+          message.type === 'success'
+            ? 'bg-green-500/10 border border-green-500/20 text-green-400'
+            : 'bg-red-500/10 border border-red-500/20 text-red-400'
+        }`}>
+          <span>{message.text}</span>
+          <button onClick={() => setMessage(null)} className="ml-3 hover:text-white transition-colors">
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
+      {/* ── Action Bar ── */}
+      <div className="flex items-center justify-between mb-6 animate-fade-in-up">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-purple-500/20 flex items-center justify-center">
+            <Activity size={18} className="text-purple-400" />
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={() => setShowSettings(true)} className="p-2 hover:bg-gray-800 rounded">
-              <Settings size={18} />
-            </button>
-            <button onClick={handleRefresh} disabled={refreshing}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 rounded text-sm disabled:opacity-50">
-              <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
-              Refresh
-            </button>
+          <div>
+            <h2 className="text-lg font-bold text-white">Instagram Analytics</h2>
+            <p className="text-xs text-gray-500">{s?.total_accounts || 0} accounts • {formatNumber(s?.total_posts || 0)} posts tracked</p>
           </div>
         </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 py-4 space-y-4">
-        {/* Message */}
-        {message && (
-          <div className={`p-3 rounded flex justify-between text-sm ${message.type === 'success' ? 'bg-green-900/50 text-green-300' : 'bg-red-900/50 text-red-300'}`}>
-            {message.text}
-            <button onClick={() => setMessage(null)}>×</button>
-          </div>
-        )}
-
-        {/* ==================== SCANNER ACTIVITY PANEL ==================== */}
-        <div className="bg-gray-900 rounded-lg border border-gray-800 overflow-hidden">
-          <button 
-            onClick={() => setShowActivity(!showActivity)}
-            className="w-full flex items-center justify-between p-3 hover:bg-gray-800/50"
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowSettings(true)}
+            className="w-10 h-10 rounded-xl bg-[#12102a]/60 border border-[#2a2a4e]/40 flex items-center justify-center text-gray-500 hover:text-white hover:bg-[#1e1a35] hover:border-purple-500/30 transition-all duration-200"
           >
-            <div className="flex items-center gap-3">
-              <div className={`w-2 h-2 rounded-full ${activity?.scanner?.isRunning ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
-              <Activity size={16} className="text-gray-400" />
-              <span className="font-medium">Scanner</span>
-              {activity && (
-                <span className="text-sm text-gray-500">
-                  • {activity.progress.deepScannedToday}/{activity.progress.totalAccounts} accounts scanned
-                </span>
+            <Settings size={18} />
+          </button>
+          <button
+            onClick={handleRefresh}
+            disabled={refreshing}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-sm font-medium disabled:opacity-50 transition-all duration-200 shadow-lg shadow-purple-500/20"
+          >
+            <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════
+          SCANNER ACTIVITY PANEL
+          ═══════════════════════════════════════════ */}
+      <div className="glass-card-glow overflow-hidden mb-6 animate-fade-in-up" style={{ animationDelay: '80ms' }}>
+        <button
+          onClick={() => setShowActivity(!showActivity)}
+          className="w-full flex items-center justify-between p-4 hover:bg-white/[0.02] transition-colors"
+        >
+          <div className="flex items-center gap-3">
+            <div className={`w-2.5 h-2.5 rounded-full ${activity?.scanner?.isRunning ? 'bg-green-500 animate-pulse-glow' : 'bg-red-500'}`} />
+            <Radio size={16} className="text-purple-400" />
+            <span className="font-semibold text-white text-sm">Scanner</span>
+            {activity && (
+              <span className="text-sm text-gray-500">
+                • {activity.progress.deepScannedToday}/{activity.progress.totalAccounts} accounts scanned
+              </span>
+            )}
+          </div>
+          {showActivity ? <ChevronDown size={16} className="text-gray-500" /> : <ChevronRight size={16} className="text-gray-500" />}
+        </button>
+
+        {showActivity && activity && (
+          <div className="border-t border-[#2a2a4e]/40 p-5">
+            {/* Progress Bar */}
+            <div className="mb-5">
+              <div className="flex justify-between text-sm mb-2">
+                <span className="text-gray-400">Today&apos;s Progress</span>
+                <span className="text-green-400 font-medium">{activity.progress.deepScannedToday} of {activity.progress.totalAccounts} accounts</span>
+              </div>
+              <div className="w-full bg-[#1a1a2e] rounded-full h-2.5 overflow-hidden">
+                <div
+                  className="bg-gradient-to-r from-green-500 to-emerald-400 h-2.5 rounded-full transition-all duration-500"
+                  style={{ width: `${(activity.progress.deepScannedToday / Math.max(activity.progress.totalAccounts, 1)) * 100}%` }}
+                />
+              </div>
+              {activity.progress.pendingDeepScan > 0 && (
+                <p className="text-xs text-yellow-400/80 mt-2 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
+                  {activity.progress.pendingDeepScan} accounts waiting to be scanned
+                </p>
               )}
             </div>
-            {showActivity ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-          </button>
-          
-          {showActivity && activity && (
-            <div className="border-t border-gray-800 p-4">
-              {/* Progress Bar - Full Width */}
-              <div className="mb-4">
-                <div className="flex justify-between text-sm mb-1">
-                  <span className="text-gray-400">Today's Progress</span>
-                  <span className="text-green-400">{activity.progress.deepScannedToday} of {activity.progress.totalAccounts} accounts</span>
-                </div>
-                <div className="w-full bg-gray-800 rounded-full h-3">
-                  <div 
-                    className="bg-green-500 h-3 rounded-full transition-all"
-                    style={{ width: `${(activity.progress.deepScannedToday / activity.progress.totalAccounts) * 100}%` }}
-                  />
-                </div>
-                {activity.progress.pendingDeepScan > 0 && (
-                  <p className="text-xs text-yellow-400 mt-1">{activity.progress.pendingDeepScan} accounts waiting to be scanned</p>
-                )}
-              </div>
 
-              {/* Accounts List - Sorted by scan status */}
-              <h4 className="text-xs text-gray-500 font-medium mb-2">ACCOUNTS ({activity.accounts.length})</h4>
-              <div className="max-h-[300px] overflow-y-auto">
-                <table className="w-full text-sm">
-                  <thead className="text-xs text-gray-500 border-b border-gray-800">
-                    <tr>
-                      <th className="text-left py-1 font-medium">Account</th>
-                      <th className="text-right py-1 font-medium">Views</th>
-                      <th className="text-right py-1 font-medium">Last Scan</th>
-                      <th className="text-center py-1 font-medium">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[...activity.accounts]
-                      .sort((a, b) => {
-                        // Sort: not scanned today first, then by last check time
-                        const today = new Date().toISOString().slice(0, 10);
-                        const aScanned = a.lastDeepScan?.startsWith(today);
-                        const bScanned = b.lastDeepScan?.startsWith(today);
-                        if (aScanned !== bScanned) return aScanned ? 1 : -1;
-                        return new Date(b.lastCheck || 0).getTime() - new Date(a.lastCheck || 0).getTime();
-                      })
-                      .map(acc => {
-                        const today = new Date().toISOString().slice(0, 10);
-                        const scannedToday = acc.lastDeepScan?.startsWith(today);
-                        const lastCheckTime = acc.lastCheck 
-                          ? new Date(acc.lastCheck).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) 
-                          : '--';
-                        
-                        return (
-                          <tr key={acc.username} className="border-b border-gray-800/50 hover:bg-gray-800/30">
-                            <td className="py-2">
-                              <span className="text-gray-300">@{acc.username}</span>
-                            </td>
-                            <td className="py-2 text-right text-gray-400">{formatNumber(acc.totalViews)}</td>
-                            <td className="py-2 text-right text-gray-500 text-xs">{lastCheckTime}</td>
-                            <td className="py-2 text-center">
-                              {scannedToday ? (
-                                <span className="text-green-400 text-xs">✓ Done</span>
-                              ) : (
-                                <span className="text-yellow-400 text-xs">Pending</span>
-                              )}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                  </tbody>
-                </table>
+            {/* Accounts List */}
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-gray-600 mb-3">ACCOUNTS ({activity.accounts.length})</h4>
+            <div className="max-h-[300px] overflow-y-auto">
+              <table className="w-full text-sm">
+                <thead className="text-[10px] text-gray-600 border-b border-[#2a2a4e]/30 uppercase tracking-wider">
+                  <tr>
+                    <th className="text-left py-2 font-medium">Account</th>
+                    <th className="text-right py-2 font-medium">Views</th>
+                    <th className="text-right py-2 font-medium">Last Scan</th>
+                    <th className="text-center py-2 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...activity.accounts]
+                    .sort((a, b) => {
+                      const today = new Date().toISOString().slice(0, 10);
+                      const aScanned = a.lastDeepScan?.startsWith(today);
+                      const bScanned = b.lastDeepScan?.startsWith(today);
+                      if (aScanned !== bScanned) return aScanned ? 1 : -1;
+                      return new Date(b.lastCheck || 0).getTime() - new Date(a.lastCheck || 0).getTime();
+                    })
+                    .map(acc => {
+                      const today = new Date().toISOString().slice(0, 10);
+                      const scannedToday = acc.lastDeepScan?.startsWith(today);
+                      const lastCheckTime = acc.lastCheck
+                        ? new Date(acc.lastCheck).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+                        : '--';
+                      return (
+                        <tr key={acc.username} className="border-b border-[#2a2a4e]/20 hover:bg-white/[0.02] transition-colors">
+                          <td className="py-2.5">
+                            <span className="text-gray-300 font-medium">@{acc.username}</span>
+                          </td>
+                          <td className="py-2.5 text-right text-gray-400 font-mono text-xs">{formatNumber(acc.totalViews)}</td>
+                          <td className="py-2.5 text-right text-gray-600 text-xs font-mono">{lastCheckTime}</td>
+                          <td className="py-2.5 text-center">
+                            {scannedToday ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-500/10 text-green-400 border border-green-500/20">✓ Done</span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Pending</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ═══════════════════════════════════════════
+          TOP SUMMARY SECTION
+          ═══════════════════════════════════════════ */}
+      <div className="glass-card-static p-5 mb-6 animate-fade-in-up" style={{ animationDelay: '160ms' }}>
+        {/* Main Stats Row */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-5 stagger-children">
+          {/* Accounts */}
+          <div className="bg-[#12102a]/60 rounded-xl p-4 border border-[#2a2a4e]/30 animate-fade-in-up">
+            <div className="flex items-center gap-1.5 text-gray-500 text-[10px] uppercase tracking-wider font-medium mb-2">
+              <Users size={12} /> Accounts
+            </div>
+            <div className="text-2xl font-bold text-white">{s?.total_accounts || 0}</div>
+          </div>
+
+          {/* Total Followers */}
+          <div className="bg-[#12102a]/60 rounded-xl p-4 border border-[#2a2a4e]/30 animate-fade-in-up">
+            <div className="flex items-center gap-1.5 text-gray-500 text-[10px] uppercase tracking-wider font-medium mb-2">
+              <Users size={12} /> Followers
+            </div>
+            <div className="text-2xl font-bold text-white">{formatNumber(s?.total_followers || 0)}</div>
+            <div className={`text-xs mt-1 font-medium ${(s?.total_growth_24h || 0) >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+              {formatGrowth(s?.total_growth_24h || 0)} today
+            </div>
+          </div>
+
+          {/* Total Views */}
+          <div className="bg-[#12102a]/60 rounded-xl p-4 border border-purple-500/20 animate-fade-in-up">
+            <div className="flex items-center gap-1.5 text-gray-500 text-[10px] uppercase tracking-wider font-medium mb-2">
+              <Eye size={12} /> Total Views
+            </div>
+            <div className="text-2xl font-bold text-purple-400">{formatNumber(s?.total_views || 0)}</div>
+            <div className="text-xs text-green-400 mt-1 font-medium">
+              +{formatNumber(s?.total_views_24h || 0)} today
+            </div>
+          </div>
+
+          {/* Avg Views/Post */}
+          <div className="bg-[#12102a]/60 rounded-xl p-4 border border-[#2a2a4e]/30 animate-fade-in-up">
+            <div className="flex items-center gap-1.5 text-gray-500 text-[10px] uppercase tracking-wider font-medium mb-2">
+              <Zap size={12} /> Avg/Post
+            </div>
+            <div className="text-2xl font-bold text-white">{formatNumber(s?.avg_views_per_post || 0)}</div>
+            <div className="text-xs text-gray-600 mt-1">
+              {s?.total_posts || 0} posts tracked
+            </div>
+          </div>
+
+          {/* Engagement */}
+          <div className="bg-[#12102a]/60 rounded-xl p-4 border border-[#2a2a4e]/30 animate-fade-in-up">
+            <div className="flex items-center gap-1.5 text-gray-500 text-[10px] uppercase tracking-wider font-medium mb-2">
+              <Heart size={12} /> Engagement
+            </div>
+            <div className="text-2xl font-bold text-white">{(s?.avg_engagement || 0).toFixed(1)}%</div>
+            <div className="text-xs text-gray-600 mt-1">
+              {formatNumber(s?.total_likes || 0)} likes
+            </div>
+          </div>
+
+          {/* 7d Growth */}
+          <div className="bg-[#12102a]/60 rounded-xl p-4 border border-[#2a2a4e]/30 animate-fade-in-up">
+            <div className="flex items-center gap-1.5 text-gray-500 text-[10px] uppercase tracking-wider font-medium mb-2">
+              <TrendingUp size={12} /> 7d Growth
+            </div>
+            <div className={`text-2xl font-bold ${(s?.total_growth_7d || 0) >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+              {formatGrowth(s?.total_growth_7d || 0)}
+            </div>
+            <div className="text-xs text-gray-600 mt-1">followers</div>
+          </div>
+        </div>
+
+        {/* Highlights Row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5 stagger-children">
+          {s?.top_performer && (
+            <div className="bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 rounded-xl p-4 border border-yellow-500/20 animate-fade-in-up group hover:border-yellow-500/40 transition-all duration-300">
+              <div className="flex items-center gap-2 mb-2">
+                <Award size={14} className="text-yellow-400" />
+                <span className="text-[10px] text-yellow-400 font-bold uppercase tracking-wider">TOP PERFORMER</span>
+              </div>
+              <div className="font-bold text-white group-hover:text-yellow-200 transition-colors">@{s.top_performer.username}</div>
+              <div className="text-sm text-gray-400 mt-0.5">
+                {formatNumber(s.top_performer.views)} views • +{formatNumber(s.top_performer.views_24h)} today
+              </div>
+            </div>
+          )}
+
+          {s?.fastest_growing && s.fastest_growing.views_24h > 0 && (
+            <div className="bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-xl p-4 border border-green-500/20 animate-fade-in-up group hover:border-green-500/40 transition-all duration-300">
+              <div className="flex items-center gap-2 mb-2">
+                <TrendingUp size={14} className="text-green-400" />
+                <span className="text-[10px] text-green-400 font-bold uppercase tracking-wider">FASTEST GROWING</span>
+              </div>
+              <div className="font-bold text-white group-hover:text-green-200 transition-colors">@{s.fastest_growing.username}</div>
+              <div className="text-sm text-gray-400 mt-0.5">
+                +{formatNumber(s.fastest_growing.views_24h)} views today
+              </div>
+            </div>
+          )}
+
+          {s?.most_viral && (
+            <div className="bg-gradient-to-br from-orange-500/10 to-red-500/5 rounded-xl p-4 border border-orange-500/20 animate-fade-in-up group hover:border-orange-500/40 transition-all duration-300">
+              <div className="flex items-center gap-2 mb-2">
+                <Flame size={14} className="text-orange-400" />
+                <span className="text-[10px] text-orange-400 font-bold uppercase tracking-wider">MOST VIRAL POST</span>
+              </div>
+              <div className="font-bold text-white group-hover:text-orange-200 transition-colors">@{s.most_viral.username}</div>
+              <div className="text-sm text-gray-400 mt-0.5">
+                {formatNumber(s.most_viral.top_post_views)} views • {s.most_viral.viral_score}x avg
               </div>
             </div>
           )}
         </div>
 
-        {/* ==================== TOP SUMMARY SECTION ==================== */}
-        <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl border border-gray-700 p-4">
-          {/* Main Stats Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-4">
-            <div className="bg-black/30 rounded-lg p-3">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
-                <Users size={12} /> Accounts
-              </div>
-              <div className="text-2xl font-bold">{s?.total_accounts || 0}</div>
+        {/* Views Charts */}
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="bg-[#12102a]/60 rounded-xl p-5 border border-[#2a2a4e]/30">
+            <div className="flex items-center gap-2 mb-3">
+              <TrendingUp size={14} className="text-purple-400" />
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Total Views</span>
             </div>
-            
-            <div className="bg-black/30 rounded-lg p-3">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
-                <Users size={12} /> Total Followers
-              </div>
-              <div className="text-2xl font-bold">{formatNumber(s?.total_followers || 0)}</div>
-              <div className={`text-xs mt-0.5 ${(s?.total_growth_24h || 0) >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                {formatGrowth(s?.total_growth_24h || 0)} today
-              </div>
-            </div>
-            
-            <div className="bg-black/30 rounded-lg p-3">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
-                <Eye size={12} /> Total Views
-              </div>
-              <div className="text-2xl font-bold text-blue-400">{formatNumber(s?.total_views || 0)}</div>
-              <div className="text-xs text-green-400 mt-0.5">
-                +{formatNumber(s?.total_views_24h || 0)} today
-              </div>
-            </div>
-            
-            <div className="bg-black/30 rounded-lg p-3">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
-                <Zap size={12} /> Avg Views/Post
-              </div>
-              <div className="text-2xl font-bold">{formatNumber(s?.avg_views_per_post || 0)}</div>
-              <div className="text-xs text-gray-500 mt-0.5">
-                {s?.total_posts || 0} posts tracked
-              </div>
-            </div>
-            
-            <div className="bg-black/30 rounded-lg p-3">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
-                <Heart size={12} /> Engagement
-              </div>
-              <div className="text-2xl font-bold">{(s?.avg_engagement || 0).toFixed(1)}%</div>
-              <div className="text-xs text-gray-500 mt-0.5">
-                {formatNumber(s?.total_likes || 0)} likes
-              </div>
-            </div>
-            
-            <div className="bg-black/30 rounded-lg p-3">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
-                <TrendingUp size={12} /> 7d Growth
-              </div>
-              <div className={`text-2xl font-bold ${(s?.total_growth_7d || 0) >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                {formatGrowth(s?.total_growth_7d || 0)}
-              </div>
-              <div className="text-xs text-gray-500 mt-0.5">followers</div>
-            </div>
+            <CumulativeChart data={s?.daily_timeline || []} />
           </div>
-          
-          {/* Highlights Row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {/* Top Performer */}
-            {s?.top_performer && (
-              <div className="bg-gradient-to-r from-yellow-900/30 to-yellow-800/20 rounded-lg p-3 border border-yellow-700/30">
-                <div className="flex items-center gap-2 mb-1">
-                  <Award size={14} className="text-yellow-400" />
-                  <span className="text-xs text-yellow-400 font-medium">TOP PERFORMER</span>
-                </div>
-                <div className="font-bold">@{s.top_performer.username}</div>
-                <div className="text-sm text-gray-400">
-                  {formatNumber(s.top_performer.views)} views • +{formatNumber(s.top_performer.views_24h)} today
-                </div>
-              </div>
-            )}
-            
-            {/* Fastest Growing (by views) */}
-            {s?.fastest_growing && s.fastest_growing.views_24h > 0 && (
-              <div className="bg-gradient-to-r from-green-900/30 to-green-800/20 rounded-lg p-3 border border-green-700/30">
-                <div className="flex items-center gap-2 mb-1">
-                  <TrendingUp size={14} className="text-green-400" />
-                  <span className="text-xs text-green-400 font-medium">FASTEST GROWING</span>
-                </div>
-                <div className="font-bold">@{s.fastest_growing.username}</div>
-                <div className="text-sm text-gray-400">
-                  +{formatNumber(s.fastest_growing.views_24h)} views today
-                </div>
-              </div>
-            )}
-            
-            {/* Most Viral */}
-            {s?.most_viral && (
-              <div className="bg-gradient-to-r from-orange-900/30 to-red-800/20 rounded-lg p-3 border border-orange-700/30">
-                <div className="flex items-center gap-2 mb-1">
-                  <Flame size={14} className="text-orange-400" />
-                  <span className="text-xs text-orange-400 font-medium">MOST VIRAL POST</span>
-                </div>
-                <div className="font-bold">@{s.most_viral.username}</div>
-                <div className="text-sm text-gray-400">
-                  {formatNumber(s.most_viral.top_post_views)} views • {s.most_viral.viral_score}x avg
-                </div>
-              </div>
-            )}
+
+          <div className="bg-[#12102a]/60 rounded-xl p-5 border border-[#2a2a4e]/30">
+            <div className="flex items-center gap-2 mb-3">
+              <Eye size={14} className="text-green-400" />
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Views Per Day</span>
+            </div>
+            <DailyBarChart data={s?.daily_timeline || []} height={100} />
           </div>
-          
-          {/* Views Charts */}
-          <div className="mt-4 grid md:grid-cols-2 gap-4">
-            {/* Cumulative Views */}
-            <div className="bg-black/30 rounded-lg p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <TrendingUp size={14} className="text-blue-400" />
-                <span className="text-sm font-medium">TOTAL VIEWS</span>
-              </div>
-              <CumulativeChart data={s?.daily_timeline || []} />
-            </div>
-            
-            {/* Daily Gains */}
-            <div className="bg-black/30 rounded-lg p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <Eye size={14} className="text-green-400" />
-                <span className="text-sm font-medium">VIEWS PER DAY</span>
-              </div>
-              <DailyBarChart data={s?.daily_timeline || []} height={100} />
-            </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════
+          ACCOUNTS SECTION
+          ═══════════════════════════════════════════ */}
+      <div className="animate-fade-in-up" style={{ animationDelay: '240ms' }}>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Target size={14} className="text-blue-400" />
+            <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-gray-500">Accounts</h2>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-medium border border-blue-500/15">
+              {sortedAccounts.length}
+            </span>
+          </div>
+          <div className="flex gap-1.5">
+            {(['views', 'followers', 'growth', 'engagement'] as const).map(sortOption => (
+              <button
+                key={sortOption}
+                onClick={() => setSortBy(sortOption)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                  sortBy === sortOption
+                    ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
+                    : 'bg-[#12102a]/40 text-gray-600 border border-[#2a2a4e]/20 hover:text-gray-400 hover:border-[#2a2a4e]/50'
+                }`}
+              >
+                {sortOption === 'views' && '👁 Views'}
+                {sortOption === 'followers' && '👥 Followers'}
+                {sortOption === 'growth' && '📈 Growth'}
+                {sortOption === 'engagement' && '❤️ Engagement'}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* ==================== ACCOUNTS SECTION ==================== */}
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="font-medium text-gray-400">ACCOUNTS</h2>
-            <div className="flex gap-1">
-              {(['views', 'followers', 'growth', 'engagement'] as const).map(s => (
-                <button key={s} onClick={() => setSortBy(s)}
-                  className={`px-2.5 py-1 rounded text-xs ${sortBy === s ? 'bg-gray-700 text-white' : 'bg-gray-800/50 text-gray-500'}`}>
-                  {s === 'views' && '👁 Views'}
-                  {s === 'followers' && '👥 Followers'}
-                  {s === 'growth' && '📈 Growth'}
-                  {s === 'engagement' && '❤️ Engagement'}
-                </button>
-              ))}
-            </div>
-          </div>
+        {/* Account Rows */}
+        <div className="space-y-2 stagger-children">
+          {sortedAccounts.map((account, idx) => {
+            const isExpanded = expandedAccount === account.username;
+            const viewHistory = account.history?.map(h => h.total_views).slice(-7) || [];
+            const followerHistory = account.history?.map(h => h.followers).slice(-7) || [];
 
-          {/* Account Rows */}
-          <div className="space-y-1">
-            {sortedAccounts.map((account, idx) => {
-              const isExpanded = expandedAccount === account.username;
-              const viewHistory = account.history?.map(h => h.total_views).slice(-7) || [];
-              const followerHistory = account.history?.map(h => h.followers).slice(-7) || [];
-              
-              return (
-                <div key={account.username} className="bg-gray-900 rounded-lg border border-gray-800 overflow-hidden">
-                  {/* Main Row */}
-                  <div 
-                    className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-gray-800/50"
-                    onClick={() => setExpandedAccount(isExpanded ? null : account.username)}
-                  >
-                    {/* Rank */}
-                    <span className="w-6 text-center text-gray-600 text-sm font-medium">{idx + 1}</span>
-                    
-                    {/* Expand */}
-                    {isExpanded ? <ChevronDown size={14} className="text-gray-500" /> : <ChevronRight size={14} className="text-gray-500" />}
-                    
-                    {/* Username */}
-                    <span className="font-medium min-w-[110px]">@{account.username}</span>
-                    
-                    {/* Stats */}
-                    <div className="flex items-center gap-3 flex-1 text-sm">
-                      {/* Followers + Growth */}
-                      <div className="flex items-center gap-1 min-w-[90px]">
-                        <Users size={11} className="text-gray-500" />
-                        <span>{formatNumber(account.followers)}</span>
-                        {account.growth_24h !== 0 && (
-                          <span className={`text-xs ${account.growth_24h > 0 ? 'text-green-400' : 'text-red-400'}`}>
-                            {formatGrowth(account.growth_24h)}
+            return (
+              <div
+                key={account.username}
+                className={`glass-card overflow-hidden animate-fade-in-up transition-all duration-300 ${
+                  isExpanded ? '!border-purple-500/30' : ''
+                }`}
+              >
+                {/* Main Row */}
+                <div
+                  className="flex items-center gap-2 px-4 py-3 cursor-pointer hover:bg-white/[0.02] transition-colors"
+                  onClick={() => setExpandedAccount(isExpanded ? null : account.username)}
+                >
+                  {/* Rank */}
+                  <span className="w-7 h-7 rounded-lg bg-[#12102a]/80 flex items-center justify-center text-gray-500 text-xs font-bold border border-[#2a2a4e]/30">
+                    {idx + 1}
+                  </span>
+
+                  {/* Expand */}
+                  {isExpanded
+                    ? <ChevronDown size={14} className="text-purple-400" />
+                    : <ChevronRight size={14} className="text-gray-600" />
+                  }
+
+                  {/* Username */}
+                  <span className="font-semibold text-white min-w-[110px]">@{account.username}</span>
+
+                  {/* Stats */}
+                  <div className="flex items-center gap-3 flex-1 text-sm">
+                    <div className="flex items-center gap-1 min-w-[90px]">
+                      <Users size={11} className="text-gray-600" />
+                      <span className="text-gray-300">{formatNumber(account.followers)}</span>
+                      {account.growth_24h !== 0 && (
+                        <span className={`text-xs font-medium ${account.growth_24h > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                          {formatGrowth(account.growth_24h)}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1 min-w-[110px]">
+                      <Eye size={11} className="text-gray-600" />
+                      <span className="text-purple-400 font-medium">{formatNumber(account.total_views)}</span>
+                      {account.views_24h > 0 && (
+                        <span className="text-xs text-green-400 font-medium">+{formatNumber(account.views_24h)}</span>
+                      )}
+                    </div>
+
+                    <div className="hidden md:flex items-center gap-1 min-w-[80px]" title="Avg views/post">
+                      <span className="text-gray-600 text-xs">avg</span>
+                      <span className="text-gray-300">{formatNumber(account.avg_views_all_time)}</span>
+                    </div>
+
+                    <div className="hidden md:flex items-center gap-1 min-w-[50px]">
+                      <Heart size={11} className="text-gray-600" />
+                      <span className="text-gray-300">{account.engagement_rate.toFixed(1)}%</span>
+                    </div>
+
+                    <div className="hidden lg:flex items-center gap-2">
+                      <Sparkline
+                        data={account.sparkline || viewHistory}
+                        color={account.velocity_trend === 'up' ? '#22c55e' : account.velocity_trend === 'down' ? '#ef4444' : '#6b7280'}
+                      />
+                      {account.views_velocity > 0 && (
+                        <div className="flex items-center gap-0.5 text-xs" title="Views per hour">
+                          {account.velocity_trend === 'up' && <TrendingUp size={10} className="text-green-400" />}
+                          {account.velocity_trend === 'down' && <TrendingUp size={10} className="text-red-400 rotate-180" />}
+                          <span className={account.velocity_trend === 'up' ? 'text-green-400' : account.velocity_trend === 'down' ? 'text-red-400' : 'text-gray-400'}>
+                            {formatNumber(account.views_velocity)}/h
                           </span>
-                        )}
-                      </div>
-                      
-                      {/* Views + 24h */}
-                      <div className="flex items-center gap-1 min-w-[110px]">
-                        <Eye size={11} className="text-gray-500" />
-                        <span className="text-blue-400">{formatNumber(account.total_views)}</span>
-                        {account.views_24h > 0 && (
-                          <span className="text-xs text-green-400">+{formatNumber(account.views_24h)}</span>
-                        )}
-                      </div>
-                      
-                      {/* Avg Views */}
-                      <div className="hidden md:flex items-center gap-1 min-w-[80px]" title="Avg views/post">
-                        <span className="text-gray-500 text-xs">avg</span>
-                        <span>{formatNumber(account.avg_views_all_time)}</span>
-                      </div>
-                      
-                      {/* Engagement */}
-                      <div className="hidden md:flex items-center gap-1 min-w-[50px]">
-                        <Heart size={11} className="text-gray-500" />
-                        <span>{account.engagement_rate.toFixed(1)}%</span>
-                      </div>
-                      
-                      {/* Sparkline + Velocity */}
-                      <div className="hidden lg:flex items-center gap-2">
-                        <Sparkline 
-                          data={account.sparkline || viewHistory} 
-                          color={account.velocity_trend === 'up' ? '#22c55e' : account.velocity_trend === 'down' ? '#ef4444' : '#6b7280'} 
-                        />
-                        {account.views_velocity > 0 && (
-                          <div className="flex items-center gap-0.5 text-xs" title="Views per hour">
-                            {account.velocity_trend === 'up' && <TrendingUp size={10} className="text-green-400" />}
-                            {account.velocity_trend === 'down' && <TrendingUp size={10} className="text-red-400 rotate-180" />}
-                            <span className={account.velocity_trend === 'up' ? 'text-green-400' : account.velocity_trend === 'down' ? 'text-red-400' : 'text-gray-400'}>
-                              {formatNumber(account.views_velocity)}/h
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      
-                      {/* Top Post */}
-                      {account.top_post_views > 0 && (
-                        <div className="hidden lg:flex items-center gap-1 text-xs">
-                          {account.viral_score >= 3 && <Flame size={12} className="text-orange-400" />}
-                          <span className="text-gray-500">Top:</span>
-                          <span className="text-orange-400">{formatNumber(account.top_post_views)}</span>
                         </div>
                       )}
                     </div>
-                    
-                    {/* Actions */}
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); setShowPostsModal(account.username); }}
-                      className="px-2 py-1 text-xs bg-gray-800 hover:bg-gray-700 rounded"
-                    >
-                      Posts
-                    </button>
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); handleRemoveAccount(account.username); }}
-                      className="px-1.5 py-1 text-xs text-gray-600 hover:text-red-400"
-                    >
-                      ×
-                    </button>
-                  </div>
-                  
-                  {/* Expanded Details */}
-                  {isExpanded && (
-                    <div className="border-t border-gray-800 p-4 bg-gray-800/30">
-                      <div className="grid md:grid-cols-5 gap-4">
-                        {/* Profile */}
-                        <div>
-                          <h4 className="text-xs text-gray-500 mb-2 font-medium">PROFILE</h4>
-                          <div className="space-y-1.5 text-sm">
-                            <Row label="Followers" value={formatNumber(account.followers)} />
-                            <Row label="Following" value={formatNumber(account.following)} />
-                            <Row label="Posts" value={account.posts.toString()} />
-                            <Row label="24h Growth" value={formatGrowth(account.growth_24h)} color={account.growth_24h >= 0 ? 'text-green-400' : 'text-red-400'} />
-                            <Row label="7d Growth" value={formatGrowth(account.growth_7d)} color={account.growth_7d >= 0 ? 'text-green-400' : 'text-red-400'} />
-                          </div>
-                        </div>
-                        
-                        {/* Views */}
-                        <div>
-                          <h4 className="text-xs text-gray-500 mb-2 font-medium">VIEWS</h4>
-                          <div className="space-y-1.5 text-sm">
-                            <Row label="Total" value={formatNumber(account.total_views)} color="text-blue-400" />
-                            <Row label="+24h" value={`+${formatNumber(account.views_24h)}`} color="text-green-400" />
-                            <Row label="Velocity" value={`${formatNumber(account.views_velocity)}/hr`} />
-                            <Row label="Top Post" value={formatNumber(account.top_post_views)} color="text-orange-400" />
-                            <Row label="Viral Score" value={`${account.viral_score}x`} />
-                          </div>
-                        </div>
-                        
-                        {/* Averages */}
-                        <div>
-                          <h4 className="text-xs text-gray-500 mb-2 font-medium">AVERAGES</h4>
-                          <div className="space-y-1.5 text-sm">
-                            <Row label="Views/Post" value={formatNumber(account.avg_views_all_time)} />
-                            <Row label="Views (7d)" value={formatNumber(account.avg_views_7d)} />
-                            <Row label="Likes/Post" value={formatNumber(account.avg_likes)} />
-                            <Row label="Comments" value={formatNumber(account.avg_comments)} />
-                          </div>
-                        </div>
-                        
-                        {/* Engagement */}
-                        <div>
-                          <h4 className="text-xs text-gray-500 mb-2 font-medium">ENGAGEMENT</h4>
-                          <div className="space-y-1.5 text-sm">
-                            <Row label="Rate" value={`${account.engagement_rate.toFixed(2)}%`} />
-                            <Row label="Total Likes" value={formatNumber(account.total_likes)} />
-                            <Row label="Total Comments" value={formatNumber(account.total_comments)} />
-                          </div>
-                        </div>
-                        
-                        {/* Trends */}
-                        <div>
-                          <h4 className="text-xs text-gray-500 mb-2 font-medium">TREND (7d)</h4>
-                          <div className="space-y-2">
-                            <div className="bg-gray-900 rounded p-2">
-                              <div className="text-xs text-gray-500 mb-1">Views</div>
-                              <Sparkline data={viewHistory} color="#3b82f6" width={100} height={24} />
-                            </div>
-                            <div className="bg-gray-900 rounded p-2">
-                              <div className="text-xs text-gray-500 mb-1">Followers</div>
-                              <Sparkline data={followerHistory} color="#22c55e" width={100} height={24} />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      {/* Recent Posts */}
-                      {account.recent_posts && account.recent_posts.length > 0 && (
-                        <div className="mt-4">
-                          <h4 className="text-xs text-gray-500 mb-2 font-medium">TOP POSTS</h4>
-                          <div className="flex gap-2 overflow-x-auto pb-2">
-                            {account.recent_posts.slice(0, 8).map((post, i) => (
-                              <div key={post.id} className="flex-shrink-0 w-24 relative">
-                                <div className="aspect-square bg-gray-800 rounded-lg overflow-hidden">
-                                  {post.thumbnail ? (
-                                    <img 
-                                      src={`/api/ig-tracker/thumbnail/${encodeURIComponent(post.thumbnail.split('/').pop() || '')}`}
-                                      className="w-full h-full object-cover"
-                                      alt=""
-                                    />
-                                  ) : (
-                                    <div className="w-full h-full flex items-center justify-center text-2xl opacity-50">🎬</div>
-                                  )}
-                                </div>
-                                {i < 3 && (
-                                  <div className={`absolute top-1 left-1 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                                    i === 0 ? 'bg-yellow-500 text-black' : i === 1 ? 'bg-gray-300 text-black' : 'bg-amber-700'
-                                  }`}>{i + 1}</div>
-                                )}
-                                <div className="text-xs text-center mt-1">
-                                  <div className="text-white">{formatNumber(post.views)}</div>
-                                  <div className="text-gray-500">{formatNumber(post.likes)} ❤️</div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </main>
 
-      {/* Settings Modal */}
+                    {account.top_post_views > 0 && (
+                      <div className="hidden lg:flex items-center gap-1 text-xs">
+                        {account.viral_score >= 3 && <Flame size={12} className="text-orange-400" />}
+                        <span className="text-gray-600">Top:</span>
+                        <span className="text-orange-400 font-medium">{formatNumber(account.top_post_views)}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Actions */}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setShowPostsModal(account.username); }}
+                    className="px-3 py-1.5 text-xs bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/20 rounded-lg transition-all duration-200 font-medium"
+                  >
+                    Posts
+                  </button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleRemoveAccount(account.username); }}
+                    className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-all duration-200"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+
+                {/* Expanded Details */}
+                {isExpanded && (
+                  <div className="border-t border-[#2a2a4e]/30 p-5 bg-[#0a0818]/50 animate-fade-in">
+                    <div className="grid md:grid-cols-5 gap-5">
+                      <div>
+                        <h4 className="text-[10px] text-gray-600 mb-3 font-bold uppercase tracking-[0.15em]">Profile</h4>
+                        <div className="space-y-2 text-sm">
+                          <Row label="Followers" value={formatNumber(account.followers)} />
+                          <Row label="Following" value={formatNumber(account.following)} />
+                          <Row label="Posts" value={account.posts.toString()} />
+                          <Row label="24h Growth" value={formatGrowth(account.growth_24h)} color={account.growth_24h >= 0 ? 'text-green-400' : 'text-red-400'} />
+                          <Row label="7d Growth" value={formatGrowth(account.growth_7d)} color={account.growth_7d >= 0 ? 'text-green-400' : 'text-red-400'} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-[10px] text-gray-600 mb-3 font-bold uppercase tracking-[0.15em]">Views</h4>
+                        <div className="space-y-2 text-sm">
+                          <Row label="Total" value={formatNumber(account.total_views)} color="text-purple-400" />
+                          <Row label="+24h" value={`+${formatNumber(account.views_24h)}`} color="text-green-400" />
+                          <Row label="Velocity" value={`${formatNumber(account.views_velocity)}/hr`} />
+                          <Row label="Top Post" value={formatNumber(account.top_post_views)} color="text-orange-400" />
+                          <Row label="Viral Score" value={`${account.viral_score}x`} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-[10px] text-gray-600 mb-3 font-bold uppercase tracking-[0.15em]">Averages</h4>
+                        <div className="space-y-2 text-sm">
+                          <Row label="Views/Post" value={formatNumber(account.avg_views_all_time)} />
+                          <Row label="Views (7d)" value={formatNumber(account.avg_views_7d)} />
+                          <Row label="Likes/Post" value={formatNumber(account.avg_likes)} />
+                          <Row label="Comments" value={formatNumber(account.avg_comments)} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-[10px] text-gray-600 mb-3 font-bold uppercase tracking-[0.15em]">Engagement</h4>
+                        <div className="space-y-2 text-sm">
+                          <Row label="Rate" value={`${account.engagement_rate.toFixed(2)}%`} />
+                          <Row label="Total Likes" value={formatNumber(account.total_likes)} />
+                          <Row label="Total Comments" value={formatNumber(account.total_comments)} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="text-[10px] text-gray-600 mb-3 font-bold uppercase tracking-[0.15em]">Trend (7d)</h4>
+                        <div className="space-y-3">
+                          <div className="bg-[#12102a]/60 rounded-xl p-3 border border-[#2a2a4e]/20">
+                            <div className="text-[10px] text-gray-600 mb-1 font-medium">Views</div>
+                            <Sparkline data={viewHistory} color="#8b5cf6" width={100} height={24} />
+                          </div>
+                          <div className="bg-[#12102a]/60 rounded-xl p-3 border border-[#2a2a4e]/20">
+                            <div className="text-[10px] text-gray-600 mb-1 font-medium">Followers</div>
+                            <Sparkline data={followerHistory} color="#22c55e" width={100} height={24} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Recent Posts */}
+                    {account.recent_posts && account.recent_posts.length > 0 && (
+                      <div className="mt-5">
+                        <h4 className="text-[10px] text-gray-600 mb-3 font-bold uppercase tracking-[0.15em]">Top Posts</h4>
+                        <div className="flex gap-3 overflow-x-auto pb-2">
+                          {account.recent_posts.slice(0, 8).map((post, i) => (
+                            <div key={post.id} className="flex-shrink-0 w-24 relative group">
+                              <div className="aspect-square bg-[#12102a] rounded-xl overflow-hidden border border-[#2a2a4e]/30 group-hover:border-purple-500/30 transition-all duration-300">
+                                {post.thumbnail ? (
+                                  <img
+                                    src={`/api/ig-tracker/thumbnail/${encodeURIComponent(post.thumbnail.split('/').pop() || '')}`}
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    alt=""
+                                  />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center text-2xl opacity-50">🎬</div>
+                                )}
+                              </div>
+                              {i < 3 && (
+                                <div className={`absolute top-1.5 left-1.5 w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-bold shadow-lg ${
+                                  i === 0 ? 'bg-gradient-to-br from-yellow-400 to-yellow-600 text-black' :
+                                  i === 1 ? 'bg-gradient-to-br from-gray-300 to-gray-400 text-black' :
+                                  'bg-gradient-to-br from-amber-600 to-amber-800 text-white'
+                                }`}>{i + 1}</div>
+                              )}
+                              <div className="text-xs text-center mt-1.5">
+                                <div className="text-white font-medium">{formatNumber(post.views)}</div>
+                                <div className="text-gray-600">{formatNumber(post.likes)} ❤️</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════
+          SETTINGS MODAL
+          ═══════════════════════════════════════════ */}
       {showSettings && (
-        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setShowSettings(false)}>
-          <div className="bg-gray-900 rounded-xl max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-lg font-bold">Settings</h2>
-              <button onClick={() => setShowSettings(false)}><X size={20} /></button>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in" onClick={() => setShowSettings(false)}>
+          <div className="glass-card-static max-w-md w-full p-6 shadow-2xl shadow-purple-500/10" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-purple-500/15 flex items-center justify-center">
+                  <Settings size={16} className="text-purple-400" />
+                </div>
+                <h2 className="text-lg font-bold text-white">Settings</h2>
+              </div>
+              <button onClick={() => setShowSettings(false)} className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors">
+                <X size={18} className="text-gray-500" />
+              </button>
             </div>
-            
-            <div className="mb-4">
-              <label className="text-sm text-gray-400 block mb-1">Add Account</label>
+
+            <div className="mb-5">
+              <label className="text-xs text-gray-500 font-medium block mb-2 uppercase tracking-wider">Add Account</label>
               <div className="flex gap-2">
-                <input type="text" value={newAccount} onChange={(e) => setNewAccount(e.target.value)}
-                  placeholder="@username" className="flex-1 bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm"
-                  onKeyDown={(e) => e.key === 'Enter' && handleAddAccount()} />
+                <input
+                  type="text" value={newAccount} onChange={(e) => setNewAccount(e.target.value)}
+                  placeholder="@username"
+                  className="flex-1 bg-[#12102a]/70 border border-[#2a2a4e]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
+                  onKeyDown={(e) => e.key === 'Enter' && handleAddAccount()}
+                />
                 <button onClick={handleAddAccount} disabled={actionLoading === 'add'}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 rounded text-sm disabled:opacity-50">Add</button>
+                  className="px-5 py-2.5 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 rounded-xl text-sm font-medium text-white disabled:opacity-50 transition-all shadow-lg shadow-green-500/20">
+                  Add
+                </button>
               </div>
             </div>
-            
-            <div className="mb-4">
-              <label className="text-sm text-gray-400 block mb-1">Instagram Cookies</label>
+
+            <div className="mb-5">
+              <label className="text-xs text-gray-500 font-medium block mb-2 uppercase tracking-wider">Instagram Cookies</label>
               <div className="flex gap-2">
-                <input type="password" value={cookiesInput} onChange={(e) => setCookiesInput(e.target.value)}
-                  placeholder="Paste JSON..." className="flex-1 bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm" />
+                <input
+                  type="password" value={cookiesInput} onChange={(e) => setCookiesInput(e.target.value)}
+                  placeholder="Paste JSON..."
+                  className="flex-1 bg-[#12102a]/70 border border-[#2a2a4e]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
+                />
                 <button onClick={handleSetCookies} disabled={actionLoading === 'cookies'}
-                  className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded text-sm disabled:opacity-50">Save</button>
+                  className="px-5 py-2.5 bg-gradient-to-r from-purple-500 to-blue-600 hover:from-purple-400 hover:to-blue-500 rounded-xl text-sm font-medium text-white disabled:opacity-50 transition-all shadow-lg shadow-purple-500/20">
+                  Save
+                </button>
               </div>
             </div>
-            
+
             <div>
-              <label className="text-sm text-gray-400 block mb-2">Tracked ({data?.accounts?.length || 0})</label>
-              <div className="max-h-48 overflow-y-auto space-y-1">
+              <label className="text-xs text-gray-500 font-medium block mb-3 uppercase tracking-wider">Tracked ({data?.accounts?.length || 0})</label>
+              <div className="max-h-48 overflow-y-auto space-y-1.5">
                 {data?.accounts?.map(acc => (
-                  <div key={acc.username} className="flex items-center justify-between p-2 bg-gray-800 rounded text-sm">
-                    <span>@{acc.username}</span>
-                    <button onClick={() => handleRemoveAccount(acc.username)} className="text-red-400 hover:text-red-300">Remove</button>
+                  <div key={acc.username} className="flex items-center justify-between p-3 bg-[#12102a]/60 rounded-xl text-sm border border-[#2a2a4e]/20">
+                    <span className="text-gray-300 font-medium">@{acc.username}</span>
+                    <button onClick={() => handleRemoveAccount(acc.username)} className="text-red-400/70 hover:text-red-400 text-xs font-medium transition-colors">
+                      Remove
+                    </button>
                   </div>
                 ))}
               </div>
@@ -972,41 +1018,50 @@ export default function IGTrackerPage() {
         </div>
       )}
 
-      {/* Posts Modal */}
+      {/* ═══════════════════════════════════════════
+          POSTS MODAL
+          ═══════════════════════════════════════════ */}
       {showPostsModal && postsModalAccount && (
-        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setShowPostsModal(null)}>
-          <div className="bg-gray-900 rounded-xl max-w-4xl w-full max-h-[85vh] overflow-hidden" onClick={e => e.stopPropagation()}>
-            <div className="flex justify-between items-center p-4 border-b border-gray-800">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in" onClick={() => setShowPostsModal(null)}>
+          <div className="glass-card-static max-w-4xl w-full max-h-[85vh] overflow-hidden shadow-2xl shadow-purple-500/10" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center p-5 border-b border-[#2a2a4e]/30">
               <div>
-                <h2 className="text-lg font-bold">@{postsModalAccount.username}</h2>
-                <div className="text-sm text-gray-400">
+                <h2 className="text-lg font-bold text-white">@{postsModalAccount.username}</h2>
+                <div className="text-sm text-gray-500">
                   {formatNumber(postsModalAccount.total_views)} views • {formatNumber(postsModalAccount.avg_views_all_time)} avg/post
                 </div>
               </div>
-              <button onClick={() => setShowPostsModal(null)}><X size={20} /></button>
+              <button onClick={() => setShowPostsModal(null)} className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors">
+                <X size={18} className="text-gray-500" />
+              </button>
             </div>
-            
-            <div className="p-4 overflow-y-auto max-h-[calc(85vh-80px)]">
-              <div className="grid grid-cols-3 md:grid-cols-4 gap-2">
+
+            <div className="p-5 overflow-y-auto max-h-[calc(85vh-80px)]">
+              <div className="grid grid-cols-3 md:grid-cols-4 gap-3">
                 {postsModalAccount.recent_posts?.map((post, i) => (
-                  <a key={post.id} href={post.url || `https://instagram.com/p/${post.id}`} target="_blank" className="relative group">
-                    <div className="aspect-square bg-gray-800 rounded-lg overflow-hidden">
+                  <a key={post.id} href={post.url || `https://instagram.com/p/${post.id}`} target="_blank" rel="noopener noreferrer" className="relative group">
+                    <div className="aspect-square bg-[#12102a] rounded-xl overflow-hidden border border-[#2a2a4e]/30 group-hover:border-purple-500/40 transition-all duration-300">
                       {post.thumbnail ? (
-                        <img src={`/api/ig-tracker/thumbnail/${encodeURIComponent(post.thumbnail.split('/').pop() || '')}`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="" />
+                        <img
+                          src={`/api/ig-tracker/thumbnail/${encodeURIComponent(post.thumbnail.split('/').pop() || '')}`}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          alt=""
+                        />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-4xl opacity-50">🎬</div>
                       )}
                     </div>
                     {i < 3 && (
-                      <div className={`absolute top-1 left-1 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                        i === 0 ? 'bg-yellow-500 text-black' : i === 1 ? 'bg-gray-300 text-black' : 'bg-amber-700'
+                      <div className={`absolute top-2 left-2 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shadow-lg ${
+                        i === 0 ? 'bg-gradient-to-br from-yellow-400 to-yellow-600 text-black' :
+                        i === 1 ? 'bg-gradient-to-br from-gray-300 to-gray-400 text-black' :
+                        'bg-gradient-to-br from-amber-600 to-amber-800 text-white'
                       }`}>{i + 1}</div>
                     )}
-                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 p-2">
-                      <div className="flex justify-between text-xs">
-                        <span>👁 {formatNumber(post.views)}</span>
-                        <span>❤️ {formatNumber(post.likes)}</span>
+                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2.5 rounded-b-xl">
+                      <div className="flex justify-between text-xs font-medium">
+                        <span className="text-white">👁 {formatNumber(post.views)}</span>
+                        <span className="text-pink-300">❤️ {formatNumber(post.likes)}</span>
                       </div>
                     </div>
                   </a>
@@ -1016,16 +1071,16 @@ export default function IGTrackerPage() {
           </div>
         </div>
       )}
-    </div>
+    </DashboardLayout>
   );
 }
 
 // Helper row component
 function Row({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className="flex justify-between">
-      <span className="text-gray-500">{label}</span>
-      <span className={color || ''}>{value}</span>
+    <div className="flex justify-between items-center">
+      <span className="text-gray-600 text-xs">{label}</span>
+      <span className={`font-medium text-xs ${color || 'text-gray-300'}`}>{value}</span>
     </div>
   );
 }
