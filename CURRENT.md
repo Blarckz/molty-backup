@@ -7,8 +7,9 @@
 ## 🔴 RIGHT NOW
 
 **Active task:** RedditPulse — BUILDING THE PRODUCT
-**Status:** Foundation done (Next.js + Prisma + Reddit API + RedGIFs API). 3 sub-agents running: research, landing page, free tools.
-**Blocked by:** Nothing — full speed ahead
+**Status:** Wave 1 COMPLETE. Landing page + 3 free tools + research all done. Build clean (7 routes). Spawning Wave 2: dashboard, workers, removal detection, payments.
+**Blocked by:** Waiting on Petar for OF API URL (tracking link integration). Everything else moving.
+**Petar idea:** OF tracking links → Reddit post attribution (clicks/subs per post). Killer feature.
 
 ---
 

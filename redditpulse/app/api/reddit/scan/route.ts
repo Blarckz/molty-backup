@@ -270,8 +270,8 @@ export async function GET(request: NextRequest) {
       }));
 
     // Stats
-    const avgPostScore = posts.length > 0 ? Math.round(posts.reduce((s, p) => s + p.score, 0) / posts.length) : 0;
-    const avgCommentScore = comments.length > 0 ? Math.round(comments.reduce((s, c) => s + c.score, 0) / comments.length) : 0;
+    const avgPostScore = posts.length > 0 ? Math.round(posts.reduce((s: number, p: { score: number }) => s + p.score, 0) / posts.length) : 0;
+    const avgCommentScore = comments.length > 0 ? Math.round(comments.reduce((s: number, c: { score: number }) => s + c.score, 0) / comments.length) : 0;
 
     // Most active subreddit
     const mostActiveSub = subredditBreakdown[0]?.subreddit || null;
@@ -307,7 +307,9 @@ export async function GET(request: NextRequest) {
 
     // RedGIFs stats — extract IDs from posts and fetch views
     let redgifsStats: RedgifsStats | null = null;
-    const redgifsIds = posts.map((p) => p.redgifsId).filter((id): id is string => id !== null);
+    const redgifsIds: string[] = posts
+      .map((p: { redgifsId: string | null }) => p.redgifsId)
+      .filter((id: string | null): id is string => id !== null);
     if (redgifsIds.length > 0) {
       try {
         const rgClient = getRedgifsClient();

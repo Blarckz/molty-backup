@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Shield, ShieldCheck, ShieldAlert, ShieldX, Loader2, User, Calendar, Award } from "lucide-react";
+import { Shield, ShieldCheck, ShieldAlert, ShieldX, Loader2, Calendar, Award } from "lucide-react";
+import Footer from "@/app/components/Footer";
 
 interface ShadowbanResult {
   status: "active" | "shadowbanned" | "suspended" | "not_found" | "error";
@@ -77,9 +78,9 @@ export default function ShadowbanCheckerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a1a]">
+    <div className="min-h-screen bg-background">
       <Nav />
-      <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-2xl px-4 pt-12 pb-24 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF4500]/20 to-[#7C3AED]/20 border border-white/10">
@@ -282,6 +283,7 @@ export default function ShadowbanCheckerPage() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

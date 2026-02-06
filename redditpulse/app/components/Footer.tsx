@@ -3,9 +3,9 @@ import { Separator } from "@/components/ui/separator";
 
 const footerLinks = {
   Product: [
-    { label: "Account Scanner", href: "#" },
-    { label: "Subreddit Explorer", href: "#" },
-    { label: "Shadowban Checker", href: "#" },
+    { label: "Account Scanner", href: "/scanner" },
+    { label: "Subreddit Explorer", href: "/explorer" },
+    { label: "Shadowban Checker", href: "/tools" },
     { label: "RedGIFs Analytics", href: "#" },
     { label: "Pricing", href: "#pricing" },
   ],

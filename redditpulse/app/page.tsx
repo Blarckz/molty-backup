@@ -1,5 +1,9 @@
+'use client';
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import {
   Accordion,
   AccordionContent,
@@ -25,82 +29,195 @@ import {
   Bitcoin,
   Search,
   ChevronRight,
+  DollarSign,
+  Activity,
+  Link2,
+  Fingerprint,
+  Lock,
+  AlertTriangle,
+  Gauge,
 } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-/* ─── Feature Data ──────────────────────────────────────────────────── */
-const features = [
+/* ═══════════════════════════════════════════════════════════════════════
+   RTS GAUGE COMPONENT — SVG circular score gauge
+   ═══════════════════════════════════════════════════════════════════════ */
+function RTSGauge({ score, size = 220, label = true }: { score: number; size?: number; label?: boolean }) {
+  const strokeWidth = size * 0.065;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const normalizedScore = Math.min(Math.max(score, 0), 1000);
+  const progress = normalizedScore / 1000;
+  const dashOffset = circumference * (1 - progress * 0.75); // 270° arc
+
+  return (
+    <div className="relative flex flex-col items-center">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="drop-shadow-[0_0_40px_rgba(255,69,0,0.3)]">
+        <defs>
+          <linearGradient id={`rts-gradient-${size}`} x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#ef4444" />
+            <stop offset="40%" stopColor="#f59e0b" />
+            <stop offset="70%" stopColor="#22c55e" />
+            <stop offset="100%" stopColor="#10b981" />
+          </linearGradient>
+        </defs>
+        {/* Background track */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="rgba(255,255,255,0.06)"
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * 0.25}
+          strokeLinecap="round"
+          transform={`rotate(135 ${size / 2} ${size / 2})`}
+        />
+        {/* Colored arc */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={`url(#rts-gradient-${size})`}
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+          strokeLinecap="round"
+          transform={`rotate(135 ${size / 2} ${size / 2})`}
+          className="transition-all duration-1000 ease-out"
+        />
+        {/* Score text */}
+        <text
+          x={size / 2}
+          y={size / 2 - size * 0.04}
+          textAnchor="middle"
+          className="fill-white font-extrabold"
+          style={{ fontSize: `${size * 0.22}px` }}
+        >
+          {score}
+        </text>
+        <text
+          x={size / 2}
+          y={size / 2 + size * 0.12}
+          textAnchor="middle"
+          className="fill-white/40 font-medium"
+          style={{ fontSize: `${size * 0.065}px` }}
+        >
+          RTS SCORE
+        </text>
+      </svg>
+      {label && (
+        <div className="mt-2 text-sm font-medium text-white/50">
+          RedditPulse Tracking Score™
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   FEATURE CARDS DATA
+   ═══════════════════════════════════════════════════════════════════════ */
+const differentiators = [
   {
-    icon: ShieldAlert,
-    title: "Post Removal Detection",
-    desc: "Instantly detect when your posts are silently removed. Classify removal type — spam filter, mod action, AutoMod, or shadowban.",
-    color: "from-red-500/20 to-orange-500/20",
-    iconColor: "text-[#FF4500]",
+    icon: Trophy,
+    title: "Percentile Rankings",
+    desc: "Know exactly where you stand. Top 1.2% in r/gonewild? Top 17% poster all-time? We rank every post and every account.",
+    accent: "from-amber-500 to-yellow-500",
+    mockStat: "Top 1.2%",
+    mockLabel: "r/gonewild ranking",
   },
   {
-    icon: EyeOff,
-    title: "Shadowban Monitoring",
-    desc: "Real-time shadowban detection across all your accounts. Get alerted the moment Reddit restricts your visibility.",
-    color: "from-purple-500/20 to-pink-500/20",
-    iconColor: "text-purple-400",
+    icon: DollarSign,
+    title: "Revenue & Subscriber Estimates",
+    desc: "See estimated monthly revenue from Reddit traffic. Based on aggregate data from thousands of creators.",
+    accent: "from-emerald-500 to-green-500",
+    mockStat: "$2,400/mo",
+    mockLabel: "estimated revenue",
+  },
+  {
+    icon: Gauge,
+    title: "RTS Score™",
+    desc: "Your Reddit health in one number. Like a credit score for your Reddit presence. Track it over time.",
+    accent: "from-[#FF4500] to-orange-400",
+    mockStat: "847",
+    mockLabel: "tracking score",
   },
   {
     icon: Eye,
-    title: "RedGIFs View Analytics",
-    desc: "Track views, clicks, and engagement for every RedGIFs link you post. See which content actually converts.",
-    color: "from-cyan-500/20 to-blue-500/20",
-    iconColor: "text-cyan-400",
+    title: "RedGIFs View Tracking",
+    desc: "Upvotes lie. Views don't. See your REAL content performance with RedGIFs integration. Nobody else does this.",
+    accent: "from-cyan-500 to-blue-500",
+    mockStat: "142K",
+    mockLabel: "real views tracked",
   },
   {
     icon: TrendingUp,
-    title: "Karma Velocity Tracking",
-    desc: "Monitor karma growth rate, identify trending posts early, and understand your account's momentum over time.",
-    color: "from-green-500/20 to-emerald-500/20",
-    iconColor: "text-emerald-400",
+    title: "Velocity Tracking",
+    desc: "Watch your posts accelerate in real-time. Karma curve, time-to-peak, momentum indicators.",
+    accent: "from-violet-500 to-purple-500",
+    mockStat: "↑ 847%",
+    mockLabel: "velocity boost",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Ban Wave Detector",
+    desc: "Get alerts BEFORE the wave hits your accounts. We monitor removal patterns across subreddits.",
+    accent: "from-red-500 to-rose-500",
+    mockStat: "⚠ ACTIVE",
+    mockLabel: "ban wave detected",
   },
   {
     icon: Globe,
     title: "Subreddit Intelligence",
-    desc: "Deep analytics on 5,000+ NSFW subreddits. Posting rules, mod behavior, removal rates, and best-performing content types.",
-    color: "from-blue-500/20 to-indigo-500/20",
-    iconColor: "text-blue-400",
+    desc: "Saturation scores. Mod sleep schedules. Ban rates. Posting windows. Know every subreddit like a local.",
+    accent: "from-blue-500 to-indigo-500",
+    mockStat: "5,200+",
+    mockLabel: "subreddits mapped",
   },
   {
-    icon: HeartPulse,
-    title: "Account Health Score",
-    desc: "A single score that tells you how healthy your account is. Factors in age, karma, removal rate, and standing.",
-    color: "from-pink-500/20 to-rose-500/20",
-    iconColor: "text-pink-400",
+    icon: Link2,
+    title: "Link Attribution",
+    desc: "Connect Reddit posts → tracking links → OnlyFans subscribers. Know exactly which content drives revenue.",
+    accent: "from-pink-500 to-rose-500",
+    mockStat: "→ 47 subs",
+    mockLabel: "attributed this week",
   },
   {
-    icon: Clock,
-    title: "Best Posting Times",
-    desc: "AI-driven analysis of when your target subreddits are most active. Post at the right time, every time.",
-    color: "from-amber-500/20 to-yellow-500/20",
-    iconColor: "text-amber-400",
+    icon: Fingerprint,
+    title: "Content Theft Detection",
+    desc: "Fingerprint your content. Get alerted when someone reposts your images or videos.",
+    accent: "from-teal-500 to-cyan-500",
+    mockStat: "3 found",
+    mockLabel: "stolen reposts",
   },
   {
-    icon: Trophy,
-    title: "Percentile Ranking",
-    desc: "See how you rank against other creators. Track your position and growth across key performance metrics.",
-    color: "from-violet-500/20 to-purple-500/20",
-    iconColor: "text-violet-400",
+    icon: EyeOff,
+    title: "Removal Detection",
+    desc: "30% of NSFW posts get silently removed. Reddit won't tell you. We will. Instant alerts with reason.",
+    accent: "from-orange-500 to-[#FF4500]",
+    mockStat: "12 posts",
+    mockLabel: "removed silently",
   },
 ];
 
-/* ─── Pricing Data ──────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════
+   PRICING DATA
+   ═══════════════════════════════════════════════════════════════════════ */
 const plans = [
   {
     name: "Free",
     price: "$0",
     period: "forever",
-    desc: "Get started with basic scanning",
+    desc: "Try it — no card, no commitment",
     features: [
       "1 account scan per day",
       "Subreddit explorer (limited)",
+      "RTS Score preview",
       "Shadowban checker",
-      "Basic account health score",
       "Community access",
     ],
     cta: "Start Free Scan",
@@ -111,15 +228,16 @@ const plans = [
     name: "Creator",
     price: "$49",
     period: "/month",
-    desc: "For serious creators who want full visibility",
+    desc: "Full visibility for serious creators",
     features: [
       "Up to 5 tracked accounts",
-      "Full removal detection & alerts",
+      "Percentile rankings",
+      "Velocity tracking",
       "RedGIFs view analytics",
-      "Karma velocity tracking",
-      "Best posting times",
+      "Removal detection & alerts",
+      "Ban wave alerts",
+      "Revenue estimates",
       "Subreddit intelligence (5K+)",
-      "Percentile ranking",
       "Email & Discord alerts",
     ],
     cta: "Start Tracking",
@@ -134,68 +252,85 @@ const plans = [
     features: [
       "Up to 30 tracked accounts",
       "Everything in Creator",
+      "Content fingerprinting",
+      "Link attribution tracking",
+      "API access",
       "Team member access",
       "Automated PDF reports",
-      "API access",
       "Priority support",
-      "Custom alert rules",
-      "Bulk subreddit analysis",
     ],
-    cta: "Contact Sales",
+    cta: "Get Started",
     variant: "outline" as const,
     popular: false,
   },
 ];
 
-/* ─── Comparison Data ───────────────────────────────────────────────── */
-const comparisonRows = [
-  { feature: "Post Removal Detection", rp: true, sr: false, ra: false },
-  { feature: "Removal Classification", rp: true, sr: false, ra: false },
-  { feature: "Shadowban Monitoring", rp: true, sr: "partial", ra: true },
-  { feature: "RedGIFs Analytics", rp: true, sr: false, ra: false },
-  { feature: "Karma Tracking", rp: true, sr: true, ra: true },
-  { feature: "Subreddit Intelligence (5K+)", rp: true, sr: false, ra: "partial" },
-  { feature: "Account Health Score", rp: true, sr: "partial", ra: false },
-  { feature: "Best Posting Times", rp: true, sr: true, ra: false },
-  { feature: "Percentile Ranking", rp: true, sr: false, ra: false },
-  { feature: "Multi-Account Tracking", rp: true, sr: true, ra: true },
-  { feature: "Real-time Alerts", rp: true, sr: "partial", ra: false },
-  { feature: "API Access", rp: true, sr: false, ra: false },
+/* ═══════════════════════════════════════════════════════════════════════
+   COMPARISON DATA — Unique features FIRST
+   ═══════════════════════════════════════════════════════════════════════ */
+const comparisonRows: { feature: string; rp: boolean | string; sr: boolean | string; ra: boolean | string; pp: boolean | string }[] = [
+  // OUR UNIQUE FEATURES AT TOP
+  { feature: "Percentile Rankings", rp: true, sr: false, ra: false, pp: false },
+  { feature: "RTS Score™", rp: true, sr: false, ra: false, pp: false },
+  { feature: "RedGIFs View Tracking", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Velocity Tracking", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Ban Wave Detector", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Revenue Estimates", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Content Theft Detection", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Link Attribution", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Removal Classification", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Subreddit Intelligence (5K+)", rp: true, sr: false, ra: "partial", pp: false },
+  // GENERIC FEATURES AT BOTTOM
+  { feature: "Shadowban Detection", rp: true, sr: "partial", ra: true, pp: false },
+  { feature: "Karma Tracking", rp: true, sr: true, ra: true, pp: true },
+  { feature: "Post History", rp: true, sr: true, ra: true, pp: true },
+  { feature: "Multi-Account Tracking", rp: true, sr: true, ra: true, pp: false },
+  { feature: "Best Posting Times", rp: true, sr: true, ra: false, pp: true },
 ];
 
-/* ─── FAQ Data ──────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════
+   FAQ DATA
+   ═══════════════════════════════════════════════════════════════════════ */
 const faqs = [
   {
-    q: "How does RedditPulse detect removed posts?",
-    a: "We continuously monitor your posts from both authenticated and unauthenticated perspectives. When a post is visible to you but not to logged-out users, it's been silently removed. We classify the removal type (spam filter, mod action, AutoMod, or shadowban) so you know exactly what happened.",
+    q: "What is the RTS Score?",
+    a: "The RedditPulse Tracking Score™ is a single number (0–1000) that represents your overall Reddit health. It factors in account age, karma velocity, removal rate, shadowban status, subreddit standing, and more. Think of it like a credit score for your Reddit presence.",
+  },
+  {
+    q: "How do percentile rankings work?",
+    a: "We compare your account and post performance against our database of analyzed creators. You'll see exactly where you rank — top 1%, top 5%, etc. — across metrics like karma, engagement, and posting frequency within specific subreddits.",
+  },
+  {
+    q: "How does RedGIFs view tracking work?",
+    a: "We track the real view count and engagement for RedGIFs links posted to Reddit. Upvotes can be manipulated or suppressed — views can't. This gives you the true picture of how your content performs, not just the Reddit score.",
+  },
+  {
+    q: "How does the Ban Wave Detector work?",
+    a: "We continuously monitor removal patterns across thousands of subreddits. When we detect a spike in removals — indicating a mod crackdown or admin wave — we alert you before it reaches your accounts. Early warning means you can pause posting and protect your accounts.",
   },
   {
     q: "Do I need to give you my Reddit password?",
-    a: "No. For basic scans, we only need your public username. For advanced tracking features, we use Reddit's official OAuth — we never see or store your password.",
+    a: "No. For basic scans, we only need your public username. For advanced tracking, we use Reddit's official OAuth — we never see or store your password.",
   },
   {
     q: "What payment methods do you accept?",
-    a: "We accept cryptocurrency payments only — Bitcoin, Ethereum, USDT, and 100+ other coins via our payment processor. This ensures maximum privacy for our users.",
+    a: "Cryptocurrency only — Bitcoin, Ethereum, USDT, and 100+ other coins via our payment processor. Maximum privacy for our users.",
   },
   {
     q: "Is this against Reddit's Terms of Service?",
-    a: "RedditPulse uses Reddit's public API and publicly available data. We don't violate any rate limits or access private information. Our tools help you understand your own account's performance.",
+    a: "RedditPulse uses Reddit's public API and publicly available data. We don't violate rate limits or access private information. Our tools help you understand your own account's performance.",
   },
   {
-    q: "How accurate is the shadowban detection?",
-    a: "Our shadowban detection is 99.7% accurate. We check multiple endpoints and cross-reference results to eliminate false positives. You'll get alerted within minutes of any visibility change.",
+    q: "How accurate are revenue estimates?",
+    a: "Revenue estimates are based on aggregate data from thousands of creators who've shared their conversion metrics. They're directional estimates, not exact figures — but they give you a strong signal of your earning potential from Reddit traffic.",
   },
   {
     q: "Can I track competitor accounts?",
-    a: "Yes. Any public Reddit account can be scanned and tracked. This is useful for competitive analysis and understanding what works in your niche.",
-  },
-  {
-    q: "How does RedGIFs analytics work?",
-    a: "We track the performance of RedGIFs links posted to Reddit — views, click-through rates, and engagement over time. This helps you understand which content resonates and optimize your posting strategy.",
+    a: "Yes. Any public Reddit account can be scanned and tracked. Useful for competitive analysis and understanding what works in your niche.",
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes. No contracts, no commitments. Cancel anytime and you keep access until the end of your billing period.",
+    a: "Yes. No contracts, no commitments. Cancel anytime and keep access until the end of your billing period.",
   },
 ];
 
@@ -212,11 +347,20 @@ function CompCell({ value }: { value: boolean | string }) {
    PAGE
    ═══════════════════════════════════════════════════════════════════════ */
 export default function Home() {
+  const [scanUsername, setScanUsername] = useState("");
+  const [showMockResult, setShowMockResult] = useState(false);
+
+  const handleScan = () => {
+    if (scanUsername.trim()) {
+      setShowMockResult(true);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#060411]">
       <Navbar />
 
-      {/* ─── HERO ─────────────────────────────────────────────────── */}
+      {/* ─── SECTION 1: HERO ──────────────────────────────────────── */}
       <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-32">
         {/* Background gradient orbs */}
         <div className="pointer-events-none absolute inset-0">
@@ -225,27 +369,46 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="mx-auto max-w-5xl text-center">
             <Badge
               variant="secondary"
               className="mb-6 border border-[#FF4500]/20 bg-[#FF4500]/10 px-4 py-1.5 text-xs font-medium text-[#FF4500] animate-fade-in-up"
             >
               <Zap className="mr-1.5 h-3 w-3" />
-              Now tracking 5,000+ NSFW subreddits
+              10+ features no other tool has
             </Badge>
 
             <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl animate-fade-in-up-delay-1">
-              See What Reddit{" "}
-              <span className="gradient-text">Won&apos;t Show You</span>
+              The Only Reddit Analytics{" "}
+              <span className="gradient-text">Built for Creators Who Make Money</span>
             </h1>
 
-            <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-white/50 sm:text-xl animate-fade-in-up-delay-2">
-              Post removal detection. Shadowban monitoring. RedGIFs analytics.
-              The creator intelligence platform that tells you what&apos;s{" "}
-              <em>really</em> happening with your Reddit accounts.
+            <p className="mx-auto mb-12 max-w-2xl text-lg leading-relaxed text-white/50 sm:text-xl animate-fade-in-up-delay-2">
+              Percentile rankings. Revenue estimates. RedGIFs views. Ban wave alerts.{" "}
+              <span className="text-white/70 font-medium">Everything your competitors can&apos;t see.</span>
             </p>
 
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-in-up-delay-3">
+            {/* RTS Gauge — Hero Visual */}
+            <div className="mb-10 flex justify-center animate-fade-in-up-delay-3">
+              <RTSGauge score={847} size={240} />
+            </div>
+
+            {/* Mini stats below gauge */}
+            <div className="mx-auto mb-10 flex max-w-2xl flex-wrap items-center justify-center gap-4 sm:gap-6 animate-fade-in-up-delay-3">
+              {[
+                { value: "Top 3%", label: "poster", color: "text-amber-400" },
+                { value: "$2,400/mo", label: "estimated", color: "text-emerald-400" },
+                { value: "12 posts", label: "removed silently", color: "text-red-400" },
+              ].map((s) => (
+                <div key={s.label} className="glass-card flex items-center gap-3 rounded-full px-5 py-2.5">
+                  <span className={`text-base font-bold ${s.color}`}>{s.value}</span>
+                  <span className="text-sm text-white/40">{s.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-in-up-delay-4">
               <Button
                 size="lg"
                 className="h-13 bg-[#FF4500] px-8 text-base font-semibold text-white shadow-lg shadow-[#FF4500]/25 hover:bg-[#FF5722] hover:shadow-[#FF4500]/40 transition-all"
@@ -258,197 +421,295 @@ export default function Home() {
                 variant="outline"
                 className="h-13 border-white/10 px-8 text-base text-white/70 hover:bg-white/5 hover:text-white"
               >
-                Start Tracking
+                See Pricing
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>
-
-            {/* Social proof stats */}
-            <div className="mt-16 grid grid-cols-3 gap-8 border-t border-white/5 pt-10 animate-fade-in-up-delay-4">
-              {[
-                { stat: "2.4M+", label: "Posts analyzed" },
-                { stat: "5,200+", label: "Subreddits indexed" },
-                { stat: "99.7%", label: "Detection accuracy" },
-              ].map((item) => (
-                <div key={item.label} className="text-center">
-                  <div className="text-2xl font-bold text-white sm:text-3xl">
-                    {item.stat}
-                  </div>
-                  <div className="mt-1 text-xs text-white/40 sm:text-sm">
-                    {item.label}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ─── PROBLEM ──────────────────────────────────────────────── */}
-      <section className="relative py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mb-6 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-              Your posts are getting removed.{" "}
-              <span className="text-[#FF4500]">You don&apos;t even know it.</span>
-            </h2>
-            <p className="mb-12 text-lg leading-relaxed text-white/50">
-              Reddit silently removes posts without notifying you. Your content
-              looks normal from your account — but nobody else can see it. You&apos;re
-              posting into a void.
-            </p>
-          </div>
-
-          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
-            {[
-              {
-                stat: "~30%",
-                label: "of NSFW posts",
-                desc: "are silently removed within the first hour",
-                color: "border-red-500/20",
-              },
-              {
-                stat: "72%",
-                label: "of creators",
-                desc: "have been shadowbanned at least once without knowing",
-                color: "border-orange-500/20",
-              },
-              {
-                stat: "0",
-                label: "notifications",
-                desc: "Reddit sends when your post is silently removed",
-                color: "border-purple-500/20",
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className={`glass-card rounded-2xl border ${item.color} p-8 text-center transition-all duration-300`}
-              >
-                <div className="mb-2 text-4xl font-extrabold text-white">
-                  {item.stat}
-                </div>
-                <div className="mb-2 text-sm font-medium text-white/70">
-                  {item.label}
-                </div>
-                <div className="text-sm text-white/40">{item.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FEATURES ─────────────────────────────────────────────── */}
+      {/* ─── SECTION 2: WHAT MAKES US DIFFERENT ───────────────────── */}
       <section id="features" className="relative py-20 sm:py-28">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-0 top-1/2 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-[#7C3AED]/5 blur-[150px]" />
+          <div className="absolute right-0 bottom-0 h-[400px] w-[400px] rounded-full bg-[#FF4500]/5 blur-[150px]" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
             <Badge
               variant="secondary"
               className="mb-4 border border-purple-500/20 bg-purple-500/10 text-xs text-purple-300"
             >
-              Features
+              What Makes Us Different
             </Badge>
-            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
-              Everything you need to dominate Reddit
+            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+              10 features <span className="gradient-text">nobody else has</span>
             </h2>
             <p className="text-lg text-white/50">
-              From post removal detection to subreddit intelligence — tools no
-              other platform offers.
+              Not another karma tracker. These are tools built for creators who treat Reddit as a business.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((f) => (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {differentiators.map((d) => (
               <div
-                key={f.title}
-                className="glass-card group rounded-2xl p-6 transition-all duration-300 hover:translate-y-[-2px]"
+                key={d.title}
+                className="glass-card group relative overflow-hidden rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:translate-y-[-2px] hover:shadow-lg hover:shadow-black/20"
               >
-                <div
-                  className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${f.color}`}
-                >
-                  <f.icon className={`h-5 w-5 ${f.iconColor}`} />
+                {/* Accent line at top */}
+                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${d.accent} opacity-60 group-hover:opacity-100 transition-opacity`} />
+
+                <div className="flex flex-col sm:flex-row sm:items-start sm:gap-6">
+                  {/* Icon + mock stat */}
+                  <div className="mb-4 sm:mb-0 flex flex-col items-center sm:items-center shrink-0">
+                    <div className={`mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${d.accent} bg-opacity-20`}>
+                      <d.icon className="h-6 w-6 text-white" />
+                    </div>
+                    <div className="text-center">
+                      <div className={`text-xl font-extrabold bg-gradient-to-r ${d.accent} bg-clip-text text-transparent`}>
+                        {d.mockStat}
+                      </div>
+                      <div className="text-[10px] text-white/30 uppercase tracking-wider">
+                        {d.mockLabel}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="mb-2 text-lg font-bold text-white">
+                      {d.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-white/45">
+                      {d.desc}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="mb-2 text-base font-semibold text-white">
-                  {f.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-white/40">
-                  {f.desc}
-                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── HOW IT WORKS ─────────────────────────────────────────── */}
-      <section id="how-it-works" className="relative py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
+      {/* ─── SECTION 3: SCAN ANY ACCOUNT (Interactive Demo) ───────── */}
+      <section className="relative py-20 sm:py-28">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[#FF4500]/6 blur-[150px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
             <Badge
               variant="secondary"
               className="mb-4 border border-[#FF4500]/20 bg-[#FF4500]/10 text-xs text-[#FF4500]"
             >
-              How It Works
+              Try It Now
             </Badge>
-            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
-              Three steps to full visibility
+            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+              Scan any account. <span className="gradient-text">See the truth.</span>
             </h2>
-            <p className="text-lg text-white/50">
-              Get started in under two minutes. No credit card required for your
-              first scan.
+            <p className="mb-10 text-lg text-white/50">
+              Enter any Reddit username and get instant insights. No signup required.
             </p>
-          </div>
 
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                title: "Connect Your Account",
-                desc: "Enter any Reddit username for a free scan, or connect via OAuth for real-time tracking with full analytics.",
-                icon: Search,
-              },
-              {
-                step: "02",
-                title: "Track Performance",
-                desc: "We monitor your posts 24/7. Removal detection, karma tracking, RedGIFs views — all in one dashboard.",
-                icon: BarChart3,
-              },
-              {
-                step: "03",
-                title: "Get Alerts & Optimize",
-                desc: "Instant alerts when posts are removed or you're shadowbanned. Data-driven recommendations to maximize reach.",
-                icon: Bell,
-              },
-            ].map((s, i) => (
-              <div key={s.step} className="relative text-center">
-                {/* Connector line (desktop) */}
-                {i < 2 && (
-                  <div className="pointer-events-none absolute right-0 top-16 hidden h-px w-8 translate-x-full bg-gradient-to-r from-white/10 to-transparent md:block" />
-                )}
+            {/* Scan input */}
+            <div className="mx-auto mb-12 flex max-w-lg flex-col gap-3 sm:flex-row">
+              <div className="relative flex-1">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-sm">u/</span>
+                <Input
+                  value={scanUsername}
+                  onChange={(e) => setScanUsername(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') handleScan(); }}
+                  placeholder="Enter Reddit username"
+                  className="h-12 border-white/10 bg-white/[0.03] pl-10 text-white placeholder:text-white/30 focus:border-[#FF4500]/50 focus:ring-[#FF4500]/20"
+                />
+              </div>
+              <Button
+                onClick={handleScan}
+                className="h-12 bg-[#FF4500] px-8 font-semibold text-white hover:bg-[#FF5722] shadow-lg shadow-[#FF4500]/25"
+              >
+                <Search className="mr-2 h-4 w-4" />
+                Scan Free
+              </Button>
+            </div>
 
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02]">
-                  <s.icon className="h-7 w-7 text-[#FF4500]" />
+            {/* Mock result */}
+            {showMockResult && (
+              <div className="mx-auto max-w-3xl animate-fade-in-up">
+                <div className="glass-card rounded-3xl border border-white/10 p-8 sm:p-10">
+                  {/* Score gauge */}
+                  <div className="mb-8 flex justify-center">
+                    <RTSGauge score={731} size={180} />
+                  </div>
+
+                  {/* Glory stats */}
+                  <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {[
+                      { value: "Top 4.7%", label: "poster", color: "text-amber-400" },
+                      { value: "$1,800/mo", label: "estimated", color: "text-emerald-400" },
+                      { value: "73/100", label: "health", color: "text-cyan-400" },
+                      { value: "42K", label: "RedGIFs views", color: "text-pink-400" },
+                    ].map((s) => (
+                      <div key={s.label} className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
+                        <div className={`text-xl font-extrabold ${s.color}`}>{s.value}</div>
+                        <div className="text-xs text-white/35">{s.label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Teaser cards — blurred/locked */}
+                  <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    {["Removal History", "Velocity Curve", "Best Posting Times"].map((title) => (
+                      <div key={title} className="relative rounded-xl border border-white/5 bg-white/[0.02] p-5 overflow-hidden">
+                        {/* Blur overlay */}
+                        <div className="absolute inset-0 flex items-center justify-center bg-[#060411]/70 backdrop-blur-sm z-10">
+                          <div className="flex flex-col items-center gap-1">
+                            <Lock className="h-5 w-5 text-white/40" />
+                            <span className="text-xs text-white/40">Pro</span>
+                          </div>
+                        </div>
+                        {/* Fake content behind blur */}
+                        <div className="h-16">
+                          <div className="h-2 w-3/4 rounded bg-white/10 mb-2" />
+                          <div className="h-2 w-1/2 rounded bg-white/5 mb-2" />
+                          <div className="h-2 w-2/3 rounded bg-white/5" />
+                        </div>
+                        <div className="mt-2 text-xs font-medium text-white/50">{title}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button className="w-full bg-[#FF4500] font-semibold text-white hover:bg-[#FF5722] shadow-lg shadow-[#FF4500]/20">
+                    Unlock Full Analytics
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
                 </div>
+              </div>
+            )}
 
-                <div className="mb-3 text-xs font-bold tracking-widest text-[#FF4500]/60">
-                  STEP {s.step}
-                </div>
-                <h3 className="mb-3 text-xl font-semibold text-white">
-                  {s.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-white/40">
-                  {s.desc}
+            {/* Default state — show example when not scanned */}
+            {!showMockResult && (
+              <div className="mx-auto max-w-md text-center">
+                <p className="text-sm text-white/30">
+                  Try it: <button onClick={() => { setScanUsername("example_creator"); setShowMockResult(true); }} className="text-[#FF4500]/70 hover:text-[#FF4500] underline underline-offset-2 transition-colors">u/example_creator</button>
                 </p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
 
-      {/* ─── PRICING ──────────────────────────────────────────────── */}
+      {/* ─── SECTION 4: SUBREDDIT SCANNER PREVIEW ─────────────────── */}
+      <section className="relative py-20 sm:py-28">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute right-0 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#7C3AED]/5 blur-[150px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <Badge
+              variant="secondary"
+              className="mb-4 border border-purple-500/20 bg-purple-500/10 text-xs text-purple-300"
+            >
+              Subreddit Intelligence
+            </Badge>
+            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+              Know every subreddit <span className="gradient-text">like a local</span>
+            </h2>
+            <p className="text-lg text-white/50">
+              Deep intelligence on 5,200+ subreddits. Mod patterns, removal rates, posting windows — all the data you need to post smart.
+            </p>
+          </div>
+
+          {/* Subreddit mock card */}
+          <div className="mx-auto max-w-lg">
+            <div className="glass-card overflow-hidden rounded-2xl border border-white/10 glow-purple">
+              {/* Header */}
+              <div className="border-b border-white/5 bg-gradient-to-r from-[#7C3AED]/10 to-[#FF4500]/5 p-5 sm:p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF4500]/20">
+                      <Globe className="h-5 w-5 text-[#FF4500]" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">r/gonewild</h3>
+                      <p className="text-xs text-white/40">NSFW • 4.2M members</p>
+                    </div>
+                  </div>
+                  <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-xs">
+                    Active
+                  </Badge>
+                </div>
+              </div>
+
+              {/* Stats grid */}
+              <div className="p-5 sm:p-6">
+                <div className="grid grid-cols-2 gap-4">
+                  {/* Saturation Score */}
+                  <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                    <div className="text-xs text-white/40 mb-1">Saturation Score</div>
+                    <div className="text-2xl font-extrabold text-amber-400">7.2<span className="text-base text-white/30">/10</span></div>
+                  </div>
+                  {/* Mod Strictness */}
+                  <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                    <div className="text-xs text-white/40 mb-1">Mod Strictness</div>
+                    <Badge className="bg-red-500/10 text-red-400 border-red-500/20 text-sm font-bold">High</Badge>
+                  </div>
+                  {/* Avg Removal Rate */}
+                  <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                    <div className="text-xs text-white/40 mb-1">Avg Removal Rate</div>
+                    <div className="text-2xl font-extrabold text-red-400">34%</div>
+                  </div>
+                  {/* Best Posting Window */}
+                  <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                    <div className="text-xs text-white/40 mb-1">Best Posting Window</div>
+                    <div className="text-lg font-bold text-white">2–4am <span className="text-xs text-white/40">EST</span></div>
+                  </div>
+                  {/* Mod Sleep */}
+                  <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                    <div className="text-xs text-white/40 mb-1">Mod Sleep Hours</div>
+                    <div className="text-lg font-bold text-white">3–7am <span className="text-xs text-white/40">EST</span></div>
+                  </div>
+                  {/* Ban Wave Risk */}
+                  <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                    <div className="text-xs text-white/40 mb-1">Ban Wave Risk</div>
+                    <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-sm font-bold">Low</Badge>
+                  </div>
+                </div>
+
+                {/* Bottom stats row */}
+                <div className="mt-4 flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3">
+                  <div className="text-center">
+                    <div className="text-sm font-bold text-white">2,847</div>
+                    <div className="text-[10px] text-white/30">weekly posts</div>
+                  </div>
+                  <div className="h-6 w-px bg-white/10" />
+                  <div className="text-center">
+                    <div className="text-sm font-bold text-white">342</div>
+                    <div className="text-[10px] text-white/30">avg score</div>
+                  </div>
+                  <div className="h-6 w-px bg-white/10" />
+                  <div className="text-center">
+                    <div className="text-sm font-bold text-white">23 min</div>
+                    <div className="text-[10px] text-white/30">avg time to peak</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 text-center">
+              <Button variant="outline" className="border-white/10 text-white/60 hover:bg-white/5 hover:text-white">
+                Explore All Subreddits
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION 5: PRICING ───────────────────────────────────── */}
       <section id="pricing" className="relative py-20 sm:py-28">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute right-1/4 top-0 h-[500px] w-[500px] rounded-full bg-[#FF4500]/5 blur-[150px]" />
@@ -466,7 +727,7 @@ export default function Home() {
               Simple, transparent pricing
             </h2>
             <p className="text-lg text-white/50">
-              Start free. Upgrade when you&apos;re ready for full power.
+              Start free. Upgrade when you need full power.
             </p>
           </div>
 
@@ -531,13 +792,13 @@ export default function Home() {
           <div className="mx-auto mt-10 flex max-w-md items-center justify-center gap-2 rounded-full border border-white/5 bg-white/[0.02] px-5 py-2.5">
             <Bitcoin className="h-4 w-4 text-amber-400" />
             <span className="text-sm text-white/50">
-              Crypto payments only — BTC, ETH, USDT, and 100+ coins
+              Crypto payments only — BTC, ETH, USDT accepted
             </span>
           </div>
         </div>
       </section>
 
-      {/* ─── COMPARISON ───────────────────────────────────────────── */}
+      {/* ─── SECTION 6: COMPETITOR COMPARISON ─────────────────────── */}
       <section id="comparison" className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-16 max-w-2xl text-center">
@@ -548,14 +809,14 @@ export default function Home() {
               Comparison
             </Badge>
             <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
-              Why creators switch to RedditPulse
+              Why creators <span className="gradient-text">switch to RedditPulse</span>
             </h2>
             <p className="text-lg text-white/50">
-              The only platform with deep removal analytics and RedGIFs tracking.
+              We don&apos;t compete on basic features. We built what nobody else has.
             </p>
           </div>
 
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/5">
+          <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/5">
             {/* Desktop table */}
             <div className="hidden sm:block">
               <table className="w-full text-sm">
@@ -564,14 +825,17 @@ export default function Home() {
                     <th className="px-6 py-4 text-left font-medium text-white/50">
                       Feature
                     </th>
-                    <th className="px-6 py-4 text-center font-semibold text-[#FF4500]">
+                    <th className="px-4 py-4 text-center font-semibold text-[#FF4500]">
                       RedditPulse
                     </th>
-                    <th className="px-6 py-4 text-center font-medium text-white/40">
+                    <th className="px-4 py-4 text-center font-medium text-white/40">
                       Social Rise
                     </th>
-                    <th className="px-6 py-4 text-center font-medium text-white/40">
+                    <th className="px-4 py-4 text-center font-medium text-white/40">
                       Redaccs
+                    </th>
+                    <th className="px-4 py-4 text-center font-medium text-white/40">
+                      Postpone
                     </th>
                   </tr>
                 </thead>
@@ -579,21 +843,25 @@ export default function Home() {
                   {comparisonRows.map((row, i) => (
                     <tr
                       key={row.feature}
-                      className={
+                      className={`${
                         i % 2 === 0 ? "bg-transparent" : "bg-white/[0.01]"
-                      }
+                      } ${i < 10 ? "font-medium" : ""}`}
                     >
-                      <td className="px-6 py-3.5 text-white/70">
+                      <td className={`px-6 py-3.5 ${i < 10 ? "text-white/80" : "text-white/50"}`}>
+                        {i < 10 && <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#FF4500]" />}
                         {row.feature}
                       </td>
-                      <td className="px-6 py-3.5 text-center">
+                      <td className="px-4 py-3.5 text-center">
                         <CompCell value={row.rp} />
                       </td>
-                      <td className="px-6 py-3.5 text-center">
+                      <td className="px-4 py-3.5 text-center">
                         <CompCell value={row.sr} />
                       </td>
-                      <td className="px-6 py-3.5 text-center">
+                      <td className="px-4 py-3.5 text-center">
                         <CompCell value={row.ra} />
+                      </td>
+                      <td className="px-4 py-3.5 text-center">
+                        <CompCell value={row.pp} />
                       </td>
                     </tr>
                   ))}
@@ -604,8 +872,8 @@ export default function Home() {
             {/* Mobile stacked view */}
             <div className="block sm:hidden">
               <div className="border-b border-white/5 bg-white/[0.02] px-4 py-3">
-                <div className="grid grid-cols-4 text-xs font-medium">
-                  <div className="text-white/50">Feature</div>
+                <div className="grid grid-cols-5 text-xs font-medium">
+                  <div className="col-span-2 text-white/50">Feature</div>
                   <div className="text-center text-[#FF4500]">RP</div>
                   <div className="text-center text-white/40">SR</div>
                   <div className="text-center text-white/40">RA</div>
@@ -614,11 +882,14 @@ export default function Home() {
               {comparisonRows.map((row, i) => (
                 <div
                   key={row.feature}
-                  className={`grid grid-cols-4 items-center border-b border-white/5 px-4 py-3 ${
+                  className={`grid grid-cols-5 items-center border-b border-white/5 px-4 py-3 ${
                     i % 2 === 0 ? "" : "bg-white/[0.01]"
                   }`}
                 >
-                  <div className="text-xs text-white/70">{row.feature}</div>
+                  <div className="col-span-2 text-xs text-white/70">
+                    {i < 10 && <span className="mr-1 inline-block h-1 w-1 rounded-full bg-[#FF4500]" />}
+                    {row.feature}
+                  </div>
                   <div className="text-center">
                     <CompCell value={row.rp} />
                   </div>
@@ -632,10 +903,17 @@ export default function Home() {
               ))}
             </div>
           </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-sm text-white/30">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF4500] mr-1.5 align-middle" />
+              = RedditPulse exclusive feature
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* ─── FAQ ──────────────────────────────────────────────────── */}
+      {/* ─── SECTION 7: FAQ ───────────────────────────────────────── */}
       <section className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-16 max-w-2xl text-center">
@@ -671,7 +949,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CTA FOOTER ───────────────────────────────────────────── */}
+      {/* ─── SECTION 8: FINAL CTA ─────────────────────────────────── */}
       <section className="relative py-20 sm:py-28">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF4500]/8 blur-[150px]" />
@@ -680,12 +958,10 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl rounded-3xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent p-12 text-center sm:p-16">
             <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-              Ready to see the{" "}
-              <span className="gradient-text">full picture</span>?
+              Stop Guessing. <span className="gradient-text">Start Tracking What Actually Matters.</span>
             </h2>
             <p className="mx-auto mb-8 max-w-lg text-lg text-white/50">
-              Stop posting blind. Start with a free scan and discover what
-              Reddit&apos;s been hiding from you.
+              Percentile rankings. Revenue estimates. Ban wave alerts. The tools your competitors wish they had.
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
@@ -693,14 +969,14 @@ export default function Home() {
                 className="h-13 bg-[#FF4500] px-10 text-base font-semibold text-white shadow-lg shadow-[#FF4500]/25 hover:bg-[#FF5722] hover:shadow-[#FF4500]/40 transition-all"
               >
                 <Search className="mr-2 h-4 w-4" />
-                Start Free Scan
+                Scan Any Account Free
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="h-13 border-white/10 px-8 text-base text-white/70 hover:bg-white/5 hover:text-white"
               >
-                View Demo
+                See All Features
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>

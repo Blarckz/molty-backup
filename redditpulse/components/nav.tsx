@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Activity, Search, Shield, Compass } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { href: "/", label: "Home", icon: Activity },
@@ -16,7 +17,7 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a1a]/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 border-b border-white/5 bg-[#060411]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF4500] to-[#7C3AED]">
@@ -38,7 +39,7 @@ export function Nav() {
                   "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   isActive
                     ? "bg-white/10 text-white"
-                    : "text-zinc-400 hover:bg-white/5 hover:text-white"
+                    : "text-white/60 hover:bg-white/5 hover:text-white"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -46,6 +47,17 @@ export function Nav() {
               </Link>
             );
           })}
+          <div className="hidden items-center gap-3 pl-4 border-l border-white/10 ml-2 md:flex">
+            <Button
+              variant="ghost"
+              className="text-sm text-white/60 hover:bg-white/5 hover:text-white"
+            >
+              Log In
+            </Button>
+            <Button className="bg-[#FF4500] text-sm font-semibold text-white hover:bg-[#FF5722]" asChild>
+              <Link href="/scanner">Start Free Scan</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </nav>

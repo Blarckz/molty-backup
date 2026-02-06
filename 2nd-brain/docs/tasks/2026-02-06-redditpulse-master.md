@@ -103,6 +103,36 @@
 - Accept: BTC, ETH, USDT, USDC, SOL at minimum
 - Recurring subscriptions via NOWPayments subscription API
 
+## API Strategy: OWN ACCOUNT POOL (Petar's Decision)
+**NO user-authorized OAuth.** Users never connect their Reddit accounts.
+
+### Why:
+- OF creators won't trust a random tool with their 6-figure Reddit accounts
+- Eliminates the #1 conversion barrier (OAuth trust)
+- User just enters a username → we scan from our side
+- We control capacity, scaling, and infrastructure
+
+### How:
+- **50-100 Reddit accounts** (Petar provides cookies)
+- **AdsPower anti-detect browser** with per-account browser profiles
+- **Residential/mobile proxies** per account
+- Each account gets its own fingerprint, IP, and session
+- Reddit API calls authenticated via cookies (not OAuth) — same as current scripts
+
+### Capacity:
+- 100 accounts × 100 req/min = 10,000 req/min
+- ~14.4M requests/day capacity
+- Supports ~4,000 fully-tracked users
+- At $49/mo = $196K MRR ceiling from 100 accounts
+- Add more accounts to scale beyond
+
+### Architecture Change:
+- Backend makes ALL Reddit requests from our account pool
+- Users interact only with our frontend (enter usernames, view dashboards)
+- No OAuth connect flow needed
+- Cookie rotation + proxy rotation handled server-side
+- Pool manager distributes requests across accounts
+
 ---
 
 ## Project Structure
@@ -183,7 +213,42 @@ redditpulse/
 
 ---
 
+## 🔥 CORE SELLING POINTS (Must Be Front & Center)
+Petar's feedback 2026-02-06: "You look like a basic Reddit tracker. Our 10+ unique features should be FRONT AND CENTER."
+
+1. **Percentile Rankings** — Top X% poster in subreddit, top X% post in 24h/week/all-time
+2. **Revenue & Subscriber Estimates** — BIG glory number, aggregate data model (Social Blade style)
+3. **RTS Score™** — Branded proprietary score (0-100), like credit score for Reddit. Makes people curious/Google it
+4. **RedGIFs View Tracking** — "Upvotes lie. Views don't." Nobody else combines Reddit + RedGIFs
+5. **Velocity Tracking** — Karma curve, time-to-peak, momentum indicators, visual acceleration
+6. **Ban Wave Detector** — Monitor removal patterns across subreddits, alert before wave hits
+7. **Subreddit Intelligence** — Saturation score, mod sleep schedule, ban rates, posting windows
+8. **Link Attribution** — Reddit post → tracking link → OF subscriber → revenue. Full funnel.
+9. **Content Theft Detection** — Fingerprint images/videos, alert on reposts
+10. **Removal Detection** — 30% NSFW posts silently removed. Instant alerts with exact reason.
+11. **Time-to-click / Karma Curve** — Visual momentum tracker
+12. **Subreddit Saturation** — Posts vs engagement ratio, over/under-saturated indicator
+
+13. **Title Suggestions** — AI-suggested titles per subreddit based on top-performing post analysis
+14. **Competitor Tracking** — Scan any public account: posts/day, timing, subreddits, engagement, strategy
+15. **Content Recycling Optimizer** — "This video hasn't been posted in r/X in 3 weeks — repost now"
+16. **Engagement Quality Score** — Alongside RTS, measures depth of engagement (comments vs drive-by upvotes)
+17. **Shadowban Early Warning** — Proactive detection signals before full shadowban hits
+18. **Verification Tracking** — Which subs require verification, which competitors are verified in them
+19. **Trending Subreddits/RedGIFs** — What's gaining traction, rising subs, emerging niches
+
+**Generic stuff (bottom of page, nobody cares):** karma count, post history, account age, basic stats
+
+## Revenue Attribution Integrations (Phase 2+)
+Ideas from Petar (2026-02-06):
+- **Sharing Socials** (sharingsocials.com) — link-in-bio for OF agencies, REST API for models/pages/domains/tags, $99/mo. Click tracking from Reddit → landing page
+- **OnlyFansAPI.com** — 3rd party OF API with tracking link endpoints: clicks, subs, revenue/link, revenue/click. $49-199/mo. 1000 req/min, 50K/day
+- **OnlyTraffic.com** — affiliate marketing API, tracking links with postbacks
+- **RedGIFs API** — already built (views, likes, tags)
+- **Full attribution funnel**: Reddit post velocity → link click (Sharing Socials) → OF tracking link → subscriber → revenue
+- Nobody does this. This is the killer differentiator for Phase 2.
+
 ## Links
 - MVP Plan: `2026-02-06-reddit-tracker-mvp.md`
 - Feature Ideas: `2026-02-06-reddit-tracker-product.md`
-- Research: `2026-02-06-reddit-tracker-research.md` (being written by research agent)
+- Research: `2026-02-06-reddit-tracker-research.md`

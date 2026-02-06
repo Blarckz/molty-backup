@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Activity, Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Explorer", href: "#features" },
-  { label: "Scanner", href: "#how-it-works" },
-  { label: "Tools", href: "#comparison" },
+  { label: "Explorer", href: "/explorer" },
+  { label: "Scanner", href: "/scanner" },
+  { label: "Tools", href: "/tools" },
   { label: "Pricing", href: "#pricing" },
 ];
 

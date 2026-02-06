@@ -31,11 +31,15 @@
 - **Trend lines:** Karma growth, posting frequency, engagement rate over weeks/months
 
 ### Link Tracking / Conversion Funnel (Paid)
-- **Linkme / social tree integration:** Connect AllMyLinks, Linktree, or custom redirect
+- **Custom redirect links:** `redditpulse.io/go/abcdef` → logs click → forwards to their link tree
 - **Click tracking per post:** Clicks/minute after posting, total click-through
-- **Conversion tracking:** Clicks → subscriber conversions (if user inputs daily sub count)
-- **Custom redirect links:** `reddittracker.io/u/username` → logs click → forwards to their link tree
-- Even without Linkme API: custom short links with click logging work
+- **Conversion tracking via OF tracking links:** OnlyFans has built-in tracking at `onlyfans.com/my/settings/tracking-links` — creates labeled referral links per source. Our redirect → OF tracking link → we get clicks AND they get native sub attribution.
+
+### Link Service Partnerships (KEY STRATEGY)
+- **Partnership targets:** Beacons.ai (most popular for OF), Solo.to (has click analytics, small team), Direct.me (advanced analytics), LinkGenie (geo data)
+- **Value prop to them:** "We have X thousand Reddit users, integrate for distribution"
+- **Value prop to us:** Click data completing the Reddit → link → OF funnel
+- **Even without partnerships:** Custom redirect + OF tracking links solve 90% of attribution
 
 ### Multi-Account (Premium $50/mo)
 - All of above for multiple accounts
@@ -105,6 +109,14 @@
 - **Scaling problem:** Cookie-based scraping = personal tool, not scalable product
 
 ---
+
+## API Strategy: Own Account Pool (NOT User OAuth)
+- **Users NEVER connect their Reddit accounts** — too scary for 6-figure accounts
+- Petar provides 50-100 Reddit accounts with cookies
+- Run in AdsPower anti-detect browser + residential proxies
+- Users just enter a username → we scan from our pool
+- 100 accounts × 100 req/min = 10,000 req/min = ~4,000 tracked users
+- This eliminates the #1 conversion barrier (trust)
 
 ## Payments
 - **Crypto ONLY** — no Stripe, no traditional payment processors
