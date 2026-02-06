@@ -88,8 +88,8 @@ export async function processor(job: Job<RedgifsSyncJobData>): Promise<void> {
 
   // Batch fetch all RedGIFs data
   const redgifsIds = postsWithRedgifs
-    .map(p => p.redgifsId)
-    .filter((id): id is string => id !== null);
+    .map((p: { redgifsId: string | null }) => p.redgifsId)
+    .filter((id: string | null): id is string => id !== null);
 
   const batchResults = await withRetry(
     () => redgifs.batchGetViews(redgifsIds),

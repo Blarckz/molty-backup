@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Activity, Search, Shield, Compass } from "lucide-react";
+import { Activity, Search, Shield, Compass, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/scanner", label: "Account Scanner", icon: Search },
   { href: "/tools", label: "Shadowban Checker", icon: Shield },
   { href: "/explorer", label: "Subreddit Explorer", icon: Compass },
+  { href: "/picker", label: "Subreddit Picker", icon: Sparkles },
 ];
 
 export function Nav() {

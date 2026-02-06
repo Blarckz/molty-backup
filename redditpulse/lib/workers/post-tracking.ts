@@ -79,7 +79,7 @@ export async function processor(job: Job<PostTrackingJobData>): Promise<void> {
     where: { redditAccountId: accountId },
     select: { redditPostId: true, id: true },
   });
-  const existingPostMap = new Map(existingPosts.map(p => [p.redditPostId, p.id]));
+  const existingPostMap = new Map(existingPosts.map((p: { redditPostId: string; id: string }) => [p.redditPostId, p.id]));
 
   let newPostCount = 0;
   let updatedPostCount = 0;

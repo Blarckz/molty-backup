@@ -1,18 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Activity, Menu, X } from "lucide-react";
+import { Activity, Menu, X, LogOut, Settings, LayoutDashboard } from "lucide-react";
 
 const navLinks = [
   { label: "Explorer", href: "/explorer" },
+  { label: "Picker", href: "/picker" },
   { label: "Scanner", href: "/scanner" },
+  { label: "Competitors", href: "/competitors" },
   { label: "Tools", href: "/tools" },
   { label: "Pricing", href: "#pricing" },
 ];
 
 export default function Navbar() {
+  const { data: session } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -43,15 +47,52 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button
-            variant="ghost"
-            className="text-sm text-white/60 hover:bg-white/5 hover:text-white"
-          >
-            Log In
-          </Button>
-          <Button className="bg-[#FF4500] text-sm font-semibold text-white hover:bg-[#FF5722]">
-            Start Free Scan
-          </Button>
+          {session ? (
+            <>
+              <Link href="/dashboard">
+                <Button
+                  variant="ghost"
+                  className="text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                >
+                  <LayoutDashboard className="mr-1.5 h-4 w-4" />
+                  Dashboard
+                </Button>
+              </Link>
+              <Link href="/settings">
+                <Button
+                  variant="ghost"
+                  className="text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                >
+                  <Settings className="mr-1.5 h-4 w-4" />
+                  Settings
+                </Button>
+              </Link>
+              <Button
+                variant="ghost"
+                className="text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                onClick={() => signOut({ callbackUrl: "/" })}
+              >
+                <LogOut className="mr-1.5 h-4 w-4" />
+                Log Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link href="/login">
+                <Button
+                  variant="ghost"
+                  className="text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                >
+                  Log In
+                </Button>
+              </Link>
+              <Link href="/register">
+                <Button className="bg-[#FF4500] text-sm font-semibold text-white hover:bg-[#FF5722]">
+                  Start Free Scan
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile toggle */}
@@ -79,15 +120,52 @@ export default function Navbar() {
               </a>
             ))}
             <div className="mt-3 flex flex-col gap-2 border-t border-white/5 pt-3">
-              <Button
-                variant="ghost"
-                className="justify-start text-sm text-white/60 hover:bg-white/5 hover:text-white"
-              >
-                Log In
-              </Button>
-              <Button className="bg-[#FF4500] text-sm font-semibold text-white hover:bg-[#FF5722]">
-                Start Free Scan
-              </Button>
+              {session ? (
+                <>
+                  <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                    >
+                      <LayoutDashboard className="mr-1.5 h-4 w-4" />
+                      Dashboard
+                    </Button>
+                  </Link>
+                  <Link href="/settings" onClick={() => setMobileOpen(false)}>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                    >
+                      <Settings className="mr-1.5 h-4 w-4" />
+                      Settings
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    className="justify-start text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                    onClick={() => signOut({ callbackUrl: "/" })}
+                  >
+                    <LogOut className="mr-1.5 h-4 w-4" />
+                    Log Out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" onClick={() => setMobileOpen(false)}>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                    >
+                      Log In
+                    </Button>
+                  </Link>
+                  <Link href="/register" onClick={() => setMobileOpen(false)}>
+                    <Button className="w-full bg-[#FF4500] text-sm font-semibold text-white hover:bg-[#FF5722]">
+                      Start Free Scan
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>

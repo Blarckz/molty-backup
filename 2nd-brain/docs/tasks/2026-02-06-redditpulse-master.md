@@ -179,28 +179,29 @@ redditpulse/
 
 ## Sub-Agent Task Breakdown
 
-### Wave 1: Foundation (Tonight)
-- [ ] **Agent 1: Project Setup** — Next.js 14, Tailwind, shadcn/ui, Prisma, project structure
-- [ ] **Agent 2: Database Schema** — Full Prisma schema from the SQL in MVP doc
-- [ ] **Agent 3: Reddit API Client** — Token pool manager, rate limiter, all endpoints
-- [ ] **Agent 4: Landing Page** — Hero, features, pricing, dark theme
+### Wave 1: Foundation ✅ COMPLETE
+- [x] **Agent 1: Project Setup** — Next.js 14, Tailwind, shadcn/ui, Prisma
+- [x] **Agent 2: Database Schema** — 12 Prisma models
+- [x] **Agent 3: Reddit API Client** — Token pool manager, cookie auth
+- [x] **Agent 4: Landing Page** — 1500+ lines, 10 hooks, real data
 
-### Wave 2: Free Tools (Tomorrow)
-- [ ] **Agent 5: Subreddit Explorer** — Searchable table, filters, sub detail page
-- [ ] **Agent 6: Account Scanner** — Enter username, get analysis, blur premium data
-- [ ] **Agent 7: Shadowban Checker** — Simple instant check tool
-- [ ] **Agent 8: Subreddit Seeder** — Scrape top 5K NSFW subs
+### Wave 2: Free Tools ✅ COMPLETE
+- [x] **Agent 5: Subreddit Explorer** — Searchable table, sub detail page
+- [x] **Agent 6: Account Scanner** — RTS gauge, percentile, revenue estimate
+- [x] **Agent 7: Shadowban Checker** — Free tool
+- [x] **Agent 8: Free Tools Page** — Collection page
 
-### Wave 3: Premium Core (Days 3-4)
-- [ ] **Agent 9: Dashboard** — Multi-account view, karma charts, post tracking
-- [ ] **Agent 10: Background Workers** — BullMQ jobs for all sync operations
-- [ ] **Agent 11: Removal Detection** — Classification engine + alerting
-- [ ] **Agent 12: Payments** — NOWPayments integration, subscription management
+### Wave 3: Premium Core ✅ COMPLETE
+- [x] **Agent 9: Dashboard v2** — 3 tabs (Overview/Posts/Alerts)
+- [x] **Agent 10: Background Workers** — 6 BullMQ workers
+- [x] **Agent 11: Real Data Fetching** — 334 posts, 41 removed, 7 accounts
 
-### Wave 4: RedGIFs + Intelligence (Days 5-6)
-- [ ] **Agent 13: RedGIFs Integration** — API client, view tracking, velocity
-- [ ] **Agent 14: Analytics Engine** — RTS score, health score, percentile ranking
-- [ ] **Agent 15: Alert System** — Email + Telegram notifications
+### Wave 4: Full Build Sprint 🟢 IN PROGRESS (2026-02-07)
+- [ ] **rp-dashboard-v3** — Visual overhaul + wire real data + 5 tabs (RUNNING)
+- [ ] **rp-analytics-engine** — 8 algorithm files: RTS, percentile, velocity, revenue, ban wave, posting times, subreddit intel (RUNNING)
+- [ ] **rp-subreddit-picker** — Killer feature: 20 tag filters, saturation, mod strictness (RUNNING)
+- [ ] **rp-missing-features** — 7 components: competitor tracking, content analysis, title keywords, heatmap, recycling, trending, verification (RUNNING)
+- [ ] **rp-auth-payments** — NextAuth + NOWPayments crypto + feature gating + settings (RUNNING)
 
 ---
 
@@ -236,6 +237,8 @@ Petar's feedback 2026-02-06: "You look like a basic Reddit tracker. Our 10+ uniq
 17. **Shadowban Early Warning** — Proactive detection signals before full shadowban hits
 18. **Verification Tracking** — Which subs require verification, which competitors are verified in them
 19. **Trending Subreddits/RedGIFs** — What's gaining traction, rising subs, emerging niches
+
+20. **🔥 Subreddit Picker (Shooby's idea — KILLER FEATURE)** — Scrape ALL ~25K valid NSFW subreddits. ~20 content filters (ass, boobs, legs, face, blonde, brunette, redhead, feet, etc.). User selects tags → system returns 700 matching subs. Each sub shows: avg posts/day, avg posts/week, avg upvotes, top/lowest upvotes, unique posters count. Red flags if <5 unique posters (gated/dead). "People would pay $100/mo just for this." Saves DAYS of manual research when onboarding new model.
 
 **Generic stuff (bottom of page, nobody cares):** karma count, post history, account age, basic stats
 

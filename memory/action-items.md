@@ -26,6 +26,15 @@ Track commitments made during conversations so they don't get forgotten.
   - Unutarnja vrata - stakla (st. 13.01, 13.04)
   - Demontaža sanitarija - VTR zahtjev
 
+### New (2026-02-06 20:20 CET)
+- [ ] **RedditPulse landing page** — heavier copy, differentiators as HOOKS at top (not hidden features)
+- [ ] **Voice Translation + Lip Sync Dashboard** — overnight work: deep research best APIs, find cheaper than Replicate ($0.50 is too much), build dashboard with ElevenLabs + alternatives, find Twitter tips on realistic voice settings
+- [ ] **Rebuild landing page** with 19 differentiators front and center as hero hooks
+
+### Pending (Petar)
+- [ ] **Social Rise scraping** — Log into app.social-rise.com/subreddits from PC, open the page so I can intercept API calls and scrape subreddit database
+- [ ] **Anti-detect browser setup** — Set up Reddit accounts in AdsPower/GoLogin with mobile proxies for RedditPulse backend
+
 ### Notes
 - Petar has 10 phones at home, 6 at friend's place (NOT 30 in one farm)
 - IG tracker runs in 4 windows: 08, 12, 16, 20 CET (by design)

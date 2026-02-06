@@ -267,6 +267,62 @@ Not ability, not intelligence — the activation energy to START. Once he opens 
 - TikTok algorithm 2026 (FYP optimization)
 - AI agent ecosystem (MCP Apps, Ralph Wiggum)
 
+## RedditPulse — Reddit Analytics SaaS (Started 2026-02-06)
+
+### What It Is
+- Reddit account ops analytics for OF creators/agencies
+- Tracks: karma, post performance, removals, shadowbans, RedGIFs views
+- **Branded metric: RTS Score™** (RedditPulse Tracking Score, 0-100 composite)
+- Free tools (scanner, shadowban check, subreddit explorer) → paid tiers
+
+### Why Petar Is Convinced
+> "I can get rich with this"
+> "Spend all tokens on this"
+- Nobody combines Reddit analytics + OF revenue attribution
+- 19 documented differentiators vs competitors (Social Rise, GummySearch, Postpone, Redaccs)
+- $12M SAM (3K OF agencies × $99/mo × 12)
+
+### Architecture
+- **Stack:** Next.js 14, Prisma 7, BullMQ workers, ioredis, shadcn/ui
+- **Account pool model:** Petar provides 50-100 Reddit accounts + mobile proxies (NOT user OAuth)
+- **Anti-detect browser:** AdsPower/GoLogin for login/re-auth only; actual scraping = HTTP + cookies
+- **Workers:** 6 BullMQ workers (karma-sync/6h, post-tracking/2h, removal-detection/1h, redgifs-sync/4h, account-health/daily)
+- **Payments:** Crypto ONLY via NOWPayments.io (0.5% fee, 300+ coins). No Stripe.
+
+### Build Status (as of 2026-02-06)
+- 15 routes, 32 files, ~5,116 lines, zero TS errors
+- 9 sub-agents completed (~527K tokens total)
+- Routes: landing, scanner, explorer, tools, dashboard (3 tabs), API endpoints
+- Dev server: port 3002, Cloudflare tunnel active
+- **Pricing:** Free (1 scan + subreddit explorer) / Creator $49/mo (5 accounts) / Agency $99/mo (30 accounts)
+
+### Killer Features
+1. **Subreddit Picker** (Shooby's idea) — 25K NSFW subs, 20 content tag filters, engagement stats. "People would pay $100/mo just for this."
+2. **OF Revenue Attribution** — Reddit post → tracking link → subscriber → revenue (via OnlyFansAPI.com)
+3. **RTS Score™** — Proprietary composite score, SVG gauge, percentile ranking
+4. **Removal Detection** — `removed_by_category` field = exact reason
+5. **RedGIFs Views** — Nobody else tracks this
+
+### Competitors
+- Social Rise ($22-30/mo) — Has subreddit directory with verification/promotion policies
+- GummySearch ($29-79/mo) — Audience research, not account ops
+- Postpone ($20-29/mo, $500K ARR) — Scheduling focused
+- Redaccs (free) — Basic karma tracker, 10 gaps identified
+- **Nobody has even 3 of our 19 differentiators combined**
+
+### Next Steps
+1. Auth system (Clerk or custom)
+2. Reddit cookie pool manager
+3. NOWPayments crypto integration
+4. Deploy to Hetzner CX31 (€11/mo)
+5. Subreddit Picker (waiting for partner's NSFW listing website)
+
+### Deployment
+- Self-host on Hetzner via Coolify
+- Dev: port 3002 on VPS
+
+---
+
 ## Key Decisions
 
 ### 2026-01-31

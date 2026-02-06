@@ -1,59 +1,46 @@
 /**
- * Prisma Client Singleton
+ * Prisma Client Singleton — Mock Mode
  * 
- * Prevents multiple instances in development (Next.js hot reload).
- * Falls back to a no-op mock when DATABASE_URL is not set.
+ * No DATABASE_URL configured yet. Returns a mock proxy for all DB calls.
+ * When ready for production, set DATABASE_URL and replace with real PrismaClient.
  */
 
-import { PrismaClient } from '@prisma/client';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined;
-};
-
-function createPrismaClient(): PrismaClient {
-  if (!process.env.DATABASE_URL) {
-    console.warn('[DB] DATABASE_URL not set — using mock Prisma client');
-    // Return a proxy that logs calls instead of crashing
-    return new Proxy({} as PrismaClient, {
-      get(_target, prop) {
-        if (prop === '$connect' || prop === '$disconnect') {
-          return async () => { /* no-op */ };
-        }
-        if (typeof prop === 'string' && !prop.startsWith('$')) {
-          return new Proxy({}, {
-            get(_t, method) {
-              return async (...args: unknown[]) => {
-                console.log(JSON.stringify({
-                  level: 'debug',
-                  component: 'db-mock',
-                  message: `Mock DB call: ${String(prop)}.${String(method)}`,
-                  args: args.length > 0 ? args : undefined,
-                }));
-                // Return sensible defaults
-                if (method === 'findMany') return [];
-                if (method === 'findFirst' || method === 'findUnique') return null;
-                if (method === 'count') return 0;
-                if (method === 'create') return { id: 'mock-id', ...((args[0] as Record<string, unknown>)?.data ?? {}) };
-                if (method === 'update') return { id: 'mock-id' };
-                if (method === 'upsert') return { id: 'mock-id' };
-                return null;
-              };
-            },
-          });
-        }
+function createMockClient(): any {
+  return new Proxy({} as any, {
+    get(_target: any, prop: string | symbol) {
+      if (prop === '$connect' || prop === '$disconnect') {
+        return async () => {};
+      }
+      if (prop === 'then' || prop === 'catch' || prop === 'finally') {
         return undefined;
-      },
-    });
-  }
-
-  return new PrismaClient({
-    log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+      }
+      if (typeof prop === 'string' && !prop.startsWith('$')) {
+        return new Proxy({}, {
+          get(_t: any, method: string | symbol) {
+            return async (...args: any[]) => {
+              if (method === 'findMany') return [];
+              if (method === 'findFirst' || method === 'findUnique') return null;
+              if (method === 'count') return 0;
+              if (method === 'create') return { id: 'mock-id', plan: 'free', email: '', name: '', ...(args[0]?.data ?? {}) };
+              if (method === 'update') return { id: 'mock-id' };
+              if (method === 'upsert') return { id: 'mock-id' };
+              if (method === 'delete') return { id: 'mock-id' };
+              if (method === 'deleteMany') return { count: 0 };
+              if (method === 'updateMany') return { count: 0 };
+              return null;
+            };
+          },
+        });
+      }
+      return undefined;
+    },
   });
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
+const globalForPrisma = globalThis as unknown as { prisma: any };
+export const prisma: any = globalForPrisma.prisma ?? createMockClient();
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
 }

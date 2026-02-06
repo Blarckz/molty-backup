@@ -36,11 +36,17 @@ enum AlertType {
 model User {
   id                  String    @id @default(uuid())
   email               String    @unique
+  passwordHash        String?   // bcrypt hash — null for OAuth-only users
   name                String?
+  image               String?   // Profile image URL (OAuth)
   plan                Plan      @default(FREE)
   cryptoCustomerId    String?   // NOWPayments customer ID
   cryptoSubscriptionId String?  // NOWPayments subscription ID
+  planExpiresAt       DateTime? // When the current paid plan expires
   telegramChatId      BigInt?   // For alerts
+  discordWebhookUrl   String?   // Discord webhook for alerts
+  emailAlerts         Boolean   @default(true)
+  apiKey              String?   @unique // API key for Agency tier
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 

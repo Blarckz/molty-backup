@@ -47,21 +47,66 @@
       "title": "Doing",
       "items": [
         {
+          "id": "t47",
+          "title": "RedditPulse — Build Full Product",
+          "notes": "P0 priority. ALL features. Master doc: 2026-02-06-redditpulse-master.md. Sprint doc: 2026-02-07-redditpulse-full-build.md",
+          "assignee": "Molty",
+          "priority": "P0",
+          "createdAt": "2026-02-06",
+          "doc": "2nd-brain/docs/tasks/2026-02-06-redditpulse-master.md"
+        },
+        {
+          "id": "t48",
+          "title": "RP: Dashboard V3 — Visual Overhaul + Real Data",
+          "notes": "Make dashboard match landing page quality. Wire real-data.json. Add all missing viz. Sub-agent.",
+          "assignee": "Molty",
+          "priority": "P0",
+          "createdAt": "2026-02-07",
+          "parent": "t47"
+        },
+        {
+          "id": "t49",
+          "title": "RP: Subreddit Picker + Intelligence",
+          "notes": "Killer feature. 25K+ subs, 20 tag filters, saturation, mod strictness, posting windows. Sub-agent.",
+          "assignee": "Molty",
+          "priority": "P0",
+          "createdAt": "2026-02-07",
+          "parent": "t47"
+        },
+        {
+          "id": "t50",
+          "title": "RP: Analytics Engine (RTS, percentile, velocity, ban wave)",
+          "notes": "Core algorithms. RTS Score computation, percentile rankings, revenue model, velocity, ban wave detection. Sub-agent.",
+          "assignee": "Molty",
+          "priority": "P0",
+          "createdAt": "2026-02-07",
+          "parent": "t47"
+        },
+        {
+          "id": "t51",
+          "title": "RP: Missing Features (competitor, content type, titles, heatmap, recycling, trending)",
+          "notes": "All remaining differentiators. Add as sections/tabs to dashboard. Sub-agent.",
+          "assignee": "Molty",
+          "priority": "P0",
+          "createdAt": "2026-02-07",
+          "parent": "t47"
+        },
+        {
+          "id": "t52",
+          "title": "RP: Auth (Clerk) + Crypto Payments (NOWPayments)",
+          "notes": "User auth, subscription management, payment flow. Sub-agent.",
+          "assignee": "Molty",
+          "priority": "P1",
+          "createdAt": "2026-02-07",
+          "parent": "t47"
+        },
+        {
           "id": "t42",
           "title": "Construction Daily Tracker (Zero Discipline)",
           "notes": "15:00 CET prompt → Petar voice dumps → I calculate labor costs. First test today.",
           "assignee": "Molty",
           "priority": "P1",
           "createdAt": "2026-02-06"
-        },
-        {
-          "id": "t47",
-          "title": "RedditPulse — Build Full Product",
-          "notes": "Reddit account ops analytics SaaS for OF creators. Crypto payments only. Next.js + Prisma + Reddit API + RedGIFs API. Sub-agents: landing page, free tools, research. Master doc: 2nd-brain/docs/tasks/2026-02-06-redditpulse-master.md",
-          "assignee": "Molty",
-          "priority": "P0",
-          "createdAt": "2026-02-06",
-          "doc": "2nd-brain/docs/tasks/2026-02-06-redditpulse-master.md"
         }
       ]
     },
@@ -99,7 +144,7 @@
         {
           "id": "t44",
           "title": "IG Tracker Stats Fix",
-          "notes": "Fixed UI showing followers as views. API now returns views_24h + followers_growth separately. fastest_growing sorts by views.",
+          "notes": "Fixed UI showing followers as views. API now returns views_24h + followers_growth separately.",
           "assignee": "Molty",
           "completedAt": "2026-02-06"
         },
@@ -163,5 +208,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-06T17:58:00Z"
+  "lastUpdated": "2026-02-07T19:38:00Z"
 }

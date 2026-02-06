@@ -82,7 +82,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718165100,
-      "updatedAtMs": 1770328800001,
+      "updatedAtMs": 1770405733060,
       "schedule": {
         "kind": "cron",
         "expr": "0 22 * * *",
@@ -92,7 +92,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Reminder: Night Shift (23:00 CET). Build mode: execute one high-leverage task (automation, UI, or research). Keep scope tight."
+        "text": "NIGHT SHIFT (23:00 CET) — Tonight's priorities:\n\n1. REDDITPULSE LANDING PAGE: Rewrite with 19 differentiators as heavy hooks at top. Not hidden features — the hero content. RTS Score, Percentile Rankings, Revenue Estimates, RedGIFs Views, Velocity Tracking, Ban Wave Detector, Subreddit Intelligence, Link Attribution.\n\n2. VOICE TRANSLATION + LIP SYNC: Deep research best APIs. Find CHEAPER than Replicate ($0.50 is too much). Check: ElevenLabs, Coqui, XTTS, OpenVoice, fish.audio, Sync Labs, wav2lip, SadTalker. Search Twitter for realistic voice settings. Build dashboard/tool for the full pipeline: video → translate → voice → lipsync.\n\nBoth are Petar's explicit requests from tonight. Execute, don't plan."
       },
       "state": {
         "nextRunAtMs": 1770415200000,
