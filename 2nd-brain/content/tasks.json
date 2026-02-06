@@ -53,6 +53,15 @@
           "assignee": "Molty",
           "priority": "P1",
           "createdAt": "2026-02-06"
+        },
+        {
+          "id": "t47",
+          "title": "RedditPulse — Build Full Product",
+          "notes": "Reddit account ops analytics SaaS for OF creators. Crypto payments only. Next.js + Prisma + Reddit API + RedGIFs API. Sub-agents: landing page, free tools, research. Master doc: 2nd-brain/docs/tasks/2026-02-06-redditpulse-master.md",
+          "assignee": "Molty",
+          "priority": "P0",
+          "createdAt": "2026-02-06",
+          "doc": "2nd-brain/docs/tasks/2026-02-06-redditpulse-master.md"
         }
       ]
     },
@@ -154,5 +163,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-06T11:17:00Z"
+  "lastUpdated": "2026-02-06T17:58:00Z"
 }

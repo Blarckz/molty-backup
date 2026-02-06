@@ -132,7 +132,7 @@
       "name": "X/Twitter Scout",
       "enabled": true,
       "createdAtMs": 1769785784592,
-      "updatedAtMs": 1770331749550,
+      "updatedAtMs": 1770397200001,
       "schedule": {
         "kind": "cron",
         "expr": "0 17 * * *",
@@ -145,10 +145,10 @@
         "text": "X/Twitter Scout (18:00 CET). Use bird CLI to check watchlist accounts (@AnthropicAI, @steipete, @mattprd, @alexalbert__) AND search keywords: Clawdbot, OpenClaw, AI agents, Claude automation. Save to docs/twitter-scout/YYYY-MM-DD.md, then use message tool with target=575019323 to send top 3-5 finds to Petar. Be PROACTIVE - if you find useful configs, tips, or automations, implement them or suggest specific actions."
       },
       "state": {
-        "nextRunAtMs": 1770397200000,
-        "lastRunAtMs": 1770310800001,
+        "nextRunAtMs": 1770483600000,
+        "lastRunAtMs": 1770397200002,
         "lastStatus": "ok",
-        "lastDurationMs": 117748
+        "lastDurationMs": 79780
       }
     },
     {
