@@ -5,6 +5,22 @@
       "title": "Backlog",
       "items": [
         {
+          "id": "t36",
+          "title": "VA Workflow Expansion",
+          "notes": "Add TikTok, Twitter, Pinterest, metadata cleaning. See docs/tasks/2026-02-05-va-workflow.md",
+          "assignee": "Petar",
+          "priority": "P1",
+          "doc": "2nd-brain/docs/tasks/2026-02-05-va-workflow.md"
+        },
+        {
+          "id": "t37",
+          "title": "Video Dubbing: Add Pika Lipsync",
+          "notes": "$8/mo unlimited - best value. See docs/research/video-dubbing-stack-2026.md",
+          "assignee": "Molty",
+          "priority": "P2",
+          "doc": "docs/research/video-dubbing-stack-2026.md"
+        },
+        {
           "id": "t15",
           "title": "Reddit Posting: VA Setup",
           "notes": "VA Reddit posting via QtScrcpy. Target: 2-3 subs/day.",
@@ -56,11 +72,11 @@
       "title": "Waiting",
       "items": [
         {
-          "id": "t31",
-          "title": "Jani Meeting Follow-up",
-          "notes": "Tomorrow 09:00 CET - confirm slivnici nomination",
+          "id": "t38",
+          "title": "Opus 4.6 in Clawdbot",
+          "notes": "Wait for OpenRouter/Anthropic to enable. Model: claude-opus-4-6",
           "assignee": "Molty",
-          "waitingFor": "2026-02-04T08:00:00Z"
+          "waitingFor": "API availability"
         }
       ]
     },
@@ -68,6 +84,24 @@
       "id": "done",
       "title": "Done",
       "items": [
+        {
+          "id": "t35",
+          "title": "Video Dubbing Research",
+          "notes": "Lipsync options, voice quality fixes, cost optimization. Fixed ElevenLabs settings.",
+          "assignee": "Molty",
+          "priority": "P1",
+          "doc": "docs/research/video-dubbing-stack-2026.md",
+          "completedAt": "2026-02-05"
+        },
+        {
+          "id": "t34",
+          "title": "Video Dubbing GUI Created",
+          "notes": "scripts/video-dub-gui.py - Gradio UI with voice cloning, STS, lipsync",
+          "assignee": "Molty",
+          "priority": "P1",
+          "doc": null,
+          "completedAt": "2026-02-05"
+        },
         {
           "id": "t27",
           "title": "Scripts Audit",
@@ -129,5 +163,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-05T20:55:00Z"
+  "lastUpdated": "2026-02-05T23:10:00Z"
 }

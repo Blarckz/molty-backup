@@ -570,15 +570,15 @@ def create_ui():
                     value=False
                 )
                 
-                gr.Markdown("### 🎛️ Voice Settings")
+                gr.Markdown("### 🎛️ Voice Settings (optimized for natural sound)")
                 with gr.Row():
-                    stability = gr.Slider(0, 1, value=0.5, step=0.05, 
-                        label="Stability (lower=expressive, higher=consistent)")
-                    similarity = gr.Slider(0, 1, value=0.75, step=0.05,
+                    stability = gr.Slider(0, 1, value=0.35, step=0.05, 
+                        label="Stability (lower=natural/expressive, higher=monotone)")
+                    similarity = gr.Slider(0, 1, value=0.80, step=0.05,
                         label="Similarity (voice match)")
                 with gr.Row():
-                    style = gr.Slider(0, 1, value=0.0, step=0.05,
-                        label="Style (expressiveness)")
+                    style = gr.Slider(0, 1, value=0.50, step=0.05,
+                        label="Style (emotional range)")
                     speaker_boost = gr.Checkbox(label="Speaker Boost (clarity)", value=True)
                 
                 process_btn = gr.Button("🚀 Start Dubbing", variant="primary", size="lg")
@@ -616,12 +616,20 @@ def create_ui():
         
         gr.Markdown("""
         ---
-        **Tips:**
-        - Best results with clear speech and good audio quality
+        **🎯 Tips for Natural Sound:**
+        - **Stability 0.30-0.40** = more natural, varied intonation (current: 0.35)
+        - **Stability 0.70+** = monotone/robotic (avoid for natural speech)
+        - **Style 0.50+** = more emotional expression
+        - **Speech-to-Speech** = preserves original cadence (recommended!)
+        
+        **📹 Video Tips:**
+        - Best with clear speech and good audio quality
         - Lip sync works best on front-facing talking head videos
         - Processing takes 1-3 minutes depending on video length
         
-        **Voices:** Using ElevenLabs multilingual v2 (supports 29 languages)
+        **🎤 Voices:** Using ElevenLabs multilingual v2 (supports 29 languages)
+        
+        **💡 If still robotic:** Try even lower stability (0.25-0.30) or different voice
         """)
     
     return app
