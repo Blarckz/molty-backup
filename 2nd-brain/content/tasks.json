@@ -13,14 +13,6 @@
           "doc": "2nd-brain/docs/tasks/2026-02-05-va-workflow.md"
         },
         {
-          "id": "t37",
-          "title": "Video Dubbing: Add Pika Lipsync",
-          "notes": "$8/mo unlimited - best value. See docs/research/video-dubbing-stack-2026.md",
-          "assignee": "Molty",
-          "priority": "P2",
-          "doc": "docs/research/video-dubbing-stack-2026.md"
-        },
-        {
           "id": "t15",
           "title": "Reddit Posting: VA Setup",
           "notes": "VA Reddit posting via QtScrcpy. Target: 2-3 subs/day.",
@@ -59,6 +51,14 @@
           "assignee": "Molty",
           "priority": "P2",
           "doc": null
+        },
+        {
+          "id": "t39",
+          "title": "Video Dubbing: Pika GUI Integration",
+          "notes": "Add Pika as lipsync option in video-dub-gui.py. Standard tier ($8/mo) recommended.",
+          "assignee": "Molty",
+          "priority": "P3",
+          "doc": "docs/research/video-dubbing-stack-2026.md"
         }
       ]
     },
@@ -84,6 +84,15 @@
       "id": "done",
       "title": "Done",
       "items": [
+        {
+          "id": "t37",
+          "title": "Video Dubbing: Pika Pricing Research",
+          "notes": "Corrected pricing: Standard $8/mo (700 credits, FREE lipsync), not $8/mo unlimited. Updated docs/research/video-dubbing-stack-2026.md",
+          "assignee": "Molty",
+          "priority": "P2",
+          "doc": "docs/research/video-dubbing-stack-2026.md",
+          "completedAt": "2026-02-06"
+        },
         {
           "id": "t35",
           "title": "Video Dubbing Research",
@@ -163,5 +172,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-05T23:10:00Z"
+  "lastUpdated": "2026-02-06T04:05:00Z"
 }

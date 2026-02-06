@@ -25,9 +25,20 @@
 ### Tier 2: Budget Options
 | Tool | Cost | Quality | Speed | Best For |
 |------|------|---------|-------|----------|
-| **Pika** | $8/mo UNLIMITED | Medium | Fast | Best value! |
+| **Pika Standard** | $8/mo (700 credits) | Good | Fast | Budget lipsync (free on this tier) |
+| **Pika Unlimited** | $28/mo (2000 credits) | Good | Fast | Higher volume |
 | **A2E.ai** | 90% cheaper than Heygen | Good | Fast | API access |
 | **Hedra** | FREE tier | Good | 5-10s | Testing |
+
+#### Pika Pricing Update (Feb 2026)
+| Plan | Cost | Credits | Lip Sync |
+|------|------|---------|----------|
+| Basic (Free) | $0 | 250/mo + 30/day refill | 2 credits/gen |
+| Standard | $8/mo | 700/mo + 30/day refill | FREE |
+| Unlimited | $28/mo | 2000/mo + 30/day | FREE + extended lengths |
+| Pro | $58/mo | Unlimited | FREE + early access |
+
+**Note:** Lip sync was Pro-only at launch (Feb 2024), now available on all tiers. Standard ($8/mo) is best value for light-medium use.
 
 ### Tier 3: Open Source (GPU Required)
 | Tool | Cost | Quality | Limitation |
@@ -37,9 +48,10 @@
 | **SadTalker** | FREE | Good | Single images |
 
 ### Recommendation
-**For volume work:** Pika at $8/mo unlimited is unbeatable value
-**For API integration:** A2E.ai claims 90% cheaper than Heygen
-**For testing:** Hedra free tier
+**For light use (≤100 videos/mo):** Pika Standard $8/mo - 700 credits with FREE lipsync
+**For volume work (100-300 videos/mo):** Pika Unlimited $28/mo - 2000 credits  
+**For API integration:** A2E.ai claims 90% cheaper than Heygen (no subscription needed)
+**For testing:** Hedra free tier or Pika Basic (free, 250 credits)
 
 ## Voice Quality - The Robotic Problem
 
@@ -83,9 +95,12 @@ If ElevenLabs still sounds robotic:
 | Stack | Monthly Cost | Per Video |
 |-------|--------------|-----------|
 | Current (Sync Labs) | $55 | $0.55 |
-| Pika + ElevenLabs | $13 | $0.13 |
-| A2E + ElevenLabs | $15 | $0.15 |
+| Pika Standard + ElevenLabs | $13 | $0.13 |
+| Pika Unlimited + ElevenLabs | $33 | $0.33 |
+| A2E + ElevenLabs | ~$15 | ~$0.15 |
 | Full local (VibeVoice + Wav2Lip) | $0 | $0.00 |
+
+**Note:** Pika Standard (700 credits) may run short at 100 videos/mo if each video needs ~10 credits. Monitor usage.
 
 ## Updated Pipeline Recommendations
 
@@ -111,6 +126,7 @@ If ElevenLabs still sounds robotic:
 
 - [x] Fixed ElevenLabs settings in video-dub-gui.py
 - [ ] Test with new settings
-- [ ] Add Pika integration option
+- [x] Research Pika pricing - Standard $8/mo best value (Feb 2026)
+- [ ] Add Pika integration option to GUI
 - [ ] Add A2E integration option
 - [ ] Test VibeVoice locally
