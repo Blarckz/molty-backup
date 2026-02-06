@@ -1,4 +1,90 @@
-# MEMORY.md - Long-Term Memory
+# MEMORY.md
+
+## OF/Marketing Business (Updated 2026-02-06)
+
+### Business Model
+- **Model:** 1 model, surađuju godinu dana, 300-400 rilova u banci
+- **Strategy:** Motion control (Higgsfield) — stavljaju njeno lice na viralne videe
+- **Revenue:** OF subscriptions + PPV + chatting
+
+### What Works
+- **Croatian/Balkan market** — nema konkurencije, 10 subs/dan
+- **Motion control + lip sync + translation** — 5x bolje prolazi
+- Videi gdje model ne priča (jezik se ne skuži)
+
+### Main Opportunity
+- Skalirati lip sync + prijevod na SVE jezike (FR, DE, ES...)
+- "Ako to shvatimo na vrijeme = obogatit ćemo se"
+- Treba: kvalitetan lip sync, dobar zvuk
+
+### Team
+- **Petar:** Planiranje, kombiniranje, ideje (glavni)
+- **Partner:** Input, sharanje, 2.5 godine zajedno
+- **Prijatelj Varaždin:** 6 mobitela, 1 IG/mobitel, 3x dnevno posting, 3-15h/dan, ima day job
+- **VA:** Rustdesk → phone farm (7 mobitela na Petarovom laptopu)
+
+### 🔴 BOTTLENECK: Posting Consistency
+- Imaju ~20 accounta
+- Objavljuju samo ~15 videa/dan UKUPNO
+- Trebali bi 100 videa/dan
+- **TU OSTAVLJAJU NOVAC NA STOLU**
+
+### What Failed Before
+- **Dating apps (Cupidbot):** Radilo super → appovi podigli security → nemoguće sad
+- **USA market:** Teško probiti se, prevelika konkurencija
+
+### What They Need
+- IG tracking: views → subs conversion
+- Kvantificirati ROI po videu
+- Znati isplati li se VA
+
+### Why This Business
+- Quick money za financijske obaveze
+- Petar se srami ali TREBA
+- ~1 godina = može zaraditi za stan
+- Direktna korelacija: rad = novac (za razliku od građevine)
+
+---
+
+## Građevina / Kontura (Updated 2026-02-06)
+
+### Zašto gubi novac na vlastitim radovima
+- **Nema trackinga** — ne vide koliko troše vs koliko zarade
+- **Ekipe nemaju jasne ciljeve** — ni opće, ni tjedne, ni dnevne
+- **Nema provjere** — niko ne dere, niko ne provjerava
+- **Premekani** — radnici to iskorištavaju
+- **Poslovođe ne planiraju** — ujutro ne znaju što će radit
+
+### Leadership situacija
+- Prije roditelji, mama se znala izderat ali nikad posljedica
+- Sad sve na Petru, a nije takav po osobnosti
+- Tomica (drugi objekt) bi mogao, ali ne želi da on pokriva sve
+
+### Zašto planiranje teško
+- Svaki dan nova priča, isprepleteno
+- Popravci, sanacije, priprema — nije samo oplata/zidanje/beton
+- "Rastepljeno" — materijal tu, čovjek tamo
+
+### ZAŠTO PETAR ŽELI TRACKING
+> "Lakše bi mi se bilo izderat da VIDIM da mi uzimaju 3000€ dnevno"
+
+- Bez brojki = ne može se opravdano ljutit
+- S crvenim danima = proključa mu krv = lakše pressing
+- Tracking = oružje za pressing, ne samo data
+
+### Cascade efekt koji želi
+1. Uprava vidi crveno
+2. Pressing na Petra
+3. Petar pressing na poslovođe
+4. Poslovođa planira navečer (umjesto TV)
+5. Ekipa ujutro ZNA što radi
+
+### Financije (iz GPT analize)
+- Prihod: €5-6M godišnje
+- Backlog: ~€7M
+- Overhead: ~€150k mjesečno
+- Planirani margin: 12%
+- Stvarni margin: ~3% (PROBLEM) - Long-Term Memory
 
 *Last updated: 2026-02-05*
 
