@@ -1,19 +1,24 @@
 {
   "agent:main:main": {
     "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
-    "updatedAt": 1770354000028,
+    "updatedAt": 1770357600044,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
-      "to": "rope28"
+      "channel": "telegram",
+      "to": "rope28",
+      "accountId": "default"
     },
     "lastTo": "rope28",
     "origin": {
       "label": "rope28",
       "provider": "heartbeat",
       "from": "rope28",
-      "to": "rope28"
+      "to": "rope28",
+      "surface": "telegram",
+      "chatType": "direct",
+      "accountId": "default"
     },
     "sessionFile": "/home/petar/.clawdbot/agents/main/sessions/4fd42686-6ec0-42d0-a3db-20548d4a4a67.jsonl",
     "compactionCount": 0,
@@ -198,18 +203,15 @@
       ],
       "version": 0
     },
-    "authProfileOverride": "anthropic:claude-cli",
-    "authProfileOverrideSource": "auto",
-    "authProfileOverrideCompactionCount": 0,
-    "inputTokens": 8,
-    "outputTokens": 206,
-    "totalTokens": 163627,
+    "inputTokens": 10,
+    "outputTokens": 64,
+    "totalTokens": 47081,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770350602995,
+      "generatedAt": 1770357010591,
       "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -221,9 +223,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 39963,
+        "chars": 40313,
         "projectContextChars": 27197,
-        "nonProjectContextChars": 12766
+        "nonProjectContextChars": 13116
       },
       "injectedWorkspaceFiles": [
         {
@@ -416,7 +418,7 @@
           },
           {
             "name": "message",
-            "summaryChars": 104,
+            "summaryChars": 112,
             "schemaChars": 3100,
             "propertiesCount": 77
           },
@@ -500,6 +502,15 @@
           }
         ]
       }
-    }
+    },
+    "lastChannel": "telegram",
+    "lastAccountId": "default",
+    "memoryFlushAt": 1770356387321,
+    "memoryFlushCompactionCount": 0,
+    "modelOverride": "claude-opus-4-5",
+    "providerOverride": "anthropic",
+    "authProfileOverride": "anthropic:claude-cli",
+    "authProfileOverrideSource": "auto",
+    "authProfileOverrideCompactionCount": 0
   }
 }
