@@ -72,6 +72,31 @@
 - S crvenim danima = proključa mu krv = lakše pressing
 - Tracking = oružje za pressing, ne samo data
 
+---
+
+## Rad sa Petrom (Updated 2026-02-06)
+
+### Što ga FRUSTRIRA
+> "Kad radimo na nečem 5h i drugi dan ne znaš što smo radili"
+
+### Što mu POMAŽE
+> "Kad si proaktivan i čekiraš kroz dan konstantno"
+
+### Sustavi koji rade
+- Voice dump (nizak friction)
+- Automatizacija (ne treba njega)
+- Ja pitam, on odgovori (reaktivno)
+- Proaktivni check-ini
+
+### Sustavi koji NE rade
+- "Svaki dan u 8 ujutro napravi X"
+- Bilo što što zahtijeva da ON pokrene
+- Disciplina-based sustavi (~2 tjedna max)
+
+### Ključni insight
+**Ne dizajnirat sustave koji zahtijevaju disciplinu.**
+Dizajnirat sustave koji rade i kad ih ne prati savršeno.
+
 ### Cascade efekt koji želi
 1. Uprava vidi crveno
 2. Pressing na Petra

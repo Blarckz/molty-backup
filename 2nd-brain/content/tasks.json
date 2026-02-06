@@ -47,30 +47,11 @@
       "title": "Doing",
       "items": [
         {
-          "id": "t40",
-          "title": "Memory & Context Rebuild",
-          "notes": "Ask Petar questions to build proper context. WHY we do things, WHY we stopped, what matters.",
-          "assignee": "Molty",
-          "priority": "P0",
-          "doc": "2nd-brain/docs/tasks/2026-02-06-memory-rebuild.md",
-          "createdAt": "2026-02-06"
-        },
-        {
-          "id": "t41",
-          "title": "Fix Task/Planning System",
-          "notes": "Every task needs plan. Hourly check for missed crons. Proper Kanban usage.",
-          "assignee": "Molty",
-          "priority": "P0",
-          "doc": "2nd-brain/docs/tasks/2026-02-06-fix-planning.md",
-          "createdAt": "2026-02-06"
-        },
-        {
           "id": "t42",
           "title": "Construction Daily Tracker (Zero Discipline)",
-          "notes": "15:00 CET prompt → Petar voice dumps → I calculate labor costs",
+          "notes": "15:00 CET prompt → Petar voice dumps → I calculate labor costs. First test today.",
           "assignee": "Molty",
           "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-06-construction-tracker.md",
           "createdAt": "2026-02-06"
         }
       ]
@@ -92,6 +73,20 @@
       "id": "done",
       "title": "Done",
       "items": [
+        {
+          "id": "t40",
+          "title": "Memory & Context Rebuild",
+          "notes": "Interview complete. OF/Marketing + Građevina + personal work style documented in MEMORY.md",
+          "assignee": "Molty",
+          "completedAt": "2026-02-06"
+        },
+        {
+          "id": "t41",
+          "title": "Fix Task/Planning System",
+          "notes": "CURRENT.md, AGENTS.md rules, Kanban usage enforced, action-items.md",
+          "assignee": "Molty",
+          "completedAt": "2026-02-06"
+        },
         {
           "id": "t43",
           "title": "Switch Lipsync to Fal.ai",
@@ -138,5 +133,5 @@
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-06T07:50:00Z"
+  "lastUpdated": "2026-02-06T11:17:00Z"
 }

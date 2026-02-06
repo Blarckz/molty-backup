@@ -74,8 +74,8 @@ interface Summary {
   avg_engagement: number;
   avg_views_per_post: number;
   avg_views_per_account: number;
-  top_performer?: { username: string; views: number; growth: number };
-  fastest_growing?: { username: string; growth_24h: number; growth_7d: number };
+  top_performer?: { username: string; views: number; views_24h: number; followers_growth: number };
+  fastest_growing?: { username: string; views_24h: number; followers_growth_24h: number; followers_growth_7d: number };
   most_viral?: { username: string; top_post_views: number; viral_score: number };
   daily_timeline?: DailyEntry[];
   hourly_timeline?: HourlyEntry[];
@@ -154,11 +154,50 @@ const Sparkline = ({ data, color = '#22c55e', width = 60, height = 20 }: { data:
   );
 };
 
+// Cumulative Views Line Chart
+const CumulativeChart = ({ data }: { data: DailyEntry[] }) => {
+  if (!data || data.length < 1) return null;
+  
+  const views = data.map(d => d.views);
+  const min = Math.min(...views);
+  const max = Math.max(...views);
+  const range = max - min || 1;
+  
+  // Create SVG path
+  const width = 100;
+  const height = 60;
+  const points = data.map((d, i) => {
+    const x = (i / Math.max(data.length - 1, 1)) * width;
+    const y = height - ((d.views - min) / range) * (height - 10) - 5;
+    return `${x},${y}`;
+  });
+  const path = `M ${points.join(' L ')}`;
+  
+  return (
+    <div className="relative h-[80px]">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full" preserveAspectRatio="none">
+        <path d={path} fill="none" stroke="#3b82f6" strokeWidth="2" />
+        {/* Add dots at each point */}
+        {data.map((d, i) => {
+          const x = (i / Math.max(data.length - 1, 1)) * width;
+          const y = height - ((d.views - min) / range) * (height - 10) - 5;
+          return <circle key={d.date} cx={x} cy={y} r="2" fill="#3b82f6" />;
+        })}
+      </svg>
+      {/* Labels */}
+      <div className="flex justify-between text-xs text-gray-500 mt-1">
+        <span>{formatNumber(data[0]?.views || 0)}</span>
+        <span>{formatNumber(data[data.length - 1]?.views || 0)}</span>
+      </div>
+    </div>
+  );
+};
+
 // Daily Bar Chart Component
-const DailyBarChart = ({ data, height = 140 }: { data: DailyEntry[]; height?: number }) => {
+const DailyBarChart = ({ data, height = 100 }: { data: DailyEntry[]; height?: number }) => {
   if (!data || data.length < 1) {
     return (
-      <div className="h-[140px] flex flex-col items-center justify-center text-gray-500 text-sm">
+      <div className="h-[100px] flex flex-col items-center justify-center text-gray-500 text-sm">
         <div>📊 Building history...</div>
         <div className="text-xs mt-1">Day-by-day data will appear as tracking continues</div>
       </div>
@@ -172,7 +211,7 @@ const DailyBarChart = ({ data, height = 140 }: { data: DailyEntry[]; height?: nu
   return (
     <div className="relative" style={{ height }}>
       {/* Chart area */}
-      <div className="h-[100px] flex items-end gap-1 px-2">
+      <div className="h-[70px] flex items-end gap-1 px-2">
         {data.map((d, i) => {
           const barHeight = (d.viewsGained / max) * 100;
           const isToday = d.date === new Date().toISOString().slice(0, 10);
@@ -183,34 +222,27 @@ const DailyBarChart = ({ data, height = 140 }: { data: DailyEntry[]; height?: nu
               <div className="absolute bottom-full mb-2 hidden group-hover:block bg-gray-800 rounded px-2 py-1 text-xs whitespace-nowrap z-10">
                 <div className="font-bold text-green-400">+{formatNumber(d.viewsGained)}</div>
                 <div className="text-gray-400">{d.date}</div>
+                <div className="text-gray-500">Total: {formatNumber(d.views)}</div>
               </div>
               
               {/* Bar */}
               <div 
                 className={`w-full rounded-t transition-all ${isToday ? 'bg-blue-500' : 'bg-green-500'} hover:opacity-80`}
-                style={{ height: `${Math.max(barHeight, 5)}%`, minHeight: '4px' }}
+                style={{ height: `${Math.max(barHeight, 8)}%`, minHeight: '6px' }}
               />
+              {/* Day label under bar */}
+              <div className="text-[10px] text-gray-600 mt-1">
+                {new Date(d.date).toLocaleDateString('en-US', { day: 'numeric' })}
+              </div>
             </div>
           );
         })}
       </div>
       
-      {/* X-axis labels */}
-      <div className="flex justify-between px-2 mt-2 text-xs text-gray-500">
-        {data.length > 0 && (
-          <>
-            <span>{new Date(data[0].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-            {data.length > 1 && (
-              <span>{new Date(data[data.length - 1].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-            )}
-          </>
-        )}
-      </div>
-      
       {/* Stats overlay */}
-      <div className="absolute top-0 right-2 text-right">
-        <div className="text-2xl font-bold text-green-400">+{formatNumber(totalGained)}</div>
-        <div className="text-xs text-gray-500">{data.length} day{data.length !== 1 ? 's' : ''} tracked</div>
+      <div className="absolute top-0 right-0 text-right">
+        <div className="text-xl font-bold text-green-400">+{formatNumber(totalGained)}</div>
+        <div className="text-xs text-gray-500">{data.length} day{data.length !== 1 ? 's' : ''}</div>
       </div>
     </div>
   );
@@ -391,11 +423,10 @@ export default function IGTrackerPage() {
             <div className="flex items-center gap-3">
               <div className={`w-2 h-2 rounded-full ${activity?.scanner?.isRunning ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
               <Activity size={16} className="text-gray-400" />
-              <span className="font-medium">Scanner Activity</span>
+              <span className="font-medium">Scanner</span>
               {activity && (
                 <span className="text-sm text-gray-500">
-                  • {activity.progress.deepScannedToday}/{activity.progress.totalAccounts} deep scans today
-                  • {activity.scanner.checksToday} checks
+                  • {activity.progress.deepScannedToday}/{activity.progress.totalAccounts} accounts scanned
                 </span>
               )}
             </div>
@@ -404,89 +435,71 @@ export default function IGTrackerPage() {
           
           {showActivity && activity && (
             <div className="border-t border-gray-800 p-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                {/* Progress */}
-                <div>
-                  <h4 className="text-xs text-gray-500 font-medium mb-2">SCAN PROGRESS</h4>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Deep scans today</span>
-                      <span className="text-green-400">{activity.progress.deepScannedToday}/{activity.progress.totalAccounts}</span>
-                    </div>
-                    <div className="w-full bg-gray-800 rounded-full h-2">
-                      <div 
-                        className="bg-green-500 h-2 rounded-full transition-all"
-                        style={{ width: `${(activity.progress.deepScannedToday / activity.progress.totalAccounts) * 100}%` }}
-                      />
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Pending deep scan</span>
-                      <span className="text-yellow-400">{activity.progress.pendingDeepScan}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Total checks today</span>
-                      <span>{activity.scanner.checksToday}</span>
-                    </div>
-                  </div>
-                  
-                  {/* Account Status */}
-                  <h4 className="text-xs text-gray-500 font-medium mt-4 mb-2">ACCOUNTS</h4>
-                  <div className="max-h-[200px] overflow-y-auto space-y-1">
-                    {activity.accounts.map(acc => {
-                      const today = new Date().toISOString().slice(0, 10);
-                      const hasDeepScan = acc.lastDeepScan?.startsWith(today);
-                      const lastCheckTime = acc.lastCheck ? new Date(acc.lastCheck).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '--';
-                      
-                      return (
-                        <div key={acc.username} className="flex items-center justify-between text-sm py-1 px-2 rounded bg-gray-800/50">
-                          <div className="flex items-center gap-2">
-                            <span className={hasDeepScan ? 'text-green-400' : 'text-yellow-400'}>{hasDeepScan ? '🔍' : '⚡'}</span>
-                            <span>@{acc.username}</span>
-                          </div>
-                          <div className="flex items-center gap-3 text-gray-500">
-                            <span>{formatNumber(acc.totalViews)} views</span>
-                            <span className="text-xs">{lastCheckTime}</span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+              {/* Progress Bar - Full Width */}
+              <div className="mb-4">
+                <div className="flex justify-between text-sm mb-1">
+                  <span className="text-gray-400">Today's Progress</span>
+                  <span className="text-green-400">{activity.progress.deepScannedToday} of {activity.progress.totalAccounts} accounts</span>
                 </div>
-                
-                {/* Live Logs */}
-                <div>
-                  <h4 className="text-xs text-gray-500 font-medium mb-2">LIVE LOG</h4>
-                  <div className="bg-black/50 rounded-lg p-3 h-[280px] overflow-y-auto font-mono text-xs space-y-1">
-                    {activity.logs.map((log, i) => {
-                      // Parse and color the log
-                      const isCheck = log.includes('Checking');
-                      const isDeep = log.includes('deep scan');
-                      const isSuccess = log.includes('✓') || log.includes('✅');
-                      const isError = log.includes('⚠️') || log.includes('❌');
-                      
-                      let color = 'text-gray-400';
-                      if (isSuccess) color = 'text-green-400';
-                      if (isError) color = 'text-yellow-400';
-                      if (isDeep) color = 'text-blue-400';
-                      if (isCheck) color = 'text-white';
-                      
-                      // Extract just the relevant part
-                      const parts = log.split('] ');
-                      const message = parts.length > 1 ? parts.slice(1).join('] ') : log;
-                      const time = log.match(/\[(\d{2}:\d{2}:\d{2})\]/)?.[1] || '';
-                      
-                      return (
-                        <div key={i} className={`${color} flex gap-2`}>
-                          <span className="text-gray-600 shrink-0">{time}</span>
-                          <span>{message}</span>
-                        </div>
-                      );
-                    })}
-                    {activity.logs.length === 0 && (
-                      <div className="text-gray-600">No recent activity</div>
-                    )}
-                  </div>
+                <div className="w-full bg-gray-800 rounded-full h-3">
+                  <div 
+                    className="bg-green-500 h-3 rounded-full transition-all"
+                    style={{ width: `${(activity.progress.deepScannedToday / activity.progress.totalAccounts) * 100}%` }}
+                  />
                 </div>
+                {activity.progress.pendingDeepScan > 0 && (
+                  <p className="text-xs text-yellow-400 mt-1">{activity.progress.pendingDeepScan} accounts waiting to be scanned</p>
+                )}
+              </div>
+
+              {/* Accounts List - Sorted by scan status */}
+              <h4 className="text-xs text-gray-500 font-medium mb-2">ACCOUNTS ({activity.accounts.length})</h4>
+              <div className="max-h-[300px] overflow-y-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-xs text-gray-500 border-b border-gray-800">
+                    <tr>
+                      <th className="text-left py-1 font-medium">Account</th>
+                      <th className="text-right py-1 font-medium">Views</th>
+                      <th className="text-right py-1 font-medium">Last Scan</th>
+                      <th className="text-center py-1 font-medium">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...activity.accounts]
+                      .sort((a, b) => {
+                        // Sort: not scanned today first, then by last check time
+                        const today = new Date().toISOString().slice(0, 10);
+                        const aScanned = a.lastDeepScan?.startsWith(today);
+                        const bScanned = b.lastDeepScan?.startsWith(today);
+                        if (aScanned !== bScanned) return aScanned ? 1 : -1;
+                        return new Date(b.lastCheck || 0).getTime() - new Date(a.lastCheck || 0).getTime();
+                      })
+                      .map(acc => {
+                        const today = new Date().toISOString().slice(0, 10);
+                        const scannedToday = acc.lastDeepScan?.startsWith(today);
+                        const lastCheckTime = acc.lastCheck 
+                          ? new Date(acc.lastCheck).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) 
+                          : '--';
+                        
+                        return (
+                          <tr key={acc.username} className="border-b border-gray-800/50 hover:bg-gray-800/30">
+                            <td className="py-2">
+                              <span className="text-gray-300">@{acc.username}</span>
+                            </td>
+                            <td className="py-2 text-right text-gray-400">{formatNumber(acc.totalViews)}</td>
+                            <td className="py-2 text-right text-gray-500 text-xs">{lastCheckTime}</td>
+                            <td className="py-2 text-center">
+                              {scannedToday ? (
+                                <span className="text-green-400 text-xs">✓ Done</span>
+                              ) : (
+                                <span className="text-yellow-400 text-xs">Pending</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
               </div>
             </div>
           )}
@@ -565,13 +578,13 @@ export default function IGTrackerPage() {
                 </div>
                 <div className="font-bold">@{s.top_performer.username}</div>
                 <div className="text-sm text-gray-400">
-                  {formatNumber(s.top_performer.views)} views • {formatGrowth(s.top_performer.growth)} today
+                  {formatNumber(s.top_performer.views)} views • +{formatNumber(s.top_performer.views_24h)} today
                 </div>
               </div>
             )}
             
-            {/* Fastest Growing */}
-            {s?.fastest_growing && s.fastest_growing.growth_24h > 0 && (
+            {/* Fastest Growing (by views) */}
+            {s?.fastest_growing && s.fastest_growing.views_24h > 0 && (
               <div className="bg-gradient-to-r from-green-900/30 to-green-800/20 rounded-lg p-3 border border-green-700/30">
                 <div className="flex items-center gap-2 mb-1">
                   <TrendingUp size={14} className="text-green-400" />
@@ -579,7 +592,7 @@ export default function IGTrackerPage() {
                 </div>
                 <div className="font-bold">@{s.fastest_growing.username}</div>
                 <div className="text-sm text-gray-400">
-                  +{formatNumber(s.fastest_growing.growth_24h)} today • +{formatNumber(s.fastest_growing.growth_7d)} this week
+                  +{formatNumber(s.fastest_growing.views_24h)} views today
                 </div>
               </div>
             )}
@@ -599,13 +612,25 @@ export default function IGTrackerPage() {
             )}
           </div>
           
-          {/* Daily Views Chart */}
-          <div className="mt-4 bg-black/30 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <Eye size={14} className="text-blue-400" />
-              <span className="text-sm font-medium">VIEWS GAINED BY DAY</span>
+          {/* Views Charts */}
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            {/* Cumulative Views */}
+            <div className="bg-black/30 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <TrendingUp size={14} className="text-blue-400" />
+                <span className="text-sm font-medium">TOTAL VIEWS</span>
+              </div>
+              <CumulativeChart data={s?.daily_timeline || []} />
             </div>
-            <DailyBarChart data={s?.daily_timeline || []} height={140} />
+            
+            {/* Daily Gains */}
+            <div className="bg-black/30 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Eye size={14} className="text-green-400" />
+                <span className="text-sm font-medium">VIEWS PER DAY</span>
+              </div>
+              <DailyBarChart data={s?.daily_timeline || []} height={100} />
+            </div>
           </div>
         </div>
 

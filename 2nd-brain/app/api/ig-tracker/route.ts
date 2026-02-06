@@ -346,7 +346,8 @@ export async function GET() {
     const totalAccounts = accounts.length;
     const totalFollowers = accounts.reduce((sum, a) => sum + a.followers, 0);
     const totalViews = accounts.reduce((sum, a) => sum + a.total_views, 0);
-    const totalViews24h = accounts.reduce((sum, a) => sum + a.views_24h, 0);
+    // totalViews24h will be set after dailyTimeline is built
+    let totalViews24h = 0;
     const totalGrowth24h = accounts.reduce((sum, a) => sum + a.growth_24h, 0);
     const totalGrowth7d = accounts.reduce((sum, a) => sum + a.growth_7d, 0);
     const totalLikes = accounts.reduce((sum, a) => sum + a.total_likes, 0);
@@ -364,69 +365,70 @@ export async function GET() {
     const topPerformer = accounts.length > 0 ? accounts[0] : null;
     
     // Fastest growing
-    const fastestGrowing = [...accounts].sort((a, b) => b.growth_24h - a.growth_24h)[0] || null;
+    const fastestGrowing = [...accounts].sort((a, b) => b.views_24h - a.views_24h)[0] || null;
     
     // Most viral (highest single post)
     const mostViral = [...accounts].sort((a, b) => b.top_post_views - a.top_post_views)[0] || null;
 
-    // Build DAILY views data (for day-by-day graph)
-    // Strategy: For each day, get the LAST known views for EACH account, then SUM across accounts
+    // Build DAILY views data from RAW view_snapshots (most accurate source)
+    // Strategy: For each day, get the LAST snapshot for EACH account, then SUM across accounts
     
-    // Step 1: Get all unique days across all accounts
+    // Step 1: Get all unique days from view_snapshots
     const allDays = new Set<string>();
-    for (const acc of accounts) {
-      for (const h of acc.history || []) {
-        allDays.add(h.timestamp.slice(0, 10));
+    const rawAccounts = data.accounts || {};
+    for (const [username, accData] of Object.entries(rawAccounts)) {
+      const snapshots = (accData as RawAccountData).view_snapshots || [];
+      for (const s of snapshots) {
+        allDays.add(s.timestamp.slice(0, 10));
       }
     }
     const sortedDays = Array.from(allDays).sort();
     
-    // Step 2: For each day, calculate total views by summing each account's latest known views
+    // Step 2: For each day, calculate total views from view_snapshots
     const dailyTimeline: Array<{ date: string; views: number; followers: number; viewsGained: number; followersGained: number }> = [];
     
-    // Track last known values per account
+    // Track last known views per account
     const lastKnownViews: Record<string, number> = {};
-    const lastKnownFollowers: Record<string, number> = {};
-    
-    // Initialize with current totals (in case history is incomplete)
-    for (const acc of accounts) {
-      lastKnownViews[acc.username] = 0;
-      lastKnownFollowers[acc.username] = 0;
+    for (const username of Object.keys(rawAccounts)) {
+      lastKnownViews[username] = 0;
     }
     
     for (const day of sortedDays) {
-      // Update last known values for accounts that have data on this day
-      for (const acc of accounts) {
-        const dayEntries = (acc.history || []).filter(h => h.timestamp.slice(0, 10) === day);
-        if (dayEntries.length > 0) {
-          // Get the latest entry for this day
-          const latestEntry = dayEntries.reduce((latest, h) => 
-            h.timestamp > latest.timestamp ? h : latest
+      // Update last known values from view_snapshots for this day
+      for (const [username, accData] of Object.entries(rawAccounts)) {
+        const snapshots = (accData as RawAccountData).view_snapshots || [];
+        const daySnapshots = snapshots.filter(s => s.timestamp.slice(0, 10) === day);
+        if (daySnapshots.length > 0) {
+          // Get the latest snapshot for this day
+          const latestSnapshot = daySnapshots.reduce((latest, s) => 
+            s.timestamp > latest.timestamp ? s : latest
           );
-          lastKnownViews[acc.username] = latestEntry.total_views || lastKnownViews[acc.username];
-          lastKnownFollowers[acc.username] = latestEntry.followers || lastKnownFollowers[acc.username];
+          lastKnownViews[username] = latestSnapshot.total_views || lastKnownViews[username];
         }
       }
       
       // Sum all accounts' last known views for this day
       const totalViewsForDay = Object.values(lastKnownViews).reduce((sum, v) => sum + v, 0);
-      const totalFollowersForDay = Object.values(lastKnownFollowers).reduce((sum, v) => sum + v, 0);
       
       const prevEntry = dailyTimeline.length > 0 ? dailyTimeline[dailyTimeline.length - 1] : null;
       
       dailyTimeline.push({
         date: day,
         views: totalViewsForDay,
-        followers: totalFollowersForDay,
-        // First day shows 0 gained (no baseline to compare), subsequent days show actual delta
+        followers: totalFollowers, // Use current total since we don't track daily followers
         viewsGained: prevEntry ? Math.max(0, totalViewsForDay - prevEntry.views) : 0,
-        followersGained: prevEntry ? totalFollowersForDay - prevEntry.followers : 0
+        followersGained: 0 // Not tracking daily follower changes
       });
     }
     
+    // Set totalViews24h from today's entry in dailyTimeline
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const todayEntry = dailyTimeline.find(d => d.date === todayKey);
+    totalViews24h = todayEntry?.viewsGained || 0;
+    
     // Also build hourly timeline for today (more granular view)
     // Same strategy: sum each account's latest known views per hour
-    const todayKey = new Date().toISOString().slice(0, 10);
+    // (todayKey already defined above)
     const hourlyTimeline: Array<{ timestamp: string; views: number }> = [];
     
     // Get all unique hours for today
@@ -487,12 +489,14 @@ export async function GET() {
         top_performer: topPerformer ? {
           username: topPerformer.username,
           views: topPerformer.total_views,
-          growth: topPerformer.growth_24h
+          views_24h: topPerformer.views_24h,
+          followers_growth: topPerformer.growth_24h
         } : null,
         fastest_growing: fastestGrowing ? {
           username: fastestGrowing.username,
-          growth_24h: fastestGrowing.growth_24h,
-          growth_7d: fastestGrowing.growth_7d
+          views_24h: fastestGrowing.views_24h,
+          followers_growth_24h: fastestGrowing.growth_24h,
+          followers_growth_7d: fastestGrowing.growth_7d
         } : null,
         most_viral: mostViral ? {
           username: mostViral.username,

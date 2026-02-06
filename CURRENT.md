@@ -35,8 +35,8 @@
 
 1. ✅ Switch lipsync to Fal.ai
 2. ✅ Set construction dump to 15:00 CET
-3. 🔄 Fix planning/memory system (in progress)
-4. ⏳ Memory context rebuild (interview Petar when he has time)
+3. ✅ Fix planning/memory system (CURRENT.md, rules, Kanban)
+4. ✅ Memory context rebuild — INTERVIEW COMPLETE
 
 ---
 
