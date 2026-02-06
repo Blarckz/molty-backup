@@ -14,9 +14,9 @@
     "anthropic:claude-cli": {
       "type": "oauth",
       "provider": "anthropic",
-      "access": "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",
-      "refresh": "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",
-      "expires": 1770411300885
+      "access": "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",
+      "refresh": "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",
+      "expires": 1770440095141
     },
     "openai-codex:codex-cli": {
       "type": "oauth",
