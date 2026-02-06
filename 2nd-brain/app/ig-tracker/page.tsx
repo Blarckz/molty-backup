@@ -154,8 +154,10 @@ const Sparkline = ({ data, color = '#22c55e', width = 60, height = 20 }: { data:
   );
 };
 
-// Cumulative Views Line Chart
+// Cumulative Views Line Chart with Y-axis and tooltips
 const CumulativeChart = ({ data }: { data: DailyEntry[] }) => {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  
   if (!data || data.length < 1) return null;
   
   const views = data.map(d => d.views);
@@ -163,38 +165,82 @@ const CumulativeChart = ({ data }: { data: DailyEntry[] }) => {
   const max = Math.max(...views);
   const range = max - min || 1;
   
-  // Create SVG path
+  // Chart dimensions
   const width = 100;
   const height = 60;
+  const leftPadding = 0; // Y-axis is outside SVG
+  
   const points = data.map((d, i) => {
-    const x = (i / Math.max(data.length - 1, 1)) * width;
+    const x = leftPadding + (i / Math.max(data.length - 1, 1)) * (width - leftPadding);
     const y = height - ((d.views - min) / range) * (height - 10) - 5;
-    return `${x},${y}`;
+    return { x, y, data: d, idx: i };
   });
-  const path = `M ${points.join(' L ')}`;
+  const pathStr = `M ${points.map(p => `${p.x},${p.y}`).join(' L ')}`;
+  
+  // Y-axis tick values (min, mid, max)
+  const midVal = min + range / 2;
   
   return (
-    <div className="relative h-[80px]">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full" preserveAspectRatio="none">
-        <path d={path} fill="none" stroke="#3b82f6" strokeWidth="2" />
-        {/* Add dots at each point */}
-        {data.map((d, i) => {
-          const x = (i / Math.max(data.length - 1, 1)) * width;
-          const y = height - ((d.views - min) / range) * (height - 10) - 5;
-          return <circle key={d.date} cx={x} cy={y} r="2" fill="#3b82f6" />;
-        })}
-      </svg>
-      {/* Labels */}
-      <div className="flex justify-between text-xs text-gray-500 mt-1">
-        <span>{formatNumber(data[0]?.views || 0)}</span>
-        <span>{formatNumber(data[data.length - 1]?.views || 0)}</span>
+    <div className="relative">
+      {/* Y-axis labels */}
+      <div className="absolute left-0 top-0 h-[60px] flex flex-col justify-between text-[10px] text-gray-500 pr-1" style={{ width: '40px' }}>
+        <span>{formatNumber(max)}</span>
+        <span>{formatNumber(midVal)}</span>
+        <span>{formatNumber(min)}</span>
+      </div>
+      
+      {/* Chart area */}
+      <div className="ml-[45px]">
+        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-[60px]" preserveAspectRatio="none">
+          {/* Grid lines */}
+          <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke="#374151" strokeWidth="0.5" strokeDasharray="2" />
+          
+          {/* Path */}
+          <path d={pathStr} fill="none" stroke="#3b82f6" strokeWidth="2" />
+          
+          {/* Interactive dots */}
+          {points.map((p, i) => (
+            <circle 
+              key={p.data.date} 
+              cx={p.x} 
+              cy={p.y} 
+              r={hoveredIdx === i ? 4 : 2} 
+              fill="#3b82f6"
+              className="cursor-pointer"
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
+            />
+          ))}
+        </svg>
+        
+        {/* Tooltip */}
+        {hoveredIdx !== null && points[hoveredIdx] && (
+          <div 
+            className="absolute bg-gray-800 border border-gray-600 rounded px-2 py-1 text-xs z-20 pointer-events-none"
+            style={{ 
+              left: `calc(45px + ${(hoveredIdx / Math.max(data.length - 1, 1)) * 100}% - 40px)`,
+              top: '-35px'
+            }}
+          >
+            <div className="font-bold text-blue-400">{formatNumber(points[hoveredIdx].data.views)}</div>
+            <div className="text-gray-400">{points[hoveredIdx].data.date}</div>
+          </div>
+        )}
+        
+        {/* X-axis labels */}
+        <div className="flex justify-between text-[10px] text-gray-500 mt-1">
+          <span>{data[0]?.date?.slice(5)}</span>
+          <span>{data[data.length - 1]?.date?.slice(5)}</span>
+        </div>
       </div>
     </div>
   );
 };
 
-// Daily Bar Chart Component
+// Daily Bar Chart Component with Y-axis and improved tooltips
 const DailyBarChart = ({ data, height = 100 }: { data: DailyEntry[]; height?: number }) => {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  
   if (!data || data.length < 1) {
     return (
       <div className="h-[100px] flex flex-col items-center justify-center text-gray-500 text-sm">
@@ -208,30 +254,55 @@ const DailyBarChart = ({ data, height = 100 }: { data: DailyEntry[]; height?: nu
   const max = Math.max(...viewsGained, 1);
   const totalGained = viewsGained.reduce((a, b) => a + b, 0);
   
+  // Y-axis values
+  const midVal = max / 2;
+  
   return (
     <div className="relative" style={{ height }}>
+      {/* Y-axis labels */}
+      <div className="absolute left-0 top-0 h-[70px] flex flex-col justify-between text-[10px] text-gray-500" style={{ width: '40px' }}>
+        <span>+{formatNumber(max)}</span>
+        <span>+{formatNumber(midVal)}</span>
+        <span>0</span>
+      </div>
+      
       {/* Chart area */}
-      <div className="h-[70px] flex items-end gap-1 px-2">
+      <div className="ml-[45px] h-[70px] flex items-end gap-1 relative">
+        {/* Grid lines */}
+        <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
+          <div className="border-b border-gray-700 border-dashed" />
+          <div className="border-b border-gray-700 border-dashed" />
+          <div />
+        </div>
+        
         {data.map((d, i) => {
           const barHeight = (d.viewsGained / max) * 100;
           const isToday = d.date === new Date().toISOString().slice(0, 10);
+          const isHovered = hoveredIdx === i;
           
           return (
-            <div key={d.date} className="flex-1 flex flex-col items-center group relative">
-              {/* Tooltip */}
-              <div className="absolute bottom-full mb-2 hidden group-hover:block bg-gray-800 rounded px-2 py-1 text-xs whitespace-nowrap z-10">
-                <div className="font-bold text-green-400">+{formatNumber(d.viewsGained)}</div>
-                <div className="text-gray-400">{d.date}</div>
-                <div className="text-gray-500">Total: {formatNumber(d.views)}</div>
-              </div>
+            <div 
+              key={d.date} 
+              className="flex-1 flex flex-col items-center relative z-10"
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
+            >
+              {/* Tooltip - always visible when hovered */}
+              {isHovered && (
+                <div className="absolute bottom-full mb-2 bg-gray-800 border border-gray-600 rounded px-2 py-1 text-xs whitespace-nowrap z-20 shadow-lg">
+                  <div className="font-bold text-green-400">+{formatNumber(d.viewsGained)}</div>
+                  <div className="text-gray-400">{d.date}</div>
+                  <div className="text-gray-500">Total: {formatNumber(d.views)}</div>
+                </div>
+              )}
               
               {/* Bar */}
               <div 
-                className={`w-full rounded-t transition-all ${isToday ? 'bg-blue-500' : 'bg-green-500'} hover:opacity-80`}
-                style={{ height: `${Math.max(barHeight, 8)}%`, minHeight: '6px' }}
+                className={`w-full rounded-t cursor-pointer transition-all ${isToday ? 'bg-blue-500' : 'bg-green-500'} ${isHovered ? 'opacity-100 scale-105' : 'opacity-80 hover:opacity-100'}`}
+                style={{ height: `${Math.max(barHeight, 5)}%`, minHeight: '4px' }}
               />
               {/* Day label under bar */}
-              <div className="text-[10px] text-gray-600 mt-1">
+              <div className={`text-[10px] mt-1 ${isHovered ? 'text-white' : 'text-gray-600'}`}>
                 {new Date(d.date).toLocaleDateString('en-US', { day: 'numeric' })}
               </div>
             </div>

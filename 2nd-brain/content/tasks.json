@@ -74,6 +74,13 @@
       "title": "Done",
       "items": [
         {
+          "id": "t44",
+          "title": "IG Tracker Stats Fix",
+          "notes": "Fixed UI showing followers as views. API now returns views_24h + followers_growth separately. fastest_growing sorts by views.",
+          "assignee": "Molty",
+          "completedAt": "2026-02-06"
+        },
+        {
           "id": "t40",
           "title": "Memory & Context Rebuild",
           "notes": "Interview complete. OF/Marketing + Građevina + personal work style documented in MEMORY.md",

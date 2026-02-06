@@ -252,7 +252,7 @@
       "name": "Reddit Sync",
       "enabled": true,
       "createdAtMs": 1770200411388,
-      "updatedAtMs": 1770359400000,
+      "updatedAtMs": 1770381000005,
       "schedule": {
         "kind": "cron",
         "expr": "30 */6 * * *",
@@ -265,10 +265,10 @@
         "text": "Run Reddit sync: cd ~/clawd/2nd-brain && node scripts/reddit-upvote-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g --n 300 && node scripts/reddit-karma-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g && node scripts/reddit-removal-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g"
       },
       "state": {
-        "nextRunAtMs": 1770381000000,
-        "lastRunAtMs": 1770359400000,
+        "nextRunAtMs": 1770402600000,
+        "lastRunAtMs": 1770381000005,
         "lastStatus": "ok",
-        "lastDurationMs": 8
+        "lastDurationMs": 11
       }
     },
     {
@@ -295,6 +295,29 @@
         "lastRunAtMs": 1770321600005,
         "lastStatus": "error",
         "lastDurationMs": 26960
+      }
+    },
+    {
+      "id": "d7ad5a2c-5278-4422-ac65-9e7b51ff94b0",
+      "agentId": "main",
+      "name": "GPR Varaždin Follow-up",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1770382163540,
+      "updatedAtMs": 1770382163540,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 9 2 *",
+        "tz": "Europe/Zagreb"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Podsjetnik: Provjeri status upita za GPR SŠ Varaždin (taktilne površine, holkel, samonivelirajući pod, vrata/stakla, demontaža sanitarija). Upiti poslani 6.2. Pitaj Petar je li dobio odgovore. Use message tool target=575019323."
+      },
+      "state": {
+        "nextRunAtMs": 1770620400000
       }
     }
   ]
