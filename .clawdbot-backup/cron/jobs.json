@@ -7,7 +7,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718156971,
-      "updatedAtMs": 1770354000001,
+      "updatedAtMs": 1770363895489,
       "schedule": {
         "kind": "cron",
         "expr": "0 5 * * *",
@@ -17,7 +17,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "CONSTRUCTION MORNING BRIEF (06:00 CET). Read memory/construction-ops.md. For each project: status, Petar's next obligation, deadline. What's at risk this week. What needs decision TODAY. Use message tool target=575019323. NO weather, NO calendar, NO IG - construction ONLY."
+        "text": "CONSTRUCTION MORNING BRIEF (06:00 CET).\n\n1. FIRST: Read memory/action-items.md for open commitments. Read memory/YYYY-MM-DD.md (yesterday) for context.\n\n2. Read memory/construction-ops.md. For each project: status, Petar's next obligation, deadline.\n\n3. What's at risk this week. What needs decision TODAY.\n\n4. Use message tool target=575019323. NO weather, NO calendar, NO IG - construction ONLY."
       },
       "state": {
         "nextRunAtMs": 1770440400000,
@@ -57,7 +57,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718162406,
-      "updatedAtMs": 1770325200001,
+      "updatedAtMs": 1770363888344,
       "schedule": {
         "kind": "cron",
         "expr": "0 21 * * *",
@@ -67,7 +67,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Shutdown Routine (22:00 CET). Quick review: what shipped, what's blocked, tomorrow's top 3. Use message tool with target=575019323 to send to Petar."
+        "text": "SHUTDOWN ROUTINE (22:00 CET). Do these steps:\n\n1. DAILY SUMMARY: Review today's conversation. Extract: decisions made, lessons learned, key facts. Write to memory/YYYY-MM-DD.md.\n\n2. MEMORY UPDATE: Move anything worth keeping long-term to MEMORY.md.\n\n3. ACTION ITEMS: Mark completed items in memory/action-items.md. Carry forward incomplete.\n\n4. BRIEF: Send Petar via message tool (target=575019323): what shipped, what's blocked, tomorrow's top 3.\n\nThis is the most important cron. Do not skip steps."
       },
       "state": {
         "nextRunAtMs": 1770411600000,
@@ -157,7 +157,7 @@
       "name": "Weekly Leverage Review",
       "enabled": true,
       "createdAtMs": 1769804550208,
-      "updatedAtMs": 1769804550208,
+      "updatedAtMs": 1770363902498,
       "schedule": {
         "kind": "cron",
         "expr": "0 15 * * 5",
@@ -167,7 +167,7 @@
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "Friday 16:00 CET — Weekly Leverage Review. Present 3-5 asymmetric opportunities gathered this week: projects, automations, business ideas, or life improvements that could 10x with minimal effort. Be opinionated. No fluff. Only things Petar could realistically execute."
+        "text": "WEEKLY LEVERAGE REVIEW (Friday 16:00 CET).\n\n1. MEMORY CONSOLIDATION: Review all memory/YYYY-MM-DD.md from this week. Move important learnings to MEMORY.md. Clean up stale action items.\n\n2. LEVERAGE OPPORTUNITIES: Present 3-5 asymmetric opportunities gathered this week: projects, automations, business ideas that could 10x with minimal effort.\n\n3. WEEK REFLECTION: What worked, what didn't, what to change.\n\nBe opinionated. No fluff. Only things Petar could realistically execute."
       },
       "state": {
         "nextRunAtMs": 1770386400000
@@ -277,20 +277,20 @@
       "name": "Construction Daily Dump",
       "enabled": true,
       "createdAtMs": 1770304658607,
-      "updatedAtMs": 1770331698080,
+      "updatedAtMs": 1770363175504,
       "schedule": {
         "kind": "cron",
-        "expr": "0 20 * * *",
-        "tz": "UTC"
+        "expr": "0 14 * * *",
+        "tz": "Europe/Zagreb"
       },
       "sessionTarget": "main",
       "wakeMode": "now",
       "payload": {
         "kind": "systemEvent",
-        "text": "CONSTRUCTION DAILY DUMP (21:00 CET). Read memory/construction-ops.md for current site status. Send Petar a message via message tool (target=575019323) with: current status of each active site (Rudarska, Dunjkovec, Vratisinec, Ljubešćica, Sv.Đurđ), then ask: What happened today? What's the plan for tomorrow? Tell him to voice dump - you'll calculate quantities and organize for morning brief."
+        "text": "CONSTRUCTION DAILY DUMP (15:00 CET). Message Petar via message tool (target=575019323): 'Šta se danas radilo na gradilištima? Koliko ljudi, koliko sati, koji radovi? Voice dump je ok.' Then calculate labor costs when he responds: people × hours × €30/hour."
       },
       "state": {
-        "nextRunAtMs": 1770408000000,
+        "nextRunAtMs": 1770382800000,
         "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\".",
         "lastRunAtMs": 1770321600005,
         "lastStatus": "error",

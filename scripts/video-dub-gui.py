@@ -286,7 +286,9 @@ def upload_file(file_path: str) -> str:
     raise Exception("File upload failed")
 
 def lipsync_video(video_path: str, audio_path: str, output_path: str, progress_callback=None) -> str:
-    """Apply lip sync using Replicate API."""
+    """Apply lip sync using Fal.ai API (faster & cheaper than Replicate)."""
+    
+    FAL_API_KEY = os.environ.get('FAL_KEY') or 'cbb184e7-c9a0-4767-ac68-b806c85f2949:8b379a2a7f1ef5e04e0a36ee2faa16e5'
     
     if progress_callback:
         progress_callback("Uploading video...")
@@ -297,35 +299,44 @@ def lipsync_video(video_path: str, audio_path: str, output_path: str, progress_c
     audio_url = upload_file(audio_path)
     
     if progress_callback:
-        progress_callback("Starting lip sync...")
+        progress_callback("Starting lip sync (Fal.ai)...")
     
-    # Start prediction
+    # Submit to Fal.ai
     response = requests.post(
-        "https://api.replicate.com/v1/models/sync/lipsync-2/predictions",
+        "https://queue.fal.run/fal-ai/sync-lipsync",
         headers={
-            "Authorization": f"Token {REPLICATE_API_TOKEN}",
+            "Authorization": f"Key {FAL_API_KEY}",
             "Content-Type": "application/json"
         },
         json={
-            "input": {
-                "video": video_url,
-                "audio": audio_url
-            }
+            "video_url": video_url,
+            "audio_url": audio_url
         }
     )
     
     if response.status_code not in [200, 201]:
-        raise Exception(f"Replicate API failed: {response.text}")
+        raise Exception(f"Fal.ai API failed: {response.text}")
     
-    prediction = response.json()
-    prediction_id = prediction.get('id')
+    result = response.json()
+    request_id = result.get('request_id')
+    
+    if not request_id:
+        # Synchronous response
+        output_url = result.get('video', {}).get('url') or result.get('output', {}).get('url')
+        if output_url:
+            if progress_callback:
+                progress_callback("Downloading result...")
+            video_response = requests.get(output_url)
+            with open(output_path, 'wb') as f:
+                f.write(video_response.content)
+            return output_path
     
     # Poll for completion
     while True:
         time.sleep(3)
         status_response = requests.get(
-            f"https://api.replicate.com/v1/predictions/{prediction_id}",
-            headers={"Authorization": f"Token {REPLICATE_API_TOKEN}"}
+            f"https://queue.fal.run/fal-ai/sync-lipsync/requests/{request_id}/status",
+            headers={"Authorization": f"Key {FAL_API_KEY}"}
         )
         status = status_response.json()
         
@@ -333,10 +344,16 @@ def lipsync_video(video_path: str, audio_path: str, output_path: str, progress_c
         if progress_callback:
             progress_callback(f"Lip sync: {current_status}...")
         
-        if current_status == 'succeeded':
-            output_url = status.get('output')
+        if current_status == 'COMPLETED':
+            # Get result
+            result_response = requests.get(
+                f"https://queue.fal.run/fal-ai/sync-lipsync/requests/{request_id}",
+                headers={"Authorization": f"Key {FAL_API_KEY}"}
+            )
+            result_data = result_response.json()
+            output_url = result_data.get('video', {}).get('url') or result_data.get('output', {}).get('url')
             break
-        elif current_status == 'failed':
+        elif current_status == 'FAILED':
             raise Exception(f"Lip sync failed: {status.get('error')}")
     
     # Download result

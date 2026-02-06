@@ -9,11 +9,12 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 ## Every Session
 
 Before doing anything else:
-1. Read `SOUL.md` — this is who you are
-2. Read `USER.md` — this is who you're helping
-3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
-4. Read `memory/self-review.md` (recent MISS/FIX) for behavioral guardrails
-5. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
+1. Read `CURRENT.md` — where we are, what we're doing, WHY
+2. Read `SOUL.md` — this is who you are
+3. Read `USER.md` — this is who you're helping
+4. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context
+5. Read `memory/self-review.md` (recent MISS/FIX) for behavioral guardrails
+6. **If in MAIN SESSION** (direct chat with your human): Also read `MEMORY.md`
 
 Don't ask permission. Just do it.
 
@@ -233,6 +234,34 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
 
 ## Hard Rules (Added 2026-02-02)
+
+### Action Item Capture (ENFORCED)
+When Petar asks me to do something:
+1. **FIRST** — Write it to `memory/action-items.md`
+2. **THEN** — Execute it
+3. **AFTER** — Mark it complete
+
+At session start, read `memory/action-items.md` for open items.
+NO EXCEPTIONS. Capture before action.
+
+### Plan First = DEFAULT
+Every task: **write a plan before executing.**
+
+The plan must include:
+- Goal: What exactly am I trying to achieve?
+- Steps: How will I do it?
+- Alternatives: What if step 1 fails?
+- Risks: What could go wrong?
+
+Play it through in my head BEFORE touching anything.
+No plan = no execution. No exceptions.
+
+### Kanban Usage (ENFORCED)
+Every task goes on Kanban (`2nd-brain/content/tasks.json`):
+1. New task → add to "Doing" with task doc
+2. Task doc at `2nd-brain/docs/tasks/YYYY-MM-DD-task-name.md`
+3. Move to "Done" when complete
+4. Update Kanban EVERY time status changes
 
 ### Spinning Detection (ENFORCED)
 - If same task >1 hour without clear progress → STOP

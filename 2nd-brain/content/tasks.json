@@ -7,7 +7,7 @@
         {
           "id": "t36",
           "title": "VA Workflow Expansion",
-          "notes": "Add TikTok, Twitter, Pinterest, metadata cleaning. See docs/tasks/2026-02-05-va-workflow.md",
+          "notes": "Add TikTok, Twitter, Pinterest, metadata cleaning.",
           "assignee": "Petar",
           "priority": "P1",
           "doc": "2nd-brain/docs/tasks/2026-02-05-va-workflow.md"
@@ -17,55 +17,63 @@
           "title": "Reddit Posting: VA Setup",
           "notes": "VA Reddit posting via QtScrcpy. Target: 2-3 subs/day.",
           "assignee": "Petar",
-          "priority": "P1",
-          "doc": null
-        },
-        {
-          "id": "t13",
-          "title": "Phone Farm Setup",
-          "notes": "USB hub + 8 phones + QtScrcpy. VA connects via Rustdesk.",
-          "assignee": "Petar",
-          "priority": "P1",
-          "doc": null
+          "priority": "P1"
         },
         {
           "id": "t20",
           "title": "MS Project XML → Construction Tracking",
           "notes": "Petar will provide XML. Parse into ERP.",
           "assignee": "Molty",
-          "priority": "P2",
-          "doc": null
-        },
-        {
-          "id": "t21",
-          "title": "Chatting Quality Optimization",
-          "notes": "After posting works. Not urgent.",
-          "assignee": "Petar",
-          "priority": "P3",
-          "doc": null
+          "priority": "P2"
         },
         {
           "id": "t30",
           "title": "Troškovnik Import Testing",
           "notes": "Wait for Petar's Excel files to test parser",
           "assignee": "Molty",
-          "priority": "P2",
-          "doc": null
+          "priority": "P2"
         },
         {
           "id": "t39",
-          "title": "Video Dubbing: Pika GUI Integration",
-          "notes": "Add Pika as lipsync option in video-dub-gui.py. Standard tier ($8/mo) recommended.",
+          "title": "Video Dubbing: Add Pika Option",
+          "notes": "Add Pika as lipsync option in GUI. $8/mo tier.",
           "assignee": "Molty",
-          "priority": "P3",
-          "doc": "docs/research/video-dubbing-stack-2026.md"
+          "priority": "P3"
         }
       ]
     },
     {
       "id": "doing",
       "title": "Doing",
-      "items": []
+      "items": [
+        {
+          "id": "t40",
+          "title": "Memory & Context Rebuild",
+          "notes": "Ask Petar questions to build proper context. WHY we do things, WHY we stopped, what matters.",
+          "assignee": "Molty",
+          "priority": "P0",
+          "doc": "2nd-brain/docs/tasks/2026-02-06-memory-rebuild.md",
+          "createdAt": "2026-02-06"
+        },
+        {
+          "id": "t41",
+          "title": "Fix Task/Planning System",
+          "notes": "Every task needs plan. Hourly check for missed crons. Proper Kanban usage.",
+          "assignee": "Molty",
+          "priority": "P0",
+          "doc": "2nd-brain/docs/tasks/2026-02-06-fix-planning.md",
+          "createdAt": "2026-02-06"
+        },
+        {
+          "id": "t42",
+          "title": "Construction Daily Tracker (Zero Discipline)",
+          "notes": "15:00 CET prompt → Petar voice dumps → I calculate labor costs",
+          "assignee": "Molty",
+          "priority": "P1",
+          "doc": "2nd-brain/docs/tasks/2026-02-06-construction-tracker.md",
+          "createdAt": "2026-02-06"
+        }
+      ]
     },
     {
       "id": "waiting",
@@ -74,9 +82,9 @@
         {
           "id": "t38",
           "title": "Opus 4.6 in Clawdbot",
-          "notes": "Wait for OpenRouter/Anthropic to enable. Model: claude-opus-4-6",
+          "notes": "Wait for OpenRouter to enable. Listed but not live yet.",
           "assignee": "Molty",
-          "waitingFor": "API availability"
+          "waitingFor": "OpenRouter"
         }
       ]
     },
@@ -85,21 +93,24 @@
       "title": "Done",
       "items": [
         {
+          "id": "t43",
+          "title": "Switch Lipsync to Fal.ai",
+          "notes": "Changed video-dub-gui.py from Replicate to Fal.ai sync-lipsync",
+          "assignee": "Molty",
+          "completedAt": "2026-02-06"
+        },
+        {
           "id": "t37",
           "title": "Video Dubbing: Pika Pricing Research",
-          "notes": "Corrected pricing: Standard $8/mo (700 credits, FREE lipsync), not $8/mo unlimited. Updated docs/research/video-dubbing-stack-2026.md",
+          "notes": "Corrected pricing: Standard $8/mo (700 credits, FREE lipsync)",
           "assignee": "Molty",
-          "priority": "P2",
-          "doc": "docs/research/video-dubbing-stack-2026.md",
           "completedAt": "2026-02-06"
         },
         {
           "id": "t35",
           "title": "Video Dubbing Research",
-          "notes": "Lipsync options, voice quality fixes, cost optimization. Fixed ElevenLabs settings.",
+          "notes": "Lipsync options, voice quality fixes, cost optimization",
           "assignee": "Molty",
-          "priority": "P1",
-          "doc": "docs/research/video-dubbing-stack-2026.md",
           "completedAt": "2026-02-05"
         },
         {
@@ -107,70 +118,25 @@
           "title": "Video Dubbing GUI Created",
           "notes": "scripts/video-dub-gui.py - Gradio UI with voice cloning, STS, lipsync",
           "assignee": "Molty",
-          "priority": "P1",
-          "doc": null,
           "completedAt": "2026-02-05"
         },
         {
           "id": "t27",
           "title": "Scripts Audit",
-          "notes": "40 scripts audited: 37 working, 3 need deps. Full doc with test results.",
+          "notes": "40 scripts audited: 37 working, 3 need deps",
           "assignee": "Molty",
-          "priority": "P3",
-          "doc": "2nd-brain/docs/tasks/2026-02-04-scripts-audit.md",
           "completedAt": "2026-02-05"
         },
         {
           "id": "t33",
           "title": "Construction ERP Improvements",
-          "notes": "Added financial dashboards, document management, contractor tracking, field reports, MS Project integration",
+          "notes": "Financial dashboards, document management, contractor tracking",
           "assignee": "Molty",
-          "priority": "P1",
-          "doc": "2nd-brain/docs/tasks/2026-02-04-construction-erp-improvements.md",
           "completedAt": "2026-02-04"
-        },
-        {
-          "id": "t32",
-          "title": "Construction ERP Foundation",
-          "notes": "Schema, API, dashboard, project detail, weekly reports, situations, contractors pages",
-          "completedAt": "2026-02-03"
-        },
-        {
-          "id": "t12",
-          "title": "Higgsfield Motion Control Automation",
-          "notes": "Fixed queue counting, upload fallback, generate button. 18 jobs processed.",
-          "completedAt": "2026-02-03"
-        },
-        {
-          "id": "t29",
-          "title": "Rudarska Contract Signed",
-          "notes": "New project onboarded",
-          "completedAt": "2026-02-03"
-        },
-        {
-          "id": "t25",
-          "title": "Dunjkovec Pricing Meeting",
-          "completedAt": "2026-02-03"
-        },
-        {
-          "id": "t17",
-          "title": "Character Decisions",
-          "notes": "One model, multiple characters",
-          "completedAt": "2026-02-03"
-        },
-        {
-          "id": "t9",
-          "title": "IG Tracker + Dashboard",
-          "completedAt": "2026-02-01"
-        },
-        {
-          "id": "t8",
-          "title": "Mobile responsive pages",
-          "completedAt": "2026-02-02"
         }
       ]
     }
   ],
   "assignees": ["Petar", "Molty", "VA"],
-  "lastUpdated": "2026-02-06T04:05:00Z"
+  "lastUpdated": "2026-02-06T07:50:00Z"
 }

@@ -1,6 +1,30 @@
 # HEARTBEAT.md
 
+## ⚠️ FIRST: READ CURRENT.md
+**Before anything else:** Check CURRENT.md for:
+- What's the active task?
+- What are this week's goals?
+- What's the key context?
+
+## ⚠️ ACTION ITEMS CHECK (Every Session Start)
+**MANDATORY:** Read `memory/action-items.md` for open commitments before doing anything else.
+
 ## ⚠️ TASK RECOGNITION CHECK (Before Any Work)
+
+**On EVERY message from Petar, ask:**
+> "Is this a new task? Does a task doc exist?"
+
+**If new task detected:**
+1. STOP — don't start executing
+2. Create task doc: `2nd-brain/docs/tasks/YYYY-MM-DD-task-name.md`
+3. Include: goal, success criteria, context, plan
+4. Add to Kanban ("Doing")
+5. THEN execute
+
+**Signs of a new task:**
+- "Can you..." / "I need..." / "Build..." / "Fix..."
+- Topic change from current work
+- Request that will take >15 minutes
 
 **On EVERY message from Petar, ask:**
 > "Is this a new task? Does a task doc exist?"

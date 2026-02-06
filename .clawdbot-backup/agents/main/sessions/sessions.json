@@ -1,7 +1,7 @@
 {
   "agent:main:main": {
     "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
-    "updatedAt": 1770359900910,
+    "updatedAt": 1770364775076,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
@@ -203,15 +203,15 @@
       ],
       "version": 0
     },
-    "inputTokens": 10,
-    "outputTokens": 81,
-    "totalTokens": 65060,
+    "inputTokens": 8,
+    "outputTokens": 259,
+    "totalTokens": 106494,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770359896874,
+      "generatedAt": 1770364722573,
       "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -223,8 +223,8 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 40313,
-        "projectContextChars": 27197,
+        "chars": 41792,
+        "projectContextChars": 28676,
         "nonProjectContextChars": 13116
       },
       "injectedWorkspaceFiles": [
@@ -232,8 +232,8 @@
           "name": "AGENTS.md",
           "path": "/home/petar/clawd/AGENTS.md",
           "missing": false,
-          "rawChars": 12528,
-          "injectedChars": 12528,
+          "rawChars": 13411,
+          "injectedChars": 13411,
           "truncated": false
         },
         {
@@ -272,8 +272,8 @@
           "name": "HEARTBEAT.md",
           "path": "/home/petar/clawd/HEARTBEAT.md",
           "missing": false,
-          "rawChars": 5044,
-          "injectedChars": 5044,
+          "rawChars": 5640,
+          "injectedChars": 5640,
           "truncated": false
         },
         {
@@ -512,7 +512,7 @@
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
     "authProfileOverrideCompactionCount": 0,
-    "lastHeartbeatText": "Alerts are stale data warnings (Dunjkovec/Vratišinec - no tracking entries for 50 days). This is about the abandoned daily tracking system, not actual construction issues. Morning brief already covered real project status. Not sending — would just add guilt about abandoned tracking. If you want me to alert on stale tracking data, let me know.",
-    "lastHeartbeatSentAt": 1770357600021
+    "lastHeartbeatText": "Video dub GUI not running. Want me to start it and send you the link?",
+    "lastHeartbeatSentAt": 1770363158034
   }
 }
