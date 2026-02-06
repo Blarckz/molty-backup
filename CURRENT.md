@@ -1,6 +1,6 @@
 # CURRENT.md — Session Handoff
 
-**Last updated:** 2026-02-07 22:00 CET
+**Last updated:** 2026-02-08 (from compaction flush)
 
 ---
 
@@ -10,7 +10,8 @@
 **Status:** MASSIVE sprint complete. 22,283 lines, 60 files, 19 routes, clean build.
 **Server:** Running on port 3002
 **Tunnel:** https://collaboration-guys-staff-certificates.trycloudflare.com
-**What's left:** Polish, wire dashboard components together, deploy to Hetzner
+**What's left:** Fix 404 routes, deploy to Hetzner, connect real DB
+**Dashboard:** 7 tabs wired (Overview/Posts/Alerts/Subs/RedGIFs/Insights/Strategy)
 
 ---
 
@@ -26,7 +27,7 @@
 - Shadowban Checker
 - Free Tools collection
 - Analytics Engine (8 files, 2,600 lines: RTS, percentile, velocity, revenue, ban wave, posting times, subreddit intel)
-- 7 Dashboard components (content analysis, title keywords, posting heatmap, recycling, trending, verification)
+- 7 Dashboard components WIRED into dashboard page (content analysis, title keywords, posting heatmap, recycling, trending, verification) — Insights + Strategy tabs
 - Auth (NextAuth, login/register)
 - Crypto Payments (NOWPayments, pricing page, webhook)
 - Feature gating (free/creator/agency)
@@ -38,13 +39,14 @@
 - Real data: 334 posts, 41 removed, 7 accounts, 142 subreddits
 
 ### 🟡 Next Steps
-1. Wire dashboard components (heatmap, content analysis, etc.) INTO the dashboard page
-2. Subreddit Picker — scrape real data when Petar provides the NSFW sub listing site
-3. Deploy to Hetzner via Coolify
-4. Set up PostgreSQL + Redis
-5. Connect real Reddit cookie pool
-6. NOWPayments API key configuration
-7. Test full user flow: register → scan → pay → track
+1. **FIX ROUTE 404 BUG** — `/picker`, `/competitors`, `/login`, `/pricing`, `/settings` all return 404. Files exist in build output. Likely Next.js routing/middleware/route-group issue.
+2. Deploy to Hetzner via Coolify
+3. Set up PostgreSQL + Redis
+4. Connect real Reddit cookie pool
+5. NOWPayments API key configuration
+6. Test full user flow: register → scan → pay → track
+7. Subreddit Picker real data — scrape when Petar provides NSFW sub listing site
+8. Fix shared RealData type (replace `as any` casts between components)
 
 ### ❌ Blocked
 - Subreddit Picker real data: waiting on Petar's partner's NSFW subreddit listing website
@@ -62,10 +64,10 @@
 - Need: Petar's daily voice dump → I calculate labor costs
 
 ### Voice/Lip Sync Research
-- Research completed (76K tokens) but file wasn't saved (agent terminated mid-write)
+- Research doc SAVED at `/home/petar/clawd/docs/research/voice-lipsync-research-2026.md` (6,525 bytes)
 - Key finding: self-hosted XTTS v2 + MuseTalk on Vast.ai = ~$0.01-0.03/video (vs $0.50 on Replicate)
 - Perso AI all-in-one: $44/mo for 60min fast + unlimited slow
-- Needs: rebuild the research doc from session transcript
+- Next: build dashboard UI for the pipeline
 
 ### Follow-ups (scheduled crons)
 - Feb 9: GPR Varaždin upiti reminder

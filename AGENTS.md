@@ -235,6 +235,13 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 ## Hard Rules (Added 2026-02-02)
 
+### Telegram Message Consolidation (ENFORCED)
+- **NEVER send 30 messages in a row.** Telegram rate limits will block you.
+- Consolidate updates into **1-2 messages max**.
+- Build reports, sprint updates, multi-item lists = **ONE message**.
+- If you must send multiple: **minimum 3 second delay** between each.
+- This is non-negotiable. Petar called this out explicitly (2026-02-06).
+
 ### Action Item Capture (ENFORCED)
 When Petar asks me to do something:
 1. **FIRST** — Write it to `memory/action-items.md`
@@ -262,6 +269,20 @@ Every task goes on Kanban (`2nd-brain/content/tasks.json`):
 2. Task doc at `2nd-brain/docs/tasks/YYYY-MM-DD-task-name.md`
 3. Move to "Done" when complete
 4. Update Kanban EVERY time status changes
+
+### Context Exhaustion Prevention (ENFORCED)
+- **Every ~5 minutes of work → STOP. Write docs. Save state. Then continue.**
+- Break work into small chunks. Each chunk: do work → update task doc → deliver result.
+- Smaller sessions = less context burned = no rate limits = no lost progress.
+- **Never do a 30-minute monologue.** Rascjepkaj na manje komade.
+- The worst outcome isn't slow progress — it's context wall where ALL progress is lost.
+- Petar called this out explicitly (2026-02-06): "ne znaš stati na vrijeme"
+
+**Practical enforcement (event-based, not time-based):**
+1. Completed a sub-task (build, fix, feature)? → **Save state BEFORE starting next thing.**
+2. Done 3-4 tool calls in a row? → **Stop. Document what happened.**
+3. Never chain 2 features in one block. One feature → doc → then next.
+4. Anything >5 tool calls → **spawn sub-agent** instead.
 
 ### Spinning Detection (ENFORCED)
 - If same task >1 hour without clear progress → STOP

@@ -26,6 +26,14 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 import realDataJson from '@/lib/real-data.json';
 
+// Dashboard sub-components
+import ContentTypeAnalysis from './components/content-type-analysis';
+import PostingHeatmap from './components/posting-heatmap';
+import TitleAnalysis from './components/title-analysis';
+import ContentRecycling from './components/recycling';
+import TrendingSection from './components/trending';
+import VerificationTracker from './components/verification';
+
 // ─── Type definitions for real data ──────────────────────────
 interface RealPost {
   title: string;
@@ -685,6 +693,12 @@ export default function DashboardPage() {
           </TabsTrigger>
           <TabsTrigger value="redgifs" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
             <Play className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />RedGIFs
+          </TabsTrigger>
+          <TabsTrigger value="insights" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
+            <Zap className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />Insights
+          </TabsTrigger>
+          <TabsTrigger value="strategy" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
+            <Target className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />Strategy
           </TabsTrigger>
         </TabsList>
 
@@ -1569,6 +1583,31 @@ export default function DashboardPage() {
                 </BarChart>
               </ResponsiveContainer>
             </div>
+          </div>
+        </TabsContent>
+
+        {/* ═══════════════════════════════════════════════════════
+            INSIGHTS TAB — Content Analysis + Posting Heatmap + Title Keywords
+            ═══════════════════════════════════════════════════════ */}
+        <TabsContent value="insights" className="space-y-6 mt-0">
+          <div className="grid grid-cols-1 gap-6">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <PostingHeatmap data={realData as any} />
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <ContentTypeAnalysis data={realData as any} />
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <TitleAnalysis data={realData as any} />
+          </div>
+        </TabsContent>
+
+        {/* ═══════════════════════════════════════════════════════
+            STRATEGY TAB — Recycling + Trending + Verification
+            ═══════════════════════════════════════════════════════ */}
+        <TabsContent value="strategy" className="space-y-6 mt-0">
+          <div className="grid grid-cols-1 gap-6">
+            <ContentRecycling />
+            <TrendingSection />
+            <VerificationTracker />
           </div>
         </TabsContent>
       </Tabs>

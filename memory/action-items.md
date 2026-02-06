@@ -32,7 +32,8 @@ Track commitments made during conversations so they don't get forgotten.
 - [ ] **Voice Translation + Lip Sync Dashboard** — research done (76K tokens) but doc not saved. Key finding: self-hosted = $0.01-0.03/video. Need to rebuild doc and build dashboard UI.
 
 ### New (2026-02-07 22:00 CET)
-- [ ] **Wire dashboard components** — heatmap, content analysis, title keywords, etc. need to be imported into main dashboard page
+- [x] **Wire dashboard components** — 6 components wired into Insights + Strategy tabs ✅ (done 2026-02-07 late)
+- [ ] **Fix route 404 bug** — `/picker`, `/competitors`, `/login`, `/pricing`, `/settings` return 404 despite clean build
 - [ ] **Deploy RedditPulse to Hetzner** — Coolify + PostgreSQL + Redis
 - [ ] **Connect real cookie pool** — set up Reddit accounts for production scraping
 
