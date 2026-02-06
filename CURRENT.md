@@ -1,97 +1,83 @@
 # CURRENT.md — Session Handoff
 
-**Last updated:** 2026-02-06 23:30 CET
+**Last updated:** 2026-02-07 22:00 CET
 
 ---
 
 ## 🔴 RIGHT NOW
 
-**Active task:** RedditPulse — BUILDING THE PRODUCT
-**Status:** Wave 1 COMPLETE. Landing page + 3 free tools + research all done. Build clean (7 routes). Spawning Wave 2: dashboard, workers, removal detection, payments.
-**Blocked by:** Waiting on Petar for OF API URL (tracking link integration). Everything else moving.
-**Petar idea:** OF tracking links → Reddit post attribution (clicks/subs per post). Killer feature.
+**Active task:** RedditPulse — FULL PRODUCT BUILD
+**Status:** MASSIVE sprint complete. 22,283 lines, 60 files, 19 routes, clean build.
+**Server:** Running on port 3002
+**Tunnel:** https://collaboration-guys-staff-certificates.trycloudflare.com
+**What's left:** Polish, wire dashboard components together, deploy to Hetzner
 
 ---
 
-## 🎯 ACTIVE GOALS (This Week)
+## 🎯 REDDITPULSE — STATUS (P0)
 
-### 1. Construction Daily Tracking (Zero Discipline)
-- **Why:** Petar's company loses money on self-performed work because there's no daily visibility
-- **What:** I prompt at 15:00 → Petar voice dumps → I calculate labor costs → compare to billable
-- **Status:** Cron set for 15:00 CET, need to test
+### ✅ Done (all building clean)
+- Landing page (v2, 1500+ lines, 10 hooks with real data)
+- Dashboard V3 (1,690 lines, 5 tabs, real data wired)
+- Subreddit Picker (200 mock subs, 20 tag filters, saturation scores)
+- Competitor Tracking page
+- Subreddit Explorer + detail pages
+- Account Scanner (RTS gauge, percentile, revenue)
+- Shadowban Checker
+- Free Tools collection
+- Analytics Engine (8 files, 2,600 lines: RTS, percentile, velocity, revenue, ban wave, posting times, subreddit intel)
+- 7 Dashboard components (content analysis, title keywords, posting heatmap, recycling, trending, verification)
+- Auth (NextAuth, login/register)
+- Crypto Payments (NOWPayments, pricing page, webhook)
+- Feature gating (free/creator/agency)
+- Settings page (5 tabs)
+- Middleware (route protection)
+- Reddit API client (cookie-based + OAuth)
+- RedGIFs API client
+- Background workers (6 BullMQ workers)
+- Real data: 334 posts, 41 removed, 7 accounts, 142 subreddits
 
-### 2. Fix My Planning/Memory System
-- **Why:** I keep forgetting things, losing context, not planning before executing
-- **What:** CURRENT.md, action-items.md, Kanban usage, task docs with plans
-- **Status:** In progress NOW
+### 🟡 Next Steps
+1. Wire dashboard components (heatmap, content analysis, etc.) INTO the dashboard page
+2. Subreddit Picker — scrape real data when Petar provides the NSFW sub listing site
+3. Deploy to Hetzner via Coolify
+4. Set up PostgreSQL + Redis
+5. Connect real Reddit cookie pool
+6. NOWPayments API key configuration
+7. Test full user flow: register → scan → pay → track
 
-### 3. Video Dubbing Pipeline
-- **Why:** Revenue opportunity, currently too manual
-- **What:** Automated: video → translate → voice → lipsync
-- **Status:** GUI running with Fal.ai lipsync. URL: https://framing-generates-plus-dried.trycloudflare.com
-
----
-
-## 📋 TODAY'S PRIORITIES (2026-02-06)
-
-1. ✅ Switch lipsync to Fal.ai
-2. ✅ Set construction dump to 15:00 CET
-3. ✅ Fix planning/memory system (CURRENT.md, rules, Kanban)
-4. ✅ Memory context rebuild — INTERVIEW COMPLETE
-5. ✅ Upgrade to Claude Opus 4.6
-6. ✅ Fix IG Tracker stats (views vs followers bug)
-7. ✅ Dashboard Redesign — ALL ~50 pages converted to ProjectFlow dark space theme
-8. ✅ Calendar Google API integration
-9. ✅ Sidebar nav on ALL pages (LayoutShell updated, TopNav/BottomNav removed)
-10. ✅ Removed Video Pipeline tab (Higgsfield stays — Petar needs it)
-11. ✅ Twitter Scout report sent to Petar
-12. 🔄 Reddit Tracker product research — codebase analyzed, scaling research in progress
-
----
-
-## 🧠 KEY CONTEXT
-
-### Petar
-- ENFP, low conscientiousness — rigid systems fail, flexible ones survive
-- Morning = construction. Don't pile on other stuff.
-- Voice dumps work. Daily discipline doesn't.
-- "Can't open the file" problem — activation energy to START is the blocker
-
-### Construction (Kontura)
-- 5 active projects: Rudarska, Dunjkovec, Vratisinec, Ljubešćica, Sv.Đurđ
-- Loses money on self-performed work, profits only on subcontractors
-- 12% planned margin, 3% actual — this is the core problem
-- Tracking systems last ~2 weeks before abandonment
-
-### Marketing (OF/Phones)
-- 10 phones at home, 6 at friend's (NOT 30 in one farm)
-- VA has 2 extra hours/day available
-- Higgsfield pipeline: 98 done, 30 active, 14 failed
+### ❌ Blocked
+- Subreddit Picker real data: waiting on Petar's partner's NSFW subreddit listing website
+- Social Rise scraping: needs Petar to log in and open app.social-rise.com/subreddits
+- Anti-detect browser setup: needs Petar to set up Reddit accounts in AdsPower
+- Higgsfield: still blocked (Clerk auth)
 
 ---
 
-## ⚠️ DON'T FORGET
+## 📋 OTHER ACTIVE WORK
 
-- Report times in CET, not UTC
-- Capture action items BEFORE executing
-- Create task docs with plans BEFORE coding
-- Be proactive throughout the day, don't wait for prompts
+### Construction Daily Tracker
+- Cron at 15:00 CET
+- First test sent, waiting for Petar to voice dump site data
+- Need: Petar's daily voice dump → I calculate labor costs
 
----
+### Voice/Lip Sync Research
+- Research completed (76K tokens) but file wasn't saved (agent terminated mid-write)
+- Key finding: self-hosted XTTS v2 + MuseTalk on Vast.ai = ~$0.01-0.03/video (vs $0.50 on Replicate)
+- Perso AI all-in-one: $44/mo for 60min fast + unlimited slow
+- Needs: rebuild the research doc from session transcript
 
-## 📊 SCHEDULED CRONS (CET)
-
-| Time | What |
-|------|------|
-| 06:00 | Construction Morning Brief |
-| 07:00 | Construction Alerts |
-| 12:00 | Midday Check-in |
-| 15:00 | Construction Daily Dump |
-| 15:00 | Construction Profit Check |
-| 18:00 | Twitter Scout |
-| 22:00 | Shutdown Routine (daily summary!) |
-| 23:00 | Night Shift |
+### Follow-ups (scheduled crons)
+- Feb 9: GPR Varaždin upiti reminder
+- Feb 10 morning: Kran uplata + ugovor, Dunjkovec projektant problem
 
 ---
 
-*Update this file after completing anything significant.*
+## 🔧 INFRASTRUCTURE
+
+- **RedditPulse:** Next.js 16, port 3002, Cloudflare tunnel
+- **2nd Brain Dashboard:** Next.js, port 3000
+- **Gateway:** port 44892
+- **Reddit auth:** Cookie-based as Sad-Guide9299
+- **Google Sheet:** 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g
+- **7 tracked accounts:** Norablinkx, Purrfectcream, pastel_flutter22, Sensuallisa, stunning-meena, IsoldeVanta, NaughtyDame

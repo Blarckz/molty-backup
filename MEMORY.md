@@ -289,12 +289,15 @@ Not ability, not intelligence — the activation energy to START. Once he opens 
 - **Workers:** 6 BullMQ workers (karma-sync/6h, post-tracking/2h, removal-detection/1h, redgifs-sync/4h, account-health/daily)
 - **Payments:** Crypto ONLY via NOWPayments.io (0.5% fee, 300+ coins). No Stripe.
 
-### Build Status (as of 2026-02-06)
-- 15 routes, 32 files, ~5,116 lines, zero TS errors
-- 9 sub-agents completed (~527K tokens total)
-- Routes: landing, scanner, explorer, tools, dashboard (3 tabs), API endpoints
+### Build Status (as of 2026-02-07)
+- **19 routes, 60 files, 22,283 lines, zero TS errors**
+- 14 sub-agents completed (~942K tokens total across 2 days)
+- Routes: landing, scanner, explorer, tools, dashboard (5 tabs), picker, competitors, login, register, pricing, settings, API endpoints (scan, shadowban, workers, auth, payments)
 - Dev server: port 3002, Cloudflare tunnel active
 - **Pricing:** Free (1 scan + subreddit explorer) / Creator $49/mo (5 accounts) / Agency $99/mo (30 accounts)
+- **Auth:** NextAuth v4 (credentials + Google OAuth), feature gating, middleware
+- **Payments:** NOWPayments.io crypto integration (BTC, ETH, USDT, USDC, SOL)
+- **Analytics engine:** 8 algorithm files (RTS, percentile, velocity, revenue, ban wave, posting times, subreddit intel)
 
 ### Killer Features
 1. **Subreddit Picker** (Shooby's idea) — 25K NSFW subs, 20 content tag filters, engagement stats. "People would pay $100/mo just for this."
@@ -310,12 +313,15 @@ Not ability, not intelligence — the activation energy to START. Once he opens 
 - Redaccs (free) — Basic karma tracker, 10 gaps identified
 - **Nobody has even 3 of our 19 differentiators combined**
 
-### Next Steps
-1. Auth system (Clerk or custom)
-2. Reddit cookie pool manager
-3. NOWPayments crypto integration
-4. Deploy to Hetzner CX31 (€11/mo)
-5. Subreddit Picker (waiting for partner's NSFW listing website)
+### Next Steps (Updated 2026-02-07)
+1. ✅ Auth system — NextAuth v4 done
+2. ✅ NOWPayments crypto integration — done
+3. ✅ Subreddit Picker UI — done (200 mock subs, 20 tag filters)
+4. Wire dashboard components together (heatmap, content analysis, etc. exist as separate files, need importing)
+5. Deploy to Hetzner CX31 (€11/mo) via Coolify
+6. Set up PostgreSQL + Redis for production
+7. Reddit cookie pool manager for production scraping
+8. Subreddit Picker real data (waiting for partner's NSFW listing website)
 
 ### Deployment
 - Self-host on Hetzner via Coolify
@@ -395,6 +401,21 @@ Log: Time cost (Petar's), failed approaches (with count), opportunity cost, emot
 - Also: First day shows 0 gained (not entire total as baseline inflation)
 - Added: Velocity trend (up/down/stable), sparkline data for account rows
 - 4 daily windows instead of continuous: 08:00, 12:00, 16:00, 20:00 CET
+
+### Parallel Sub-Agent Sprint (2026-02-07)
+- **22,283 lines in 40 minutes** across 5 parallel agents
+- Each agent writes clean code but cross-agent conflicts need manual fixing (Prisma imports, type annotations, Suspense wrappers)
+- Prisma 7 + Next.js 16: Can't import PrismaClient at build time without DB adapter — use pure mock proxy instead
+- Sub-agent with same label as completed one may return empty (0 tokens, 1s) — work was done by prior run
+- **Key pattern:** Spawn independent features in parallel → merge → fix integration issues → build
+
+### Voice/Lip Sync Cost Research (2026-02-07)
+- **Current cost (Replicate):** ~$0.50/video — too expensive at scale
+- **Self-hosted (XTTS v2 + MuseTalk on Vast.ai RTX 4090):** ~$0.01-0.03/video (15-50x cheaper)
+- **Best value API:** Fish Audio ($0.014/video) + self-hosted MuseTalk = ~$0.05-0.10/video
+- **All-in-one cheapest:** Perso AI ($44/mo for 60min fast + unlimited slow)
+- **Best quality:** ElevenLabs ($330/mo) + Sync Labs ($0.04/sec) = ~$0.30-0.60/video
+- **No GPU on VPS** — lip sync requires GPU. Hybrid: Whisper+translation on VPS, TTS+lipsync on GPU server
 
 ### Night Build Session (2026-02-01 → 02-02)
 - **Shipped ~5,500 lines in one night** - 18 new pages/endpoints

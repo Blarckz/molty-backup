@@ -27,9 +27,14 @@ Track commitments made during conversations so they don't get forgotten.
   - Demontaža sanitarija - VTR zahtjev
 
 ### New (2026-02-06 20:20 CET)
-- [ ] **RedditPulse landing page** — heavier copy, differentiators as HOOKS at top (not hidden features)
-- [ ] **Voice Translation + Lip Sync Dashboard** — overnight work: deep research best APIs, find cheaper than Replicate ($0.50 is too much), build dashboard with ElevenLabs + alternatives, find Twitter tips on realistic voice settings
-- [ ] **Rebuild landing page** with 19 differentiators front and center as hero hooks
+- [x] **RedditPulse landing page** — rebuilt with 10 hooks at top ✅
+- [x] **RedditPulse full build sprint** — 22,283 lines, 60 files, 19 routes, all features ✅
+- [ ] **Voice Translation + Lip Sync Dashboard** — research done (76K tokens) but doc not saved. Key finding: self-hosted = $0.01-0.03/video. Need to rebuild doc and build dashboard UI.
+
+### New (2026-02-07 22:00 CET)
+- [ ] **Wire dashboard components** — heatmap, content analysis, title keywords, etc. need to be imported into main dashboard page
+- [ ] **Deploy RedditPulse to Hetzner** — Coolify + PostgreSQL + Redis
+- [ ] **Connect real cookie pool** — set up Reddit accounts for production scraping
 
 ### Pending (Petar)
 - [ ] **Social Rise scraping** — Log into app.social-rise.com/subreddits from PC, open the page so I can intercept API calls and scrape subreddit database

@@ -57,7 +57,7 @@
       "enabled": true,
       "deleteAfterRun": false,
       "createdAtMs": 1769718162406,
-      "updatedAtMs": 1770363888344,
+      "updatedAtMs": 1770411600000,
       "schedule": {
         "kind": "cron",
         "expr": "0 21 * * *",
@@ -70,10 +70,10 @@
         "text": "SHUTDOWN ROUTINE (22:00 CET). Do these steps:\n\n1. DAILY SUMMARY: Review today's conversation. Extract: decisions made, lessons learned, key facts. Write to memory/YYYY-MM-DD.md.\n\n2. MEMORY UPDATE: Move anything worth keeping long-term to MEMORY.md.\n\n3. ACTION ITEMS: Mark completed items in memory/action-items.md. Carry forward incomplete.\n\n4. BRIEF: Send Petar via message tool (target=575019323): what shipped, what's blocked, tomorrow's top 3.\n\nThis is the most important cron. Do not skip steps."
       },
       "state": {
-        "nextRunAtMs": 1770411600000,
-        "lastRunAtMs": 1770325200001,
+        "nextRunAtMs": 1770498000000,
+        "lastRunAtMs": 1770411600000,
         "lastStatus": "ok",
-        "lastDurationMs": 25879
+        "lastDurationMs": 159540
       }
     },
     {
