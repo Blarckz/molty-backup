@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, CheckSquare, FolderKanban, Calendar,
-  BarChart3, MessageSquare, ChevronLeft, ChevronRight, Zap,
+  BarChart3, MessageSquare, Sparkles, ChevronLeft, ChevronRight, Zap,
 } from 'lucide-react';
 
 export interface NavItem { href: string; label: string; icon: React.ElementType; }
@@ -25,6 +25,7 @@ const defaultNav: NavItem[] = [
   { href: '/construction', label: 'Construction', icon: FolderKanban },
   { href: '/ig-tracker',   label: 'IG Tracker',   icon: BarChart3 },
   { href: '/reddit',       label: 'Reddit',       icon: MessageSquare },
+  { href: '/higgsfield',   label: 'Higgsfield',   icon: Sparkles },
   { href: '/calendar',     label: 'Calendar',     icon: Calendar },
 ];
 
