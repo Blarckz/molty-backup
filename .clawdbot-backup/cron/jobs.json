@@ -277,7 +277,7 @@
       "name": "Construction Daily Dump",
       "enabled": true,
       "createdAtMs": 1770304658607,
-      "updatedAtMs": 1770363175504,
+      "updatedAtMs": 1770382800001,
       "schedule": {
         "kind": "cron",
         "expr": "0 14 * * *",
@@ -290,11 +290,10 @@
         "text": "CONSTRUCTION DAILY DUMP (15:00 CET). Message Petar via message tool (target=575019323): 'Šta se danas radilo na gradilištima? Koliko ljudi, koliko sati, koji radovi? Voice dump je ok.' Then calculate labor costs when he responds: people × hours × €30/hour."
       },
       "state": {
-        "nextRunAtMs": 1770382800000,
-        "lastError": "Telegram send failed: chat not found (chat_id=@rope28). Likely: bot not started in DM, bot removed from group/channel, group migrated (new -100… id), or wrong bot token. Input was: \"rope28\".",
-        "lastRunAtMs": 1770321600005,
-        "lastStatus": "error",
-        "lastDurationMs": 26960
+        "nextRunAtMs": 1770469200000,
+        "lastRunAtMs": 1770382800001,
+        "lastStatus": "ok",
+        "lastDurationMs": 15770
       }
     },
     {
@@ -318,6 +317,29 @@
       },
       "state": {
         "nextRunAtMs": 1770620400000
+      }
+    },
+    {
+      "id": "6e8c850a-683c-48d8-ac8c-8bea54e742b6",
+      "agentId": "main",
+      "name": "Kran uplata + ugovor",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1770383668717,
+      "updatedAtMs": 1770384666892,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 10 2 *",
+        "tz": "Europe/Zagreb"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Podsjetnik za ponedjeljak:\n1. Uplata za KRAN + potpis UGOVORA\n2. DUNJKOVEC: Projektant pogodovao izvođaču — problem za riješiti UJUTRO\n\nUse message tool target=575019323."
+      },
+      "state": {
+        "nextRunAtMs": 1770703200000
       }
     }
   ]

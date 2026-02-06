@@ -18,6 +18,8 @@ Track commitments made during conversations so they don't get forgotten.
 
 ### Follow-ups
 - [ ] **GPR SŠ Varaždin upiti** (sent 2026-02-06) — remind Petar to check status
+- [ ] **Ponedjeljak 10.2.** — poslati uplatu za kran + potpis ugovora
+- [ ] **Ponedjeljak 10.2. UJUTRO** — Dunjkovec: projektant pogodovao izvođaču, problem za riješiti
   - Taktilne površine (st. 01.09)
   - Holkel materijal (st. 11.02)
   - Samonivelirajući pod - kvarcni posip (st. 11.06)
