@@ -107,7 +107,7 @@
       "name": "Construction Alerts",
       "enabled": true,
       "createdAtMs": 1769754643804,
-      "updatedAtMs": 1770271200001,
+      "updatedAtMs": 1770357600001,
       "schedule": {
         "kind": "cron",
         "expr": "0 7 * * *",
@@ -120,10 +120,10 @@
         "text": "Run: cd ~/clawd/2nd-brain && node scripts/construction-alerts.js — if output has alerts, summarize and send to Petar. If OK, stay silent."
       },
       "state": {
-        "nextRunAtMs": 1770357600000,
-        "lastRunAtMs": 1770271200001,
+        "nextRunAtMs": 1770444000000,
+        "lastRunAtMs": 1770357600002,
         "lastStatus": "ok",
-        "lastDurationMs": 23199
+        "lastDurationMs": 19359
       }
     },
     {
@@ -252,7 +252,7 @@
       "name": "Reddit Sync",
       "enabled": true,
       "createdAtMs": 1770200411388,
-      "updatedAtMs": 1770337800003,
+      "updatedAtMs": 1770359400000,
       "schedule": {
         "kind": "cron",
         "expr": "30 */6 * * *",
@@ -265,10 +265,10 @@
         "text": "Run Reddit sync: cd ~/clawd/2nd-brain && node scripts/reddit-upvote-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g --n 300 && node scripts/reddit-karma-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g && node scripts/reddit-removal-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g"
       },
       "state": {
-        "nextRunAtMs": 1770359400000,
-        "lastRunAtMs": 1770337800003,
+        "nextRunAtMs": 1770381000000,
+        "lastRunAtMs": 1770359400000,
         "lastStatus": "ok",
-        "lastDurationMs": 9
+        "lastDurationMs": 8
       }
     },
     {

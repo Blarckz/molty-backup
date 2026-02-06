@@ -1,21 +1,21 @@
 {
   "agent:main:main": {
     "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
-    "updatedAt": 1770357600044,
+    "updatedAt": 1770359900910,
     "systemSent": true,
     "abortedLastRun": false,
     "chatType": "direct",
     "deliveryContext": {
       "channel": "telegram",
-      "to": "rope28",
+      "to": "telegram:575019323",
       "accountId": "default"
     },
-    "lastTo": "rope28",
+    "lastTo": "telegram:575019323",
     "origin": {
-      "label": "rope28",
-      "provider": "heartbeat",
-      "from": "rope28",
-      "to": "rope28",
+      "label": "Petar (@Rope28) id:575019323",
+      "provider": "telegram",
+      "from": "telegram:575019323",
+      "to": "telegram:575019323",
       "surface": "telegram",
       "chatType": "direct",
       "accountId": "default"
@@ -204,14 +204,14 @@
       "version": 0
     },
     "inputTokens": 10,
-    "outputTokens": 64,
-    "totalTokens": 47081,
+    "outputTokens": 81,
+    "totalTokens": 65060,
     "modelProvider": "anthropic",
     "model": "claude-opus-4-5",
     "contextTokens": 200000,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1770357010591,
+      "generatedAt": 1770359896874,
       "sessionId": "4fd42686-6ec0-42d0-a3db-20548d4a4a67",
       "sessionKey": "agent:main:main",
       "provider": "anthropic",
@@ -511,6 +511,8 @@
     "providerOverride": "anthropic",
     "authProfileOverride": "anthropic:claude-cli",
     "authProfileOverrideSource": "auto",
-    "authProfileOverrideCompactionCount": 0
+    "authProfileOverrideCompactionCount": 0,
+    "lastHeartbeatText": "Alerts are stale data warnings (Dunjkovec/Vratišinec - no tracking entries for 50 days). This is about the abandoned daily tracking system, not actual construction issues. Morning brief already covered real project status. Not sending — would just add guilt about abandoned tracking. If you want me to alert on stale tracking data, let me know.",
+    "lastHeartbeatSentAt": 1770357600021
   }
 }
