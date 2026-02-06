@@ -176,10 +176,10 @@
     {
       "id": "fa9c3ad0-f2bf-4563-91c0-dc94572baf1f",
       "agentId": "main",
-      "name": "IG Tracker",
-      "enabled": true,
+      "name": "IG Tracker (DEPRECATED - using browser version)",
+      "enabled": false,
       "createdAtMs": 1769963559739,
-      "updatedAtMs": 1770336000000,
+      "updatedAtMs": 1770336035332,
       "schedule": {
         "kind": "cron",
         "expr": "0 */6 * * *",
@@ -192,7 +192,6 @@
         "text": "Run IG tracker v2: cd ~/clawd && python3 scripts/ig-tracker-v2.py --run 2>&1 | tee /tmp/ig-tracker-last.log"
       },
       "state": {
-        "nextRunAtMs": 1770357600000,
         "lastRunAtMs": 1770336000000,
         "lastStatus": "ok",
         "lastDurationMs": 17
@@ -253,7 +252,7 @@
       "name": "Reddit Sync",
       "enabled": true,
       "createdAtMs": 1770200411388,
-      "updatedAtMs": 1770316200000,
+      "updatedAtMs": 1770337800003,
       "schedule": {
         "kind": "cron",
         "expr": "30 */6 * * *",
@@ -266,10 +265,10 @@
         "text": "Run Reddit sync: cd ~/clawd/2nd-brain && node scripts/reddit-upvote-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g --n 300 && node scripts/reddit-karma-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g && node scripts/reddit-removal-sync.js --sheet 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g"
       },
       "state": {
-        "nextRunAtMs": 1770337800000,
-        "lastRunAtMs": 1770316200000,
+        "nextRunAtMs": 1770359400000,
+        "lastRunAtMs": 1770337800003,
         "lastStatus": "ok",
-        "lastDurationMs": 14
+        "lastDurationMs": 9
       }
     },
     {
