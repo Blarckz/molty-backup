@@ -6,6 +6,198 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id                   String          @id @default(uuid())
+  email                String          @unique
+  passwordHash         String?
+  name                 String?
+  image                String?
+  plan                 Plan            @default(FREE)
+  cryptoCustomerId     String?
+  cryptoSubscriptionId String?
+  planExpiresAt        DateTime?
+  telegramChatId       BigInt?
+  discordWebhookUrl    String?
+  emailAlerts          Boolean         @default(true)
+  apiKey               String?         @unique
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  scans                AccountScan[]
+  alerts               Alert[]
+  apiUsage             ApiUsage[]
+  redditAccounts       RedditAccount[]
+}
+
+model RedditAccount {
+  id                String          @id @default(uuid())
+  userId            String
+  username          String
+  redditUserId      String?
+  isOAuthConnected  Boolean         @default(false)
+  oauthAccessToken  String?
+  oauthRefreshToken String?
+  accountCreatedAt  DateTime?
+  isShadowbanned    Boolean         @default(false)
+  isSuspended       Boolean         @default(false)
+  healthScore       Int             @default(100)
+  lastSyncedAt      DateTime?
+  createdAt         DateTime        @default(now())
+  karmaSnapshots    KarmaSnapshot[]
+  posts             Post[]
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, username])
+  @@index([username])
+}
+
+model KarmaSnapshot {
+  id              BigInt        @id @default(autoincrement())
+  redditAccountId String
+  linkKarma       Int
+  commentKarma    Int
+  totalKarma      Int
+  snapshotAt      DateTime      @default(now())
+  redditAccount   RedditAccount @relation(fields: [redditAccountId], references: [id], onDelete: Cascade)
+
+  @@index([redditAccountId, snapshotAt(sort: Desc)])
+}
+
+model Post {
+  id              String            @id @default(uuid())
+  redditAccountId String
+  redditPostId    String            @unique
+  subreddit       String
+  title           String?
+  url             String?
+  isNsfw          Boolean           @default(false)
+  redgifsId       String?
+  postedAt        DateTime
+  createdAt       DateTime          @default(now())
+  redditAccount   RedditAccount     @relation(fields: [redditAccountId], references: [id], onDelete: Cascade)
+  removals        PostRemoval[]
+  scores          PostScore[]
+  redgifsData     RedgifsSnapshot[]
+
+  @@index([subreddit])
+  @@index([redditAccountId, postedAt(sort: Desc)])
+}
+
+model PostScore {
+  id          BigInt   @id @default(autoincrement())
+  postId      String
+  score       Int
+  upvoteRatio Float?
+  numComments Int?
+  snapshotAt  DateTime @default(now())
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, snapshotAt(sort: Desc)])
+}
+
+model RedgifsSnapshot {
+  id         BigInt   @id @default(autoincrement())
+  postId     String
+  redgifsId  String
+  views      Int
+  likes      Int
+  tags       String[]
+  snapshotAt DateTime @default(now())
+  post       Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, snapshotAt(sort: Desc)])
+  @@index([redgifsId])
+}
+
+model PostRemoval {
+  id          String      @id @default(uuid())
+  postId      String
+  removalType RemovalType
+  detectedAt  DateTime    @default(now())
+  details     Json?
+  notified    Boolean     @default(false)
+  post        Post        @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model Subreddit {
+  id                  String           @id @default(uuid())
+  name                String           @unique
+  displayName         String?
+  subscribers         Int?
+  activeUsers         Int?
+  isNsfw              Boolean          @default(false)
+  description         String?
+  rules               Json?
+  postingRequirements Json?
+  modStrictnessScore  Float?
+  avgRemovalRate      Float?
+  bestPostingHours    Json?
+  avgPostScore        Float?
+  postsPerDay         Float?
+  sidebarText         String?
+  sidebarHash         String?
+  lastSyncedAt        DateTime?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  stats               SubredditStats[]
+
+  @@index([isNsfw])
+  @@index([subscribers(sort: Desc)])
+}
+
+model SubredditStats {
+  id           BigInt    @id @default(autoincrement())
+  subredditId  String
+  subscribers  Int?
+  activeUsers  Int?
+  avgPostScore Float?
+  removalRate  Float?
+  postsPerDay  Float?
+  snapshotAt   DateTime  @default(now())
+  subreddit    Subreddit @relation(fields: [subredditId], references: [id], onDelete: Cascade)
+
+  @@index([subredditId, snapshotAt(sort: Desc)])
+}
+
+model Alert {
+  id           String    @id @default(uuid())
+  userId       String
+  type         AlertType
+  title        String
+  body         String?
+  metadata     Json?
+  isRead       Boolean   @default(false)
+  sentEmail    Boolean   @default(false)
+  sentTelegram Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, isRead])
+}
+
+model ApiUsage {
+  id     BigInt   @id @default(autoincrement())
+  userId String
+  action String
+  count  Int      @default(1)
+  date   DateTime @default(now()) @db.Date
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, action, date])
+}
+
+model AccountScan {
+  id        String   @id @default(uuid())
+  userId    String?
+  username  String
+  scanData  Json
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@index([username, createdAt(sort: Desc)])
+}
+
 enum Plan {
   FREE
   CREATOR
@@ -30,220 +222,4 @@ enum AlertType {
   ACCOUNT_SUSPENDED
   BAN_WAVE
   HEALTH_WARNING
-}
-
-// Users of our platform
-model User {
-  id                  String    @id @default(uuid())
-  email               String    @unique
-  passwordHash        String?   // bcrypt hash — null for OAuth-only users
-  name                String?
-  image               String?   // Profile image URL (OAuth)
-  plan                Plan      @default(FREE)
-  cryptoCustomerId    String?   // NOWPayments customer ID
-  cryptoSubscriptionId String?  // NOWPayments subscription ID
-  planExpiresAt       DateTime? // When the current paid plan expires
-  telegramChatId      BigInt?   // For alerts
-  discordWebhookUrl   String?   // Discord webhook for alerts
-  emailAlerts         Boolean   @default(true)
-  apiKey              String?   @unique // API key for Agency tier
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
-
-  redditAccounts RedditAccount[]
-  alerts         Alert[]
-  apiUsage       ApiUsage[]
-  scans          AccountScan[]
-}
-
-// Reddit accounts being tracked
-model RedditAccount {
-  id                String    @id @default(uuid())
-  userId            String
-  username          String
-  redditUserId      String?   // Reddit's internal ID (t2_xxxxx)
-  isOAuthConnected  Boolean   @default(false)
-  oauthAccessToken  String?   // encrypted
-  oauthRefreshToken String?   // encrypted
-  accountCreatedAt  DateTime?
-  isShadowbanned    Boolean   @default(false)
-  isSuspended       Boolean   @default(false)
-  healthScore       Int       @default(100) // 0-100
-  lastSyncedAt      DateTime?
-  createdAt         DateTime  @default(now())
-
-  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  karmaSnapshots  KarmaSnapshot[]
-  posts           Post[]
-
-  @@unique([userId, username])
-  @@index([username])
-}
-
-// Karma snapshots (time-series)
-model KarmaSnapshot {
-  id              BigInt    @id @default(autoincrement())
-  redditAccountId String
-  linkKarma       Int
-  commentKarma    Int
-  totalKarma      Int
-  snapshotAt      DateTime  @default(now())
-
-  redditAccount RedditAccount @relation(fields: [redditAccountId], references: [id], onDelete: Cascade)
-
-  @@index([redditAccountId, snapshotAt(sort: Desc)])
-}
-
-// Posts tracked
-model Post {
-  id              String    @id @default(uuid())
-  redditAccountId String
-  redditPostId    String    @unique // t3_xxxxx
-  subreddit       String
-  title           String?
-  url             String?
-  isNsfw          Boolean   @default(false)
-  redgifsId       String?   // If post links to RedGIFs
-  postedAt        DateTime
-  createdAt       DateTime  @default(now())
-
-  redditAccount RedditAccount   @relation(fields: [redditAccountId], references: [id], onDelete: Cascade)
-  scores        PostScore[]
-  removals      PostRemoval[]
-  redgifsData   RedgifsSnapshot[]
-
-  @@index([subreddit])
-  @@index([redditAccountId, postedAt(sort: Desc)])
-}
-
-// Post score snapshots (time-series)
-model PostScore {
-  id          BigInt    @id @default(autoincrement())
-  postId      String
-  score       Int
-  upvoteRatio Float?
-  numComments Int?
-  snapshotAt  DateTime  @default(now())
-
-  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
-
-  @@index([postId, snapshotAt(sort: Desc)])
-}
-
-// RedGIFs view snapshots (time-series)
-model RedgifsSnapshot {
-  id         BigInt    @id @default(autoincrement())
-  postId     String
-  redgifsId  String
-  views      Int
-  likes      Int
-  tags       String[]  // Array of tags
-  snapshotAt DateTime  @default(now())
-
-  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
-
-  @@index([postId, snapshotAt(sort: Desc)])
-  @@index([redgifsId])
-}
-
-// Post removal events
-model PostRemoval {
-  id            String      @id @default(uuid())
-  postId        String
-  removalType   RemovalType
-  detectedAt    DateTime    @default(now())
-  details       Json?       // Any extra context
-  notified      Boolean     @default(false)
-
-  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
-}
-
-// Subreddits (research database — the moat)
-model Subreddit {
-  id                    String    @id @default(uuid())
-  name                  String    @unique
-  displayName           String?
-  subscribers           Int?
-  activeUsers           Int?
-  isNsfw                Boolean   @default(false)
-  description           String?
-  rules                 Json?     // Parsed rules array
-  postingRequirements   Json?     // {minKarma: 100, minAgeDays: 30, ...}
-  modStrictnessScore    Float?    // 0.0-1.0
-  avgRemovalRate        Float?    // Percentage of posts removed
-  bestPostingHours      Json?     // {0: 0.5, 1: 0.3, ...} engagement by hour UTC
-  avgPostScore          Float?
-  postsPerDay           Float?
-  sidebarText           String?   // For rule change detection
-  sidebarHash           String?   // MD5 hash for quick change detection
-  lastSyncedAt          DateTime?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
-
-  stats SubredditStats[]
-
-  @@index([isNsfw])
-  @@index([subscribers(sort: Desc)])
-}
-
-// Subreddit stats history (weekly snapshots)
-model SubredditStats {
-  id           BigInt    @id @default(autoincrement())
-  subredditId  String
-  subscribers  Int?
-  activeUsers  Int?
-  avgPostScore Float?
-  removalRate  Float?
-  postsPerDay  Float?
-  snapshotAt   DateTime  @default(now())
-
-  subreddit Subreddit @relation(fields: [subredditId], references: [id], onDelete: Cascade)
-
-  @@index([subredditId, snapshotAt(sort: Desc)])
-}
-
-// User alerts/notifications
-model Alert {
-  id            String    @id @default(uuid())
-  userId        String
-  type          AlertType
-  title         String
-  body          String?
-  metadata      Json?
-  isRead        Boolean   @default(false)
-  sentEmail     Boolean   @default(false)
-  sentTelegram  Boolean   @default(false)
-  createdAt     DateTime  @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId, createdAt(sort: Desc)])
-  @@index([userId, isRead])
-}
-
-// API usage tracking (rate limiting free tier)
-model ApiUsage {
-  id      BigInt    @id @default(autoincrement())
-  userId  String
-  action  String    // 'account_scan', 'removal_check', etc.
-  count   Int       @default(1)
-  date    DateTime  @default(now()) @db.Date
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, action, date])
-}
-
-// Free account scans (cached results)
-model AccountScan {
-  id            String    @id @default(uuid())
-  userId        String?   // Null for anonymous scans
-  username      String
-  scanData      Json      // Full scan result
-  createdAt     DateTime  @default(now())
-  expiresAt     DateTime  // Cache expiry
-
-  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
-
-  @@index([username, createdAt(sort: Desc)])
 }

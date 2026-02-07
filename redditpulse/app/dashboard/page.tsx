@@ -396,17 +396,17 @@ function StatCard({ label, value, trend, icon, negative, className }: {
   trend?: number; negative?: boolean; className?: string;
 }) {
   return (
-    <div className={`glass-card rounded-xl p-3 group hover:bg-white/[0.05] transition-all duration-300 ${className ?? ''}`}>
-      <div className="flex items-center justify-between mb-1">
-        <span className="text-xs text-white/50">{label}</span>
+    <div className={`glass-card rounded-xl px-2 py-1.5 group hover:bg-white/[0.05] transition-all duration-300 ${className ?? ''}`}>
+      <div className="flex items-center justify-between mb-0.5">
+        <span className="text-[10px] text-white/50">{label}</span>
         <span className="opacity-50 group-hover:opacity-80 transition-opacity">{icon}</span>
       </div>
-      <div className={`text-xl font-bold ${negative ? 'text-red-400' : 'text-white'}`}>
+      <div className={`text-base font-bold ${negative ? 'text-red-400' : 'text-white'}`}>
         {value}
       </div>
       {trend !== undefined && (
-        <div className={`text-xs mt-0.5 flex items-center gap-0.5 ${trend >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-          {trend >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+        <div className={`text-[10px] mt-0 flex items-center gap-0.5 ${trend >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+          {trend >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
           {trend >= 0 ? '+' : ''}{trend}%
         </div>
       )}
@@ -510,6 +510,40 @@ export default function DashboardPage() {
   const [banWaveAlerts, setBanWaveAlerts] = useState(true);
   const [scanInterval, setScanInterval] = useState('15');
   const [isPro, setIsPro] = useState(false);
+
+  // SharingSocials click tracking
+  interface SSLink {
+    id: string;
+    path: string;
+    link: string;
+    clicks: number;
+    uniqueClicks: number;
+    createdAt: string;
+    type: string;
+  }
+  const [ssLinks, setSsLinks] = useState<SSLink[]>([]);
+  const [ssLoading, setSsLoading] = useState(true);
+  const [ssError, setSsError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch('/api/sharingsocials')
+      .then(res => {
+        if (!res.ok) throw new Error(`API error ${res.status}`);
+        return res.json();
+      })
+      .then(json => {
+        const links = (json.data || []) as SSLink[];
+        // Sort by clicks desc
+        links.sort((a: SSLink, b: SSLink) => b.clicks - a.clicks);
+        setSsLinks(links);
+        setSsLoading(false);
+      })
+      .catch(err => {
+        console.error('SharingSocials fetch error:', err);
+        setSsError(err.message);
+        setSsLoading(false);
+      });
+  }, []);
 
   const generatedAlerts = useMemo(() => generateAlerts(), []);
   const [alerts, setAlerts] = useState(generatedAlerts);
@@ -714,12 +748,12 @@ export default function DashboardPage() {
         <TabsContent value="overview" className="space-y-5 mt-0">
 
           {/* Glory Row: RTS + Percentile + Revenue */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
             {/* RTS Score Gauge */}
-            <div className="relative glass-card rounded-xl p-3 flex flex-col items-center shadow-[0_0_30px_rgba(124,58,237,0.15)] hover:shadow-[0_0_50px_rgba(124,58,237,0.25)] transition-shadow duration-500">
+            <div className="relative glass-card rounded-xl p-2 flex flex-col items-center shadow-[0_0_30px_rgba(124,58,237,0.15)] hover:shadow-[0_0_50px_rgba(124,58,237,0.25)] transition-shadow duration-500">
               <div className={!isPro ? 'blur-md pointer-events-none select-none' : ''}>
-                <RTSGauge score={summary.avgRts} size={110} />
+                <RTSGauge score={summary.avgRts} size={90} />
               </div>
               {!isPro && (
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl bg-black/40 backdrop-blur-[2px]">
@@ -733,9 +767,9 @@ export default function DashboardPage() {
             </div>
 
             {/* Percentile Rank */}
-            <div className="relative glass-card rounded-xl p-3 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.1)] hover:shadow-[0_0_40px_rgba(234,179,8,0.2)] transition-shadow duration-500">
+            <div className="relative glass-card rounded-xl p-2 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.1)] hover:shadow-[0_0_40px_rgba(234,179,8,0.2)] transition-shadow duration-500">
               <div className={!isPro ? 'blur-md pointer-events-none select-none' : ''}>
-                <div className="text-2xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                <div className="text-xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
                   Top 4.7%
                 </div>
                 <div className="text-xs text-white/50 mt-1">of all creators in tracked subreddits</div>
@@ -763,9 +797,9 @@ export default function DashboardPage() {
             </div>
 
             {/* Revenue Estimate */}
-            <div className="relative glass-card rounded-xl p-3 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.1)] hover:shadow-[0_0_40px_rgba(34,197,94,0.2)] transition-shadow duration-500">
+            <div className="relative glass-card rounded-xl p-2 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.1)] hover:shadow-[0_0_40px_rgba(34,197,94,0.2)] transition-shadow duration-500">
               <div className={!isPro ? 'blur-md pointer-events-none select-none' : ''}>
-                <div className="text-2xl font-black bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
+                <div className="text-xl font-black bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
                   $3,200
                 </div>
                 <div className="text-xs text-white/50 mt-1">estimated monthly revenue from Reddit</div>
@@ -797,7 +831,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Secondary Stats Row */}
-          <div className="grid grid-cols-3 sm:grid-cols-7 gap-2">
+          <div className="grid grid-cols-3 sm:grid-cols-7 gap-1.5">
             <StatCard label="Total Karma" value={fmtNum(summary.totalKarma)} trend={12} icon={<TrendingUp className="w-3 h-3" />} />
             <StatCard label="Posts" value={summary.totalPosts.toString()} icon={<FileText className="w-3 h-3" />} />
             <StatCard label="Removals" value={summary.totalRemoved.toString()} icon={<Shield className="w-3 h-3 text-red-400" />} negative />
@@ -807,7 +841,7 @@ export default function DashboardPage() {
             <StatCard label="Accounts" value={summary.accountCount.toString()} icon={<Users className="w-3 h-3 text-blue-400" />} />
           </div>
 
-          {/* Click Tracking Section (FREE teaser) */}
+          {/* Click Tracking Section (FREE - SharingSocials) */}
           <div className="glass-card rounded-xl p-4">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-medium text-white/70 flex items-center gap-2">
@@ -815,46 +849,83 @@ export default function DashboardPage() {
                 Click Tracking
                 <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px]">FREE</Badge>
               </h3>
-              <button className="text-xs text-[#FF4500] hover:text-[#FF4500]/80 flex items-center gap-1 transition-colors border border-[#FF4500]/20 rounded-lg px-2.5 py-1 hover:bg-[#FF4500]/5">
-                <Zap className="w-3 h-3" />
-                Connect tracking links
-              </button>
-            </div>
-            <div className="space-y-2">
-              {[
-                { slug: 'rpulse.co/abc123', post: 'Hot post in r/SipsTea', clicks: 1247, unique: 983, conversion: 4.2 },
-                { slug: 'rpulse.co/def456', post: 'RedGIF in r/PetiteGoneWild', clicks: 892, unique: 714, conversion: 6.8 },
-                { slug: 'rpulse.co/ghi789', post: 'Crosspost to r/ThickchicksGW', clicks: 634, unique: 521, conversion: 3.1 },
-                { slug: 'rpulse.co/jkl012', post: 'Viral moment r/UniversityGirls', clicks: 2103, unique: 1687, conversion: 5.5 },
-                { slug: 'rpulse.co/mno345', post: 'New content r/BreedingMaterial', clicks: 456, unique: 389, conversion: 2.9 },
-              ].map((link, i) => (
-                <div key={i} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-2.5 hover:bg-white/[0.04] transition-colors">
-                  <div className="w-8 h-8 rounded-lg bg-[#FF4500]/10 flex items-center justify-center shrink-0">
-                    <ArrowRight className="w-3.5 h-3.5 text-[#FF4500]" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-xs font-mono text-[#FF4500]/80">{link.slug}</div>
-                    <div className="text-[10px] text-white/30 truncate">{link.post}</div>
-                  </div>
-                  <div className="flex gap-4 shrink-0 text-center">
-                    <div>
-                      <div className="text-sm font-bold text-white">{fmtNum(link.clicks)}</div>
-                      <div className="text-[9px] text-white/30">clicks</div>
-                    </div>
-                    <div className="hidden sm:block">
-                      <div className="text-sm font-bold text-white/70">{fmtNum(link.unique)}</div>
-                      <div className="text-[9px] text-white/30">unique</div>
-                    </div>
-                    <div className="hidden sm:block">
-                      <div className="text-sm font-bold text-emerald-400">{link.conversion}%</div>
-                      <div className="text-[9px] text-white/30">conv.</div>
-                    </div>
-                  </div>
+              {ssLinks.length > 0 && (
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-white/5 text-white/50 border-white/10 text-[9px]">
+                    {fmtNum(ssLinks.reduce((s, l) => s + l.clicks, 0))} total clicks
+                  </Badge>
+                  <a
+                    href="https://sharingsocials.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[10px] text-[#FF4500]/60 hover:text-[#FF4500] transition-colors"
+                  >
+                    via SharingSocials
+                  </a>
                 </div>
-              ))}
+              )}
             </div>
+
+            {ssLoading ? (
+              <div className="flex items-center justify-center py-6 gap-2">
+                <RefreshCw className="w-4 h-4 text-white/30 animate-spin" />
+                <span className="text-xs text-white/30">Loading click data...</span>
+              </div>
+            ) : ssError ? (
+              <div className="text-center py-6">
+                <div className="text-xs text-red-400/60">Failed to load click data</div>
+                <div className="text-[10px] text-white/20 mt-1">{ssError}</div>
+              </div>
+            ) : ssLinks.length === 0 ? (
+              <div className="text-center py-6">
+                <div className="text-xs text-white/40">No tracking links found</div>
+                <div className="text-[10px] text-white/20 mt-1">Create links at SharingSocials to start tracking</div>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {ssLinks.filter(l => l.clicks > 0).map((link) => {
+                  const ctr = link.clicks > 0 ? ((link.uniqueClicks / link.clicks) * 100).toFixed(1) : '0';
+                  const created = new Date(link.createdAt);
+                  const dateStr = created.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                  return (
+                    <div key={link.id} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-2.5 hover:bg-white/[0.04] transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-[#FF4500]/10 flex items-center justify-center shrink-0">
+                        <ArrowRight className="w-3.5 h-3.5 text-[#FF4500]" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-mono text-[#FF4500]/80">/{link.path}</div>
+                        <div className="text-[10px] text-white/30 truncate">Created {dateStr} · {link.type}</div>
+                      </div>
+                      <div className="flex gap-4 shrink-0 text-center">
+                        <div>
+                          <div className="text-sm font-bold text-white">{fmtNum(link.clicks)}</div>
+                          <div className="text-[9px] text-white/30">clicks</div>
+                        </div>
+                        <div className="hidden sm:block">
+                          <div className="text-sm font-bold text-white/70">{fmtNum(link.uniqueClicks)}</div>
+                          <div className="text-[9px] text-white/30">unique</div>
+                        </div>
+                        <div className="hidden sm:block">
+                          <div className="text-sm font-bold text-emerald-400">{ctr}%</div>
+                          <div className="text-[9px] text-white/30">unique %</div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Show zero-click links collapsed */}
+                {ssLinks.filter(l => l.clicks === 0).length > 0 && (
+                  <div className="pt-1">
+                    <div className="text-[10px] text-white/20 px-2">
+                      + {ssLinks.filter(l => l.clicks === 0).length} links with no clicks yet
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
             <div className="mt-3 text-center">
-              <div className="text-[10px] text-white/30">Track clicks on your Reddit posts with short links · No setup required</div>
+              <div className="text-[10px] text-white/30">Live click tracking powered by SharingSocials · Updates every 5 min</div>
             </div>
           </div>
 
@@ -1074,24 +1145,24 @@ export default function DashboardPage() {
               </Badge>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
-                <div className="text-2xl font-extrabold text-cyan-400">{summary.totalRedgifs}</div>
+              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-2 text-center">
+                <div className="text-lg font-extrabold text-cyan-400">{summary.totalRedgifs}</div>
                 <div className="text-[10px] text-white/30">Total Links</div>
               </div>
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
-                <div className="text-2xl font-extrabold text-pink-400">
+              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-2 text-center">
+                <div className="text-lg font-extrabold text-pink-400">
                   {fmtNum(redgifsData.reduce((s, p) => s + p.score, 0))}
                 </div>
                 <div className="text-[10px] text-white/30">Total Upvotes</div>
               </div>
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
-                <div className="text-2xl font-extrabold text-white">
+              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-2 text-center">
+                <div className="text-lg font-extrabold text-white">
                   {redgifsData.length > 0 ? Math.round(redgifsData.reduce((s, p) => s + p.score, 0) / redgifsData.length) : 0}
                 </div>
                 <div className="text-[10px] text-white/30">Avg Score</div>
               </div>
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
-                <div className="text-2xl font-extrabold text-emerald-400">
+              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-2 text-center">
+                <div className="text-lg font-extrabold text-emerald-400">
                   {redgifsData.length > 0 ? (redgifsData.filter(p => !p.removed_by_category).length / redgifsData.length * 100).toFixed(0) : 0}%
                 </div>
                 <div className="text-[10px] text-white/30">Survival Rate</div>
@@ -1402,29 +1473,29 @@ export default function DashboardPage() {
         <TabsContent value="subreddits" className="space-y-4 mt-0">
           {/* Subreddit summary */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="glass-card rounded-xl p-4 text-center shadow-[0_0_20px_rgba(124,58,237,0.1)]">
-              <div className="text-3xl font-black bg-gradient-to-r from-[#7C3AED] to-purple-400 bg-clip-text text-transparent">
+            <div className="glass-card rounded-xl p-3 text-center shadow-[0_0_20px_rgba(124,58,237,0.1)]">
+              <div className="text-xl font-black bg-gradient-to-r from-[#7C3AED] to-purple-400 bg-clip-text text-transparent">
                 {filteredSubredditStats.length}
               </div>
-              <div className="text-xs text-white/40 mt-1">Active Subreddits</div>
+              <div className="text-[10px] text-white/40 mt-0.5">Active Subreddits</div>
             </div>
-            <div className="glass-card rounded-xl p-4 text-center">
-              <div className="text-3xl font-black text-emerald-400">
+            <div className="glass-card rounded-xl p-3 text-center">
+              <div className="text-xl font-black text-emerald-400">
                 {filteredSubredditStats.filter(s => s.removalRate === 0).length}
               </div>
-              <div className="text-xs text-white/40 mt-1">Zero Removals</div>
+              <div className="text-[10px] text-white/40 mt-0.5">Zero Removals</div>
             </div>
-            <div className="glass-card rounded-xl p-4 text-center">
-              <div className="text-3xl font-black text-red-400">
+            <div className="glass-card rounded-xl p-3 text-center">
+              <div className="text-xl font-black text-red-400">
                 {filteredSubredditStats.filter(s => s.removalRate > 30).length}
               </div>
-              <div className="text-xs text-white/40 mt-1">High Risk (30%+)</div>
+              <div className="text-[10px] text-white/40 mt-0.5">High Risk (30%+)</div>
             </div>
-            <div className="glass-card rounded-xl p-4 text-center">
-              <div className="text-3xl font-black text-amber-400">
+            <div className="glass-card rounded-xl p-3 text-center">
+              <div className="text-xl font-black text-amber-400">
                 {Math.max(...filteredSubredditStats.map(s => s.avgScore))}
               </div>
-              <div className="text-xs text-white/40 mt-1">Best Avg Score</div>
+              <div className="text-[10px] text-white/40 mt-0.5">Best Avg Score</div>
             </div>
           </div>
 

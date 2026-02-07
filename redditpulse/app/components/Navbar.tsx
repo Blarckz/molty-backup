@@ -9,6 +9,7 @@ import { Activity, Menu, X, LogOut, Settings, LayoutDashboard } from "lucide-rea
 const navLinks = [
   { label: "Explorer", href: "/explorer" },
   { label: "Picker", href: "/picker" },
+  { label: "Subreddits", href: "/subreddits" },
   { label: "Scanner", href: "/scanner" },
   { label: "Competitors", href: "/competitors" },
   { label: "Tools", href: "/tools" },

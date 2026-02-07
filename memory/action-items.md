@@ -26,6 +26,10 @@ Track commitments made during conversations so they don't get forgotten.
 - [ ] Construction tracking: when Petar voice dumps site info, calculate labor costs
 - [ ] Get troškovnik data to compare labor cost vs billable
 - [ ] Voice Translation + Lip Sync Dashboard — build UI for pipeline
+- [ ] **Get sudo access** — need Postgres + Redis for RedditPulse backend
+- [ ] **Wire SharingSocials real data** into dashboard click tracking
+- [ ] **AI categorize 8,248 NSFW subs** — regex only tags 30%, rest are "General NSFW"
+- [ ] **More dashboard features** — Petar says "too weak", needs more hard-hitting info
 
 ### Follow-ups
 - [ ] **GPR SŠ Varaždin upiti** (sent 2026-02-06) — remind Petar to check status
