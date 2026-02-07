@@ -908,6 +908,14 @@ def cmd_run(headed: bool = False):
             while True:
                 data = load_data()
                 
+                # Reset daily counter if new day
+                today = datetime.now().strftime("%Y-%m-%d")
+                if state.get("today_date") != today:
+                    state["checks_today"] = 0
+                    state["today_date"] = today
+                    save_state(state)
+                    log(f"🔄 New day ({today}) — daily counter reset")
+                
                 # Check daily limit
                 if state["checks_today"] >= MAX_DAILY_CHECKS:
                     log(f"Daily limit reached ({MAX_DAILY_CHECKS}). Waiting until midnight.")

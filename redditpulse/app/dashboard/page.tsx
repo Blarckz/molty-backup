@@ -509,6 +509,7 @@ export default function DashboardPage() {
   const [autoScan, setAutoScan] = useState(true);
   const [banWaveAlerts, setBanWaveAlerts] = useState(true);
   const [scanInterval, setScanInterval] = useState('15');
+  const [isPro, setIsPro] = useState(false);
 
   const generatedAlerts = useMemo(() => generateAlerts(), []);
   const [alerts, setAlerts] = useState(generatedAlerts);
@@ -688,18 +689,22 @@ export default function DashboardPage() {
           <TabsTrigger value="alerts" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
             <Bell className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />
             Alerts{unreadCount > 0 && <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-[#FF4500] text-[10px] font-bold">{unreadCount}</span>}
+            <span className="ml-1 px-1 py-0.5 rounded bg-[#7C3AED]/20 text-[#7C3AED] text-[8px] font-bold leading-none">PRO</span>
           </TabsTrigger>
           <TabsTrigger value="subreddits" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
             <Globe className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />Subs
           </TabsTrigger>
           <TabsTrigger value="redgifs" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
             <Play className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />RedGIFs
+            <span className="ml-1 px-1 py-0.5 rounded bg-[#7C3AED]/20 text-[#7C3AED] text-[8px] font-bold leading-none">PRO</span>
           </TabsTrigger>
           <TabsTrigger value="insights" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
             <Zap className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />Insights
+            <span className="ml-1 px-1 py-0.5 rounded bg-[#7C3AED]/20 text-[#7C3AED] text-[8px] font-bold leading-none">PRO</span>
           </TabsTrigger>
           <TabsTrigger value="strategy" className="text-sm data-[state=active]:bg-white/10 data-[state=active]:text-white rounded-md px-3 sm:px-4">
             <Target className="w-3.5 h-3.5 mr-1.5 hidden sm:block" />Strategy
+            <span className="ml-1 px-1 py-0.5 rounded bg-[#7C3AED]/20 text-[#7C3AED] text-[8px] font-bold leading-none">PRO</span>
           </TabsTrigger>
         </TabsList>
 
@@ -712,57 +717,82 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
             {/* RTS Score Gauge */}
-            <div className="glass-card rounded-xl p-4 flex flex-col items-center shadow-[0_0_30px_rgba(124,58,237,0.15)] hover:shadow-[0_0_50px_rgba(124,58,237,0.25)] transition-shadow duration-500">
-              <RTSGauge score={summary.avgRts} size={140} />
-              <div className="flex gap-2 mt-3 flex-wrap justify-center">
-                {filteredAccountData.slice(0, 3).map(a => (
-                  <div key={a.name} className="rounded-lg border border-white/5 bg-white/[0.02] px-2.5 py-1.5 text-center">
-                    <div className="text-sm font-bold text-white">{a.rts}</div>
-                    <div className="text-[9px] text-white/30 truncate max-w-[70px]">{a.name}</div>
-                  </div>
-                ))}
+            <div className="relative glass-card rounded-xl p-3 flex flex-col items-center shadow-[0_0_30px_rgba(124,58,237,0.15)] hover:shadow-[0_0_50px_rgba(124,58,237,0.25)] transition-shadow duration-500">
+              <div className={!isPro ? 'blur-md pointer-events-none select-none' : ''}>
+                <RTSGauge score={summary.avgRts} size={110} />
               </div>
+              {!isPro && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl bg-black/40 backdrop-blur-[2px]">
+                  <Lock className="w-6 h-6 text-white/60 mb-2" />
+                  <span className="text-xs text-white/70 font-medium mb-2">RTS Score is a PRO feature</span>
+                  <button className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#FF4500] to-[#7C3AED] text-xs font-bold text-white hover:opacity-90 transition-opacity">
+                    Upgrade to PRO
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Percentile Rank */}
-            <div className="glass-card rounded-xl p-4 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.1)] hover:shadow-[0_0_40px_rgba(234,179,8,0.2)] transition-shadow duration-500">
-              <div className="text-3xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
-                Top 4.7%
+            <div className="relative glass-card rounded-xl p-3 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.1)] hover:shadow-[0_0_40px_rgba(234,179,8,0.2)] transition-shadow duration-500">
+              <div className={!isPro ? 'blur-md pointer-events-none select-none' : ''}>
+                <div className="text-2xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                  Top 4.7%
+                </div>
+                <div className="text-xs text-white/50 mt-1">of all creators in tracked subreddits</div>
+                <div className="flex gap-1.5 mt-2 flex-wrap justify-center">
+                  <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-[10px]">
+                    <Crown className="w-3 h-3 mr-1" />Top 1.2% r/SipsTea
+                  </Badge>
+                  <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-[10px]">
+                    Top 8% r/PetiteGoneWild
+                  </Badge>
+                </div>
+                <div className="mt-2 text-[10px] text-white/30">
+                  Ranking based on {summary.totalPosts} posts across {summary.uniqueSubs} subreddits
+                </div>
               </div>
-              <div className="text-xs text-white/50 mt-1">of all creators in tracked subreddits</div>
-              <div className="flex gap-2 mt-3 flex-wrap justify-center">
-                <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-xs">
-                  <Crown className="w-3 h-3 mr-1" />Top 1.2% r/SipsTea
-                </Badge>
-                <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-xs">
-                  Top 8% r/PetiteGoneWild
-                </Badge>
-              </div>
-              <div className="mt-3 text-xs text-white/30">
-                Ranking based on {summary.totalPosts} posts across {summary.uniqueSubs} subreddits
-              </div>
+              {!isPro && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl bg-black/40 backdrop-blur-[2px]">
+                  <Lock className="w-6 h-6 text-white/60 mb-2" />
+                  <span className="text-xs text-white/70 font-medium mb-2">Percentile Rank is a PRO feature</span>
+                  <button className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#FF4500] to-[#7C3AED] text-xs font-bold text-white hover:opacity-90 transition-opacity">
+                    Upgrade to PRO
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Revenue Estimate */}
-            <div className="glass-card rounded-xl p-4 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.1)] hover:shadow-[0_0_40px_rgba(34,197,94,0.2)] transition-shadow duration-500">
-              <div className="text-3xl font-black bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
-                $3,200
-              </div>
-              <div className="text-xs text-white/50 mt-1">estimated monthly revenue from Reddit</div>
-              <div className="grid grid-cols-2 gap-3 mt-3 w-full">
-                <div className="text-center">
-                  <div className="text-lg font-bold text-cyan-400">{summary.totalRedgifs}</div>
-                  <div className="text-[10px] text-white/30">RedGIFs links</div>
+            <div className="relative glass-card rounded-xl p-3 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.1)] hover:shadow-[0_0_40px_rgba(34,197,94,0.2)] transition-shadow duration-500">
+              <div className={!isPro ? 'blur-md pointer-events-none select-none' : ''}>
+                <div className="text-2xl font-black bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
+                  $3,200
                 </div>
-                <div className="text-center">
-                  <div className="text-lg font-bold text-orange-400">{fmtNum(summary.totalKarma)}</div>
-                  <div className="text-[10px] text-white/30">total karma</div>
+                <div className="text-xs text-white/50 mt-1">estimated monthly revenue from Reddit</div>
+                <div className="grid grid-cols-2 gap-2 mt-2 w-full">
+                  <div className="text-center">
+                    <div className="text-base font-bold text-cyan-400">{summary.totalRedgifs}</div>
+                    <div className="text-[10px] text-white/30">RedGIFs links</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-base font-bold text-orange-400">{fmtNum(summary.totalKarma)}</div>
+                    <div className="text-[10px] text-white/30">total karma</div>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center gap-1.5 text-[10px] text-emerald-400/60">
+                  <DollarSign className="w-3 h-3" />
+                  ~${(summary.totalKarma * 0.07).toFixed(0)}/post average value
                 </div>
               </div>
-              <div className="mt-3 flex items-center gap-1.5 text-xs text-emerald-400/60">
-                <DollarSign className="w-3 h-3" />
-                ~${(summary.totalKarma * 0.07).toFixed(0)}/post average value
-              </div>
+              {!isPro && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl bg-black/40 backdrop-blur-[2px]">
+                  <Lock className="w-6 h-6 text-white/60 mb-2" />
+                  <span className="text-xs text-white/70 font-medium mb-2">Revenue Estimate is a PRO feature</span>
+                  <button className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#FF4500] to-[#7C3AED] text-xs font-bold text-white hover:opacity-90 transition-opacity">
+                    Upgrade to PRO
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -775,6 +805,57 @@ export default function DashboardPage() {
             <StatCard label="RedGIFs" value={summary.totalRedgifs.toString()} icon={<Eye className="w-3 h-3 text-cyan-400" />} />
             <StatCard label="Subreddits" value={summary.uniqueSubs.toString()} icon={<Globe className="w-3 h-3 text-purple-400" />} />
             <StatCard label="Accounts" value={summary.accountCount.toString()} icon={<Users className="w-3 h-3 text-blue-400" />} />
+          </div>
+
+          {/* Click Tracking Section (FREE teaser) */}
+          <div className="glass-card rounded-xl p-4">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-medium text-white/70 flex items-center gap-2">
+                <Target className="w-4 h-4 text-[#FF4500]" />
+                Click Tracking
+                <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px]">FREE</Badge>
+              </h3>
+              <button className="text-xs text-[#FF4500] hover:text-[#FF4500]/80 flex items-center gap-1 transition-colors border border-[#FF4500]/20 rounded-lg px-2.5 py-1 hover:bg-[#FF4500]/5">
+                <Zap className="w-3 h-3" />
+                Connect tracking links
+              </button>
+            </div>
+            <div className="space-y-2">
+              {[
+                { slug: 'rpulse.co/abc123', post: 'Hot post in r/SipsTea', clicks: 1247, unique: 983, conversion: 4.2 },
+                { slug: 'rpulse.co/def456', post: 'RedGIF in r/PetiteGoneWild', clicks: 892, unique: 714, conversion: 6.8 },
+                { slug: 'rpulse.co/ghi789', post: 'Crosspost to r/ThickchicksGW', clicks: 634, unique: 521, conversion: 3.1 },
+                { slug: 'rpulse.co/jkl012', post: 'Viral moment r/UniversityGirls', clicks: 2103, unique: 1687, conversion: 5.5 },
+                { slug: 'rpulse.co/mno345', post: 'New content r/BreedingMaterial', clicks: 456, unique: 389, conversion: 2.9 },
+              ].map((link, i) => (
+                <div key={i} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-2.5 hover:bg-white/[0.04] transition-colors">
+                  <div className="w-8 h-8 rounded-lg bg-[#FF4500]/10 flex items-center justify-center shrink-0">
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF4500]" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-xs font-mono text-[#FF4500]/80">{link.slug}</div>
+                    <div className="text-[10px] text-white/30 truncate">{link.post}</div>
+                  </div>
+                  <div className="flex gap-4 shrink-0 text-center">
+                    <div>
+                      <div className="text-sm font-bold text-white">{fmtNum(link.clicks)}</div>
+                      <div className="text-[9px] text-white/30">clicks</div>
+                    </div>
+                    <div className="hidden sm:block">
+                      <div className="text-sm font-bold text-white/70">{fmtNum(link.unique)}</div>
+                      <div className="text-[9px] text-white/30">unique</div>
+                    </div>
+                    <div className="hidden sm:block">
+                      <div className="text-sm font-bold text-emerald-400">{link.conversion}%</div>
+                      <div className="text-[9px] text-white/30">conv.</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 text-center">
+              <div className="text-[10px] text-white/30">Track clicks on your Reddit posts with short links · No setup required</div>
+            </div>
           </div>
 
           {/* Karma Chart + Removal Breakdown */}
@@ -1703,12 +1784,21 @@ export default function DashboardPage() {
             {/* Subscription */}
             <div>
               <h4 className="text-sm font-medium mb-3">Subscription</h4>
-              <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex items-center justify-between">
-                <div>
-                  <Badge className="bg-[#7C3AED]/20 text-[#7C3AED] border-[#7C3AED]/30">Creator Plan</Badge>
-                  <div className="text-xs text-white/40 mt-1">$49/month · Crypto</div>
+              <div className="bg-white/5 border border-white/10 rounded-lg p-3 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Badge className="bg-[#7C3AED]/20 text-[#7C3AED] border-[#7C3AED]/30">Creator Plan</Badge>
+                    <div className="text-xs text-white/40 mt-1">$49/month · Crypto</div>
+                  </div>
+                  <button className="text-xs text-[#FF4500] hover:underline">Manage</button>
                 </div>
-                <button className="text-xs text-[#FF4500] hover:underline">Manage</button>
+                <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                  <span className="text-sm text-white/70 flex items-center gap-1.5">
+                    <Crown className="w-3.5 h-3.5 text-[#7C3AED]" />
+                    PRO Mode {isPro ? '(Active)' : '(Demo)'}
+                  </span>
+                  <Switch checked={isPro} onCheckedChange={setIsPro} />
+                </div>
               </div>
             </div>
 
