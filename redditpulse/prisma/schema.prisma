@@ -119,29 +119,55 @@ model PostRemoval {
 }
 
 model Subreddit {
-  id                  String           @id @default(uuid())
-  name                String           @unique
-  displayName         String?
-  subscribers         Int?
-  activeUsers         Int?
-  isNsfw              Boolean          @default(false)
-  description         String?
-  rules               Json?
-  postingRequirements Json?
-  modStrictnessScore  Float?
-  avgRemovalRate      Float?
-  bestPostingHours    Json?
-  avgPostScore        Float?
-  postsPerDay         Float?
-  sidebarText         String?
-  sidebarHash         String?
-  lastSyncedAt        DateTime?
-  createdAt           DateTime         @default(now())
-  updatedAt           DateTime         @updatedAt
-  stats               SubredditStats[]
+  id                   String               @id @default(uuid())
+  name                 String               @unique
+  displayName          String?
+  subscribers          Int?
+  activeUsers          Int?
+  isNsfw               Boolean              @default(false)
+  description          String?
+  rules                Json?
+  postingRequirements  Json?
+  modStrictnessScore   Float?
+  avgRemovalRate       Float?
+  bestPostingHours     Json?
+  avgPostScore         Float?
+  postsPerDay          Float?
+  sidebarText          String?
+  sidebarHash          String?
+  lastSyncedAt         DateTime?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  isGatedOrDead        Boolean              @default(false)
+  lowestPostScore      Int?
+  modActivityPattern   String?
+  modStrictness        String?
+  noMen                Boolean              @default(false)
+  originalContentOnly  Boolean              @default(false)
+  peakHour1            Int?
+  peakHour2            Int?
+  removalRate          Int?
+  rulesCount           Int?
+  saturation           String?
+  selfPromoFriendly    Boolean              @default(false)
+  selling              Int?
+  status               String?
+  tags                 String[]             @default([])
+  title                String?
+  topPostScore         Int?
+  uniquePosters30d     Int?
+  verification         Int?
+  verificationRequired Boolean              @default(false)
+  watermark            Int?
+  accountSubs          AccountSubreddit[]
+  moderators           SubredditModerator[]
+  subredditRules       SubredditRule?
+  stats                SubredditStats[]
+  titleTemplates       TitleTemplate?
 
   @@index([isNsfw])
   @@index([subscribers(sort: Desc)])
+  @@index([status])
 }
 
 model SubredditStats {
@@ -196,6 +222,118 @@ model AccountScan {
   user      User?    @relation(fields: [userId], references: [id])
 
   @@index([username, createdAt(sort: Desc)])
+}
+
+model SubredditRule {
+  id                  String    @id @default(uuid())
+  subredditId         String    @unique
+  source              String?
+  rulesCount          Int?
+  hasPostRequirements Boolean   @default(false)
+  descriptionSnippet  String?
+  rawScores           Json?
+  parsed              Json?
+  fetchedAt           DateTime?
+  createdAt           DateTime  @default(now())
+  subreddit           Subreddit @relation(fields: [subredditId], references: [id], onDelete: Cascade)
+
+  @@index([subredditId])
+}
+
+model Moderator {
+  id             String               @id @default(uuid())
+  username       String               @unique
+  isBot          Boolean              @default(false)
+  isCqsBot       Boolean              @default(false)
+  subredditCount Int                  @default(0)
+  createdAt      DateTime             @default(now())
+  subreddits     SubredditModerator[]
+
+  @@index([isBot])
+  @@index([username])
+}
+
+model SubredditModerator {
+  id          String    @id @default(uuid())
+  subredditId String
+  moderatorId String
+  createdAt   DateTime  @default(now())
+  moderator   Moderator @relation(fields: [moderatorId], references: [id], onDelete: Cascade)
+  subreddit   Subreddit @relation(fields: [subredditId], references: [id], onDelete: Cascade)
+
+  @@unique([subredditId, moderatorId])
+  @@index([subredditId])
+  @@index([moderatorId])
+}
+
+model ContentItem {
+  id           String    @id
+  url          String
+  account      String
+  tags         String[]  @default([])
+  contentFocus String?
+  views        Int       @default(0)
+  likes        Int       @default(0)
+  duration     Float?
+  width        Int?
+  height       Int?
+  thumbnail    String?
+  poster       String?
+  hdUrl        String?
+  sdUrl        String?
+  hasAudio     Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  publishedAt  DateTime?
+
+  @@index([account])
+  @@index([views(sort: Desc)])
+}
+
+model TitleTemplate {
+  id             String    @id @default(uuid())
+  subredditId    String    @unique
+  avgTopScore    Int?
+  avgTitleLength Int?
+  focus          String?
+  patterns       String[]  @default([])
+  templates      String[]  @default([])
+  topTitles      String[]  @default([])
+  createdAt      DateTime  @default(now())
+  subreddit      Subreddit @relation(fields: [subredditId], references: [id], onDelete: Cascade)
+
+  @@index([subredditId])
+}
+
+model ClickSnapshot {
+  id           String   @id @default(uuid())
+  snapshotDate DateTime @db.Date
+  linkId       String
+  path         String
+  name         String?
+  clicks       Int      @default(0)
+  uniqueClicks Int      @default(0)
+  type         String?
+  isEnabled    Boolean  @default(true)
+  subLinks     Json?
+  createdAt    DateTime @default(now())
+
+  @@unique([snapshotDate, linkId])
+  @@index([snapshotDate])
+  @@index([path])
+}
+
+model AccountSubreddit {
+  id          String    @id @default(uuid())
+  username    String
+  subredditId String
+  color       String?
+  status      String?
+  createdAt   DateTime  @default(now())
+  subreddit   Subreddit @relation(fields: [subredditId], references: [id], onDelete: Cascade)
+
+  @@unique([username, subredditId])
+  @@index([username])
+  @@index([subredditId])
 }
 
 enum Plan {

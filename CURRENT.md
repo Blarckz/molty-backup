@@ -1,16 +1,19 @@
 # CURRENT.md — Session Handoff
 
-**Last updated:** 2026-02-07 03:32 CET
+**Last updated:** 2026-02-07 16:50 CET
 
 ---
 
 ## 🔴 RIGHT NOW
 
-**Active task:** Night shift complete — everything built, waiting for morning review
-**Server:** RedditPulse on port 3002, LipSync Studio on port 8080
+**Active task:** Production deploy of redditpulse.co — BLOCKED on DNS
+**Server:** RedditPulse on port 3002 (PM2 cluster, 4 instances), LipSync Studio on port 8080
+**Domain:** redditpulse.co — DNS A record set to WRONG IP (38.242.208.81), needs 91.99.223.156
 **Tunnels:**
-- RedditPulse: https://scanners-lyric-php-wins.trycloudflare.com
-- LipSync Studio: https://cement-ceo-highlights-majority.trycloudflare.com
+- RedditPulse: https://alternatives-llc-event-estates.trycloudflare.com
+- LipSync Studio: (not active)
+**Deep scrape running:** 8,141 NSFW subs, ~15hr ETA, script at scripts/scrape-all-subs-deep.js
+**Caddy:** Installed, configured, waiting for DNS to start
 
 ---
 

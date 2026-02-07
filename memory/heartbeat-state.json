@@ -8,6 +8,6 @@
     "constructionBrief": 1738936800
   },
   "lastTwitterScout": "2026-02-06T17:00:00Z",
-  "lastActivity": "2026-02-07T14:00:00Z",
-  "notes": "Saturday - no construction profit check needed. Rudarska demolition only (Petar wasn't on site). Waiting on Petar for domain decision + deployment inputs."
+  "lastActivity": "2026-02-07T15:55:00Z",
+  "notes": "Deep scrape NSFW-only restarted. DB seeded (19 tables, 64K subs). DNS still wrong (GoDaddy parking IPs, not 91.99.223.156). Caddy waiting."
 }

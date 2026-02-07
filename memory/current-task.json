@@ -1,12 +1,15 @@
 {
-  "task": "RedditPulse full build sprint",
-  "started": "2026-02-07T09:47:00Z",
+  "task": "RedditPulse production deploy on redditpulse.co",
+  "started": "2026-02-07T15:24:00Z",
   "attempts": [
-    {"time": "09:47", "approach": "Spawned 4 parallel agents (dashboard, subreddit-picker, reddit-sync, postgres-install)", "result": "all completed"},
-    {"time": "09:50", "approach": "Agents collided on .next/lock - multiple concurrent builds", "result": "killed duplicates"},
-    {"time": "09:53", "approach": "Turbopack panic bug - downgraded Next 16 to Next 15", "result": "webpack build worked"},
-    {"time": "09:55", "approach": "ESLint + standalone output + Prisma init errors", "result": "fixed all, build succeeded"},
-    {"time": "09:58", "approach": "PM2 restart, notified Petar", "result": "done"}
+    {"time": "15:24", "approach": "Generate NEXTAUTH_SECRET + configure .env", "result": "worked"},
+    {"time": "15:25", "approach": "Install Caddy v2.9.1 + configure reverse proxy", "result": "worked"},
+    {"time": "15:26", "approach": "PM2 cluster mode (4 instances)", "result": "worked"},
+    {"time": "15:27", "approach": "DB migration sub-agent (JSON → Postgres)", "result": "worked - 66,505 rows"},
+    {"time": "15:37", "approach": "Deep scrape 8,141 subs", "result": "running - ~15hr ETA"},
+    {"time": "15:30", "approach": "DNS check", "result": "still wrong IP (38.242.208.81 not 91.99.223.156)"}
   ],
-  "status": "done"
+  "status": "active",
+  "blockers": ["DNS A record pointing to wrong IP - waiting on Petar's partner"],
+  "next_steps": ["Start Caddy when DNS resolves", "Wire Redis caching", "Rewrite API routes to use Prisma"]
 }

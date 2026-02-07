@@ -26,10 +26,16 @@ Track commitments made during conversations so they don't get forgotten.
 - [ ] Construction tracking: when Petar voice dumps site info, calculate labor costs
 - [ ] Get troškovnik data to compare labor cost vs billable
 - [ ] Voice Translation + Lip Sync Dashboard — build UI for pipeline
-- [ ] **Get sudo access** — need Postgres + Redis for RedditPulse backend
-- [ ] **Wire SharingSocials real data** into dashboard click tracking
-- [ ] **AI categorize 8,248 NSFW subs** — regex only tags 30%, rest are "General NSFW"
+- [x] **Get sudo access** — DONE (korade123)
+- [x] **Wire SharingSocials real data** — DONE
+- [x] **AI categorize subs** — DONE (64,791 tagged across 51 categories)
 - [ ] **More dashboard features** — Petar says "too weak", needs more hard-hitting info
+- [ ] **Fix DNS for redditpulse.co** — partner set wrong IP, needs 91.99.223.156
+- [ ] **Start Caddy + go live** — once DNS resolves
+- [ ] **Wire Redis caching** — for expensive queries
+- [ ] **Rewrite API routes** — JSON → Prisma queries
+- [ ] **Google OAuth setup** — Petar wants in MVP, needs Cloud Console credentials
+- [ ] **Reddit API registration** — manual approval required (Nov 2025 policy change), apply at support.reddithelp.com
 
 ### Follow-ups
 - [ ] **GPR SŠ Varaždin upiti** (sent 2026-02-06) — remind Petar to check status
