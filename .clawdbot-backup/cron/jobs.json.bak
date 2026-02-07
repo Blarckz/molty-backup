@@ -342,6 +342,27 @@
       "state": {
         "nextRunAtMs": 1770703200000
       }
+    },
+    {
+      "id": "63515282-1801-4e80-8ef3-27484e10168f",
+      "agentId": "main",
+      "name": "daily-click-snapshot",
+      "enabled": true,
+      "createdAtMs": 1770462161607,
+      "updatedAtMs": 1770462161607,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *"
+      },
+      "sessionTarget": "main",
+      "wakeMode": "next-heartbeat",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "Run the SharingSocials click snapshot script: cd /home/petar/clawd/redditpulse && node scripts/click-snapshot.js"
+      },
+      "state": {
+        "nextRunAtMs": 1770530400000
+      }
     }
   ]
 }

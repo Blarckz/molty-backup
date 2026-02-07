@@ -111,28 +111,9 @@ export function DashboardLayout({ children, title = 'Dashboard', subtitle }: Das
         </div>
 
         <main className="flex-1 overflow-y-auto">
-          <div className="p-4 md:p-6 lg:p-8 max-w-[1600px]">{children}</div>
+          {/* pb-20 reserves space for the global MobileNav fixed bottom bar */}
+          <div className="p-4 md:p-6 lg:p-8 pb-20 md:pb-8 max-w-[1600px]">{children}</div>
         </main>
-
-        {/* Mobile bottom nav */}
-        <nav className="md:hidden flex items-center justify-around h-16 bg-[#0a0716]/90 backdrop-blur-xl border-t border-[#1e1a35]/60 shrink-0 px-2">
-          {mobileNav.slice(0, 5).map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all ${
-                  active ? 'text-purple-400' : 'text-gray-600'
-                }`}
-              >
-                <Icon size={20} />
-                <span className="text-[10px] font-medium">{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
       </div>
     </div>
   );

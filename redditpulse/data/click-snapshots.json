@@ -1,0 +1,686 @@
+{
+  "snapshots": {
+    "2026-02-07": [
+      {
+        "linkId": "cml9w5zac1cgyqx39gr2sberi",
+        "path": "bontennola",
+        "clicks": 647,
+        "uniqueClicks": 318,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9w5zad1ch0qx395jgvevar",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 2,
+            "uniqueClicks": 2
+          },
+          {
+            "id": "cml9w5zad1ch1qx39r4q4yebt",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 1,
+            "uniqueClicks": 1
+          },
+          {
+            "id": "cml9w5zae1ch2qx39jhdeppyn",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w5zae1ch3qx391jddvdox",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 12,
+            "uniqueClicks": 11
+          },
+          {
+            "id": "cml9w738d1chzqx39swbvcetr",
+            "url": "https://onlyfans.com/nola.xo/c39",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 156,
+            "uniqueClicks": 146
+          },
+          {
+            "id": "cml9w738d1ci0qx39p6xycqhy",
+            "url": "https://onlyfans.com/nola.xo/c40",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 174,
+            "uniqueClicks": 164
+          }
+        ]
+      },
+      {
+        "linkId": "cml9vu0c31c4rqx39hka482co",
+        "path": "nolasantini",
+        "clicks": 0,
+        "uniqueClicks": 0,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9vu0c31c4tqx39a1pjhqyk",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vu0c31c4uqx3982eeqajf",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vu0c31c4vqx39lsifko0p",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vu0c31c4yqx39obp2d759",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w4wf11cffqx3956ypjinb",
+            "url": "https://onlyfans.com/nola.xo/c37",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w4wf11cfgqx39lseslm9q",
+            "url": "https://onlyfans.com/nola.xo/c38",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cml9vtznx1c4iqx39ujiznr0t",
+        "path": "mil-nola",
+        "clicks": 3174,
+        "uniqueClicks": 1857,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9vtznx1c4kqx39p8hg9oqr",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 15,
+            "uniqueClicks": 13
+          },
+          {
+            "id": "cml9vtznx1c4lqx39af1yniit",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 6,
+            "uniqueClicks": 6
+          },
+          {
+            "id": "cml9vtzny1c4mqx39vvxzgv15",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 30,
+            "uniqueClicks": 27
+          },
+          {
+            "id": "cml9vtzny1c4pqx39lyj4i1kz",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 243,
+            "uniqueClicks": 229
+          },
+          {
+            "id": "cml9w41f11ceeqx39nf0pp56y",
+            "url": "https://onlyfans.com/nola.xo/c35",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 521,
+            "uniqueClicks": 492
+          },
+          {
+            "id": "cml9w41f11cefqx39kd2plaak",
+            "url": "https://onlyfans.com/nola.xo/c36",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 805,
+            "uniqueClicks": 768
+          }
+        ]
+      },
+      {
+        "linkId": "cml9vtz0t1c45qx39799yujmz",
+        "path": "sunnola",
+        "clicks": 0,
+        "uniqueClicks": 0,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9vtz0t1c47qx39qa9ruv2r",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtz0t1c48qx391rh62e3c",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtz0t1c49qx39jwwmahyh",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtz0t1c4cqx39zzrwt83f",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w2ulk1cctqx392jfv93mv",
+            "url": "https://onlyfans.com/nola.xo/c33",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w2ulk1ccuqx39qirexmre",
+            "url": "https://onlyfans.com/nola.xo/c34",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cml9vtydp1c3uqx39zq40rvnh",
+        "path": "rexnola",
+        "clicks": 0,
+        "uniqueClicks": 0,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9vtydp1c3wqx3931cbbbyh",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtydp1c3xqx392a38ezps",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtydp1c3yqx392odc1knu",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtydp1c41qx390rwjy97a",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w1l1i1cayqx396ctmc92b",
+            "url": "https://onlyfans.com/nola.xo/c31",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9w1l1i1cazqx39u5f2iowq",
+            "url": "https://onlyfans.com/nola.xo/c32",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cml9vtwof1c3hqx39aql8aeuj",
+        "path": "maynola",
+        "clicks": 0,
+        "uniqueClicks": 0,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9vtwof1c3jqx3964zygt81",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtwog1c3kqx39wsjcno8n",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtwog1c3lqx39a3snmgdi",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtwog1c3oqx39rkh8yc9g",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vz1jo1c8jqx39p214m8n5",
+            "url": "https://onlyfans.com/nola.xo/c29",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vz1jo1c8kqx39gd68pwvc",
+            "url": "https://onlyfans.com/nola.xo/c30",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cml9vtmky1c2kqx39493ibl04",
+        "path": "raynola",
+        "clicks": 1,
+        "uniqueClicks": 1,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cml9vtmkz1c2mqx3934wr2aaq",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtmkz1c2nqx39qsrjvskf",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtmkz1c2oqx390t8q7ol9",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vtmkz1c2rqx399yadme0l",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vwj1y1c7iqx39hvkb19x8",
+            "url": "https://onlyfans.com/nola.xo/c27",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cml9vwj1y1c7jqx39y715riex",
+            "url": "https://onlyfans.com/nola.xo/c28",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cmkzvr7aw1u0onx3lzdx8ozm3",
+        "path": "nolagouren",
+        "clicks": 51696,
+        "uniqueClicks": 30936,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cmkzvt3wb1u38nx3lmoxa9t9p",
+            "url": "https://onlyfans.com/nola.xo/c25",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 22435,
+            "uniqueClicks": 21138
+          },
+          {
+            "id": "cmkzvt3wb1u39nx3l4ycnhwwc",
+            "url": "https://onlyfans.com/nola.xo/c26",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 3812,
+            "uniqueClicks": 3634
+          },
+          {
+            "id": "cmkzvt3wb1u3anx3leek82uko",
+            "url": "https://www.instagram.com/nolagouren",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 112,
+            "uniqueClicks": 111
+          },
+          {
+            "id": "cmkzvt3wb1u3bnx3lnrwddw1y",
+            "url": "https://www.tiktok.com/@nolagouren",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 265,
+            "uniqueClicks": 256
+          },
+          {
+            "id": "cmkzvt3wb1u3cnx3lusumt86u",
+            "url": "https://www.youtube.com/@nolagouren",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 114,
+            "uniqueClicks": 101
+          },
+          {
+            "id": "cml1eq8dd0lbepd3pgxseh74s",
+            "url": "https://twitter.com/nolagouren",
+            "title": null,
+            "type": "TWITTER",
+            "clicks": 2679,
+            "uniqueClicks": 2550
+          }
+        ]
+      },
+      {
+        "linkId": "cmkwx4vj40c2imt3qasu74qrf",
+        "path": "nolarenour",
+        "clicks": 103,
+        "uniqueClicks": 59,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cmkwx7zfh0cuimt3qeae01lyd",
+            "url": "https://onlyfans.com/nola.xo/c23",
+            "title": "👀 Das hier darf ich auf IG nicht zeigen. Und jetzt erst recht das hier.",
+            "type": "GENERIC",
+            "clicks": 45,
+            "uniqueClicks": 42
+          },
+          {
+            "id": "cmkwx7zfh0cujmt3qayprop3s",
+            "url": "https://onlyfans.com/nola.xo/c24",
+            "title": "💬 Chatte mit mir",
+            "type": "GENERIC",
+            "clicks": 11,
+            "uniqueClicks": 11
+          },
+          {
+            "id": "cmkwx7zfh0cukmt3qvaep96hn",
+            "url": "https://www.instagram.com/nolarenour",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 1,
+            "uniqueClicks": 1
+          },
+          {
+            "id": "cmkwx7zfh0culmt3qcuhwvuoe",
+            "url": "https://www.tiktok.com/@nolarenour",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cmkwx7zfi0cummt3qawelhpoy",
+            "url": "https://www.youtube.com/@nolarenour",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cmkwwwqbk09v0mt3qc41v9n9g",
+        "path": "nolamodric",
+        "clicks": 56,
+        "uniqueClicks": 35,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cmkwwzrd70aopmt3qc9g678pq",
+            "url": "https://onlyfans.com/nola.xo/c21",
+            "title": "👀 Check out what i cant post on IG",
+            "type": "GENERIC",
+            "clicks": 12,
+            "uniqueClicks": 11
+          },
+          {
+            "id": "cmkwwzrd70aoqmt3q68qfgod1",
+            "url": "https://onlyfans.com/nola.xo/c22",
+            "title": "💬 Chat with me",
+            "type": "GENERIC",
+            "clicks": 4,
+            "uniqueClicks": 4
+          },
+          {
+            "id": "cmkwwzrd70aormt3q728gxv1x",
+            "url": "https://www.instagram.com/nolamodric",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cmkwwzrd70aosmt3qla6z572e",
+            "url": "https://www.tiktok.com/@nolamodric",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 0,
+            "uniqueClicks": 0
+          },
+          {
+            "id": "cmkwwzrd70aotmt3q7khof1re",
+            "url": "https://www.youtube.com/@nolamodric",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 0,
+            "uniqueClicks": 0
+          }
+        ]
+      },
+      {
+        "linkId": "cmkqu4fc80opesc3kvn8zpbup",
+        "path": "nolab",
+        "clicks": 3324,
+        "uniqueClicks": 1431,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cmkqu645l0oqysc3k9wg6vf8g",
+            "url": "https://onlyfans.com/nola.xo/c15",
+            "title": "💬 Dopisuj se s menom",
+            "type": "GENERIC",
+            "clicks": 572,
+            "uniqueClicks": 512
+          },
+          {
+            "id": "cmkqu645l0oqzsc3kgc6l3ejb",
+            "url": "https://onlyfans.com/nola.xo/c16",
+            "title": "👀 VIdi ono što ne smijem pokazati na instagramu",
+            "type": "GENERIC",
+            "clicks": 943,
+            "uniqueClicks": 881
+          },
+          {
+            "id": "cmkqu645l0or0sc3k5ej0qcch",
+            "url": "https://www.instagram.com/bangersnola",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 14,
+            "uniqueClicks": 11
+          },
+          {
+            "id": "cmkqu645l0or1sc3k1px72bt6",
+            "url": "https://www.tiktok.com/@bangersnola",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 30,
+            "uniqueClicks": 23
+          },
+          {
+            "id": "cmkqu645l0or2sc3krddg7vrp",
+            "url": "https://www.youtube.com/@bangersnola",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 16,
+            "uniqueClicks": 16
+          }
+        ]
+      },
+      {
+        "linkId": "cmkqtucy30ohisc3kvoe32w09",
+        "path": "nolak",
+        "clicks": 8634,
+        "uniqueClicks": 3414,
+        "type": "landing",
+        "isEnabled": true,
+        "name": "Nola",
+        "subLinks": [
+          {
+            "id": "cmkqtucy30ohksc3k79sjfjhr",
+            "url": "https://onlyfans.com/nola.xo/c17",
+            "title": "💬 Dopisuj se s menom",
+            "type": "GENERIC",
+            "clicks": 1718,
+            "uniqueClicks": 1348
+          },
+          {
+            "id": "cmkqtucy30ohlsc3k1uol8l4b",
+            "url": "https://onlyfans.com/nola.xo/c18",
+            "title": "👀 VIdi ono što ne smijem pokazati na instagramu",
+            "type": "GENERIC",
+            "clicks": 2496,
+            "uniqueClicks": 2278
+          },
+          {
+            "id": "cmkqtucy30ohmsc3kf1scdagm",
+            "url": "https://www.instagram.com/nolakender",
+            "title": null,
+            "type": "INSTAGRAM",
+            "clicks": 22,
+            "uniqueClicks": 22
+          },
+          {
+            "id": "cmkqtucy30ohnsc3ks7biht16",
+            "url": "https://www.tiktok.com/@nolakender",
+            "title": null,
+            "type": "TIKTOK",
+            "clicks": 46,
+            "uniqueClicks": 45
+          },
+          {
+            "id": "cmkqtucy30ohosc3kwkre26aq",
+            "url": "https://www.youtube.com/@nolakender",
+            "title": null,
+            "type": "YOUTUBE",
+            "clicks": 23,
+            "uniqueClicks": 23
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "created": "2026-02-07T11:01:56.847Z",
+    "lastRun": "2026-02-07T11:01:58.517Z"
+  }
+}
