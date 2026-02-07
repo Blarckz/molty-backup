@@ -1,85 +1,95 @@
 # CURRENT.md — Session Handoff
 
-**Last updated:** 2026-02-08 (from compaction flush)
+**Last updated:** 2026-02-07 03:32 CET
 
 ---
 
 ## 🔴 RIGHT NOW
 
-**Active task:** RedditPulse — FULL PRODUCT BUILD
-**Status:** MASSIVE sprint complete. 22,283 lines, 60 files, 19 routes, clean build.
-**Server:** Running on port 3002
-**Tunnel:** https://scanners-lyric-php-wins.trycloudflare.com
-**What's left:** Deploy to Hetzner, connect real DB, lipsync flow
-**Dashboard:** 7 tabs wired (Overview/Posts/Alerts/Subs/RedGIFs/Insights/Strategy)
+**Active task:** Night shift complete — everything built, waiting for morning review
+**Server:** RedditPulse on port 3002, LipSync Studio on port 8080
+**Tunnels:**
+- RedditPulse: https://scanners-lyric-php-wins.trycloudflare.com
+- LipSync Studio: https://cement-ceo-highlights-majority.trycloudflare.com
 
 ---
 
+## ✅ OVERNIGHT WORK (2026-02-07 00:00-03:30 CET)
+
+1. **Route 404 bug FIXED** — stale .next build, clean rebuild + PM2 restart
+2. **Dashboard stats compacted** — RTS gauge 200→140px, text 5xl→3xl (Petar feedback: too big)
+3. **RedditPulse visual polish** — nav consistency across all pages, dead buttons fixed, missing footers added, content-behind-navbar fixed
+4. **Hetzner deploy prep** — Dockerfile, docker-compose.yml, .env.example, DEPLOY.md (Coolify guide)
+5. **LipSync Studio built** — 14 files, FastAPI app, full pipeline (extract→transcribe→translate→TTS→lipsync→output)
+6. **LipSync Studio polished** — batch upload, job history, voice preview, progress animations, error handling
+7. **Voice/LipSync Mega Dashboard** — 1,800 lines, 18 TTS providers, 10 lip sync options, interactive cost calculator, recommendations → `/research`
+8. **OF Motion Control research** — all mainstream platforms block NSFW; self-hosted Wan2.1 is the answer
+9. **New behavioral rules** — context exhaustion prevention (event-based checkpoints), Petar's feedback captured
+
 ## 🎯 REDDITPULSE — STATUS (P0)
 
-### ✅ Done (all building clean)
-- Landing page (v2, 1500+ lines, 10 hooks with real data)
-- Dashboard V3 (1,690 lines, 5 tabs, real data wired)
-- Subreddit Picker (200 mock subs, 20 tag filters, saturation scores)
+### ✅ Done (all building clean, 21 routes)
+- Landing page (v2, 10 hooks with real data)
+- Dashboard V3 (7 tabs: Overview/Posts/Alerts/Subs/RedGIFs/Insights/Strategy)
+- Subreddit Picker (200 mock subs, 20 tag filters)
 - Competitor Tracking page
 - Subreddit Explorer + detail pages
 - Account Scanner (RTS gauge, percentile, revenue)
-- Shadowban Checker
-- Free Tools collection
-- Analytics Engine (8 files, 2,600 lines: RTS, percentile, velocity, revenue, ban wave, posting times, subreddit intel)
-- 7 Dashboard components WIRED into dashboard page (content analysis, title keywords, posting heatmap, recycling, trending, verification) — Insights + Strategy tabs
-- Auth (NextAuth, login/register)
-- Crypto Payments (NOWPayments, pricing page, webhook)
-- Feature gating (free/creator/agency)
-- Settings page (5 tabs)
-- Middleware (route protection)
-- Reddit API client (cookie-based + OAuth)
-- RedGIFs API client
-- Background workers (6 BullMQ workers)
-- Real data: 334 posts, 41 removed, 7 accounts, 142 subreddits
+- Shadowban Checker + Free Tools
+- Analytics Engine (8 files, 2,600 lines)
+- Auth (NextAuth v4, login/register)
+- Crypto Payments (NOWPayments)
+- Feature gating + Settings + Middleware
+- Reddit API client + RedGIFs API client
+- Background workers (6 BullMQ)
+- Real data: 334 posts, 41 removed, 7 accounts
+- Hetzner deploy config (Dockerfile, docker-compose, DEPLOY.md)
+- Nav/links/visual polish pass
 
 ### 🟡 Next Steps
-1. ~~FIX ROUTE 404 BUG~~ ✅ Fixed — stale .next build, clean rebuild + PM2 restart
-2. Deploy to Hetzner via Coolify (sub-agent rp-deploy working on this)
-3. Set up PostgreSQL + Redis
-4. Connect real Reddit cookie pool
-5. NOWPayments API key configuration
-6. Test full user flow: register → scan → pay → track
-7. Subreddit Picker real data — scrape when Petar provides NSFW sub listing site
-8. Fix shared RealData type (replace `as any` casts between components)
+1. Deploy to Hetzner via Coolify
+2. Set up PostgreSQL + Redis (replace mock Prisma)
+3. Connect real Reddit cookie pool
+4. NOWPayments API key setup
+5. Test full user flow: register → scan → pay → track
+6. Subreddit Picker real data (waiting on Petar's partner)
 
 ### ❌ Blocked
-- Subreddit Picker real data: waiting on Petar's partner's NSFW subreddit listing website
-- Social Rise scraping: needs Petar to log in and open app.social-rise.com/subreddits
-- Anti-detect browser setup: needs Petar to set up Reddit accounts in AdsPower
-- Higgsfield: still blocked (Clerk auth)
+- Subreddit Picker real data: waiting on NSFW sub listing website
+- Social Rise scraping: needs Petar login
+- Anti-detect browser: needs Petar setup
+- Higgsfield: Clerk auth blocked
+
+---
+
+## 🎙️ LIPSYNC STUDIO — STATUS
+
+- **Location:** /home/petar/clawd/lipsync-studio/
+- **Server:** port 8080, tunnel live
+- **Mega dashboard:** /research endpoint — 18 TTS, 10 lip sync, cost calculator
+- **Pipeline:** upload → transcribe → translate → TTS → lip sync → download
+- **Key finding:** Budget options sound robotic. ElevenLabs v3 best quality ($0.16/video). Post-processing can help (pitch wobble, room tone).
+- **Petar's concern:** "All AI voices have a constant frequency" — dashboard covers solutions
 
 ---
 
 ## 📋 OTHER ACTIVE WORK
 
-### Construction Daily Tracker
-- Cron at 15:00 CET
-- First test sent, waiting for Petar to voice dump site data
-- Need: Petar's daily voice dump → I calculate labor costs
+### Construction
+- Daily dump cron at 15:00 CET
+- Follow-ups: GPR Varaždin (Feb 9), Kran + Dunjkovec (Feb 10 morning)
 
-### Voice/Lip Sync Research
-- Research doc SAVED at `/home/petar/clawd/docs/research/voice-lipsync-research-2026.md` (6,525 bytes)
-- Key finding: self-hosted XTTS v2 + MuseTalk on Vast.ai = ~$0.01-0.03/video (vs $0.50 on Replicate)
-- Perso AI all-in-one: $44/mo for 60min fast + unlimited slow
-- Next: build dashboard UI for the pipeline
-
-### Follow-ups (scheduled crons)
-- Feb 9: GPR Varaždin upiti reminder
-- Feb 10 morning: Kran uplata + ugovor, Dunjkovec projektant problem
+### OF Motion Control
+- Research done: docs/research/of-video-motion-control-2026.md
+- All mainstream platforms block NSFW → self-hosted Wan2.1 is the answer
+- Petar said audio translation + lipsync is higher priority than motion control
 
 ---
 
 ## 🔧 INFRASTRUCTURE
 
-- **RedditPulse:** Next.js 16, port 3002, Cloudflare tunnel
-- **2nd Brain Dashboard:** Next.js, port 3000
+- **RedditPulse:** Next.js 16, port 3002, PM2
+- **LipSync Studio:** FastAPI, port 8080
+- **2nd Brain:** Next.js, port 3000
 - **Gateway:** port 44892
 - **Reddit auth:** Cookie-based as Sad-Guide9299
-- **Google Sheet:** 19Vq0rZqKYm36gBKR4yJUKIIqb0oE4AJd7wUzHc6gM5g
-- **7 tracked accounts:** Norablinkx, Purrfectcream, pastel_flutter22, Sensuallisa, stunning-meena, IsoldeVanta, NaughtyDame
