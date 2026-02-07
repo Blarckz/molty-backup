@@ -13,7 +13,7 @@ const TAGGED_PATH = path.join(__dirname, '../data/subreddits-tagged.json');
 const OUTPUT_PATH = path.join(__dirname, '../data/deep-scrape-results.json');
 const PROGRESS_PATH = path.join(__dirname, '../data/deep-scrape-progress.json');
 const MIN_SUBSCRIBERS = 5000;
-const DELAY_MS = 3000; // 3 sec between requests — extra conservative after rate limits
+const DELAY_MS = 7000; // 7 sec between requests — Reddit allows 100 req/10min, this gives ~85/window
 const SAVE_EVERY = 100;
 const BREAK_EVERY = 500; // Take 5 min break every 500 subs
 const BREAK_MS = 300000; // 5 minutes
@@ -38,14 +38,23 @@ async function fetchJSON(url, retries = 0) {
         console.log('  🚨 Rate limited 3x in a row! Giving up on this URL.');
         return { error: 'rate_limited', status: 429 };
       }
-      const waitMs = 120000 * (retries + 1); // 2min, 4min, 6min
-      console.log(`  ⚠️  Rate limited! Waiting ${waitMs/1000}s (retry ${retries+1}/3)...`);
+      // Read Reddit's rate limit reset header for exact wait time
+      const resetSecs = parseInt(resp.headers.get('x-ratelimit-reset') || '300');
+      const waitMs = (resetSecs + 10) * 1000; // add 10s buffer
+      console.log(`  ⚠️  Rate limited! x-ratelimit-reset=${resetSecs}s. Waiting ${waitMs/1000}s (retry ${retries+1}/3)...`);
       await sleep(waitMs);
       return fetchJSON(url, retries + 1); // retry
     }
     if (resp.status === 403) return { error: 'forbidden', status: 403 };
     if (resp.status === 404) return { error: 'not_found', status: 404 };
     if (resp.status >= 300) return { error: `http_${resp.status}`, status: resp.status };
+    // Check remaining rate limit — if low, slow down
+    const remaining = parseFloat(resp.headers.get('x-ratelimit-remaining') || '100');
+    if (remaining < 10) {
+      const resetSecs = parseInt(resp.headers.get('x-ratelimit-reset') || '60');
+      console.log(`  ⏳ Rate limit low (${remaining} left, resets in ${resetSecs}s). Slowing down...`);
+      await sleep(Math.max(resetSecs * 1000 / Math.max(remaining, 1), DELAY_MS));
+    }
     const text = await resp.text();
     if (text.startsWith('<')) return { error: 'html_response', status: resp.status };
     return JSON.parse(text);
