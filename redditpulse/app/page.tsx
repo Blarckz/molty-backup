@@ -224,7 +224,7 @@ const plans = [
       "Removal detection & alerts",
       "Ban wave alerts",
       "Revenue estimates",
-      "Subreddit intelligence (25K+)",
+      "Subreddit intelligence (64K+)",
       "Email & Discord alerts",
     ],
     cta: "Start Tracking",
@@ -260,7 +260,7 @@ const comparisonRows: { feature: string; rp: boolean | string; sr: boolean | str
   { feature: "Removal Detection + Classification", rp: true, sr: false, ra: false, pp: false },
   { feature: "Revenue Attribution", rp: true, sr: false, ra: false, pp: false },
   { feature: "RedGIFs View Tracking", rp: true, sr: false, ra: false, pp: false },
-  { feature: "Subreddit Picker (25K+ subs)", rp: true, sr: false, ra: false, pp: false },
+  { feature: "Subreddit Intelligence (64K+ subs)", rp: true, sr: false, ra: false, pp: false },
   { feature: "Percentile Rankings", rp: true, sr: false, ra: false, pp: false },
   { feature: "Ban Wave Detector", rp: true, sr: false, ra: false, pp: false },
   { feature: "Velocity Tracking", rp: true, sr: false, ra: false, pp: false },
@@ -421,7 +421,7 @@ export default function Home() {
             {/* Left: Content */}
             <div>
               <Badge variant="secondary" className="mb-4 border border-[#FF4500]/20 bg-[#FF4500]/10 text-xs text-[#FF4500]">
-                Hook #1 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 One number that tells you{" "}
@@ -530,7 +530,7 @@ export default function Home() {
             {/* Right: Content */}
             <div className="order-1 lg:order-2">
               <Badge variant="secondary" className="mb-4 border border-red-500/20 bg-red-500/10 text-xs text-red-400">
-                Hook #2 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 <span className="bg-gradient-to-r from-red-500 to-[#FF4500] bg-clip-text text-transparent">36.4%</span> of her posts were ghost-removed.{" "}
@@ -576,7 +576,7 @@ export default function Home() {
             {/* Left: Content */}
             <div>
               <Badge variant="secondary" className="mb-4 border border-emerald-500/20 bg-emerald-500/10 text-xs text-emerald-400">
-                Hook #3 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 Which Reddit post made you{" "}
@@ -661,7 +661,7 @@ export default function Home() {
                 <div className="border-b border-white/5 bg-white/[0.02] px-5 py-4">
                   <h4 className="text-sm font-semibold text-white flex items-center gap-2">
                     <Eye className="h-4 w-4 text-cyan-400" />
-                    RedGIFs Analytics — 273 links tracked
+                    RedGIFs Analytics — 274 links tracked
                   </h4>
                 </div>
                 <div className="p-5">
@@ -710,7 +710,7 @@ export default function Home() {
             {/* Right: Content */}
             <div className="order-1 lg:order-2">
               <Badge variant="secondary" className="mb-4 border border-cyan-500/20 bg-cyan-500/10 text-xs text-cyan-400">
-                Hook #4 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 Your RedGIFs got{" "}
@@ -727,7 +727,7 @@ export default function Home() {
                   "Views, likes, and engagement per RedGIFs link",
                   "Correlated to Reddit post performance",
                   "View-to-upvote ratio reveals suppressed content",
-                  "273 links tracked and counting",
+                  "274 links tracked and counting",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3">
                     <Eye className="h-5 w-5 text-cyan-400 mt-0.5 shrink-0" />
@@ -757,10 +757,10 @@ export default function Home() {
             {/* Left: Content */}
             <div>
               <Badge variant="secondary" className="mb-4 border border-purple-500/20 bg-purple-500/10 text-xs text-purple-400">
-                Hook #5 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-                <span className="bg-gradient-to-r from-[#7C3AED] to-purple-400 bg-clip-text text-transparent">25,000+</span> NSFW subreddits.{" "}
+                <span className="bg-gradient-to-r from-[#7C3AED] to-purple-400 bg-clip-text text-transparent">64,000+</span> NSFW subreddits.{" "}
                 Find YOUR perfect subs in seconds.
               </h2>
               <p className="mb-6 text-lg text-white/50 leading-relaxed">
@@ -771,7 +771,7 @@ export default function Home() {
               </p>
               <div className="space-y-3">
                 {[
-                  "25,000+ NSFW subreddits indexed and scored",
+                  "64,000+ NSFW subreddits indexed and scored",
                   "20 content tag filters (petite, curvy, cosplay, etc.)",
                   "Mod strictness & removal rate per subreddit",
                   "Best posting windows based on historical data",
@@ -917,7 +917,7 @@ export default function Home() {
             {/* Right: Content */}
             <div className="order-1 lg:order-2">
               <Badge variant="secondary" className="mb-4 border border-amber-500/20 bg-amber-500/10 text-xs text-amber-400">
-                Hook #6 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 You&apos;re in the{" "}
@@ -976,7 +976,7 @@ export default function Home() {
             {/* Left: Content */}
             <div>
               <Badge variant="secondary" className="mb-4 border border-red-500/20 bg-red-500/10 text-xs text-red-400">
-                Hook #7 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 3 of your accounts got restricted{" "}
@@ -1119,7 +1119,7 @@ export default function Home() {
             {/* Right: Content */}
             <div className="order-1 lg:order-2">
               <Badge variant="secondary" className="mb-4 border border-violet-500/20 bg-violet-500/10 text-xs text-violet-400">
-                Hook #8 — No competitor has this
+                Exclusive Feature
               </Badge>
               <h2 className="mb-4 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
                 Your karma grew{" "}

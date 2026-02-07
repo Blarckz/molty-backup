@@ -137,16 +137,16 @@ function computeGloryData(result: ScanResult): GloryData {
   const subCount = result.subredditBreakdown.length;
   const hasRedgifs = result.redgifsStats !== null;
 
-  // RTS composite: 0-100
-  const ageFactor = Math.min(ageDays / 365, 1) * 15; // up to 15
-  const karmaRate = Math.min((result.profile.totalKarma / Math.max(ageDays, 1)) / 50, 1) * 20; // up to 20
-  const removalPenalty = 12 * 0.15; // mock 12% removal -> 1.8 penalty
-  const consistency = Math.min(result.stats.postsPerDay / 3, 1) * 20; // up to 20
-  const diversity = Math.min(subCount / 10, 1) * 15; // up to 15
-  const redgifBonus = hasRedgifs ? Math.min((result.redgifsStats?.totalViews ?? 0) / 100000, 1) * 15 : 5; // up to 15
+  // RTS composite: 0-1000
+  const ageFactor = Math.min(ageDays / 365, 1) * 150; // up to 150
+  const karmaRate = Math.min((result.profile.totalKarma / Math.max(ageDays, 1)) / 50, 1) * 200; // up to 200
+  const removalPenalty = 12 * 1.5; // mock 12% removal -> 18 penalty
+  const consistency = Math.min(result.stats.postsPerDay / 3, 1) * 200; // up to 200
+  const diversity = Math.min(subCount / 10, 1) * 150; // up to 150
+  const redgifBonus = hasRedgifs ? Math.min((result.redgifsStats?.totalViews ?? 0) / 100000, 1) * 150 : 50; // up to 150
 
   const raw = ageFactor + karmaRate - removalPenalty + consistency + diversity + redgifBonus;
-  const rtsScore = Math.max(0, Math.min(100, Math.round(raw + 25))); // offset to center around 70
+  const rtsScore = Math.max(0, Math.min(1000, Math.round(raw + 250))); // offset to center around 700
 
   // Generate subreddit percentiles
   const subredditPercentiles: Record<string, number> = {};
@@ -163,10 +163,10 @@ function computeGloryData(result: ScanResult): GloryData {
   });
 
   return {
-    rtsScore: 73, // mock glory number
+    rtsScore: 730, // mock glory number
     percentileRank: 4.7,
     estimatedRevenue: 2400,
-    healthScore: 73,
+    healthScore: 730,
     redgifsViews: hasRedgifs ? (result.redgifsStats?.totalViews ?? 142300) : 142300,
     postsTracked: totalPosts || 287,
     removalRate: 12,
@@ -265,14 +265,14 @@ function RTSGauge({ score, size = 200 }: { score: number; size?: number }) {
   };
 
   // Score fill angle
-  const fillAngle = startAngle + (animatedScore / 100) * totalAngle;
+  const fillAngle = startAngle + (animatedScore / 1000) * totalAngle;
 
   // Color based on score
   const getScoreColor = (s: number) => {
-    if (s < 30) return "#ef4444";
-    if (s < 50) return "#f97316";
-    if (s < 70) return "#eab308";
-    if (s < 85) return "#84cc16";
+    if (s < 300) return "#ef4444";
+    if (s < 500) return "#f97316";
+    if (s < 700) return "#eab308";
+    if (s < 850) return "#84cc16";
     return "#22c55e";
   };
 
@@ -280,10 +280,10 @@ function RTSGauge({ score, size = 200 }: { score: number; size?: number }) {
 
   // Score label
   const getLabel = (s: number) => {
-    if (s < 30) return "Poor";
-    if (s < 50) return "Fair";
-    if (s < 70) return "Good";
-    if (s < 85) return "Great";
+    if (s < 300) return "Poor";
+    if (s < 500) return "Fair";
+    if (s < 700) return "Good";
+    if (s < 850) return "Great";
     return "Excellent";
   };
 
@@ -360,8 +360,8 @@ function RTSGauge({ score, size = 200 }: { score: number; size?: number }) {
           {getLabel(animatedScore)}
         </text>
       </svg>
-      <p className="mt-1 text-sm font-semibold text-zinc-400 tracking-wide">
-        RedditPulse Tracking Score™
+      <p className="mt-1 text-sm font-semibold text-zinc-400 tracking-widest uppercase">
+        RTS Score
       </p>
     </div>
   );
@@ -468,10 +468,10 @@ function KeyMetricsRow({ glory }: { glory: GloryData }) {
   const metrics = [
     {
       label: "Health Score",
-      value: `${glory.healthScore}/100`,
+      value: `${glory.healthScore}/1000`,
       icon: <ShieldCheck className="h-5 w-5" />,
-      color: glory.healthScore >= 70 ? "text-green-400" : glory.healthScore >= 50 ? "text-yellow-400" : "text-red-400",
-      bg: glory.healthScore >= 70 ? "bg-green-500/10 border-green-500/20" : glory.healthScore >= 50 ? "bg-yellow-500/10 border-yellow-500/20" : "bg-red-500/10 border-red-500/20",
+      color: glory.healthScore >= 700 ? "text-green-400" : glory.healthScore >= 500 ? "text-yellow-400" : "text-red-400",
+      bg: glory.healthScore >= 700 ? "bg-green-500/10 border-green-500/20" : glory.healthScore >= 500 ? "bg-yellow-500/10 border-yellow-500/20" : "bg-red-500/10 border-red-500/20",
       sub: null,
     },
     {

@@ -278,7 +278,7 @@
       "name": "Construction Daily Dump",
       "enabled": true,
       "createdAtMs": 1770304658607,
-      "updatedAtMs": 1770382800001,
+      "updatedAtMs": 1770469200001,
       "schedule": {
         "kind": "cron",
         "expr": "0 14 * * *",
@@ -291,10 +291,11 @@
         "text": "CONSTRUCTION DAILY DUMP (15:00 CET). Message Petar via message tool (target=575019323): 'Šta se danas radilo na gradilištima? Koliko ljudi, koliko sati, koji radovi? Voice dump je ok.' Then calculate labor costs when he responds: people × hours × €30/hour."
       },
       "state": {
-        "nextRunAtMs": 1770469200000,
-        "lastRunAtMs": 1770382800001,
-        "lastStatus": "ok",
-        "lastDurationMs": 15770
+        "nextRunAtMs": 1770555600000,
+        "lastRunAtMs": 1770469200001,
+        "lastStatus": "skipped",
+        "lastDurationMs": 120058,
+        "lastError": "timeout waiting for main lane to become idle"
       }
     },
     {

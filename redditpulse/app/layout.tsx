@@ -12,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "RedditPulse — Reddit Account Analytics",
   description:
-    "The most advanced Reddit analytics platform for NSFW creators. Post removal detection, shadowban monitoring, RedGIFs view analytics, karma tracking, and subreddit intelligence across 5,000+ communities.",
+    "The most advanced Reddit analytics platform for NSFW creators. Post removal detection, shadowban monitoring, RedGIFs view analytics, karma tracking, and subreddit intelligence across 25,000+ communities.",
   keywords: [
     "reddit analytics",
     "reddit account scanner",

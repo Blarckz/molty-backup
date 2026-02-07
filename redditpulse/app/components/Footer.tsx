@@ -5,21 +5,20 @@ import { Separator } from "@/components/ui/separator";
 const footerLinks = {
   Product: [
     { label: "Account Scanner", href: "/scanner" },
-    { label: "Subreddit Explorer", href: "/explorer" },
+    { label: "Subreddit Intelligence", href: "/subreddits" },
     { label: "Shadowban Checker", href: "/tools" },
-    { label: "Subreddit Picker", href: "/picker" },
+    { label: "Competitor Analysis", href: "/competitors" },
     { label: "Pricing", href: "/pricing" },
   ],
-  Resources: [
-    { label: "Documentation", href: "#" },
-    { label: "API Reference", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Status Page", href: "#" },
+  Features: [
+    { label: "Post Removal Detection", href: "/dashboard" },
+    { label: "RTS Score™", href: "/scanner" },
+    { label: "RedGIFs Analytics", href: "/dashboard" },
+    { label: "Ban Wave Detector", href: "/dashboard" },
   ],
   Legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Cookie Policy", href: "#" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
   ],
 };
 

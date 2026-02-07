@@ -3,6 +3,22 @@ import { getRedditClient } from "@/lib/reddit/client";
 import { getCookieClient, type CookiePost, type RemovedPost, type ShadowbanStatus } from "@/lib/reddit/cookie-client";
 import { getRedgifsRealClient } from "@/lib/redgifs/real-client";
 
+// ============ RATE LIMITING ============
+const rateLimits = new Map<string, number[]>();
+const RATE_LIMIT_FREE = 5; // per hour
+const RATE_LIMIT_PAID = 50; // per hour
+
+function checkRateLimit(ip: string, isPaid: boolean): boolean {
+  const now = Date.now();
+  const hourAgo = now - 3600000;
+  const requests = (rateLimits.get(ip) || []).filter(t => t > hourAgo);
+  const limit = isPaid ? RATE_LIMIT_PAID : RATE_LIMIT_FREE;
+  if (requests.length >= limit) return false;
+  requests.push(now);
+  rateLimits.set(ip, requests);
+  return true;
+}
+
 // Simple in-memory cache: username -> { data, timestamp }
 const scanCache = new Map<string, { data: ScanResult; timestamp: number }>();
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -271,6 +287,12 @@ function generateMockData(username: string): ScanResult {
 // ============ MAIN HANDLER ============
 
 export async function GET(request: NextRequest) {
+  // Rate limit check
+  const ip = request.headers.get('x-forwarded-for') || 'unknown';
+  if (!checkRateLimit(ip, false)) {
+    return NextResponse.json({ error: 'Rate limit exceeded. Try again later or upgrade.' }, { status: 429 });
+  }
+
   const username = request.nextUrl.searchParams.get("username");
 
   if (!username || username.trim().length === 0) {

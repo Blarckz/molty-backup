@@ -7,8 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Activity, Menu, X, LogOut, Settings, LayoutDashboard } from "lucide-react";
 
 const navLinks = [
-  { label: "Explorer", href: "/explorer" },
-  { label: "Picker", href: "/picker" },
+  { label: "Dashboard", href: "/dashboard" },
   { label: "Subreddits", href: "/subreddits" },
   { label: "Scanner", href: "/scanner" },
   { label: "Competitors", href: "/competitors" },
