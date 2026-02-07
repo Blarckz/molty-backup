@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice & LipSync Research Dashboard — Complete Dubbing Guide 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06060b;
+            --surface: rgba(18, 18, 32, 0.7);
+            --surface2: rgba(28, 28, 48, 0.6);
+            --surface-hover: rgba(36, 36, 60, 0.6);
+            --border: rgba(60, 60, 100, 0.25);
+            --border-glow: rgba(108, 92, 231, 0.3);
+            --text: #e8e8f0;
+            --text-dim: #7878a0;
+            --text-muted: #4a4a70;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --green: #00cec9;
+            --yellow: #ffeaa7;
+            --red: #ff7675;
+            --blue: #74b9ff;
+            --orange: #fab1a0;
+            --pink: #fd79a8;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        .bg-orbs {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+        .orb:nth-child(1) { width: 600px; height: 600px; background: #6c5ce7; top: -10%; left: -5%; animation-duration: 25s; }
+        .orb:nth-child(2) { width: 500px; height: 500px; background: #00cec9; top: 40%; right: -10%; animation-duration: 30s; animation-delay: -5s; }
+        .orb:nth-child(3) { width: 400px; height: 400px; background: #e17055; bottom: -5%; left: 30%; animation-duration: 22s; animation-delay: -10s; }
+        .orb:nth-child(4) { width: 350px; height: 350px; background: #fd79a8; top: 60%; left: -8%; animation-duration: 28s; animation-delay: -15s; }
+        .orb:nth-child(5) { width: 450px; height: 450px; background: #a29bfe; top: 20%; right: 20%; animation-duration: 35s; animation-delay: -7s; }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 40px) scale(0.95); }
+            75% { transform: translate(30px, 20px) scale(1.02); }
+        }
+
+        /* === GLASS CARD === */
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .glass:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow), 0 0 30px rgba(108,92,231,0.08);
+        }
+
+        /* === LAYOUT === */
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === HERO === */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, rgba(108,92,231,0.2), rgba(0,206,201,0.2));
+            border: 1px solid rgba(108,92,231,0.3);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-light);
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, #a29bfe 50%, #00cec9 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* === NAV TABS === */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 16px 0;
+            overflow-x: auto;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6,6,11,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+        .nav-tab {
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dim);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            color: var(--text);
+            background: rgba(108,92,231,0.15);
+            border-color: rgba(108,92,231,0.3);
+        }
+
+        /* === SECTION === */
+        .section { margin-bottom: 60px; scroll-margin-top: 80px; }
+        .section-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 24px;
+        }
+        .section-icon {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .section-desc {
+            color: var(--text-dim);
+            font-size: 15px;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        /* === TABLE === */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        thead { background: rgba(108,92,231,0.1); }
+        th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-light);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(60,60,100,0.12);
+            vertical-align: middle;
+        }
+        tr:hover td { background: rgba(108,92,231,0.04); }
+        .provider-name {
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-green { background: rgba(0,206,201,0.15); color: var(--green); }
+        .badge-yellow { background: rgba(255,234,167,0.15); color: var(--yellow); }
+        .badge-red { background: rgba(255,118,117,0.15); color: var(--red); }
+        .badge-blue { background: rgba(116,185,255,0.15); color: var(--blue); }
+        .badge-purple { background: rgba(108,92,231,0.15); color: var(--accent-light); }
+        .badge-pink { background: rgba(253,121,168,0.15); color: var(--pink); }
+        .badge-orange { background: rgba(250,177,160,0.15); color: var(--orange); }
+
+        /* Quality bar */
+        .quality-bar {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .quality-bar-track {
+            width: 80px; height: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .quality-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .quality-bar-label {
+            font-weight: 700;
+            font-size: 13px;
+            min-width: 32px;
+        }
+
+        /* === PIPELINE CARDS === */
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .pipeline-card {
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .pipeline-card .card-tag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .pipeline-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .pipeline-card .price-big {
+            font-size: 36px;
+            font-weight: 900;
+            margin: 16px 0 4px;
+        }
+        .pipeline-card .price-label {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+        }
+        .pipeline-card .card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .pipeline-card .card-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .pipeline-card .card-detail span:first-child { color: var(--text-dim); }
+        .pipeline-card .card-detail span:last-child { font-weight: 600; }
+        .recommended-glow {
+            border-color: rgba(0,206,201,0.4) !important;
+            box-shadow: var(--shadow), 0 0 40px rgba(0,206,201,0.1) !important;
+        }
+
+        /* === CALCULATOR === */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+        .calc-inputs { padding: 28px; }
+        .calc-results { padding: 28px; }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+        .form-group input[type=range] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 6px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+            outline: none;
+        }
+        .form-group input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px; height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(108,92,231,0.4);
+        }
+        .range-value {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .range-current {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 4px;
+        }
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+        }
+        select:focus { border-color: var(--accent); }
+        option { background: #1a1a2e; }
+
+        .result-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 12px;
+        }
+        .result-card .result-value {
+            font-size: 32px;
+            font-weight: 900;
+        }
+        .result-card .result-label {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* === ROBOTIC SECTION === */
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .reason-card {
+            padding: 24px;
+        }
+        .reason-card .reason-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        .reason-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .reason-card p {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* === RECOMMENDATION CARDS === */
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .rec-card {
+            padding: 24px;
+            text-align: center;
+        }
+        .rec-card .rec-emoji { font-size: 36px; margin-bottom: 12px; }
+        .rec-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .rec-card .rec-provider { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .rec-card p { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+        /* === HOSTING TABLE === */
+        .hosting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .hosting-card { padding: 24px; }
+        .hosting-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+        .hosting-card .hosting-detail {
+            display: flex; justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 13px;
+        }
+        .hosting-card .hosting-detail span:first-child { color: var(--text-dim); }
+        .hosting-card .hosting-detail span:last-child { font-weight: 600; }
+
+        /* === TOOLTIP === */
+        .tip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--text-dim);
+        }
+        .tip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 12px;
+            background: #1a1a2e;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 11px;
+            white-space: nowrap;
+            z-index: 999;
+            color: var(--text);
+        }
+
+        /* === FOOTER === */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* === FIX for NSFW column === */
+        .nsfw-ok { color: var(--green); font-weight: 600; }
+        .nsfw-no { color: var(--red); font-weight: 600; }
+        .nsfw-gray { color: var(--yellow); font-weight: 600; }
+
+        /* === STAR RATING === */
+        .stars { color: var(--yellow); letter-spacing: 1px; font-size: 12px; }
+
+        /* === SCROLLBAR === */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(108,92,231,0.3); border-radius: 4px; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .pipeline-grid { grid-template-columns: 1fr; }
+            .rec-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 0 12px; }
+            .rec-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 28px; }
+            table { font-size: 11px; }
+            th, td { padding: 8px 8px; }
+        }
+
+        /* Visual separator */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 60px 0;
+        }
+
+        /* Complexity dots */
+        .complexity-dots {
+            display: flex; gap: 4px;
+        }
+        .complexity-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+        .complexity-dot.filled { background: var(--accent); }
+
+        /* Animate on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* NSFW info cards */
+        .info-banner {
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: rgba(108,92,231,0.08);
+            border-left: 3px solid var(--accent);
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+        .info-banner strong { color: var(--text); }
+
+        /* Wave viz */
+        .wave-viz {
+            display: flex; align-items: end; gap: 2px; height: 30px;
+        }
+        .wave-bar {
+            width: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: waveAnim 1.5s ease-in-out infinite;
+        }
+        @keyframes waveAnim {
+            0%, 100% { height: 5px; }
+            50% { height: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-badge">🔬 Research Dashboard — Updated Jan 2026</div>
+    <h1>Voice & Lip Sync<br>Dubbing Guide</h1>
+    <p>Everything you need to choose the perfect dubbing pipeline. TTS providers, lip sync tools, costs, quality ratings, and interactive calculators — all in one place.</p>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs">
+    <button class="nav-tab active" onclick="scrollToSection('tts')">🎙️ TTS Providers</button>
+    <button class="nav-tab" onclick="scrollToSection('lipsync')">👄 Lip Sync</button>
+    <button class="nav-tab" onclick="scrollToSection('robotic')">🤖 Why Robotic?</button>
+    <button class="nav-tab" onclick="scrollToSection('pipelines')">🔗 Pipelines</button>
+    <button class="nav-tab" onclick="scrollToSection('calculator')">🧮 Calculator</button>
+    <button class="nav-tab" onclick="scrollToSection('recs')">⭐ Recommendations</button>
+    <button class="nav-tab" onclick="scrollToSection('hosting')">🖥️ Self-Hosting</button>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- SECTION 1: TTS PROVIDERS -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="tts">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(108,92,231,0.2),rgba(162,155,254,0.2))">🎙️</div>
+        <h2>TTS Provider Comparison</h2>
+    </div>
+    <p class="section-desc">All major text-to-speech providers rated by quality, naturalness, voice cloning, pricing, and NSFW policy. Prices based on ~45s video (~900 characters).</p>
+
+    <div class="info-banner">
+        <strong>💡 Key insight:</strong> For adult content, most major providers (ElevenLabs, OpenAI, Google, Azure) explicitly prohibit NSFW in their TOS. The safest options are <strong>self-hosted open-source models</strong> (XTTS, Bark, Tortoise, Piper) or providers with permissive policies like <strong>Fish Audio</strong> and <strong>PlayHT</strong>.
+    </div>
+
+    <div class="table-wrap glass">
+        <table>
+            <thead>
+                <tr>
+                    <th>Provider</th>
+                    <th>Quality</th>
+                    <th>Natural</th>
+                    <th>Clone</th>
+                    <th>Emotion</th>
+                    <th>Languages</th>
+                    <th>$/min</th>
+                    <th>$/video</th>
+                    <th>100v/day/mo</th>
+                    <th>API</th>
+                    <th>NSFW</th>
+                    <th>Latency</th>
+                </tr>
+            </thead>
+            <tbody id="tts-table-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: LIP SYNC PROVIDERS -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="lipsync">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(0,206,201,0.2),rgba(85,239,196,0.2))">👄</div>
+        <h2>Lip Sync Provider Comparison</h2>
+    </div>
+    <p class="section-desc">From open-source MuseTalk to premium cloud APIs. Quality, speed, cost, and whether they can handle real video (not just talking heads).</p>
+
+    <div class="table-wrap glass">
+        <table>
+            <thead>
+                <tr>
+                    <th>Provider</th>
+                    <th>Type</th>
+                    <th>Quality</th>
+                    <th>Speed (45s)</th>
+                    <th>$/video</th>
+                    <th>100v/day/mo</th>
+                    <th>VRAM</th>
+                    <th>Best For</th>
+                    <th>Weakness</th>
+                </tr>
+            </thead>
+            <tbody id="lipsync-table-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: WHY AI VOICES SOUND ROBOTIC -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="robotic">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(255,118,117,0.2),rgba(253,121,168,0.2))">🤖</div>
+        <h2>Why AI Voices Sound Robotic</h2>
+    </div>
+    <p class="section-desc">Understanding the problem is the first step to fixing it. Here's why TTS output sounds "off" and what to do about it.</p>
+
+    <div class="reason-grid">
+        <div class="reason-card glass">
+            <div class="reason-icon">📊</div>
+            <h4>The Constant Frequency Problem</h4>
+            <p>Human speech has subtle, irregular pitch variations — micro-wobbles of 1-5 Hz that our ears expect subconsciously. Most TTS engines produce unnaturally smooth F0 contours. The pitch is "too perfect," which paradoxically sounds wrong. Real speech has jitter, hesitation, and micro-pauses that AI smooths away.</p>
+        </div>
+        <div class="reason-card glass">
+            <div class="reason-icon">💨</div>
+            <h4>Missing Micro-Variations</h4>
+            <p><strong>Breathing:</strong> Real people breathe between phrases. AI skips this.<br><strong>Pitch drift:</strong> Our pitch naturally sags over sentences and rises on questions — AI keeps it flat.<br><strong>Vocal fry:</strong> The crackly low-register at sentence ends. Most AI can't do this.<br><strong>Lip smacks & swallows:</strong> Tiny sounds that signal "this is a real human mouth."</p>
+        </div>
+        <div class="reason-card glass">
+            <div class="reason-icon">🔧</div>
+            <h4>Post-Processing Solutions</h4>
+            <p><strong>Room tone:</strong> Add 2-3% background room noise to kill the "studio vacuum" feel.<br><strong>Pitch wobble:</strong> Apply random ±2% pitch modulation at 0.5-2 Hz.<br><strong>Compression:</strong> Light dynamic compression makes it sound like a real mic chain.<br><strong>EQ rolloff:</strong> Cut above 14kHz and below 80Hz to mimic phone/mic recording.<br><strong>De-essing:</strong> Reduce sibilants that AI over-emphasizes.</p>
+        </div>
+        <div class="reason-card glass">
+            <div class="reason-icon">🏆</div>
+            <h4>Which Providers Solve This Best</h4>
+            <p><strong>ElevenLabs v3:</strong> Best out-of-box naturalness. Built-in breathing, pitch variation, emotion.<br><strong>Sesame AI (CSM):</strong> Newest, most human-like — includes filler words, natural pauses. Limited API.<br><strong>Fish Audio:</strong> Excellent naturalness for the price, especially with good voice samples.<br><strong>XTTS v2:</strong> Decent with voice cloning, but needs post-processing for best results.<br><strong>Cartesia Sonic:</strong> Very natural prosody with streaming support.</p>
+        </div>
+        <div class="reason-card glass">
+            <div class="reason-icon">🎛️</div>
+            <h4>ElevenLabs Settings Trick</h4>
+            <p>Lower <strong>Stability</strong> to 0.30-0.50 (more variation = more natural). Boost <strong>Similarity</strong> to 0.80+ (keeps the voice recognizable). Enable <strong>Speaker Boost</strong> for presence. This single change can make ElevenLabs output go from "clearly AI" to "is this a real person?"</p>
+        </div>
+        <div class="reason-card glass">
+            <div class="reason-icon">🎯</div>
+            <h4>The FFmpeg Post-Processing Pipeline</h4>
+            <p style="font-family:monospace;font-size:11px;color:var(--green);line-height:1.8;">
+                ffmpeg -i ai_voice.wav \<br>
+                &nbsp;&nbsp;-af "aecho=0.8:0.88:6:0.4, \<br>
+                &nbsp;&nbsp;vibrato=f=4:d=0.02, \<br>
+                &nbsp;&nbsp;equalizer=f=80:t=h:w=200:g=-3, \<br>
+                &nbsp;&nbsp;compand=attacks=0.3:decays=0.8" \<br>
+                &nbsp;&nbsp;natural_voice.wav
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: PIPELINE BUNDLES -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="pipelines">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(253,203,110,0.2),rgba(225,112,85,0.2))">🔗</div>
+        <h2>Pipeline Bundles</h2>
+    </div>
+    <p class="section-desc">Pre-configured pipelines from dirt-cheap to premium. All costs assume 45-second videos, 100 videos/day.</p>
+
+    <div class="pipeline-grid" id="pipeline-cards"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: COST CALCULATOR -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="calculator">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(116,185,255,0.2),rgba(108,92,231,0.2))">🧮</div>
+        <h2>Interactive Cost Calculator</h2>
+    </div>
+    <p class="section-desc">Configure your volume and providers to see exact costs. Drag the sliders and pick your stack.</p>
+
+    <div class="calc-grid">
+        <div class="calc-inputs glass">
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;">📊 Configure</h3>
+
+            <div class="form-group">
+                <label>Videos per day</label>
+                <input type="range" id="calc-vpd" min="1" max="500" value="100" oninput="updateCalc()">
+                <div class="range-value">
+                    <span>1</span>
+                    <span class="range-current" id="calc-vpd-val">100</span>
+                    <span>500</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Average video length (seconds)</label>
+                <input type="range" id="calc-len" min="10" max="180" value="45" oninput="updateCalc()">
+                <div class="range-value">
+                    <span>10s</span>
+                    <span class="range-current" id="calc-len-val">45s</span>
+                    <span>180s</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>TTS Provider</label>
+                <select id="calc-tts" onchange="updateCalc()"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Lip Sync Provider</label>
+                <select id="calc-lip" onchange="updateCalc()"></select>
+            </div>
+        </div>
+
+        <div class="calc-results glass">
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;">💰 Cost Breakdown</h3>
+
+            <div class="result-card">
+                <div class="result-value" id="res-per-video" style="color:var(--green);">$0.06</div>
+                <div class="result-label">Per Video</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="result-card">
+                    <div class="result-value" id="res-daily" style="color:var(--accent-light);font-size:24px;">$6.00</div>
+                    <div class="result-label">Daily Cost</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-value" id="res-monthly" style="color:var(--yellow);font-size:24px;">$180</div>
+                    <div class="result-label">Monthly (30d)</div>
+                </div>
+            </div>
+            <div class="result-card">
+                <div class="result-value" id="res-yearly" style="color:var(--orange);font-size:24px;">$2,160</div>
+                <div class="result-label">Yearly Cost</div>
+            </div>
+            <div style="margin-top:16px;padding:16px;background:rgba(0,206,201,0.06);border-radius:10px;border:1px solid rgba(0,206,201,0.15);">
+                <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">💡 Cost Breakdown</div>
+                <div style="font-size:13px;" id="res-breakdown">TTS: $0.014 + Lip Sync: $0.046 = $0.06/video</div>
+            </div>
+            <div style="margin-top:12px;padding:16px;background:rgba(108,92,231,0.06);border-radius:10px;border:1px solid rgba(108,92,231,0.15);">
+                <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">⚡ Processing Capacity</div>
+                <div style="font-size:13px;" id="res-capacity">~1,440 videos/day on single RTX 4090</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: RECOMMENDATIONS -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="recs">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(253,203,110,0.2),rgba(255,234,167,0.2))">⭐</div>
+        <h2>Recommendations</h2>
+    </div>
+    <p class="section-desc">Best-in-class picks for different priorities. Updated based on 2026 benchmarks.</p>
+
+    <div class="rec-grid">
+        <div class="rec-card glass">
+            <div class="rec-emoji">👑</div>
+            <h4>Best Quality</h4>
+            <div class="rec-provider" style="color:var(--yellow);">ElevenLabs v3</div>
+            <p>Industry-leading naturalness. Built-in breathing, emotion, micro-variations. 29+ languages. Best voice cloning. ~$0.10-0.22/video for TTS alone.</p>
+        </div>
+        <div class="rec-card glass">
+            <div class="rec-emoji">💸</div>
+            <h4>Best for Price</h4>
+            <div class="rec-provider" style="color:var(--green);">XTTS v2 Self-Hosted</div>
+            <p>Free software, GPU rental only. ~$0.003/video at scale. Voice cloning from 6s sample. 17 languages. Needs RTX 3060+ and setup work.</p>
+        </div>
+        <div class="rec-card glass">
+            <div class="rec-emoji">⚖️</div>
+            <h4>Best Balance</h4>
+            <div class="rec-provider" style="color:var(--accent-light);">Fish Audio + MuseTalk</div>
+            <p>Fish Audio rivals ElevenLabs at 10% the cost. MuseTalk gives great lip sync on modest GPU. ~$0.06/video total. Best bang for buck.</p>
+        </div>
+        <div class="rec-card glass">
+            <div class="rec-emoji">🧬</div>
+            <h4>Most Natural</h4>
+            <div class="rec-provider" style="color:var(--pink);">Sesame AI / CSM</div>
+            <p>The newest and most human-sounding TTS. Includes filler words, natural pauses, vocal imperfections. But: limited API, English-focused, new = risky.</p>
+        </div>
+        <div class="rec-card glass">
+            <div class="rec-emoji">🌍</div>
+            <h4>Best Non-English</h4>
+            <div class="rec-provider" style="color:var(--blue);">ElevenLabs / Fish Audio</div>
+            <p>ElevenLabs: 29+ langs with native-quality accents. Fish Audio: 8 langs, excellent quality, much cheaper. Both handle FR/DE/ES/IT very well.</p>
+        </div>
+        <div class="rec-card glass">
+            <div class="rec-emoji">🔞</div>
+            <h4>Best for NSFW</h4>
+            <div class="rec-provider" style="color:var(--red);">Self-Hosted (XTTS/Piper)</div>
+            <p>No TOS restrictions when self-hosted. Run XTTS v2 or Piper on your own GPU. Fish Audio is also permissive. Avoid ElevenLabs, OpenAI, Google for adult content.</p>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: SELF-HOSTING GUIDE -->
+<!-- ============================================================ -->
+<div class="section fade-in" id="hosting">
+    <div class="section-header">
+        <div class="section-icon" style="background:linear-gradient(135deg,rgba(0,206,201,0.2),rgba(85,239,196,0.2))">🖥️</div>
+        <h2>Self-Hosting Guide</h2>
+    </div>
+    <p class="section-desc">Run the full pipeline yourself for maximum savings and no TOS worries. GPU requirements, providers, and monthly costs.</p>
+
+    <div class="info-banner">
+        <strong>📐 The Pipeline:</strong> Input Video → Whisper (transcribe) → GPT/DeepL (translate) → XTTS v2 (voice clone TTS) → MuseTalk (lip sync) → Output Video. Total: ~30-60 sec per 45s video on RTX 4090.
+    </div>
+
+    <div class="hosting-grid">
+        <div class="hosting-card glass">
+            <h4>🎮 GPU Requirements</h4>
+            <div class="hosting-detail"><span>Minimum</span><span>RTX 3060 12GB</span></div>
+            <div class="hosting-detail"><span>Recommended</span><span>RTX 4090 24GB</span></div>
+            <div class="hosting-detail"><span>XTTS v2</span><span>4-6 GB VRAM</span></div>
+            <div class="hosting-detail"><span>MuseTalk</span><span>4 GB VRAM</span></div>
+            <div class="hosting-detail"><span>Both Concurrent</span><span>8-10 GB VRAM</span></div>
+            <div class="hosting-detail"><span>+ Whisper</span><span>+1-2 GB VRAM</span></div>
+            <div class="hosting-detail"><span>RAM</span><span>16-32 GB</span></div>
+        </div>
+
+        <div class="hosting-card glass">
+            <h4>☁️ Vast.ai (Cheapest)</h4>
+            <div class="hosting-detail"><span>RTX 3090</span><span style="color:var(--green)">$86-180/mo</span></div>
+            <div class="hosting-detail"><span>RTX 4090</span><span style="color:var(--green)">$115-252/mo</span></div>
+            <div class="hosting-detail"><span>Spot pricing</span><span>Yes (cheaper)</span></div>
+            <div class="hosting-detail"><span>Reliability</span><span style="color:var(--yellow)">⭐⭐⭐</span></div>
+            <div class="hosting-detail"><span>Setup</span>
+                <span class="complexity-dots">
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot"></span>
+                    <span class="complexity-dot"></span>
+                </span>
+            </div>
+        </div>
+
+        <div class="hosting-card glass">
+            <h4>🚀 RunPod</h4>
+            <div class="hosting-detail"><span>RTX 3090</span><span>$216/mo</span></div>
+            <div class="hosting-detail"><span>RTX 4090</span><span>$317/mo</span></div>
+            <div class="hosting-detail"><span>Serverless</span><span>Yes (pay-per-use)</span></div>
+            <div class="hosting-detail"><span>Reliability</span><span style="color:var(--green)">⭐⭐⭐⭐</span></div>
+            <div class="hosting-detail"><span>Setup</span>
+                <span class="complexity-dots">
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot"></span>
+                    <span class="complexity-dot"></span>
+                    <span class="complexity-dot"></span>
+                </span>
+            </div>
+        </div>
+
+        <div class="hosting-card glass">
+            <h4>🏠 Own Hardware</h4>
+            <div class="hosting-detail"><span>RTX 4090</span><span>~$1,600-2,000</span></div>
+            <div class="hosting-detail"><span>Full build</span><span>~$2,500-3,500</span></div>
+            <div class="hosting-detail"><span>Electricity</span><span>~$30-50/mo</span></div>
+            <div class="hosting-detail"><span>Break-even</span><span style="color:var(--green)">~8-12 months</span></div>
+            <div class="hosting-detail"><span>Reliability</span><span style="color:var(--green)">⭐⭐⭐⭐⭐</span></div>
+            <div class="hosting-detail"><span>Setup</span>
+                <span class="complexity-dots">
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot filled"></span>
+                    <span class="complexity-dot"></span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top:24px;" class="glass" style="padding:24px;">
+        <div style="padding:24px;">
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:16px;">📊 Monthly Cost Comparison at 100 Videos/Day</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Setup</th>
+                            <th>TTS Cost</th>
+                            <th>Lip Sync Cost</th>
+                            <th>Infra Cost</th>
+                            <th>Total/Month</th>
+                            <th>Per Video</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="provider-name">Self-hosted (Vast.ai)</td>
+                            <td style="color:var(--green)">$0 (XTTS)</td>
+                            <td style="color:var(--green)">$0 (MuseTalk)</td>
+                            <td>$144/mo</td>
+                            <td style="font-weight:800;color:var(--green)">$144</td>
+                            <td>$0.048</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-name">Fish + Self-hosted MuseTalk</td>
+                            <td>$42/mo</td>
+                            <td style="color:var(--green)">$0 (MuseTalk)</td>
+                            <td>$144/mo</td>
+                            <td style="font-weight:800;color:var(--accent-light)">$186</td>
+                            <td>$0.062</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-name">ElevenLabs + MuseTalk</td>
+                            <td>$330/mo</td>
+                            <td style="color:var(--green)">$0 (MuseTalk)</td>
+                            <td>$144/mo</td>
+                            <td style="font-weight:800;color:var(--yellow)">$474</td>
+                            <td>$0.158</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-name">Fish + fal.ai Sync</td>
+                            <td>$42/mo</td>
+                            <td>$1,575/mo</td>
+                            <td>$0</td>
+                            <td style="font-weight:800;color:var(--orange)">$1,617</td>
+                            <td>$0.539</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-name">ElevenLabs + Sync Labs</td>
+                            <td>$330/mo</td>
+                            <td>$1,350/mo</td>
+                            <td>$0</td>
+                            <td style="font-weight:800;color:var(--red)">$1,680</td>
+                            <td>$0.560</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-name">Own RTX 4090 build</td>
+                            <td style="color:var(--green)">$0 (XTTS)</td>
+                            <td style="color:var(--green)">$0 (MuseTalk)</td>
+                            <td>~$40/mo elec</td>
+                            <td style="font-weight:800;color:var(--green)">$40*</td>
+                            <td>$0.013</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">* Own hardware: $2,500-3,500 upfront, amortized over 2 years ≈ +$145/mo, total effective ~$185/mo</p>
+        </div>
+    </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+    <p>Voice & Lip Sync Research Dashboard — LipSync Studio<br>
+    Data compiled from provider docs, community benchmarks, and hands-on testing.<br>
+    <span style="color:var(--text-muted);">Last updated: January 2026</span></p>
+</div>
+
+<script>
+// ========================================
+// DATA
+// ========================================
+
+const ttsProviders = [
+    {
+        name: "ElevenLabs v3",
+        quality: 9.5,
+        naturalness: 9.5,
+        clone: "Pro (excellent)",
+        emotion: "Yes (built-in)",
+        languages: "29+",
+        priceMin: 0.132,
+        priceVideo: 0.10,
+        monthly100: "$330-800",
+        api: "REST + WS",
+        nsfw: "no",
+        latency: "~1-3s",
+        color: "#ffeaa7"
+    },
+    {
+        name: "ElevenLabs Turbo v2.5",
+        quality: 8.5,
+        naturalness: 8.0,
+        clone: "Pro (excellent)",
+        emotion: "Limited",
+        languages: "29+",
+        priceMin: 0.132,
+        priceVideo: 0.10,
+        monthly100: "$330-800",
+        api: "REST + WS",
+        nsfw: "no",
+        latency: "~0.3-1s",
+        color: "#ffeaa7"
+    },
+    {
+        name: "ElevenLabs v2",
+        quality: 8.0,
+        naturalness: 7.5,
+        clone: "Pro (excellent)",
+        emotion: "Yes",
+        languages: "29+",
+        priceMin: 0.132,
+        priceVideo: 0.10,
+        monthly100: "$330-800",
+        api: "REST + WS",
+        nsfw: "no",
+        latency: "~1-2s",
+        color: "#ffeaa7"
+    },
+    {
+        name: "Fish Audio",
+        quality: 8.0,
+        naturalness: 8.0,
+        clone: "Yes (10s sample)",
+        emotion: "Limited",
+        languages: "8",
+        priceMin: 0.019,
+        priceVideo: 0.014,
+        monthly100: "$42",
+        api: "REST",
+        nsfw: "gray",
+        latency: "~1-2s",
+        color: "#00cec9"
+    },
+    {
+        name: "XTTS v2 (Coqui)",
+        quality: 7.5,
+        naturalness: 7.0,
+        clone: "Yes (6s sample)",
+        emotion: "No",
+        languages: "17",
+        priceMin: 0,
+        priceVideo: 0.003,
+        monthly100: "$144 (GPU)",
+        api: "Self-hosted",
+        nsfw: "ok",
+        latency: "~10-20s",
+        color: "#55efc4"
+    },
+    {
+        name: "OpenAI TTS-1-HD",
+        quality: 8.0,
+        naturalness: 7.5,
+        clone: "No",
+        emotion: "No",
+        languages: "57+",
+        priceMin: 0.030,
+        priceVideo: 0.023,
+        monthly100: "$68",
+        api: "REST",
+        nsfw: "no",
+        latency: "~2-4s",
+        color: "#74b9ff"
+    },
+    {
+        name: "OpenAI TTS-1",
+        quality: 7.0,
+        naturalness: 6.5,
+        clone: "No",
+        emotion: "No",
+        languages: "57+",
+        priceMin: 0.015,
+        priceVideo: 0.011,
+        monthly100: "$34",
+        api: "REST",
+        nsfw: "no",
+        latency: "~0.5-1s",
+        color: "#74b9ff"
+    },
+    {
+        name: "Sesame AI / CSM",
+        quality: 9.5,
+        naturalness: 10.0,
+        clone: "Limited",
+        emotion: "Built-in (organic)",
+        languages: "English mainly",
+        priceMin: 0,
+        priceVideo: 0,
+        monthly100: "Free (OSS) / TBD",
+        api: "Weights only",
+        nsfw: "ok",
+        latency: "~5-15s",
+        color: "#fd79a8"
+    },
+    {
+        name: "Bark (Suno)",
+        quality: 6.5,
+        naturalness: 7.0,
+        clone: "Speaker prompts",
+        emotion: "Yes (tokens)",
+        languages: "13",
+        priceMin: 0,
+        priceVideo: 0.003,
+        monthly100: "$144 (GPU)",
+        api: "Self-hosted",
+        nsfw: "ok",
+        latency: "~15-30s",
+        color: "#55efc4"
+    },
+    {
+        name: "Tortoise TTS",
+        quality: 8.0,
+        naturalness: 8.0,
+        clone: "Yes (multi-sample)",
+        emotion: "No",
+        languages: "English mainly",
+        priceMin: 0,
+        priceVideo: 0.003,
+        monthly100: "$144 (GPU)",
+        api: "Self-hosted",
+        nsfw: "ok",
+        latency: "~60-180s ❌",
+        color: "#55efc4"
+    },
+    {
+        name: "Azure Neural TTS",
+        quality: 7.5,
+        naturalness: 7.0,
+        clone: "Yes (custom voice)",
+        emotion: "SSML emotion tags",
+        languages: "140+",
+        priceMin: 0.016,
+        priceVideo: 0.012,
+        monthly100: "$36",
+        api: "REST + SDK",
+        nsfw: "no",
+        latency: "~0.5-2s",
+        color: "#74b9ff"
+    },
+    {
+        name: "Google Cloud TTS",
+        quality: 7.5,
+        naturalness: 7.0,
+        clone: "Custom Voice (enterprise)",
+        emotion: "SSML",
+        languages: "40+",
+        priceMin: 0.016,
+        priceVideo: 0.014,
+        monthly100: "$43",
+        api: "REST + gRPC",
+        nsfw: "no",
+        latency: "~0.5-2s",
+        color: "#74b9ff"
+    },
+    {
+        name: "PlayHT 2.0",
+        quality: 8.0,
+        naturalness: 7.5,
+        clone: "Yes (instant)",
+        emotion: "Style presets",
+        languages: "30+",
+        priceMin: 0.050,
+        priceVideo: 0.038,
+        monthly100: "$99-299",
+        api: "REST + WS",
+        nsfw: "gray",
+        latency: "~1-3s",
+        color: "#dfe6e9"
+    },
+    {
+        name: "LMNT",
+        quality: 8.0,
+        naturalness: 8.0,
+        clone: "Yes (10s sample)",
+        emotion: "Expressive mode",
+        languages: "English mainly",
+        priceMin: 0.020,
+        priceVideo: 0.015,
+        monthly100: "$45-99",
+        api: "REST + WS",
+        nsfw: "gray",
+        latency: "~0.5-1.5s",
+        color: "#dfe6e9"
+    },
+    {
+        name: "Cartesia Sonic",
+        quality: 8.5,
+        naturalness: 8.5,
+        clone: "Yes (instant)",
+        emotion: "Speed/emotion ctrl",
+        languages: "40+",
+        priceMin: 0.030,
+        priceVideo: 0.023,
+        monthly100: "$90",
+        api: "REST + WS",
+        nsfw: "gray",
+        latency: "~0.2-1s ⚡",
+        color: "#a29bfe"
+    },
+    {
+        name: "Parler TTS",
+        quality: 7.0,
+        naturalness: 7.0,
+        clone: "Description-based",
+        emotion: "Text description",
+        languages: "English mainly",
+        priceMin: 0,
+        priceVideo: 0.003,
+        monthly100: "$144 (GPU)",
+        api: "Self-hosted",
+        nsfw: "ok",
+        latency: "~5-15s",
+        color: "#55efc4"
+    },
+    {
+        name: "MeloTTS",
+        quality: 6.5,
+        naturalness: 6.0,
+        clone: "No",
+        emotion: "No",
+        languages: "5 (EN,ZH,FR,ES,JP)",
+        priceMin: 0,
+        priceVideo: 0.001,
+        monthly100: "$50 (GPU)",
+        api: "Self-hosted",
+        nsfw: "ok",
+        latency: "~0.5-2s ⚡",
+        color: "#55efc4"
+    },
+    {
+        name: "Piper TTS",
+        quality: 6.0,
+        naturalness: 5.5,
+        clone: "No (pretrained)",
+        emotion: "No",
+        languages: "30+",
+        priceMin: 0,
+        priceVideo: 0.0005,
+        monthly100: "$10 (CPU ok!)",
+        api: "Self-hosted",
+        nsfw: "ok",
+        latency: "~0.1-0.5s ⚡⚡",
+        color: "#55efc4"
+    }
+];
+
+const lipsyncProviders = [
+    {
+        name: "MuseTalk",
+        type: "Open Source",
+        quality: 8.0,
+        speed: "~15-30s",
+        priceVideo: 0.048,
+        monthly100: "$144 (GPU)",
+        vram: "4 GB",
+        bestFor: "Best quality/resource ratio",
+        weakness: "Needs GPU server",
+        typeColor: "badge-green"
+    },
+    {
+        name: "Wav2Lip",
+        type: "Open Source",
+        quality: 6.5,
+        speed: "~10-20s",
+        priceVideo: 0.048,
+        monthly100: "$144 (GPU)",
+        vram: "2-4 GB",
+        bestFor: "Fast, lightweight",
+        weakness: "Blurry mouth area",
+        typeColor: "badge-green"
+    },
+    {
+        name: "SadTalker",
+        type: "Open Source",
+        quality: 7.0,
+        speed: "~20-40s",
+        priceVideo: 0.048,
+        monthly100: "$144 (GPU)",
+        vram: "4-6 GB",
+        bestFor: "Face animation from photo",
+        weakness: "Not great for real video",
+        typeColor: "badge-green"
+    },
+    {
+        name: "LivePortrait",
+        type: "Open Source",
+        quality: 7.5,
+        speed: "~10-25s",
+        priceVideo: 0.048,
+        monthly100: "$144 (GPU)",
+        vram: "4-6 GB",
+        bestFor: "Portrait animation",
+        weakness: "Limited mouth sync",
+        typeColor: "badge-green"
+    },
+    {
+        name: "fal.ai sync-lipsync 1.9",
+        type: "Cloud API",
+        quality: 8.0,
+        speed: "~10-20s",
+        priceVideo: 0.53,
+        monthly100: "$1,575",
+        vram: "N/A",
+        bestFor: "Easy API, good quality",
+        weakness: "Expensive at scale",
+        typeColor: "badge-blue"
+    },
+    {
+        name: "Sync Labs",
+        type: "Cloud API",
+        quality: 9.0,
+        speed: "~15-30s",
+        priceVideo: 2.25,
+        monthly100: "$6,750 ❌",
+        vram: "N/A",
+        bestFor: "Highest cloud quality",
+        weakness: "Very expensive",
+        typeColor: "badge-blue"
+    },
+    {
+        name: "HeyGen",
+        type: "SaaS",
+        quality: 8.5,
+        speed: "~30-60s",
+        priceVideo: 0.50,
+        monthly100: "$1,500+",
+        vram: "N/A",
+        bestFor: "All-in-one dubbing",
+        weakness: "Pricey, rate limits",
+        typeColor: "badge-purple"
+    },
+    {
+        name: "D-ID",
+        type: "Cloud API",
+        quality: 7.0,
+        speed: "~20-40s",
+        priceVideo: 0.75,
+        monthly100: "$2,250",
+        vram: "N/A",
+        bestFor: "Talking head avatars",
+        weakness: "Lower video quality",
+        typeColor: "badge-blue"
+    },
+    {
+        name: "Hedra",
+        type: "SaaS",
+        quality: 7.5,
+        speed: "~20-45s",
+        priceVideo: 0.40,
+        monthly100: "$1,200+",
+        vram: "N/A",
+        bestFor: "Character animation",
+        weakness: "Limited real-video support",
+        typeColor: "badge-purple"
+    },
+    {
+        name: "Pika Lip Sync",
+        type: "SaaS",
+        quality: 7.0,
+        speed: "~15-30s",
+        priceVideo: 0.35,
+        monthly100: "$1,050+",
+        vram: "N/A",
+        bestFor: "Quick social content",
+        weakness: "Quality inconsistent",
+        typeColor: "badge-purple"
+    }
+];
+
+const pipelines = [
+    {
+        name: "Budget",
+        tag: "CHEAPEST",
+        tagColor: "background:rgba(0,206,201,0.2);color:var(--green);",
+        tts: "XTTS v2 (self-hosted)",
+        lipsync: "MuseTalk (self-hosted)",
+        priceVideo: "$0.048",
+        priceBig: "$0.05",
+        monthly: "$144/mo",
+        yearly: "$1,728/yr",
+        quality: "7/10",
+        setup: "High — GPU server setup",
+        icon: "💰",
+        recommended: false,
+        details: {
+            "Voice Quality": "7/10 — Good with cloning",
+            "Lip Sync Quality": "8/10 — MuseTalk is solid",
+            "Languages": "17 (FR, DE, ES, IT, PT...)",
+            "NSFW Safe": "✅ Yes (self-hosted)",
+            "Latency": "30-60s per video",
+            "GPU Needed": "RTX 3060+ ($144/mo Vast.ai)"
+        }
+    },
+    {
+        name: "Balanced",
+        tag: "RECOMMENDED",
+        tagColor: "background:rgba(108,92,231,0.2);color:var(--accent-light);",
+        tts: "Fish Audio",
+        lipsync: "MuseTalk (self-hosted)",
+        priceVideo: "$0.062",
+        priceBig: "$0.06",
+        monthly: "$186/mo",
+        yearly: "$2,232/yr",
+        quality: "8/10",
+        setup: "Medium — API + GPU",
+        icon: "⚖️",
+        recommended: true,
+        details: {
+            "Voice Quality": "8/10 — Rivals ElevenLabs",
+            "Lip Sync Quality": "8/10 — MuseTalk",
+            "Languages": "8 (major ones)",
+            "NSFW Safe": "⚠️ Fish is permissive",
+            "Latency": "15-30s per video",
+            "GPU Needed": "RTX 3060+ ($144/mo Vast.ai)"
+        }
+    },
+    {
+        name: "Quality",
+        tag: "BEST VOICE",
+        tagColor: "background:rgba(255,234,167,0.2);color:var(--yellow);",
+        tts: "ElevenLabs v3",
+        lipsync: "MuseTalk (self-hosted)",
+        priceVideo: "$0.158",
+        priceBig: "$0.16",
+        monthly: "$474/mo",
+        yearly: "$5,688/yr",
+        quality: "9.3/10",
+        setup: "Medium — API + GPU",
+        icon: "✨",
+        recommended: false,
+        details: {
+            "Voice Quality": "9.5/10 — Industry best",
+            "Lip Sync Quality": "8/10 — MuseTalk",
+            "Languages": "29+ with native accents",
+            "NSFW Safe": "❌ No (ElevenLabs TOS)",
+            "Latency": "15-25s per video",
+            "GPU Needed": "RTX 3060+ ($144/mo Vast.ai)"
+        }
+    },
+    {
+        name: "Premium",
+        tag: "BEST OVERALL",
+        tagColor: "background:rgba(253,121,168,0.2);color:var(--pink);",
+        tts: "ElevenLabs v3",
+        lipsync: "Sync Labs",
+        priceVideo: "$0.56",
+        priceBig: "$0.56",
+        monthly: "$1,680/mo",
+        yearly: "$20,160/yr",
+        quality: "9.5/10",
+        setup: "Low — All cloud APIs",
+        icon: "👑",
+        recommended: false,
+        details: {
+            "Voice Quality": "9.5/10 — Industry best",
+            "Lip Sync Quality": "9/10 — Sync Labs SOTA",
+            "Languages": "29+",
+            "NSFW Safe": "❌ No (both TOS restrict)",
+            "Latency": "30-60s per video",
+            "GPU Needed": "None (all cloud)"
+        }
+    },
+    {
+        name: "Audio Only",
+        tag: "NO LIP SYNC",
+        tagColor: "background:rgba(116,185,255,0.2);color:var(--blue);",
+        tts: "Fish Audio",
+        lipsync: "None (audio swap only)",
+        priceVideo: "$0.014",
+        priceBig: "$0.01",
+        monthly: "$42/mo",
+        yearly: "$504/yr",
+        quality: "8/10 voice",
+        setup: "Low — API only",
+        icon: "🔊",
+        recommended: false,
+        details: {
+            "Voice Quality": "8/10 — Fish Audio",
+            "Lip Sync Quality": "N/A — just audio replace",
+            "Languages": "8",
+            "NSFW Safe": "⚠️ Permissive",
+            "Latency": "1-3s per video",
+            "GPU Needed": "None"
+        }
+    },
+    {
+        name: "Self-Hosted Full",
+        tag: "MAX CONTROL",
+        tagColor: "background:rgba(85,239,196,0.2);color:#55efc4;",
+        tts: "XTTS v2",
+        lipsync: "MuseTalk on Vast.ai",
+        priceVideo: "$0.048",
+        priceBig: "$0.05",
+        monthly: "$144/mo",
+        yearly: "$1,728/yr",
+        quality: "7.5/10",
+        setup: "High — full infra",
+        icon: "🖥️",
+        recommended: false,
+        details: {
+            "Voice Quality": "7.5/10 — XTTS cloning",
+            "Lip Sync Quality": "8/10 — MuseTalk",
+            "Languages": "17",
+            "NSFW Safe": "✅ Full control",
+            "Latency": "30-60s per video",
+            "GPU Needed": "RTX 4090 on Vast.ai"
+        }
+    }
+];
+
+// ========================================
+// RENDER TTS TABLE
+// ========================================
+function qualityColor(q) {
+    if (q >= 9) return '#00cec9';
+    if (q >= 8) return '#55efc4';
+    if (q >= 7) return '#ffeaa7';
+    if (q >= 6) return '#fab1a0';
+    return '#ff7675';
+}
+
+function renderQualityBar(val, max=10) {
+    const pct = (val / max) * 100;
+    const col = qualityColor(val);
+    return `<div class="quality-bar">
+        <div class="quality-bar-track">
+            <div class="quality-bar-fill" style="width:${pct}%;background:${col};"></div>
+        </div>
+        <span class="quality-bar-label" style="color:${col}">${val}</span>
+    </div>`;
+}
+
+function nsfw(val) {
+    if (val === 'ok') return '<span class="nsfw-ok">✅ OK</span>';
+    if (val === 'no') return '<span class="nsfw-no">❌ Blocked</span>';
+    return '<span class="nsfw-gray">⚠️ Gray</span>';
+}
+
+function renderTTSTable() {
+    const tbody = document.getElementById('tts-table-body');
+    tbody.innerHTML = ttsProviders.map(p => `
+        <tr>
+            <td><span class="provider-name" style="color:${p.color}">${p.name}</span></td>
+            <td>${renderQualityBar(p.quality)}</td>
+            <td>${renderQualityBar(p.naturalness)}</td>
+            <td><span class="badge ${p.clone.includes('Yes') || p.clone.includes('Pro') ? 'badge-green' : p.clone.includes('No') ? 'badge-red' : 'badge-yellow'}">${p.clone}</span></td>
+            <td style="font-size:12px;color:var(--text-dim)">${p.emotion}</td>
+            <td><span class="badge badge-purple">${p.languages}</span></td>
+            <td style="font-weight:600">${p.priceMin > 0 ? '$' + p.priceMin.toFixed(3) : '<span style="color:var(--green)">Free*</span>'}</td>
+            <td style="font-weight:700">${p.priceVideo > 0 ? '$' + p.priceVideo.toFixed(3) : '<span style="color:var(--green)">~$0.003*</span>'}</td>
+            <td style="font-weight:700">${p.monthly100}</td>
+            <td><span class="badge ${p.api.includes('Self') ? 'badge-orange' : 'badge-blue'}">${p.api}</span></td>
+            <td>${nsfw(p.nsfw)}</td>
+            <td style="font-size:12px;color:var(--text-dim)">${p.latency}</td>
+        </tr>
+    `).join('');
+}
+
+// ========================================
+// RENDER LIPSYNC TABLE
+// ========================================
+function renderLipsyncTable() {
+    const tbody = document.getElementById('lipsync-table-body');
+    tbody.innerHTML = lipsyncProviders.map(p => `
+        <tr>
+            <td class="provider-name">${p.name}</td>
+            <td><span class="badge ${p.typeColor}">${p.type}</span></td>
+            <td>${renderQualityBar(p.quality)}</td>
+            <td style="font-size:12px;color:var(--text-dim)">${p.speed}</td>
+            <td style="font-weight:700">${p.priceVideo > 0 ? '$' + p.priceVideo.toFixed(3) : 'Free*'}</td>
+            <td style="font-weight:700">${p.monthly100}</td>
+            <td><span class="badge badge-purple">${p.vram}</span></td>
+            <td style="font-size:12px;color:var(--green)">${p.bestFor}</td>
+            <td style="font-size:12px;color:var(--red)">${p.weakness}</td>
+        </tr>
+    `).join('');
+}
+
+// ========================================
+// RENDER PIPELINE CARDS
+// ========================================
+function renderPipelines() {
+    const container = document.getElementById('pipeline-cards');
+    container.innerHTML = pipelines.map(p => `
+        <div class="pipeline-card glass ${p.recommended ? 'recommended-glow' : ''}">
+            <div class="card-tag" style="${p.tagColor}">${p.tag}</div>
+            <div style="font-size:32px;margin-bottom:8px;">${p.icon}</div>
+            <h3>${p.name}</h3>
+            <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">
+                ${p.tts} → ${p.lipsync}
+            </div>
+            <div class="price-big" style="color:${p.recommended ? 'var(--green)' : 'var(--text)'}">${p.priceBig}</div>
+            <div class="price-label">per video (at 100/day)</div>
+            <div class="card-details">
+                ${Object.entries(p.details).map(([k,v]) => `
+                    <div class="card-detail">
+                        <span>${k}</span>
+                        <span>${v}</span>
+                    </div>
+                `).join('')}
+                <div class="card-detail" style="border-bottom:none;padding-top:12px;">
+                    <span style="font-weight:700;color:var(--text)">Monthly (100v/day)</span>
+                    <span style="font-weight:800;font-size:16px;color:${p.recommended ? 'var(--green)' : 'var(--accent-light)'}">${p.monthly}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ========================================
+// CALCULATOR
+// ========================================
+const calcTTSData = [
+    { id: 'elevenlabs_v3', name: 'ElevenLabs v3', perChar: 0.000111, minMonthly: 330 },
+    { id: 'elevenlabs_turbo', name: 'ElevenLabs Turbo v2.5', perChar: 0.000111, minMonthly: 99 },
+    { id: 'fish_audio', name: 'Fish Audio', perChar: 0.0000156, minMonthly: 0 },
+    { id: 'openai_hd', name: 'OpenAI TTS-1-HD', perChar: 0.000030, minMonthly: 0 },
+    { id: 'openai_std', name: 'OpenAI TTS-1', perChar: 0.000015, minMonthly: 0 },
+    { id: 'cartesia', name: 'Cartesia Sonic', perChar: 0.0000256, minMonthly: 0 },
+    { id: 'azure', name: 'Azure Neural TTS', perChar: 0.000016, minMonthly: 0 },
+    { id: 'google', name: 'Google Cloud TTS', perChar: 0.000016, minMonthly: 0 },
+    { id: 'playht', name: 'PlayHT 2.0', perChar: 0.0000422, minMonthly: 99 },
+    { id: 'lmnt', name: 'LMNT', perChar: 0.0000167, minMonthly: 0 },
+    { id: 'xtts', name: 'XTTS v2 (self-hosted)', perChar: 0, minMonthly: 0, gpuCost: 144 },
+    { id: 'bark', name: 'Bark (self-hosted)', perChar: 0, minMonthly: 0, gpuCost: 144 },
+    { id: 'tortoise', name: 'Tortoise TTS (self-hosted)', perChar: 0, minMonthly: 0, gpuCost: 144 },
+    { id: 'piper', name: 'Piper TTS (self-hosted, CPU)', perChar: 0, minMonthly: 0, gpuCost: 10 },
+    { id: 'melo', name: 'MeloTTS (self-hosted)', perChar: 0, minMonthly: 0, gpuCost: 50 },
+    { id: 'sesame', name: 'Sesame AI / CSM (self-hosted)', perChar: 0, minMonthly: 0, gpuCost: 200 },
+];
+
+const calcLipData = [
+    { id: 'none', name: 'None (audio only)', perSec: 0, gpuCost: 0 },
+    { id: 'musetalk', name: 'MuseTalk (self-hosted)', perSec: 0, gpuCost: 144 },
+    { id: 'wav2lip', name: 'Wav2Lip (self-hosted)', perSec: 0, gpuCost: 144 },
+    { id: 'fal_19', name: 'fal.ai sync-lipsync 1.9', perSec: 0.0118, gpuCost: 0 },
+    { id: 'fal_20', name: 'fal.ai sync-lipsync 2.0', perSec: 0.05, gpuCost: 0 },
+    { id: 'synclabs', name: 'Sync Labs', perSec: 0.05, gpuCost: 0 },
+    { id: 'heygen', name: 'HeyGen', perSec: 0.011, gpuCost: 0 },
+    { id: 'did', name: 'D-ID', perSec: 0.0167, gpuCost: 0 },
+    { id: 'hedra', name: 'Hedra', perSec: 0.0089, gpuCost: 0 },
+    { id: 'pika', name: 'Pika Lip Sync', perSec: 0.0078, gpuCost: 0 },
+];
+
+function initCalc() {
+    const ttsSelect = document.getElementById('calc-tts');
+    const lipSelect = document.getElementById('calc-lip');
+    ttsSelect.innerHTML = calcTTSData.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+    lipSelect.innerHTML = calcLipData.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+    ttsSelect.value = 'fish_audio';
+    lipSelect.value = 'musetalk';
+    updateCalc();
+}
+
+function updateCalc() {
+    const vpd = parseInt(document.getElementById('calc-vpd').value);
+    const len = parseInt(document.getElementById('calc-len').value);
+    const ttsId = document.getElementById('calc-tts').value;
+    const lipId = document.getElementById('calc-lip').value;
+
+    document.getElementById('calc-vpd-val').textContent = vpd;
+    document.getElementById('calc-len-val').textContent = len + 's';
+
+    const tts = calcTTSData.find(t => t.id === ttsId);
+    const lip = calcLipData.find(l => l.id === lipId);
+
+    // Estimate chars: ~20 chars per second of speech
+    const chars = len * 20;
+
+    // TTS cost per video
+    let ttsCostPerVideo = tts.perChar * chars;
+    let ttsMonthlyFixed = tts.minMonthly || 0;
+    let ttsGpuMonthly = tts.gpuCost || 0;
+
+    // Lip sync cost per video
+    let lipCostPerVideo = lip.perSec * len;
+    let lipGpuMonthly = lip.gpuCost || 0;
+
+    // If both are self-hosted, they can share a GPU
+    let sharedGpu = (ttsGpuMonthly > 0 && lipGpuMonthly > 0);
+    let totalGpuMonthly = sharedGpu ? Math.max(ttsGpuMonthly, lipGpuMonthly) : ttsGpuMonthly + lipGpuMonthly;
+
+    let costPerVideo = ttsCostPerVideo + lipCostPerVideo;
+    let dailyCost = costPerVideo * vpd;
+    let monthlyCost = dailyCost * 30 + ttsMonthlyFixed + totalGpuMonthly;
+    let yearlyCost = monthlyCost * 12;
+
+    // Effective per-video (including fixed costs)
+    let effectivePerVideo = monthlyCost / (vpd * 30);
+
+    document.getElementById('res-per-video').textContent = '$' + effectivePerVideo.toFixed(4);
+    document.getElementById('res-daily').textContent = '$' + (monthlyCost / 30).toFixed(2);
+    document.getElementById('res-monthly').textContent = '$' + monthlyCost.toFixed(0);
+    document.getElementById('res-yearly').textContent = '$' + yearlyCost.toFixed(0);
+
+    let breakdown = `TTS: $${ttsCostPerVideo.toFixed(4)}/vid`;
+    if (ttsMonthlyFixed > 0) breakdown += ` + $${ttsMonthlyFixed}/mo plan`;
+    if (ttsGpuMonthly > 0) breakdown += ` + $${ttsGpuMonthly}/mo GPU`;
+    breakdown += ` | Lip Sync: $${lipCostPerVideo.toFixed(4)}/vid`;
+    if (lipGpuMonthly > 0) breakdown += ` + $${lipGpuMonthly}/mo GPU`;
+    if (sharedGpu) breakdown += ` (GPU shared)`;
+    document.getElementById('res-breakdown').textContent = breakdown;
+
+    // Capacity estimate
+    let secPerVideo = len + 15; // rough processing overhead
+    let videosPerDay = Math.floor(86400 / secPerVideo);
+    document.getElementById('res-capacity').textContent =
+        `~${videosPerDay.toLocaleString()} videos/day capacity on RTX 4090 (${Math.round(secPerVideo)}s processing per ${len}s video)`;
+}
+
+// ========================================
+// SCROLL & ANIMATION
+// ========================================
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+// Intersection observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav tab on scroll
+const sections = ['tts', 'lipsync', 'robotic', 'pipelines', 'calculator', 'recs', 'hosting'];
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < 200) current = id;
+    });
+    if (current) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        const idx = sections.indexOf(current);
+        if (idx >= 0) document.querySelectorAll('.nav-tab')[idx]?.classList.add('active');
+    }
+});
+
+// ========================================
+// INIT
+// ========================================
+renderTTSTable();
+renderLipsyncTable();
+renderPipelines();
+initCalc();
+</script>
+
+</body>
+</html>

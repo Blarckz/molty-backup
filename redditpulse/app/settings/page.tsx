@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import Navbar from "@/app/components/Navbar";
+import Footer from "@/app/components/Footer";
 import {
   Activity,
   User,
@@ -580,6 +581,7 @@ export default function SettingsPage() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

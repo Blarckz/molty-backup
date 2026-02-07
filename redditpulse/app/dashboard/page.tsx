@@ -17,6 +17,7 @@ import {
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Switch } from '@/components/ui/switch';
@@ -633,11 +634,11 @@ export default function DashboardPage() {
       {/* ── Top Bar ── */}
       <header className="sticky top-0 z-50 bg-[#060411]/80 backdrop-blur-xl border-b border-white/[0.08]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 shrink-0">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#FF4500] to-[#7C3AED] flex items-center justify-center text-xs font-bold shadow-[0_0_20px_rgba(255,69,0,0.3)]">RP</div>
             <span className="text-sm font-semibold hidden sm:block bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">RedditPulse</span>
             <Badge className="hidden sm:flex bg-[#7C3AED]/20 text-[#7C3AED] border-[#7C3AED]/30 text-[10px]">PRO</Badge>
-          </div>
+          </Link>
 
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/[0.08] transition-colors">
@@ -711,8 +712,8 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
             {/* RTS Score Gauge */}
-            <div className="glass-card rounded-xl p-5 flex flex-col items-center shadow-[0_0_30px_rgba(124,58,237,0.15)] hover:shadow-[0_0_50px_rgba(124,58,237,0.25)] transition-shadow duration-500">
-              <RTSGauge score={summary.avgRts} size={200} />
+            <div className="glass-card rounded-xl p-4 flex flex-col items-center shadow-[0_0_30px_rgba(124,58,237,0.15)] hover:shadow-[0_0_50px_rgba(124,58,237,0.25)] transition-shadow duration-500">
+              <RTSGauge score={summary.avgRts} size={140} />
               <div className="flex gap-2 mt-3 flex-wrap justify-center">
                 {filteredAccountData.slice(0, 3).map(a => (
                   <div key={a.name} className="rounded-lg border border-white/5 bg-white/[0.02] px-2.5 py-1.5 text-center">
@@ -724,12 +725,12 @@ export default function DashboardPage() {
             </div>
 
             {/* Percentile Rank */}
-            <div className="glass-card rounded-xl p-5 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.1)] hover:shadow-[0_0_40px_rgba(234,179,8,0.2)] transition-shadow duration-500">
-              <div className="text-5xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+            <div className="glass-card rounded-xl p-4 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(234,179,8,0.1)] hover:shadow-[0_0_40px_rgba(234,179,8,0.2)] transition-shadow duration-500">
+              <div className="text-3xl font-black bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
                 Top 4.7%
               </div>
-              <div className="text-sm text-white/50 mt-2">of all creators in tracked subreddits</div>
-              <div className="flex gap-2 mt-4 flex-wrap justify-center">
+              <div className="text-xs text-white/50 mt-1">of all creators in tracked subreddits</div>
+              <div className="flex gap-2 mt-3 flex-wrap justify-center">
                 <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-xs">
                   <Crown className="w-3 h-3 mr-1" />Top 1.2% r/SipsTea
                 </Badge>
@@ -743,12 +744,12 @@ export default function DashboardPage() {
             </div>
 
             {/* Revenue Estimate */}
-            <div className="glass-card rounded-xl p-5 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.1)] hover:shadow-[0_0_40px_rgba(34,197,94,0.2)] transition-shadow duration-500">
-              <div className="text-5xl font-black bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
+            <div className="glass-card rounded-xl p-4 flex flex-col items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.1)] hover:shadow-[0_0_40px_rgba(34,197,94,0.2)] transition-shadow duration-500">
+              <div className="text-3xl font-black bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent">
                 $3,200
               </div>
-              <div className="text-sm text-white/50 mt-2">estimated monthly revenue from Reddit</div>
-              <div className="grid grid-cols-2 gap-4 mt-4 w-full">
+              <div className="text-xs text-white/50 mt-1">estimated monthly revenue from Reddit</div>
+              <div className="grid grid-cols-2 gap-3 mt-3 w-full">
                 <div className="text-center">
                   <div className="text-lg font-bold text-cyan-400">{summary.totalRedgifs}</div>
                   <div className="text-[10px] text-white/30">RedGIFs links</div>
@@ -893,12 +894,14 @@ export default function DashboardPage() {
                 </div>
                 <div className="mt-3">
                   <div className="text-xs text-white/30 mb-2">Avg Score by Day</div>
-                  <div className="h-[80px]">
+                  <div className="h-[100px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={dayOfWeekStats}>
+                      <BarChart data={dayOfWeekStats} margin={{ top: 4, right: 4, bottom: 0, left: 4 }}>
+                        <XAxis dataKey="day" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={false} tickLine={false} />
                         <Bar dataKey="avgScore" fill="#7C3AED" radius={[3, 3, 0, 0]} />
                         <RechartsTooltip
                           contentStyle={{ background: '#0d0a1a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 11, color: '#f0eef5' }}
+                          formatter={(value: any) => [`${value}`, 'Avg Score']}
                         />
                       </BarChart>
                     </ResponsiveContainer>

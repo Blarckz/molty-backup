@@ -49,6 +49,7 @@ import {
   ArrowDown,
   Hash,
 } from "lucide-react";
+import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -384,17 +385,23 @@ export default function Home() {
               <Button
                 size="lg"
                 className="h-13 bg-[#FF4500] px-8 text-base font-semibold text-white shadow-lg shadow-[#FF4500]/25 hover:bg-[#FF5722] hover:shadow-[#FF4500]/40 transition-all"
+                asChild
               >
-                <Search className="mr-2 h-4 w-4" />
-                Scan Your Account Free
+                <Link href="/scanner">
+                  <Search className="mr-2 h-4 w-4" />
+                  Scan Your Account Free
+                </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="h-13 border-white/10 px-8 text-base text-white/70 hover:bg-white/5 hover:text-white"
+                asChild
               >
-                See What We Track
-                <ArrowDown className="ml-2 h-4 w-4" />
+                <Link href="/dashboard">
+                  See What We Track
+                  <ArrowDown className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -1222,9 +1229,11 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <Button className="w-full bg-[#FF4500] font-semibold text-white hover:bg-[#FF5722] shadow-lg shadow-[#FF4500]/20">
-                    Unlock Full Analytics
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                  <Button className="w-full bg-[#FF4500] font-semibold text-white hover:bg-[#FF5722] shadow-lg shadow-[#FF4500]/20" asChild>
+                    <Link href="/pricing">
+                      Unlock Full Analytics
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
                   </Button>
                 </div>
               </div>
@@ -1300,9 +1309,12 @@ export default function Home() {
                       ? "bg-[#FF4500] font-semibold text-white hover:bg-[#FF5722]"
                       : "border-white/10 text-white/70 hover:bg-white/5 hover:text-white"
                   }`}
+                  asChild
                 >
-                  {plan.cta}
-                  <ChevronRight className="ml-1 h-4 w-4" />
+                  <Link href="/pricing">
+                    {plan.cta}
+                    <ChevronRight className="ml-1 h-4 w-4" />
+                  </Link>
                 </Button>
               </div>
             ))}
@@ -1451,17 +1463,23 @@ export default function Home() {
               <Button
                 size="lg"
                 className="h-13 bg-[#FF4500] px-10 text-base font-semibold text-white shadow-lg shadow-[#FF4500]/25 hover:bg-[#FF5722] hover:shadow-[#FF4500]/40 transition-all"
+                asChild
               >
-                <Search className="mr-2 h-4 w-4" />
-                Scan Your Account Free
+                <Link href="/scanner">
+                  <Search className="mr-2 h-4 w-4" />
+                  Scan Your Account Free
+                </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="h-13 border-white/10 px-8 text-base text-white/70 hover:bg-white/5 hover:text-white"
+                asChild
               >
-                See Pricing
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <Link href="/pricing">
+                  See Pricing
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
             </div>
             <p className="mt-6 text-sm text-white/30">

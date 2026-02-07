@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { Nav } from "@/components/nav";
+import Navbar from "@/app/components/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -562,9 +562,9 @@ export default function PickerPage() {
 
   return (
     <div className="min-h-screen bg-[#060411]">
-      <Nav />
+      <Navbar />
 
-      <main className="mx-auto max-w-[1400px] px-4 pt-8 pb-24 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[1400px] px-4 pt-24 pb-24 sm:px-6 lg:px-8">
         {/* ═══ HEADER ═══ */}
         <div className="mb-8 text-center relative">
           {/* Glow effects */}

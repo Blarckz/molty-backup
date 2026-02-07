@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LipSync Studio — Video Dubbing Pipeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06060b;
+            --bg-gradient: linear-gradient(135deg, #06060b 0%, #0d0d1a 50%, #0a0a14 100%);
+            --surface: rgba(18, 18, 32, 0.7);
+            --surface-solid: #121220;
+            --surface2: rgba(28, 28, 48, 0.6);
+            --surface-hover: rgba(36, 36, 60, 0.6);
+            --border: rgba(60, 60, 100, 0.25);
+            --border-glow: rgba(108, 92, 231, 0.3);
+            --text: #e8e8f0;
+            --text-dim: #7878a0;
+            --text-muted: #4a4a70;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --accent-glow: rgba(108, 92, 231, 0.2);
+            --green: #00cec9;
+            --green-glow: rgba(0, 206, 201, 0.2);
+            --yellow: #ffeaa7;
+            --red: #ff7675;
+            --red-glow: rgba(255, 118, 117, 0.2);
+            --blue: #74b9ff;
+            --orange: #fab1a0;
+            --gradient-accent: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --gradient-green: linear-gradient(135deg, #00cec9, #55efc4);
+            --gradient-warm: linear-gradient(135deg, #e17055, #fdcb6e);
+            --glass: rgba(255, 255, 255, 0.03);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 40px rgba(108, 92, 231, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background — deep purple nebula */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(ellipse 900px 700px at 15% 15%, rgba(108, 92, 231, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse 700px 500px at 85% 75%, rgba(0, 206, 201, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse 500px 400px at 50% 40%, rgba(162, 155, 254, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse 600px 300px at 30% 80%, rgba(108, 92, 231, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: nebulaDrift 20s ease-in-out infinite alternate;
+        }
+        @keyframes nebulaDrift {
+            0% { opacity: 1; }
+            50% { opacity: 0.85; }
+            100% { opacity: 1; }
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 24px; position: relative; z-index: 1; }
+
+        /* Header */
+        header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 28px 0; margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-left { display: flex; align-items: center; gap: 16px; }
+        .logo {
+            width: 48px; height: 48px;
+            background: var(--gradient-accent);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3); }
+            50% { box-shadow: 0 4px 30px rgba(108, 92, 231, 0.5); }
+        }
+        header h1 {
+            font-size: 26px; font-weight: 700;
+            background: linear-gradient(135deg, #e8e8f0, #a29bfe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+        .header-right { display: flex; align-items: center; gap: 16px; }
+        .header-stat {
+            text-align: center; padding: 8px 16px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 10px; backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+        .header-stat:hover {
+            border-color: rgba(108, 92, 231, 0.3);
+            transform: translateY(-1px);
+        }
+        .header-stat .value { font-size: 18px; font-weight: 700; color: var(--accent-light); }
+        .header-stat .label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Glass cards */
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: rgba(108, 92, 231, 0.15);
+            box-shadow: var(--shadow), var(--shadow-glow);
+        }
+        .card h2 {
+            font-size: 17px; font-weight: 600; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .card h2 .step-num {
+            background: var(--gradient-accent);
+            color: white;
+            width: 30px; height: 30px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700;
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+        @media (max-width: 1024px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-5 { grid-template-columns: 1fr; }
+            .header-right { display: none; }
+        }
+
+        /* Form elements */
+        label {
+            display: block; font-size: 12px; font-weight: 500;
+            color: var(--text-dim); margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        select, input[type="text"] {
+            width: 100%; padding: 11px 14px;
+            background: rgba(15, 15, 30, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+        select:focus, input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        select option { background: var(--surface-solid); }
+
+        /* Upload zone */
+        .upload-zone {
+            border: 2px dashed rgba(108, 92, 231, 0.3);
+            border-radius: 16px;
+            padding: 48px 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(108, 92, 231, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        .upload-zone::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(108, 92, 231, 0.05) 0%, transparent 70%);
+            transition: opacity 0.3s;
+            opacity: 0;
+        }
+        .upload-zone:hover::before, .upload-zone.dragover::before { opacity: 1; }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.15);
+        }
+        .upload-zone.has-file {
+            border-color: var(--green);
+            background: rgba(0, 206, 201, 0.03);
+        }
+        .upload-zone.has-file::before {
+            background: radial-gradient(circle at center, rgba(0, 206, 201, 0.05) 0%, transparent 70%);
+            opacity: 1;
+        }
+        .upload-icon {
+            width: 64px; height: 64px; margin: 0 auto 16px;
+            background: var(--gradient-accent);
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.25);
+            transition: transform 0.3s;
+        }
+        .upload-zone:hover .upload-icon { transform: scale(1.05) rotate(-2deg); }
+        .upload-zone.has-file .upload-icon {
+            background: var(--gradient-green);
+            box-shadow: 0 8px 24px rgba(0, 206, 201, 0.25);
+        }
+        .upload-zone .label { font-size: 16px; font-weight: 600; position: relative; }
+        .upload-zone .hint { color: var(--text-dim); font-size: 13px; margin-top: 8px; position: relative; }
+        .upload-zone input { display: none; }
+
+        /* File chips (batch) */
+        .file-chips {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+            justify-content: center;
+        }
+        .file-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px;
+            background: rgba(108, 92, 231, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            animation: chipIn 0.3s ease-out;
+        }
+        .file-chip .remove {
+            cursor: pointer; opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        .file-chip .remove:hover { opacity: 1; }
+        @keyframes chipIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Bundle cards */
+        .bundle-card {
+            background: rgba(15, 15, 30, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .bundle-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .bundle-card:hover {
+            border-color: rgba(108, 92, 231, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+        .bundle-card:hover::before { opacity: 0.5; }
+        .bundle-card.selected {
+            border-color: var(--accent);
+            background: rgba(108, 92, 231, 0.08);
+            box-shadow: 0 0 24px var(--accent-glow);
+        }
+        .bundle-card.selected::before { opacity: 1; }
+        .bundle-card .name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .bundle-card .desc { font-size: 11px; color: var(--text-dim); margin-bottom: 12px; line-height: 1.4; }
+        .bundle-card .stats { display: flex; gap: 14px; font-size: 11px; }
+        .bundle-card .stat { display: flex; flex-direction: column; gap: 2px; }
+        .bundle-card .stat-value { font-weight: 700; font-size: 15px; }
+        .bundle-card .stat-label { color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: 0.3px; }
+
+        /* Cost comparison table */
+        .cost-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .cost-table th {
+            text-align: left; padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dim); font-weight: 500; font-size: 11px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .cost-table td {
+            padding: 14px; border-bottom: 1px solid rgba(60, 60, 100, 0.12);
+            transition: background 0.2s;
+        }
+        .cost-table tr:hover td { background: rgba(108, 92, 231, 0.03); }
+        .cost-low { color: var(--green); font-weight: 600; }
+        .cost-mid { color: var(--yellow); font-weight: 600; }
+        .cost-high { color: var(--red); font-weight: 600; }
+
+        /* Quality bar */
+        .quality-bar {
+            height: 6px; background: rgba(30, 30, 50, 0.8); border-radius: 3px;
+            overflow: hidden; width: 80px; display: inline-block; vertical-align: middle;
+            margin-right: 8px;
+        }
+        .quality-bar .fill {
+            height: 100%; border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .quality-bar .fill.q-high { background: var(--gradient-green); }
+        .quality-bar .fill.q-mid { background: var(--gradient-warm); }
+        .quality-bar .fill.q-low { background: linear-gradient(90deg, var(--red), #e17055); }
+
+        /* Buttons */
+        .btn {
+            padding: 13px 32px;
+            border: none; border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: all 0.25s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+            position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.4);
+        }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled {
+            opacity: 0.4; cursor: not-allowed;
+            transform: none; box-shadow: none;
+        }
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+        .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 8px; }
+        .btn-danger {
+            background: rgba(255, 118, 117, 0.1);
+            color: var(--red);
+            border: 1px solid rgba(255, 118, 117, 0.3);
+        }
+        .btn-danger:hover {
+            background: rgba(255, 118, 117, 0.2);
+            border-color: var(--red);
+        }
+
+        /* Progress */
+        .progress-container { margin-top: 20px; }
+        .progress-bar {
+            height: 8px; background: rgba(30, 30, 50, 0.8); border-radius: 4px;
+            overflow: hidden; margin: 14px 0;
+            position: relative;
+        }
+        .progress-bar .fill {
+            height: 100%; border-radius: 4px;
+            background: var(--gradient-accent);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .progress-bar .fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.25) 50%,
+                transparent 100%
+            );
+            animation: progressShimmer 2s ease-in-out infinite;
+        }
+        @keyframes progressShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+        .progress-bar.complete .fill {
+            background: var(--gradient-green);
+        }
+        .progress-bar.complete .fill::after {
+            animation: none;
+        }
+        .progress-bar.error .fill {
+            background: linear-gradient(135deg, var(--red), #e17055);
+        }
+        .progress-bar.error .fill::after {
+            animation: none;
+        }
+        .progress-steps {
+            display: flex; justify-content: space-between; font-size: 11px;
+            color: var(--text-muted);
+        }
+        .progress-steps span {
+            transition: all 0.3s ease;
+            padding: 4px 0;
+        }
+        .progress-steps .active { 
+            color: var(--accent-light); font-weight: 600;
+        }
+        .progress-steps .done { 
+            color: var(--green);
+        }
+
+        /* Step indicator with connecting line */
+        .step-timeline {
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative; padding: 0 10px; margin: 20px 0 8px;
+        }
+        .step-timeline::before {
+            content: '';
+            position: absolute; top: 50%; left: 20px; right: 20px;
+            height: 2px; background: rgba(60, 60, 100, 0.3);
+            transform: translateY(-50%);
+        }
+        .step-dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: rgba(60, 60, 100, 0.5);
+            position: relative; z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .step-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(108, 92, 231, 0.5);
+            animation: stepPulse 1.5s ease-in-out infinite;
+        }
+        .step-dot.done {
+            background: var(--green);
+            box-shadow: 0 0 8px rgba(0, 206, 201, 0.3);
+        }
+        @keyframes stepPulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(108, 92, 231, 0.5); transform: scale(1); }
+            50% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.7); transform: scale(1.2); }
+        }
+
+        /* Result cards */
+        .result-card {
+            background: rgba(0, 206, 201, 0.05);
+            border: 1px solid rgba(0, 206, 201, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 0 40px var(--green-glow);
+            animation: resultFadeIn 0.5s ease-out;
+        }
+        .result-card .icon { font-size: 48px; margin-bottom: 16px; }
+        .result-card h3 { color: var(--green); margin-bottom: 12px; font-size: 20px; }
+        .result-card .details { font-size: 13px; color: var(--text-dim); margin-bottom: 20px; }
+        @keyframes resultFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-card {
+            background: rgba(255, 118, 117, 0.05);
+            border: 1px solid rgba(255, 118, 117, 0.3);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 0 40px var(--red-glow);
+            animation: resultFadeIn 0.5s ease-out;
+        }
+        .error-card h3 { color: var(--red); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .error-card .error-message {
+            font-size: 14px; color: var(--text); margin-bottom: 16px;
+            padding: 12px 16px;
+            background: rgba(255, 118, 117, 0.08);
+            border-radius: 8px;
+            border-left: 3px solid var(--red);
+        }
+        .error-card pre {
+            font-size: 12px; color: var(--text-dim);
+            background: rgba(10, 10, 20, 0.8); padding: 16px; border-radius: 10px;
+            overflow-x: auto; max-height: 200px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+        .error-card .error-hint {
+            margin-top: 12px; padding: 10px 14px;
+            background: rgba(108, 92, 231, 0.05);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            border-radius: 8px;
+            font-size: 12px; color: var(--text-dim);
+        }
+        .error-card .error-hint strong { color: var(--accent-light); }
+
+        /* Advanced toggle */
+        .advanced-toggle {
+            color: var(--accent-light);
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 12px;
+            display: inline-flex; align-items: center; gap: 6px;
+            transition: color 0.2s;
+        }
+        .advanced-toggle:hover { color: var(--text); }
+        .advanced-panel { display: none; margin-top: 16px; }
+        .advanced-panel.show { display: block; }
+
+        /* Tags */
+        .tag {
+            display: inline-block; padding: 3px 10px;
+            border-radius: 8px; font-size: 11px; font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .tag-green { background: rgba(0,206,201,0.12); color: var(--green); }
+        .tag-yellow { background: rgba(255,234,167,0.12); color: var(--yellow); }
+        .tag-red { background: rgba(255,118,117,0.12); color: var(--red); }
+        .tag-blue { background: rgba(116,185,255,0.12); color: var(--blue); }
+        .tag-accent { background: var(--accent-glow); color: var(--accent-light); }
+
+        /* Transcript box */
+        .text-box {
+            background: rgba(10, 10, 20, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 13px;
+            max-height: 150px;
+            overflow-y: auto;
+            line-height: 1.7;
+        }
+
+        /* Voice */
+        .voice-upload-mini {
+            display: flex; align-items: center; gap: 12px;
+            margin-top: 10px;
+        }
+        .voice-upload-mini input[type="file"] { font-size: 12px; color: var(--text-dim); }
+
+        /* Voice sample preview */
+        .voice-samples-list {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+        }
+        .voice-sample-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px;
+            background: rgba(15, 15, 30, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .voice-sample-chip:hover {
+            border-color: var(--accent);
+            background: rgba(108, 92, 231, 0.05);
+        }
+        .voice-sample-chip.playing {
+            border-color: var(--green);
+            background: rgba(0, 206, 201, 0.05);
+        }
+        .voice-sample-chip .play-btn {
+            width: 24px; height: 24px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+        .voice-sample-chip:hover .play-btn { transform: scale(1.1); }
+        .voice-sample-chip .sample-name { font-weight: 500; }
+        .voice-sample-chip .sample-size { color: var(--text-muted); font-size: 11px; }
+
+        /* Provider status */
+        .status-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+        .status-pill {
+            display: flex; align-items: center; gap: 6px;
+            padding: 5px 12px;
+            background: rgba(15, 15, 30, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        .status-pill:hover { border-color: rgba(108, 92, 231, 0.3); }
+        .status-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .status-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green-glow); }
+        .status-dot.off { background: var(--text-muted); }
+
+        /* Job history */
+        .job-row {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto auto auto;
+            gap: 16px;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: background 0.2s;
+            font-size: 13px;
+        }
+        .job-row:hover { background: var(--surface2); }
+        .job-row + .job-row { border-top: 1px solid rgba(60, 60, 100, 0.1); }
+        .job-row .job-time { color: var(--text-muted); font-size: 11px; }
+        .job-row .job-provider { color: var(--text-dim); font-size: 11px; }
+
+        /* Job history stats summary */
+        .history-summary {
+            display: flex; gap: 24px; margin-bottom: 16px;
+            padding: 12px 16px;
+            background: rgba(15, 15, 30, 0.4);
+            border-radius: 10px;
+            border: 1px solid rgba(60, 60, 100, 0.15);
+        }
+        .history-summary .hs-item { text-align: center; }
+        .history-summary .hs-value { font-size: 16px; font-weight: 700; color: var(--accent-light); }
+        .history-summary .hs-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Batch upload area */
+        .batch-hint {
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: rgba(108, 92, 231, 0.05);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--text-dim);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* Toast notification */
+        .toast-container {
+            position: fixed; top: 24px; right: 24px; z-index: 1000;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .toast {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            backdrop-filter: blur(20px);
+            animation: toastIn 0.3s ease-out, toastOut 0.3s ease-in 3.7s forwards;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .toast-error {
+            background: rgba(255, 118, 117, 0.15);
+            border: 1px solid rgba(255, 118, 117, 0.3);
+            color: var(--red);
+        }
+        .toast-success {
+            background: rgba(0, 206, 201, 0.15);
+            border: 1px solid rgba(0, 206, 201, 0.3);
+            color: var(--green);
+        }
+        .toast-info {
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            color: var(--accent-light);
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(50px); }
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        .mt-2 { margin-top: 8px; }
+        .mt-3 { margin-top: 12px; }
+        .mt-4 { margin-top: 16px; }
+        .mb-2 { margin-bottom: 8px; }
+        .flex { display: flex; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .text-center { text-align: center; }
+        .text-dim { color: var(--text-dim); }
+        .text-sm { font-size: 13px; }
+        .font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+        /* Pulse animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+
+        /* Spin animation for processing icon */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin { animation: spin 2s linear infinite; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* Audio player mini */
+        audio {
+            height: 32px;
+            border-radius: 16px;
+            outline: none;
+        }
+        audio::-webkit-media-controls-panel {
+            background: rgba(15, 15, 30, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <div class="logo">🎬</div>
+                <div>
+                    <h1>LipSync Studio</h1>
+                    <div class="subtitle">Voice Translation & Lip Sync Pipeline</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-stat">
+                    <div class="value" id="statProcessed">0</div>
+                    <div class="label">Processed</div>
+                </div>
+                <div class="header-stat">
+                    <div class="value" id="statCost">$0.00</div>
+                    <div class="label">Total Cost</div>
+                </div>
+                <div class="header-stat">
+                    <div class="value" id="statActive">0</div>
+                    <div class="label">Active</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Provider Status -->
+        <div class="card" id="statusCard">
+            <h2>🔌 Provider Status</h2>
+            <div class="status-grid" id="statusGrid">
+                <div class="status-pill"><span class="status-dot" id="dot-ffmpeg"></span> ffmpeg</div>
+                <div class="status-pill"><span class="status-dot" id="dot-openai"></span> OpenAI</div>
+                <div class="status-pill"><span class="status-dot" id="dot-fish"></span> Fish Audio</div>
+                <div class="status-pill"><span class="status-dot" id="dot-elevenlabs"></span> ElevenLabs</div>
+                <div class="status-pill"><span class="status-dot" id="dot-fal"></span> fal.ai</div>
+                <div class="status-pill"><span class="status-dot" id="dot-deepl"></span> DeepL</div>
+                <div class="status-pill"><span class="status-dot" id="dot-xtts"></span> XTTS v2</div>
+                <div class="status-pill"><span class="status-dot" id="dot-musetalk"></span> MuseTalk</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Upload -->
+        <div class="card">
+            <h2><span class="step-num">1</span> Upload Video</h2>
+            <div class="upload-zone" id="dropZone" onclick="document.getElementById('videoInput').click()">
+                <div class="upload-icon" id="uploadIcon">📁</div>
+                <div class="label" id="uploadLabel">Drop videos here or click to upload</div>
+                <div class="hint" id="uploadHint">MP4, MOV, AVI — max 200MB • Drag multiple files for batch processing</div>
+                <input type="file" id="videoInput" accept="video/*" multiple>
+            </div>
+            <div id="videoInfo" class="hidden mt-3">
+                <div class="batch-hint">
+                    <span>📹</span>
+                    <span id="filesSummary"></span>
+                </div>
+                <div class="file-chips" id="fileChips"></div>
+            </div>
+        </div>
+
+        <!-- Step 2: Language -->
+        <div class="card">
+            <h2><span class="step-num">2</span> Target Language & Settings</h2>
+            <div class="grid-3">
+                <div>
+                    <label>Translate to</label>
+                    <select id="targetLang">
+                        <option value="fr">🇫🇷 French</option>
+                        <option value="de">🇩🇪 German</option>
+                        <option value="es">🇪🇸 Spanish</option>
+                        <option value="it">🇮🇹 Italian</option>
+                        <option value="pt">🇧🇷 Portuguese</option>
+                        <option value="nl">🇳🇱 Dutch</option>
+                        <option value="pl">🇵🇱 Polish</option>
+                        <option value="tr">🇹🇷 Turkish</option>
+                        <option value="ar">🇸🇦 Arabic</option>
+                        <option value="ja">🇯🇵 Japanese</option>
+                        <option value="ko">🇰🇷 Korean</option>
+                        <option value="zh">🇨🇳 Chinese</option>
+                        <option value="ru">🇷🇺 Russian</option>
+                        <option value="sv">🇸🇪 Swedish</option>
+                        <option value="hr">🇭🇷 Croatian</option>
+                        <option value="hi">🇮🇳 Hindi</option>
+                        <option value="cs">🇨🇿 Czech</option>
+                        <option value="ro">🇷🇴 Romanian</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Translation Engine</label>
+                    <select id="translationMethod">
+                        <option value="openai">GPT-4o-mini (~$0.001)</option>
+                        <option value="deepl">DeepL API</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Transcription</label>
+                    <select id="transcriptionMethod">
+                        <option value="api">Whisper API ($0.006/min)</option>
+                        <option value="local">Local Whisper (free)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Pipeline -->
+        <div class="card">
+            <h2><span class="step-num">3</span> Pipeline</h2>
+
+            <!-- Bundle selector -->
+            <div class="grid-5" id="bundleGrid"></div>
+
+            <!-- Advanced -->
+            <div class="advanced-toggle" onclick="toggleAdvanced()">
+                <span id="advArrow">▶</span> Custom provider selection
+            </div>
+            <div class="advanced-panel" id="advancedPanel">
+                <div class="grid-2 mt-3">
+                    <div>
+                        <label>TTS Provider</label>
+                        <select id="ttsProvider" onchange="updateCostEstimate()">
+                            <option value="fish_audio">Fish Audio — $0.014/vid, voice clone</option>
+                            <option value="openai_tts">OpenAI TTS — $0.011/vid, no clone</option>
+                            <option value="cartesia">Cartesia Sonic-3 — $0.023/vid</option>
+                            <option value="elevenlabs">ElevenLabs — $0.10-0.22/vid, best quality</option>
+                            <option value="xtts_local">XTTS v2 — self-hosted (GPU)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Lip Sync Provider</label>
+                        <select id="lipsyncProvider" onchange="updateCostEstimate()">
+                            <option value="none">No Lip Sync — audio replace only</option>
+                            <option value="musetalk_local">MuseTalk — self-hosted (GPU)</option>
+                            <option value="wav2lip_local">Wav2Lip — self-hosted (GPU)</option>
+                            <option value="fal_sync_lipsync">fal.ai — $0.53/vid (cloud)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice settings -->
+            <div class="mt-4">
+                <label>Voice Clone Source</label>
+                <select id="voiceSource" style="max-width: 400px;">
+                    <option value="auto">Auto — use video's original voice</option>
+                    <option value="upload">Upload voice sample</option>
+                    <option value="existing">Use existing voice sample</option>
+                    <option value="preset">Use provider voice ID</option>
+                </select>
+                <div id="voiceUploadRow" class="voice-upload-mini hidden">
+                    <input type="file" id="voiceSampleInput" accept="audio/*">
+                    <span class="text-dim text-sm">WAV/MP3, 6-30 seconds</span>
+                    <button class="btn btn-sm btn-secondary" id="uploadVoiceBtn" onclick="uploadVoiceSample()" style="display:none">
+                        ⬆️ Upload
+                    </button>
+                </div>
+                <div id="existingVoicesRow" class="hidden mt-3">
+                    <div class="voice-samples-list" id="voiceSamplesList">
+                        <div class="text-dim text-sm">Loading voice samples...</div>
+                    </div>
+                </div>
+                <div id="voiceIdRow" class="hidden mt-3">
+                    <input type="text" id="voiceId" placeholder="Enter voice ID from provider" style="max-width:400px">
+                </div>
+                <!-- Audio preview for voice samples -->
+                <div id="voicePreview" class="hidden mt-3">
+                    <label>Preview</label>
+                    <audio id="voiceAudioPlayer" controls preload="none" style="width:100%;max-width:400px;"></audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cost Estimate -->
+        <div class="card">
+            <h2>💰 Cost Comparison</h2>
+            <div style="overflow-x: auto;">
+                <table class="cost-table" id="costTable">
+                    <thead>
+                        <tr>
+                            <th>Pipeline</th>
+                            <th>Per Video</th>
+                            <th>100/day</th>
+                            <th>Quality</th>
+                            <th>Speed</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="costBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Process Button -->
+        <div class="text-center" style="padding: 24px 0;">
+            <button class="btn btn-primary" id="processBtn" onclick="startProcessing()" disabled>
+                🚀 Start Dubbing Pipeline
+            </button>
+            <div class="text-dim text-sm mt-2" id="costPreview"></div>
+        </div>
+
+        <!-- Progress (Single) -->
+        <div class="card hidden" id="progressCard">
+            <h2>
+                <span id="progressIcon" class="spin" style="display:inline-block">⚙️</span>
+                <span id="progressTitle">Processing</span>
+            </h2>
+            <div class="progress-container">
+                <div class="flex justify-between items-center mb-2">
+                    <span id="currentStep" style="font-size: 14px; font-weight: 500;">Queued...</span>
+                    <span id="progressPct" style="font-size: 14px; color: var(--accent-light); font-weight: 600;">0%</span>
+                </div>
+                <div class="progress-bar" id="mainProgressBar"><div class="fill" id="progressFill" style="width:0%"></div></div>
+                
+                <!-- Step timeline dots -->
+                <div class="step-timeline">
+                    <div class="step-dot" id="sd-extract" title="Extract Audio"></div>
+                    <div class="step-dot" id="sd-transcribe" title="Transcribe"></div>
+                    <div class="step-dot" id="sd-translate" title="Translate"></div>
+                    <div class="step-dot" id="sd-tts" title="Voice Clone"></div>
+                    <div class="step-dot" id="sd-lipsync" title="Lip Sync"></div>
+                    <div class="step-dot" id="sd-done" title="Done"></div>
+                </div>
+                <div class="progress-steps">
+                    <span id="ps-extract">Extract</span>
+                    <span id="ps-transcribe">Transcribe</span>
+                    <span id="ps-translate">Translate</span>
+                    <span id="ps-tts">Voice Clone</span>
+                    <span id="ps-lipsync">Lip Sync</span>
+                    <span id="ps-done">Done</span>
+                </div>
+            </div>
+
+            <!-- Intermediate results -->
+            <div id="intermediateResults" class="mt-4 hidden">
+                <div class="grid-2">
+                    <div>
+                        <label>Original Transcript</label>
+                        <div class="text-box" id="transcriptBox">—</div>
+                    </div>
+                    <div>
+                        <label>Translation</label>
+                        <div class="text-box" id="translationBox">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Progress -->
+        <div class="card hidden" id="batchCard">
+            <h2>📦 Batch Progress</h2>
+            <div class="flex justify-between items-center mb-2">
+                <span id="batchStatus" class="text-sm">Processing...</span>
+                <span id="batchPct" style="font-size: 14px; color: var(--accent-light); font-weight: 600;">0/0</span>
+            </div>
+            <div class="progress-bar"><div class="fill" id="batchFill" style="width:0%"></div></div>
+            <div id="batchJobs" class="mt-3"></div>
+        </div>
+
+        <!-- Result -->
+        <div id="resultArea" class="hidden"></div>
+
+        <!-- Job History -->
+        <div class="card mt-4" id="historyCard">
+            <h2>📋 Job History</h2>
+            <div id="historySummary" class="hidden"></div>
+            <div id="jobHistory" class="text-dim text-sm">No jobs yet</div>
+        </div>
+    </div>
+
+    <script>
+        // ============ State ============
+        let selectedBundle = 'audio_only';
+        let currentJobId = null;
+        let currentBatchId = null;
+        let pollInterval = null;
+        let videoFiles = [];
+        let voiceSamples = [];
+        let selectedVoiceSample = null;
+        let currentAudio = null;
+
+        // ============ Init ============
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHealth();
+            loadCostEstimates();
+            setupDragDrop();
+            setupVoiceSource();
+            loadJobHistory();
+            loadVoiceSamples();
+            
+            // Auto-refresh health every 30s
+            setInterval(loadHealth, 30000);
+        });
+
+        // ============ Toast Notifications ============
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // ============ Health ============
+        async function loadHealth() {
+            try {
+                const resp = await fetch('/api/health');
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                
+                setDot('dot-ffmpeg', data.providers.ffmpeg);
+                setDot('dot-openai', data.providers.openai);
+                setDot('dot-fish', data.providers.fish_audio);
+                setDot('dot-elevenlabs', data.providers.elevenlabs);
+                setDot('dot-fal', data.providers.fal_ai);
+                setDot('dot-deepl', data.providers.deepl);
+                setDot('dot-xtts', data.providers.xtts_local);
+                setDot('dot-musetalk', data.providers.musetalk_local);
+
+                document.getElementById('statProcessed').textContent = data.stats.total_processed;
+                document.getElementById('statCost').textContent = '$' + data.stats.total_cost.toFixed(2);
+                document.getElementById('statActive').textContent = data.active_jobs;
+            } catch (e) {
+                console.warn('Health check failed:', e);
+            }
+        }
+
+        function setDot(id, active) {
+            const el = document.getElementById(id);
+            if (el) el.className = 'status-dot ' + (active ? 'on' : 'off');
+        }
+
+        // ============ Drag & Drop ============
+        function setupDragDrop() {
+            const zone = document.getElementById('dropZone');
+            const input = document.getElementById('videoInput');
+
+            ['dragenter', 'dragover'].forEach(evt => {
+                zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.add('dragover'); });
+            });
+            ['dragleave', 'drop'].forEach(evt => {
+                zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.remove('dragover'); });
+            });
+            zone.addEventListener('drop', e => {
+                const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('video/'));
+                if (files.length) {
+                    handleVideoFiles(files);
+                } else {
+                    showToast('Please drop video files (MP4, MOV, AVI)', 'error');
+                }
+            });
+            input.addEventListener('change', e => {
+                if (e.target.files.length) handleVideoFiles(Array.from(e.target.files));
+            });
+        }
+
+        function handleVideoFiles(files) {
+            // Validate file sizes
+            const maxSize = 200 * 1024 * 1024; // 200MB
+            const oversized = files.filter(f => f.size > maxSize);
+            if (oversized.length) {
+                showToast(`${oversized.length} file(s) exceed 200MB limit`, 'error');
+                files = files.filter(f => f.size <= maxSize);
+                if (!files.length) return;
+            }
+
+            videoFiles = files;
+            const zone = document.getElementById('dropZone');
+            zone.classList.add('has-file');
+
+            if (files.length === 1) {
+                document.getElementById('uploadIcon').textContent = '✅';
+                document.getElementById('uploadLabel').textContent = files[0].name;
+                document.getElementById('uploadHint').textContent = 
+                    `${(files[0].size / 1024 / 1024).toFixed(1)} MB`;
+            } else {
+                document.getElementById('uploadIcon').textContent = '📦';
+                document.getElementById('uploadLabel').textContent = `${files.length} videos selected`;
+                const totalMB = files.reduce((s, f) => s + f.size, 0) / 1024 / 1024;
+                document.getElementById('uploadHint').textContent = 
+                    `${totalMB.toFixed(1)} MB total — batch processing`;
+            }
+
+            // Show file chips
+            const chipsEl = document.getElementById('fileChips');
+            chipsEl.innerHTML = files.map((f, i) => `
+                <div class="file-chip" style="animation-delay: ${i * 0.05}s">
+                    <span>🎬</span>
+                    <span>${f.name}</span>
+                    <span class="text-muted">(${(f.size / 1024 / 1024).toFixed(1)}MB)</span>
+                    ${files.length > 1 ? `<span class="remove" onclick="removeFile(${i})" title="Remove">✕</span>` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('processBtn').disabled = false;
+            document.getElementById('videoInfo').classList.remove('hidden');
+
+            // Get duration of first file for cost estimates
+            const video = document.createElement('video');
+            video.preload = 'metadata';
+            video.onloadedmetadata = () => {
+                const dur = video.duration;
+                const names = files.map(f => f.name).join(', ');
+                document.getElementById('filesSummary').textContent = 
+                    files.length === 1 
+                        ? `${files[0].name} — ${dur.toFixed(1)}s`
+                        : `${files.length} files • Estimated ${(dur * files.length).toFixed(0)}s total`;
+                URL.revokeObjectURL(video.src);
+                loadCostEstimates(dur);
+            };
+            video.src = URL.createObjectURL(files[0]);
+            
+            showToast(`${files.length} video${files.length > 1 ? 's' : ''} ready`, 'success');
+        }
+
+        function removeFile(index) {
+            videoFiles = videoFiles.filter((_, i) => i !== index);
+            if (videoFiles.length === 0) {
+                resetUploadZone();
+            } else {
+                handleVideoFiles(videoFiles);
+            }
+        }
+
+        function resetUploadZone() {
+            const zone = document.getElementById('dropZone');
+            zone.classList.remove('has-file');
+            document.getElementById('uploadIcon').textContent = '📁';
+            document.getElementById('uploadLabel').textContent = 'Drop videos here or click to upload';
+            document.getElementById('uploadHint').textContent = 'MP4, MOV, AVI — max 200MB • Drag multiple files for batch processing';
+            document.getElementById('videoInfo').classList.add('hidden');
+            document.getElementById('videoInput').value = '';
+            document.getElementById('fileChips').innerHTML = '';
+            videoFiles = [];
+            document.getElementById('processBtn').disabled = true;
+        }
+
+        // ============ Voice Source & Preview ============
+        function setupVoiceSource() {
+            document.getElementById('voiceSource').addEventListener('change', e => {
+                document.getElementById('voiceUploadRow').classList.toggle('hidden', e.target.value !== 'upload');
+                document.getElementById('existingVoicesRow').classList.toggle('hidden', e.target.value !== 'existing');
+                document.getElementById('voiceIdRow').classList.toggle('hidden', e.target.value !== 'preset');
+                
+                if (e.target.value === 'existing') loadVoiceSamples();
+            });
+
+            document.getElementById('voiceSampleInput').addEventListener('change', e => {
+                if (e.target.files.length) {
+                    document.getElementById('uploadVoiceBtn').style.display = 'inline-flex';
+                    // Preview the selected audio
+                    const audioUrl = URL.createObjectURL(e.target.files[0]);
+                    document.getElementById('voiceAudioPlayer').src = audioUrl;
+                    document.getElementById('voicePreview').classList.remove('hidden');
+                }
+            });
+        }
+
+        async function loadVoiceSamples() {
+            try {
+                const resp = await fetch('/api/voice-samples');
+                const data = await resp.json();
+                voiceSamples = data.samples || [];
+                renderVoiceSamples();
+            } catch (e) {
+                console.warn('Failed to load voice samples:', e);
+            }
+        }
+
+        function renderVoiceSamples() {
+            const container = document.getElementById('voiceSamplesList');
+            if (!voiceSamples.length) {
+                container.innerHTML = '<div class="text-dim text-sm">No voice samples uploaded yet. Upload one above.</div>';
+                return;
+            }
+            container.innerHTML = voiceSamples.map(s => `
+                <div class="voice-sample-chip ${selectedVoiceSample === s.path ? 'playing' : ''}" 
+                     onclick="selectVoiceSample('${s.path}', '${s.name}')">
+                    <div class="play-btn" onclick="event.stopPropagation(); previewVoice('${s.path}')">▶</div>
+                    <span class="sample-name">${s.name}</span>
+                    <span class="sample-size">${(s.size / 1024).toFixed(0)}KB</span>
+                </div>
+            `).join('');
+        }
+
+        function selectVoiceSample(path, name) {
+            selectedVoiceSample = path;
+            renderVoiceSamples();
+            showToast(`Voice sample "${name}" selected`, 'info');
+        }
+
+        function previewVoice(path) {
+            const player = document.getElementById('voiceAudioPlayer');
+            player.src = `/api/voice-sample-audio/${encodeURIComponent(path.split('/').pop())}`;
+            player.play();
+            document.getElementById('voicePreview').classList.remove('hidden');
+        }
+
+        async function uploadVoiceSample() {
+            const input = document.getElementById('voiceSampleInput');
+            if (!input.files.length) return;
+
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
+            formData.append('name', input.files[0].name.replace(/\.[^.]+$/, ''));
+
+            try {
+                const resp = await fetch('/api/upload-voice', { method: 'POST', body: formData });
+                if (!resp.ok) throw new Error(`Upload failed: ${resp.status}`);
+                const data = await resp.json();
+                selectedVoiceSample = data.voice_sample;
+                showToast(`Voice sample "${data.name}" uploaded!`, 'success');
+                loadVoiceSamples();
+                document.getElementById('uploadVoiceBtn').style.display = 'none';
+            } catch (e) {
+                showToast(`Upload failed: ${e.message}`, 'error');
+            }
+        }
+
+        // ============ Cost Estimates ============
+        async function loadCostEstimates(duration = 45) {
+            try {
+                const resp = await fetch(`/api/cost-estimate?duration=${duration}&chars=900`);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                renderCostTable(data.estimates);
+                renderBundles(data.estimates);
+            } catch (e) {
+                console.warn('Cost API unavailable, using fallbacks');
+                renderFallbackCosts();
+            }
+        }
+
+        function renderFallbackCosts() {
+            const estimates = [
+                { bundle_name: '💰 Budget', description: 'XTTS v2 + MuseTalk on GPU', total_cost: 0.02, monthly_cost_100_per_day: 252, quality_score: 7.5, speed_estimate_sec: 35, notes: 'Requires GPU', bundle_id: 'budget', tts_provider: 'xtts_local', lipsync_provider: 'musetalk_local' },
+                { bundle_name: '⚖️ Balanced', description: 'Fish Audio + MuseTalk', total_cost: 0.06, monthly_cost_100_per_day: 186, quality_score: 8.0, speed_estimate_sec: 25, notes: 'Best value', bundle_id: 'balanced', tts_provider: 'fish_audio', lipsync_provider: 'musetalk_local' },
+                { bundle_name: '🏆 Quality', description: 'ElevenLabs + MuseTalk', total_cost: 0.16, monthly_cost_100_per_day: 474, quality_score: 8.75, speed_estimate_sec: 23, notes: '', bundle_id: 'quality', tts_provider: 'elevenlabs', lipsync_provider: 'musetalk_local' },
+                { bundle_name: '☁️ Cloud', description: 'Fish + fal.ai, no GPU', total_cost: 0.55, monthly_cost_100_per_day: 1650, quality_score: 8.0, speed_estimate_sec: 65, notes: 'No GPU needed', bundle_id: 'cloud_only', tts_provider: 'fish_audio', lipsync_provider: 'fal_sync_lipsync' },
+                { bundle_name: '🎤 Audio', description: 'Dub only, no lip sync', total_cost: 0.014, monthly_cost_100_per_day: 42, quality_score: 8.0, speed_estimate_sec: 5, notes: 'Fastest', bundle_id: 'audio_only', tts_provider: 'fish_audio', lipsync_provider: 'none' },
+            ];
+            renderCostTable(estimates);
+            renderBundles(estimates);
+        }
+
+        function renderCostTable(estimates) {
+            const body = document.getElementById('costBody');
+            body.innerHTML = estimates.map(e => {
+                const costClass = e.total_cost < 0.05 ? 'cost-low' : e.total_cost < 0.20 ? 'cost-mid' : 'cost-high';
+                const qualityPct = (e.quality_score / 10) * 100;
+                const qClass = e.quality_score >= 8 ? 'q-high' : e.quality_score >= 7 ? 'q-mid' : 'q-low';
+                return `<tr>
+                    <td><strong>${e.bundle_name}</strong></td>
+                    <td class="${costClass} font-mono">$${e.total_cost.toFixed(3)}</td>
+                    <td class="font-mono">$${e.monthly_cost_100_per_day.toFixed(0)}/mo</td>
+                    <td>
+                        <div class="quality-bar"><div class="fill ${qClass}" style="width:${qualityPct}%"></div></div>
+                        <span class="text-dim">${e.quality_score}/10</span>
+                    </td>
+                    <td>${e.speed_estimate_sec}s</td>
+                    <td class="text-dim text-sm">${e.notes || '—'}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderBundles(estimates) {
+            const grid = document.getElementById('bundleGrid');
+            grid.innerHTML = estimates.map(e => {
+                const costColor = e.total_cost < 0.05 ? 'tag-green' : e.total_cost < 0.20 ? 'tag-yellow' : 'tag-red';
+                return `<div class="bundle-card ${e.bundle_id === selectedBundle ? 'selected' : ''}"
+                             onclick="selectBundle('${e.bundle_id}', '${e.tts_provider}', '${e.lipsync_provider}', this)">
+                    <div class="name">${e.bundle_name}</div>
+                    <div class="desc">${e.description || ''}</div>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-value"><span class="tag ${costColor}">$${e.total_cost.toFixed(3)}</span></span>
+                            <span class="stat-label">per video</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">${e.quality_score}</span>
+                            <span class="stat-label">quality</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function selectBundle(bundleId, tts, lipsync, el) {
+            selectedBundle = bundleId;
+            document.getElementById('ttsProvider').value = tts;
+            document.getElementById('lipsyncProvider').value = lipsync;
+            document.querySelectorAll('.bundle-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            updateCostPreview();
+        }
+
+        function updateCostPreview() {
+            const estimates = document.querySelectorAll('.bundle-card.selected .tag');
+            if (estimates.length) {
+                const cost = estimates[0].textContent;
+                const count = videoFiles.length || 1;
+                document.getElementById('costPreview').textContent = 
+                    count > 1 ? `Estimated: ${cost} × ${count} = ~$${(parseFloat(cost.slice(1)) * count).toFixed(3)}` 
+                              : `Estimated cost: ${cost}`;
+            }
+        }
+
+        function toggleAdvanced() {
+            const panel = document.getElementById('advancedPanel');
+            panel.classList.toggle('show');
+            document.getElementById('advArrow').textContent = panel.classList.contains('show') ? '▼' : '▶';
+        }
+
+        function updateCostEstimate() {
+            document.querySelectorAll('.bundle-card').forEach(c => c.classList.remove('selected'));
+            selectedBundle = 'custom';
+        }
+
+        // ============ Processing ============
+        async function startProcessing() {
+            if (!videoFiles.length) {
+                showToast('Please upload a video first', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('processBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spin" style="display:inline-block">⚙️</span> Processing...';
+
+            document.getElementById('resultArea').classList.add('hidden');
+
+            if (videoFiles.length === 1) {
+                await startSingleJob();
+            } else {
+                await startBatchJob();
+            }
+        }
+
+        async function startSingleJob() {
+            const formData = new FormData();
+            formData.append('video', videoFiles[0]);
+            formData.append('target_language', document.getElementById('targetLang').value);
+            formData.append('tts_provider', document.getElementById('ttsProvider').value);
+            formData.append('lipsync_provider', document.getElementById('lipsyncProvider').value);
+            formData.append('translation_method', document.getElementById('translationMethod').value);
+            formData.append('transcription_method', document.getElementById('transcriptionMethod').value);
+
+            const voiceSource = document.getElementById('voiceSource').value;
+            if (voiceSource === 'preset') {
+                formData.append('voice_id', document.getElementById('voiceId').value);
+            } else if (voiceSource === 'existing' && selectedVoiceSample) {
+                formData.append('voice_sample', selectedVoiceSample);
+            }
+
+            document.getElementById('progressCard').classList.remove('hidden');
+            document.getElementById('batchCard').classList.add('hidden');
+            resetProgressUI();
+
+            try {
+                const resp = await fetch('/api/process', { method: 'POST', body: formData });
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({ detail: `HTTP ${resp.status}` }));
+                    throw new Error(err.detail || err.error || `Server error ${resp.status}`);
+                }
+                const data = await resp.json();
+                currentJobId = data.job_id;
+                currentBatchId = null;
+                startPolling();
+                showToast('Pipeline started!', 'info');
+            } catch (e) {
+                showError('Failed to start pipeline', e.message);
+                resetProcessButton();
+            }
+        }
+
+        async function startBatchJob() {
+            const formData = new FormData();
+            videoFiles.forEach(f => formData.append('videos', f));
+            formData.append('target_language', document.getElementById('targetLang').value);
+            formData.append('tts_provider', document.getElementById('ttsProvider').value);
+            formData.append('lipsync_provider', document.getElementById('lipsyncProvider').value);
+            formData.append('translation_method', document.getElementById('translationMethod').value);
+            formData.append('transcription_method', document.getElementById('transcriptionMethod').value);
+
+            if (selectedVoiceSample) {
+                formData.append('voice_sample', selectedVoiceSample);
+            }
+
+            document.getElementById('progressCard').classList.add('hidden');
+            document.getElementById('batchCard').classList.remove('hidden');
+
+            try {
+                const resp = await fetch('/api/batch', { method: 'POST', body: formData });
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({ detail: `HTTP ${resp.status}` }));
+                    throw new Error(err.detail || err.error || `Server error ${resp.status}`);
+                }
+                const data = await resp.json();
+                currentBatchId = data.batch_id;
+                currentJobId = null;
+                startBatchPolling();
+                showToast(`Batch started: ${data.count} videos`, 'info');
+            } catch (e) {
+                showError('Failed to start batch', e.message);
+                resetProcessButton();
+            }
+        }
+
+        function resetProgressUI() {
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressPct').textContent = '0%';
+            document.getElementById('currentStep').textContent = 'Queued...';
+            document.getElementById('mainProgressBar').className = 'progress-bar';
+            document.getElementById('progressIcon').textContent = '⚙️';
+            document.getElementById('progressIcon').className = 'spin';
+            document.getElementById('progressTitle').textContent = 'Processing';
+            document.getElementById('intermediateResults').classList.add('hidden');
+            
+            ['extract', 'transcribe', 'translate', 'tts', 'lipsync', 'done'].forEach(s => {
+                const dot = document.getElementById(`sd-${s}`);
+                if (dot) dot.className = 'step-dot';
+                const label = document.getElementById(`ps-${s}`);
+                if (label) label.className = '';
+            });
+        }
+
+        // ============ Polling ============
+        function startPolling() {
+            if (pollInterval) clearInterval(pollInterval);
+            pollInterval = setInterval(pollJob, 1500);
+        }
+
+        function startBatchPolling() {
+            if (pollInterval) clearInterval(pollInterval);
+            pollInterval = setInterval(pollBatch, 2000);
+        }
+
+        async function pollJob() {
+            if (!currentJobId) return;
+            try {
+                const resp = await fetch(`/api/job/${currentJobId}`);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const job = await resp.json();
+                updateProgress(job);
+
+                if (job.status === 'done') {
+                    clearInterval(pollInterval);
+                    showResult(job);
+                    loadHealth();
+                    loadJobHistory();
+                } else if (job.status === 'error') {
+                    clearInterval(pollInterval);
+                    showError(job.error, job.steps?.traceback);
+                    // Also update the progress bar to error state
+                    document.getElementById('mainProgressBar').className = 'progress-bar error';
+                    document.getElementById('progressIcon').textContent = '❌';
+                    document.getElementById('progressIcon').className = '';
+                    document.getElementById('progressTitle').textContent = 'Failed';
+                    loadJobHistory();
+                }
+            } catch (e) { console.error('Poll error:', e); }
+        }
+
+        async function pollBatch() {
+            if (!currentBatchId) return;
+            try {
+                const resp = await fetch(`/api/batch/${currentBatchId}`);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                updateBatchProgress(data);
+
+                if (data.done + data.failed === data.total) {
+                    clearInterval(pollInterval);
+                    showBatchResult(data);
+                    loadHealth();
+                    loadJobHistory();
+                }
+            } catch (e) { console.error('Batch poll error:', e); }
+        }
+
+        const STEP_MAP = {
+            'analyzing': { pct: 5, label: 'Analyzing video...', step: 'extract' },
+            'extracting_audio': { pct: 10, label: 'Extracting audio...', step: 'extract' },
+            'transcribing': { pct: 25, label: 'Transcribing with Whisper...', step: 'transcribe' },
+            'translating': { pct: 40, label: 'Translating text...', step: 'translate' },
+            'synthesizing_voice': { pct: 60, label: 'Cloning voice & synthesizing...', step: 'tts' },
+            'lip_syncing': { pct: 80, label: 'Applying lip sync...', step: 'lipsync' },
+            'complete': { pct: 100, label: 'Complete!', step: 'done' },
+        };
+
+        function updateProgress(job) {
+            const info = STEP_MAP[job.step] || { pct: job.progress, label: job.step, step: '' };
+            document.getElementById('currentStep').textContent = info.label;
+            document.getElementById('progressPct').textContent = `${info.pct}%`;
+            document.getElementById('progressFill').style.width = `${info.pct}%`;
+
+            if (info.pct === 100) {
+                document.getElementById('mainProgressBar').className = 'progress-bar complete';
+                document.getElementById('progressIcon').textContent = '✅';
+                document.getElementById('progressIcon').className = '';
+                document.getElementById('progressTitle').textContent = 'Complete';
+            }
+
+            const steps = ['extract', 'transcribe', 'translate', 'tts', 'lipsync', 'done'];
+            const currentIdx = steps.indexOf(info.step);
+            steps.forEach((s, i) => {
+                const dot = document.getElementById(`sd-${s}`);
+                const label = document.getElementById(`ps-${s}`);
+                if (!dot || !label) return;
+                
+                if (i < currentIdx) {
+                    dot.className = 'step-dot done';
+                    label.className = 'done';
+                } else if (i === currentIdx) {
+                    dot.className = 'step-dot active';
+                    label.className = 'active';
+                } else {
+                    dot.className = 'step-dot';
+                    label.className = '';
+                }
+            });
+
+            if (job.steps?.transcript) {
+                document.getElementById('intermediateResults').classList.remove('hidden');
+                document.getElementById('transcriptBox').textContent = job.steps.transcript;
+            }
+            if (job.steps?.translated_text) {
+                document.getElementById('translationBox').textContent = job.steps.translated_text;
+            }
+        }
+
+        function updateBatchProgress(data) {
+            document.getElementById('batchStatus').textContent = 
+                data.done === data.total ? 'Complete!' : `Processing ${data.done + 1} of ${data.total}...`;
+            document.getElementById('batchPct').textContent = `${data.done}/${data.total}`;
+            document.getElementById('batchFill').style.width = `${data.progress}%`;
+
+            document.getElementById('batchJobs').innerHTML = data.jobs.map(j => {
+                const statusTag = j.status === 'done' ? '<span class="tag tag-green">✓ Done</span>'
+                    : j.status === 'error' ? `<span class="tag tag-red" title="${j.error || ''}">✗ Error</span>`
+                    : j.status === 'processing' ? '<span class="tag tag-accent pulse">Processing</span>'
+                    : '<span class="tag tag-blue">Queued</span>';
+                return `<div class="job-row" style="grid-template-columns: 1fr auto auto;">
+                    <span>${j.filename || j.id}</span>
+                    ${statusTag}
+                    ${j.status === 'done' ? `<a href="/api/download/${j.id}" class="btn btn-secondary btn-sm" download>⬇️</a>` : '<span></span>'}
+                </div>`;
+            }).join('');
+        }
+
+        // ============ Results ============
+        function showResult(job) {
+            resetProcessButton();
+            const cost = job.steps?.cost_estimate;
+            const costStr = cost ? `$${cost.total_cost.toFixed(4)}` : '—';
+            const elapsed = job.steps?.elapsed_sec ? `${job.steps.elapsed_sec}s` : '—';
+
+            document.getElementById('resultArea').classList.remove('hidden');
+            document.getElementById('resultArea').innerHTML = `
+                <div class="result-card">
+                    <div class="icon">✅</div>
+                    <h3>Dubbing Complete!</h3>
+                    <div class="details">
+                        Cost: <strong>${costStr}</strong> • 
+                        Duration: ${(job.steps?.duration || 0).toFixed(1)}s • 
+                        Time: ${elapsed} • 
+                        Lang: ${job.target_language.toUpperCase()} • 
+                        TTS: ${job.tts_provider}
+                    </div>
+                    <div class="grid-2 mt-4" style="max-width:600px;margin:0 auto;">
+                        <div>
+                            <label>Original</label>
+                            <div class="text-box" style="text-align:left">${escapeHtml(job.steps?.transcript || '')}</div>
+                        </div>
+                        <div>
+                            <label>Translation (${job.target_language})</label>
+                            <div class="text-box" style="text-align:left">${escapeHtml(job.steps?.translated_text || '')}</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex gap-3 items-center" style="justify-content:center;">
+                        <a href="/api/download/${job.id}" class="btn btn-primary" download>
+                            ⬇️ Download Video
+                        </a>
+                        <button class="btn btn-secondary" onclick="resetForNew()">
+                            🔄 New Video
+                        </button>
+                    </div>
+                </div>`;
+            
+            showToast('Dubbing complete! 🎉', 'success');
+        }
+
+        function showBatchResult(data) {
+            resetProcessButton();
+            document.getElementById('resultArea').classList.remove('hidden');
+            const downloads = data.jobs.filter(j => j.status === 'done').map(j => 
+                `<a href="/api/download/${j.id}" class="btn btn-secondary btn-sm" download>⬇️ ${j.filename || j.id}</a>`
+            ).join('');
+
+            const totalCost = data.jobs.reduce((sum, j) => sum + (j.steps?.cost_estimate?.total_cost || 0), 0);
+
+            document.getElementById('resultArea').innerHTML = `
+                <div class="result-card">
+                    <div class="icon">📦</div>
+                    <h3>Batch Complete!</h3>
+                    <div class="details">
+                        ${data.done} of ${data.total} completed • ${data.failed} failed • Total cost: $${totalCost.toFixed(4)}
+                    </div>
+                    <div class="flex gap-3" style="justify-content:center;flex-wrap:wrap;margin-top:16px;">
+                        ${downloads}
+                    </div>
+                    ${data.failed > 0 ? `
+                    <div class="mt-3" style="font-size:12px; color:var(--red);">
+                        ${data.jobs.filter(j => j.status === 'error').map(j => 
+                            `<div>❌ ${j.filename || j.id}: ${j.error || 'Unknown error'}</div>`
+                        ).join('')}
+                    </div>` : ''}
+                    <div class="mt-4">
+                        <button class="btn btn-secondary" onclick="resetForNew()">🔄 New Batch</button>
+                    </div>
+                </div>`;
+            
+            showToast(`Batch done: ${data.done}/${data.total} succeeded`, data.failed > 0 ? 'error' : 'success');
+        }
+
+        function showError(message, traceback) {
+            resetProcessButton();
+            document.getElementById('resultArea').classList.remove('hidden');
+            
+            // Determine helpful hints based on error message
+            let hint = '';
+            const msg = (message || '').toLowerCase();
+            if (msg.includes('api_key') || msg.includes('not set')) {
+                hint = `<div class="error-hint">💡 <strong>Missing API key.</strong> Set the required environment variable in your <code>.env</code> file and restart the server.</div>`;
+            } else if (msg.includes('ffmpeg') || msg.includes('ffprobe')) {
+                hint = `<div class="error-hint">💡 <strong>ffmpeg not found.</strong> Install with: <code>apt install ffmpeg</code> or <code>brew install ffmpeg</code></div>`;
+            } else if (msg.includes('timeout') || msg.includes('timed out')) {
+                hint = `<div class="error-hint">💡 <strong>Request timed out.</strong> The provider might be overloaded. Try again or switch to a different provider.</div>`;
+            } else if (msg.includes('connection') || msg.includes('connect')) {
+                hint = `<div class="error-hint">💡 <strong>Connection failed.</strong> Check that the self-hosted service is running and accessible.</div>`;
+            }
+
+            document.getElementById('resultArea').innerHTML = `
+                <div class="error-card">
+                    <h3>❌ Processing Failed</h3>
+                    <div class="error-message">${escapeHtml(message || 'Unknown error')}</div>
+                    ${hint}
+                    ${traceback ? `<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--text-dim);font-size:12px">Show full traceback</summary><pre style="margin-top:8px">${escapeHtml(traceback)}</pre></details>` : ''}
+                    <div class="mt-3 flex gap-3">
+                        <button class="btn btn-secondary btn-sm" onclick="resetForNew()">🔄 Try Again</button>
+                        <button class="btn btn-sm btn-danger" onclick="document.getElementById('resultArea').classList.add('hidden')">✕ Dismiss</button>
+                    </div>
+                </div>`;
+            
+            showToast('Processing failed', 'error');
+        }
+
+        function resetProcessButton() {
+            const btn = document.getElementById('processBtn');
+            btn.disabled = false;
+            btn.innerHTML = '🚀 Start Dubbing Pipeline';
+        }
+
+        function resetForNew() {
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('progressCard').classList.add('hidden');
+            document.getElementById('batchCard').classList.add('hidden');
+            document.getElementById('intermediateResults').classList.add('hidden');
+            resetUploadZone();
+        }
+
+        // ============ Job History ============
+        async function loadJobHistory() {
+            try {
+                const resp = await fetch('/api/jobs');
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                const container = document.getElementById('jobHistory');
+                const summaryEl = document.getElementById('historySummary');
+
+                if (!data.jobs.length) {
+                    container.innerHTML = '<div class="text-dim text-sm" style="padding:8px 0;">No jobs yet — upload a video to get started</div>';
+                    summaryEl.classList.add('hidden');
+                    return;
+                }
+
+                // Summary stats
+                const doneJobs = data.jobs.filter(j => j.status === 'done');
+                const failedJobs = data.jobs.filter(j => j.status === 'error');
+                const totalCost = doneJobs.reduce((s, j) => s + (j.steps?.cost_estimate?.total_cost || 0), 0);
+                const totalDuration = doneJobs.reduce((s, j) => s + (j.steps?.duration || 0), 0);
+
+                summaryEl.classList.remove('hidden');
+                summaryEl.innerHTML = `
+                    <div class="history-summary">
+                        <div class="hs-item">
+                            <div class="hs-value">${doneJobs.length}</div>
+                            <div class="hs-label">Completed</div>
+                        </div>
+                        <div class="hs-item">
+                            <div class="hs-value" style="color: var(--red)">${failedJobs.length}</div>
+                            <div class="hs-label">Failed</div>
+                        </div>
+                        <div class="hs-item">
+                            <div class="hs-value">$${totalCost.toFixed(4)}</div>
+                            <div class="hs-label">Total Cost</div>
+                        </div>
+                        <div class="hs-item">
+                            <div class="hs-value">${totalDuration.toFixed(0)}s</div>
+                            <div class="hs-label">Video Duration</div>
+                        </div>
+                    </div>`;
+
+                container.innerHTML = data.jobs.slice(0, 15).map(j => {
+                    const statusTag = j.status === 'done' ? '<span class="tag tag-green">Done</span>'
+                        : j.status === 'error' ? `<span class="tag tag-red" title="${escapeHtml(j.error || '')}">Error</span>`
+                        : j.status === 'processing' ? '<span class="tag tag-accent pulse">Running</span>'
+                        : '<span class="tag tag-blue">Queued</span>';
+                    const cost = j.steps?.cost_estimate?.total_cost;
+                    const costStr = cost != null ? `$${cost.toFixed(4)}` : '—';
+                    const lang = j.target_language?.toUpperCase() || '?';
+                    const age = timeAgo(j.created_at);
+
+                    return `<div class="job-row">
+                        <span class="font-mono text-dim" style="font-size:11px">${j.id}</span>
+                        <span>${escapeHtml(j.filename || 'video')} → ${lang}</span>
+                        <span class="job-provider">${j.tts_provider || '—'}</span>
+                        <span class="font-mono text-sm">${costStr}</span>
+                        ${statusTag}
+                        <span>
+                            ${j.status === 'done' ? `<a href="/api/download/${j.id}" style="color:var(--accent-light);font-size:13px;text-decoration:none" download>⬇️</a>` : ''}
+                            <span style="cursor:pointer;margin-left:8px;opacity:0.5;font-size:11px" onclick="deleteJob('${j.id}')" title="Delete">🗑️</span>
+                        </span>
+                    </div>`;
+                }).join('');
+            } catch (e) {
+                console.warn('Failed to load jobs:', e);
+            }
+        }
+
+        async function deleteJob(jobId) {
+            if (!confirm(`Delete job ${jobId}?`)) return;
+            try {
+                const resp = await fetch(`/api/job/${jobId}`, { method: 'DELETE' });
+                if (resp.ok) {
+                    showToast(`Job ${jobId} deleted`, 'info');
+                    loadJobHistory();
+                    loadHealth();
+                }
+            } catch (e) {
+                showToast(`Failed to delete: ${e.message}`, 'error');
+            }
+        }
+
+        function timeAgo(ts) {
+            const sec = Math.floor(Date.now() / 1000 - ts);
+            if (sec < 60) return sec + 's ago';
+            if (sec < 3600) return Math.floor(sec / 60) + 'm ago';
+            if (sec < 86400) return Math.floor(sec / 3600) + 'h ago';
+            return Math.floor(sec / 86400) + 'd ago';
+        }
+
+        // ============ Utilities ============
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>

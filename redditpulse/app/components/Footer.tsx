@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Activity } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
@@ -6,8 +7,8 @@ const footerLinks = {
     { label: "Account Scanner", href: "/scanner" },
     { label: "Subreddit Explorer", href: "/explorer" },
     { label: "Shadowban Checker", href: "/tools" },
-    { label: "RedGIFs Analytics", href: "#" },
-    { label: "Pricing", href: "#pricing" },
+    { label: "Subreddit Picker", href: "/picker" },
+    { label: "Pricing", href: "/pricing" },
   ],
   Resources: [
     { label: "Documentation", href: "#" },
@@ -52,12 +53,21 @@ export default function Footer() {
               <ul className="flex flex-col gap-2">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-white/40 transition-colors hover:text-white/70"
-                    >
-                      {link.label}
-                    </a>
+                    {link.href.startsWith("/") ? (
+                      <Link
+                        href={link.href}
+                        className="text-sm text-white/40 transition-colors hover:text-white/70"
+                      >
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        className="text-sm text-white/40 transition-colors hover:text-white/70"
+                      >
+                        {link.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

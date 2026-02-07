@@ -9,8 +9,8 @@
 **Active task:** RedditPulse — FULL PRODUCT BUILD
 **Status:** MASSIVE sprint complete. 22,283 lines, 60 files, 19 routes, clean build.
 **Server:** Running on port 3002
-**Tunnel:** https://collaboration-guys-staff-certificates.trycloudflare.com
-**What's left:** Fix 404 routes, deploy to Hetzner, connect real DB
+**Tunnel:** https://scanners-lyric-php-wins.trycloudflare.com
+**What's left:** Deploy to Hetzner, connect real DB, lipsync flow
 **Dashboard:** 7 tabs wired (Overview/Posts/Alerts/Subs/RedGIFs/Insights/Strategy)
 
 ---
@@ -39,8 +39,8 @@
 - Real data: 334 posts, 41 removed, 7 accounts, 142 subreddits
 
 ### 🟡 Next Steps
-1. **FIX ROUTE 404 BUG** — `/picker`, `/competitors`, `/login`, `/pricing`, `/settings` all return 404. Files exist in build output. Likely Next.js routing/middleware/route-group issue.
-2. Deploy to Hetzner via Coolify
+1. ~~FIX ROUTE 404 BUG~~ ✅ Fixed — stale .next build, clean rebuild + PM2 restart
+2. Deploy to Hetzner via Coolify (sub-agent rp-deploy working on this)
 3. Set up PostgreSQL + Redis
 4. Connect real Reddit cookie pool
 5. NOWPayments API key configuration

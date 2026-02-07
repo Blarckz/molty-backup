@@ -1,0 +1,65 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: redditpulse-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - redditpulse
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: redditpulse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: redditpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: redditpulse
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redditpulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - redditpulse
+
+  redis:
+    image: redis:7-alpine
+    container_name: redditpulse-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-changeme}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-changeme}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - redditpulse
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  redditpulse:
+    driver: bridge

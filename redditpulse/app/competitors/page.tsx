@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Navbar from '@/app/components/Navbar';
+import Footer from '@/app/components/Footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -226,8 +228,9 @@ export default function CompetitorsPage() {
 
   return (
     <div className="min-h-screen bg-[#060411] text-white">
+      <Navbar />
       {/* Header */}
-      <div className="border-b border-white/5 bg-[#060411]/80 backdrop-blur-xl">
+      <div className="bg-[#060411]/80 backdrop-blur-xl pt-20">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <Link href="/dashboard" className="mb-4 inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors">
             <ArrowLeft className="h-4 w-4" /> Back to Dashboard
@@ -476,6 +479,7 @@ export default function CompetitorsPage() {
             })}
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

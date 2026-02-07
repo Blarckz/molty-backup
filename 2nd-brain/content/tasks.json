@@ -101,6 +101,15 @@
           "parent": "t47"
         },
         {
+          "id": "t53",
+          "title": "LipSync Studio — Full Build v2",
+          "notes": "FastAPI app with voice translation + lip sync pipeline. Multi-provider, batch, dark UI.",
+          "assignee": "Molty",
+          "priority": "P1",
+          "createdAt": "2026-02-07",
+          "doc": "2nd-brain/docs/tasks/2026-02-07-lipsync-flow.md"
+        },
+        {
           "id": "t42",
           "title": "Construction Daily Tracker (Zero Discipline)",
           "notes": "15:00 CET prompt → Petar voice dumps → I calculate labor costs. First test today.",

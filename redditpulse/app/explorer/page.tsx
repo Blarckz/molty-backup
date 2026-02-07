@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Nav } from "@/components/nav";
+import Navbar from "@/app/components/Navbar";
 import {
   Card,
   CardContent,
@@ -143,8 +143,8 @@ export default function ExplorerPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Nav />
-      <main className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 lg:px-8">
+      <Navbar />
+      <main className="mx-auto max-w-7xl px-4 pt-24 pb-24 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF4500]/20 to-[#7C3AED]/20 border border-white/10">

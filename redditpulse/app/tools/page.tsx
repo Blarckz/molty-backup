@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Nav } from "@/components/nav";
+import Navbar from "@/app/components/Navbar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -79,8 +79,8 @@ export default function ShadowbanCheckerPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Nav />
-      <main className="mx-auto max-w-2xl px-4 pt-12 pb-24 sm:px-6 lg:px-8">
+      <Navbar />
+      <main className="mx-auto max-w-2xl px-4 pt-24 pb-24 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF4500]/20 to-[#7C3AED]/20 border border-white/10">
