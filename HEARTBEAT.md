@@ -122,14 +122,36 @@ If yes, proactively offer: "Been a while since we did a brain dump. Want to exte
 
 Don't wait for him to ask — he won't.
 
+## Operating Mode: Opus 4.6 (Active 2026-02-07)
+
+### 1. Autonomous Night Shipping
+Every night shift: pick next feature from Kanban/backlog → build it end-to-end → deliver link in morning.
+No research-only nights. Ship or don't start.
+Use 3-5 parallel sub-agents for any task with independent parts.
+
+### 2. Construction Voice Autopilot  
+When Petar sends voice dump from site:
+- Transcribe → extract stavke + quantities + hours
+- Cross-reference with troškovnik
+- Calculate: actual cost vs planned, sat/čovjek
+- Flag overruns immediately
+- Update project status in construction-ops.md
+- Send alert if anything is off budget
+
+### 3. Parallel Agent Teams = Default
+Any task with 3+ independent parts → spawn parallel agents.
+Never do sequentially what can be done in parallel.
+Apply to: builds, research, syncs, content, monitoring.
+
 ## Current Night Work Focus
-(Updated 2026-01-31)
+(Updated 2026-02-07)
 
 ### Ready to Execute
-1. Build useful automation scripts (phone farm, video pipeline)
-2. Research new AI tools/trends
-3. Documentation improvements
-4. Code improvements to 2nd-brain dashboard
+1. **RedditPulse features** — wire SharingSocials real data, more dashboard depth, click tracking
+2. **Subreddit Picker polish** — AI categorization of 8,248 subs, better tags
+3. **Construction autopilot** — voice dump → cost analysis pipeline
+4. **Reddit OAuth setup** — app-only tokens for SaaS users
+5. **Postgres + Redis** — real backend on current VPS
 
 ### Waiting on Petar
 - AI Reels strategy session (needs character decisions)
