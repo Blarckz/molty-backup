@@ -196,3 +196,177 @@ Tlocrtni gabarit ~10 × 10 m (= 100 m²), dvoetažno P+1, AB skelet.
 ---
 
 *Dokument pripremljen 26.04.2026. na temelju Prostornog plana uređenja Grada Sveta Nedelja – pročišćeni tekst, Glasnik Grada Sv. Nedelje br. 2/2025.*
+
+---
+
+## Prilog A – Promptovi za agenta za generiranje slika
+
+Slijedeći promptovi su pisani za prosljeđivanje image-generation agentu (Midjourney v6/v7, DALL-E 3, Stable Diffusion XL, Flux, Sora-image, ili interni Claude image-gen tool). Svaki prompt je samostalno jasan – može se proslijediti jedan po jedan.
+
+### Prompt 1 – Tlocrt parcele (site plan, top-down)
+
+```
+Architectural site plan, top-down 2D view, clean technical drawing style,
+plot of land 60m × 35m trapezoidal shape, north arrow pointing up,
+oriented north-south long axis. Eastern boundary along a public road
+labeled "Novačka cesta". Inside the plot: 6 identical semi-detached
+two-storey houses arranged as 3 pairs, each pair sharing a common wall.
+Houses are 10m × 10m square footprint, light gray roofs, arranged in
+two rows with a 6m wide internal asphalt access road running east-west
+from the public road, ending in a circular cul-de-sac with 3 visitor
+parking spots. Each house has a private garden of 70-110 sq m on the
+west side, a covered terrace, and one parking spot in front of the house.
+Pedestrian sidewalk 1.5m on one side of internal road. Green hedge buffer
+along north, south and west property boundaries. Trees and lawn texture.
+Dimension lines and labels in Croatian: "K1, K2, K3, K4, K5, K6",
+"Novačka cesta", "interna cesta 5,5m + 1,5m nogostup", "vrt 75-110 m²".
+Render in technical illustration style, light pastel colors, white
+background, 1:500 scale feeling. Aspect ratio 4:3.
+```
+
+### Prompt 2 – Tlocrt prizemlja jedne kuće (P)
+
+```
+Architectural floor plan drawing, top-down 2D view, ground floor of a
+single-family house, total footprint exactly 10m × 10m, 100 sq m.
+Modern Central-European family house. Show clearly labeled rooms in
+Croatian:
+- Ulaz / vjetrobran (entry vestibule, 4 sq m, north side)
+- WC za goste + garderoba (guest toilet + wardrobe, 3 sq m)
+- Tehnička prostorija (technical room for heat pump and boiler, 4 sq m,
+  with separate exterior access door)
+- Stubište (staircase, 5 sq m, central)
+- Kuhinja + blagovaonica + dnevni boravak (open-plan kitchen, dining
+  and living, 50 sq m, on south side with large sliding glass doors
+  to garden terrace)
+- Spremište / smočnica (pantry, 3 sq m)
+- Pokrivena vanjska terasa (covered outdoor terrace, 18 sq m, south,
+  outside the 10×10 footprint, marked with dashed lines)
+Show furniture symbols (sofa, dining table for 6, kitchen island,
+TV wall, fridge). Show wall thicknesses (20 cm exterior, 10 cm interior).
+Show window and door swings. Include north arrow, scale bar 1:100,
+dimension chains in centimeters. Black-and-white technical style with
+light gray walls, white floor. Standard CAD floor plan aesthetic.
+Aspect ratio 1:1.
+```
+
+### Prompt 3 – Tlocrt kata jedne kuće (1.kat)
+
+```
+Architectural floor plan drawing, top-down 2D view, first floor (kat) of
+the same single-family house as the ground floor prompt, footprint 10m
+× 10m, 100 sq m gross. Labels in Croatian:
+- Stubište + hodnik (staircase landing + corridor, 10 sq m, central)
+- Master spavaća soba (master bedroom 16 sq m, south-east, with
+  king bed, wardrobe, window to south)
+- En-suite kupaonica (master bathroom 5 sq m with shower, toilet, sink)
+- Dječja soba 1 (children's bedroom 1, 13 sq m, south-west, with single
+  bed, desk, wardrobe)
+- Dječja soba 2 (children's bedroom 2, 13 sq m, north-west, similar
+  layout)
+- Glavna kupaonica (family bathroom, 7 sq m, north, with bathtub,
+  toilet, sink, washing machine connection)
+- Vešeraj / ostava (laundry/storage 4 sq m, north)
+- Lođa / balkon (recessed balcony 6 sq m, south, marked dashed because
+  it is in the gross volume but open)
+Show furniture, window symbols, door swings, wall thicknesses, north
+arrow, scale bar 1:100, dimension chains in cm. Same CAD black-and-white
+technical aesthetic as ground-floor plan. Aspect ratio 1:1.
+```
+
+### Prompt 4 – 3D vanjski render tipske kuće
+
+```
+Photorealistic 3D architectural render, exterior view, modern minimalist
+two-storey single-family house in a Croatian suburban setting. Cubic
+volume 10m × 10m × 8.5m tall, flat or very low-pitched roof (15 degrees
+or flat), white plastered ETICS facade, large floor-to-ceiling triple-
+glazed windows with thin black aluminum frames, anthracite-gray accent
+panels around windows. South-west facade visible, golden-hour lighting.
+Covered ground-floor terrace with a wooden deck, dining table for 6,
+opens to a 75 sq m lawn garden with low evergreen hedge along boundary.
+Recessed first-floor balcony above terrace. Single asphalt driveway with
+one parked modern compact electric car. House paired with an identical
+mirrored neighbour on the right side (semi-detached). Clean Mediterranean
+landscaping (olive trees, lavender). Sky: blue with light cirrus. Photo
+style, Sony A7 + 24mm lens look, sharp, professional architectural
+photography. 16:9 aspect ratio.
+```
+
+### Prompt 5 – Aksonometrijski 3D prikaz cijelog naselja
+
+```
+Isometric 3D architectural render, bird's-eye view at 30-degree angle,
+showing the entire residential development of 6 identical semi-detached
+two-storey houses arranged as 3 pairs (3+3 configuration) on a 60m × 35m
+plot. North arrow pointing up. Houses are 10×10m white-cube minimalist
+homes with flat roofs (PV panels on roofs). Internal asphalt access road
+6m wide enters from the east (Novačka cesta visible at right edge),
+ends in a circular cul-de-sac with 3 visitor parking spots and an
+electric-vehicle charger. Each house has a private fenced garden 70-110
+sq m on the west side with lawn and a few small trees, a covered south-
+facing terrace, and one parking spot in front. Pedestrian sidewalk on
+one side of internal road. Mature hedge buffer along north, south and
+west property lines. Background: existing Croatian suburban houses on
+neighbour parcels (low density, pitched red-tile roofs), distant forest
+to the west, sunny clear day. Clean, slightly stylized architectural
+visualisation, soft shadows, high quality, 16:9 aspect ratio.
+```
+
+### Prompt 6 – Presjek (cross-section) tipske kuće
+
+```
+Architectural cross-section drawing, A-A section through the middle of
+the house, showing both ground floor and first floor with all finished
+floor levels marked. House dimensions 10m wide, height: ground floor
+clear height 2.8m, first floor clear height 2.6m, total height 8.5m
+above finished terrain (±0.00). Show foundation slab 30cm on compacted
+gravel, ground floor slab, intermediate slab 20cm reinforced concrete,
+roof slab 20cm with insulation 25cm and waterproofing. Mark finished
+floor levels: -0.10 garden, ±0.00 ground floor, +2.95 first floor,
++5.85 roof. Show one window per level on each side. Render in classic
+black-and-white technical CAD style with hatching for concrete, insula-
+tion, terrain. Include dimension chains, level marks (▽), labels in
+Croatian: "Prizemlje", "Kat", "Krov", "Teren", "Temeljna ploča",
+"Toplinska izolacija". Scale bar 1:100. Aspect ratio 4:3.
+```
+
+### Prompt 7 – Mood-board / inspiration board
+
+```
+Mood board collage, 6 panels in a 3×2 grid, architectural inspiration
+for a small Croatian residential development of identical semi-detached
+modern minimalist family houses. Panels show:
+1. White cubic two-storey houses with flat roofs and large windows
+2. Modern wooden terrace deck with outdoor dining and pergola
+3. Simple landscaped garden with low evergreen hedge and olive tree
+4. Asphalt internal access road with paver-block pedestrian sidewalk
+   in a small residential cluster
+5. Clean modern kitchen with island, light oak and white finishes
+6. Reinforced-concrete construction during build, formwork visible
+Color palette warm white, anthracite gray, light oak, sage green.
+Each panel labeled with one keyword in Croatian: "Volumen", "Terasa",
+"Vrt", "Pristup", "Interijer", "Konstrukcija". Magazine layout.
+Aspect ratio 16:9.
+```
+
+### Kako koristiti promptove
+
+- **Midjourney/Flux/SDXL:** kopiraj prompt direktno, eventualno dodaj `--ar 16:9` ili `--ar 1:1` flag.
+- **DALL-E 3 / GPT-Image-1 / Sora-image:** prosljeđuj prompt cijeli, model će odraditi sve.
+- **Claude image-gen tool (kad bude raspoloživ):** isti prompt, kao single-shot zahtjev.
+- **Stable Diffusion lokalno:** dodaj negative prompt `blurry, low quality, distorted, watermark, text artifacts, fish-eye, oversaturated, sketchy, amateur`.
+- **Za tehničke crteže (promptovi 2, 3, 6):** preporučam Flux Dev ili DALL-E 3 (najbolji s tipografijom i tehničkim elementima).
+- **Za fotorealistične rendere (promptovi 4, 5):** Midjourney v7 ili Flux Pro.
+
+### Lanac (chain) za agenta
+
+Ako prosljeđuješ ovo orchestrator agentu (npr. drugom Claude agentu sa image-gen tool-om), preporučljiv redoslijed:
+
+1. Prompt 1 (site plan) – temelj, prikaz cjeline
+2. Prompt 5 (aksonometrijski 3D) – cjelina iz druge perspektive, za marketing
+3. Prompt 4 (vanjski render) – tipologija kuće, za "show & tell"
+4. Promptovi 2 i 3 (prizemlje + kat) – tehnički tlocrti
+5. Prompt 6 (presjek) – tehnički presjek
+6. Prompt 7 (moodboard) – arhitektonska atmosfera
+
